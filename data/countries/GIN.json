@@ -15,13 +15,13 @@
       "max_stay_days": 90,
       "validity_days": 90,
       "entries": null,
-      "fee_usd": 80,
+      "fee_usd": 100,
       "processing_days_min": null,
       "processing_days_max": 3,
       "online": true,
       "on_arrival": true,
       "official_url": "https://www.paf.gov.gn/visa",
-      "notes": "Applied online via paf.gov.gn; Entry Visa Letter received after approval (processing ~72 hours); physical visa collected at border arrival counter with biometric capture. Valid for stays not exceeding 90 days."
+      "notes": "Applied online via paf.gov.gn; Entry Visa Letter received after approval (processing ~72 hours); physical visa collected at border arrival counter with biometric capture. Valid for stays not exceeding 90 days. Standard Entry Visa fee raised from USD 80 to USD 100 (new fee schedule reported effective 1 August 2026). Reciprocity Entry Visa fees published by the portal's fee service: Turkey USD 250, United Kingdom USD 150, United States of America USD 185."
     },
     {
       "category": "transit",
@@ -60,13 +60,13 @@
       "max_stay_days": 365,
       "validity_days": 365,
       "entries": null,
-      "fee_usd": 150,
+      "fee_usd": 500,
       "processing_days_min": null,
       "processing_days_max": 3,
       "online": true,
       "on_arrival": true,
       "official_url": "https://www.paf.gov.gn/visa",
-      "notes": "Applied online via paf.gov.gn; collected at border arrival counter. Requires valid passport, copy of any prior visa, employment contract or equivalent supporting documentation, and Yellow Fever certificate. Non-ECOWAS foreign employers hiring foreign nationals must also obtain prior authorization from AGUIPE (Guinea's Employment Promotion Agency). Per the official PAF/DCPAF visa framework, the VLS is the long-stay category used to settle in Guinea for employment, business, family reunion, or study - Guinea does not issue separate business, student, or family visas; those purposes are documented within the VLS (employment contract, professional authorization, marriage deed, or student certificate of registration)."
+      "notes": "Fee USD 500 per year (raised from USD 150; new fee schedule reported effective 1 August 2026). Applied online via paf.gov.gn; collected at border arrival counter. Requires valid passport, copy of any prior visa, employment contract or equivalent supporting documentation, and Yellow Fever certificate. Non-ECOWAS foreign employers hiring foreign nationals must also obtain prior authorization from AGUIPE (Guinea's Employment Promotion Agency). Per the official PAF/DCPAF visa framework, the VLS is the long-stay category used to settle in Guinea for employment, business, family reunion, or study - Guinea does not issue separate business, student, or family visas; those purposes are documented within the VLS (employment contract, professional authorization, marriage deed, or student certificate of registration)."
     },
     {
       "category": "other",
@@ -277,7 +277,7 @@
         "nationality": "All other nationalities (default)",
         "iso3": null,
         "max_stay_days": 90,
-        "notes": "The PAF portal designates all countries not in the visa-free (code 2) category as requiring an e-visa. This includes USA, Canada, and UAE - previously recorded under visa_on_arrival with PAF 'code 1' designation, but re-classified to e_visa after 2026-06-27 re-verification: (a) US State Dept confirms US citizens must 'apply online' for a visa before travel - no VOA option; (b) official paf.gov.gn states UAE nationals require an e-visa; (c) secondary sources describing US/Canada 'code 1' as an extended-validity e-visa (up to 5 years) rather than a true visa on arrival. Visa types: Tourist Visa (USD 80, max 90 days), Transit Visa (USD 50, max 3 days), Transborderment Visa (USD 150, 5-year validity), Long Term Visa/VLS (USD 150, 1 year), Diplomatic/Service/Courtesy (VDSC, fee per approval letter). Process: apply online at paf.gov.gn/visa, receive Entry Visa Letter, collect visa at border arrival counter. Processing time: ~72 hours.",
+        "notes": "The PAF portal designates all countries not in the visa-free (code 2) category as requiring an e-visa. This includes USA, Canada, and UAE - previously recorded under visa_on_arrival with PAF 'code 1' designation, but re-classified to e_visa after 2026-06-27 re-verification: (a) US State Dept confirms US citizens must 'apply online' for a visa before travel - no VOA option; (b) official paf.gov.gn states UAE nationals require an e-visa; (c) secondary sources describing US/Canada 'code 1' as an extended-validity e-visa (up to 5 years) rather than a true visa on arrival. Visa types: Tourist Visa (USD 100, max 90 days; reciprocity fees USD 250 Turkey, USD 150 UK, USD 185 USA), Transit Visa (USD 50, max 3 days), Transborderment Visa (USD 50, max 3 days), Long Term Visa/VLS (USD 500 per year, 1 year), Diplomatic/Service/Courtesy (VDSC, fee per approval letter). Process: apply online at paf.gov.gn/visa, receive Entry Visa Letter, collect visa at border arrival counter. Processing time: ~72 hours.",
         "source_url": "https://www.paf.gov.gn/visa",
         "source_official": true
       }
@@ -371,7 +371,8 @@
       "RETENTION: Diplomatic/service passport exemptions reportedly exist for Romania, Russia, Zimbabwe, and Turkey per non-official aggregators - not added; no official confirmation found.",
       "NO CHANGE: CBI, RBI, and fast_track remain empty - no official programs found.",
       "PRIOR CORRECTION (previous run): Singapore max_stay_days updated from null to 30, confirmed by Singapore MFA.",
-      "PRIOR ADDITION (previous run): visa_types field populated with 5 official visa categories from paf.gov.gn."
+      "PRIOR ADDITION (previous run): visa_types field populated with 5 official visa categories from paf.gov.gn.",
+      "UPDATE (2026-11-23): Visa fees raised under new schedule (reported effective 1 August 2026): Entry/Tourist Visa USD 80 -> USD 100; Long Term Visa (VLS) USD 150 -> USD 500 per year; Transit and Transbordement unchanged at USD 50; reciprocity Entry Visa fees Turkey USD 250, United Kingdom USD 150, USA USD 185. e_visa notes also corrected (Transbordement is USD 50, max 3 days, not USD 150/5-year). Visa-free (code 2) country list unchanged. Source: https://www.paf.gov.gn/visa/Info/GetPublicVisaFees"
     ],
     "gaps": [
       "Max stay days for non-ECOWAS visa-free nationals (Algeria, Egypt, Morocco, Namibia, Tunisia) not stated on any official Guinea page.",

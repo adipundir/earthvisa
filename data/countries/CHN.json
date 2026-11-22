@@ -1120,7 +1120,7 @@
    {
     "name": "Hainan Province 30-Day Visa-Free Entry",
     "max_stay_days": 30,
-    "eligible_nationalities_count": 59,
+    "eligible_nationalities_count": 61,
     "eligible_nationalities": [
      "Albania",
      "Argentina",
@@ -1150,6 +1150,7 @@
      "Italy",
      "Japan",
      "Kazakhstan",
+     "Kyrgyzstan",
      "Latvia",
      "Lithuania",
      "Luxembourg",
@@ -1180,9 +1181,10 @@
      "Ukraine",
      "United Arab Emirates",
      "United Kingdom",
-     "United States"
+     "United States",
+     "Vietnam"
     ],
-    "conditions": "Ordinary passport holders from 59 countries; entry/exit via all open ports in Hainan; purposes limited to tourism, business, visits, family visits, medical treatment, conferences/exhibitions, sports competitions. Working and studying excluded. Stay calculated from 00:00 the day after entry.",
+    "conditions": "Ordinary passport holders from 61 countries (Kyrgyzstan and Vietnam added effective 2026-08-20 per NIA announcement https://en.nia.gov.cn/n147413/c217834/content.html); entry/exit via all open ports in Hainan; purposes limited to tourism, business, visits, family visits, medical treatment, conferences/exhibitions, sports competitions. Working and studying excluded. Stay calculated from 00:00 the day after entry.",
     "source_url": "https://en.nia.gov.cn/n147418/n147463/c180637/content.html",
     "source_official": true
    },
@@ -1262,7 +1264,7 @@
    "https://english.www.gov.cn/news/202605/21/content_WS6a0e5466c6d00ca5f9a0b24c.html",
    "https://english.www.gov.cn/news/202509/02/content_WS68b6ce1ac6d0868f4e8f5437.html"
   ],
-  "notes": "China operates a unilateral visa-free policy for ordinary passport holders of 50 countries (30-day max stay). Separately, China has bilateral visa exemption agreements with 158 countries/entities, but most cover only diplomatic/service/official passports. Regional policies include Hainan's 30-day visa-free for 59 countries and shorter regional policies for tourist groups. The 240-hour visa-free transit covers 55 nationalities at 65 designated ports. Most unilateral policies are time-limited (mostly until Dec 31, 2026; Russia extended to Dec 31, 2027; Brunei has no stated expiry). No visa on arrival is offered. Stays calculated from 00:00 the day after entry. NIA page last updated 2026-02-17."
+  "notes": "China operates a unilateral visa-free policy for ordinary passport holders of 50 countries (30-day max stay). Separately, China has bilateral visa exemption agreements with 158 countries/entities, but most cover only diplomatic/service/official passports. Regional policies include Hainan's 30-day visa-free for 61 countries and shorter regional policies for tourist groups. The 240-hour visa-free transit covers 57 nationalities at 65 designated ports (Kyrgyzstan and Vietnam added effective 2026-08-20). Most unilateral policies are time-limited (mostly until Dec 31, 2026; Russia extended to Dec 31, 2027; Brunei has no stated expiry). No visa on arrival is offered. Stays calculated from 00:00 the day after entry. NIA page last updated 2026-02-17."
  },
  "visa_types": [
   {
@@ -1338,7 +1340,7 @@
    "online": false,
    "on_arrival": false,
    "official_url": "https://www.visaforchina.cn/",
-   "notes": "For travelers transiting China who do not qualify for visa-free transit. Note: nationals of 55 countries qualify for 240-hour (10-day) Visa-Free Transit at 65 designated ports across 24 provinces/regions/municipalities without a G visa (policy expanded from 72/144 hours to 240 hours effective 2024-12-17; designated ports increased to 65 effective 2025-11-05; official source: https://us.china-embassy.gov.cn/eng/lsfw/zj/qz2021/202412/t20241217_11495647.htm) - check the official list. A G visa is required for those who do not qualify for visa-free transit, exceed the free-transit window, or leave the permitted transit area."
+   "notes": "For travelers transiting China who do not qualify for visa-free transit. Note: nationals of 57 countries qualify for 240-hour (10-day) Visa-Free Transit at 65 designated ports across 24 provinces/regions/municipalities without a G visa (policy expanded from 72/144 hours to 240 hours effective 2024-12-17; designated ports increased to 65 effective 2025-11-05; Kyrgyzstan and Vietnam added effective 2026-08-20 per https://en.nia.gov.cn/n147413/c217834/content.html; official source: https://us.china-embassy.gov.cn/eng/lsfw/zj/qz2021/202412/t20241217_11495647.htm) - check the official list. A G visa is required for those who do not qualify for visa-free transit, exceed the free-transit window, or leave the permitted transit area."
   },
   {
    "category": "business",
@@ -1603,7 +1605,7 @@
  ],
  "data_quality": {
   "completeness": "high",
-  "validation_notes": "Validated 2026-06-29 against live official sources. Previous validation: 2026-06-27. This run re-fetched: en.nia.gov.cn/n147418/n147463/c183390/content.html (visa-free list, page still dated 2026-02-17 - no update), en.nia.gov.cn/n147418/n147463/c183412/content.html (240-hour transit, dated 2025-07-04), en.nia.gov.cn/n147418/n147463/c180637/content.html (regional policies, dated 2025-02-14), mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202511/t20251110_11749824.html (MFA FAQ on unilateral visa-free policy - confirms 50 countries and expiry dates), english.www.gov.cn/news/202511/04 (Nov 2025 expansion to Sweden + 40-country extension), english.www.gov.cn/news/202505/28 (Gulf countries trial: original June 8, 2026 expiry), english.www.gov.cn/news/202506/02 (LatAm expansion June 2025), en.nia.gov.cn/n147413/c199828 (NIA news Q1 2026 stats). Key findings: (1) Visa-free list confirmed at exactly 50 countries (35 Europe, 7 Asia, 6 Americas, 2 Oceania) - no expansion beyond 50 confirmed. (2) MFA FAQ page directly confirms: Gulf countries (SAU/OMN/KWT/BHR) originally trialled June 9, 2025-June 8, 2026, then extended to Dec 31, 2026 along with all others. LatAm countries (BRA/ARG/CHL/PER/URY) originally trialled June 1, 2025-May 31, 2026, then extended to Dec 31, 2026. All 48 non-Brunei/non-Russia entries in file correctly show Dec 31, 2026 expiry. (3) Russia extension to December 31, 2027 confirmed. Brunei has no stated expiry - confirmed. (4) NIA Q1 2026 report (April 10, 2026) references visa-free expansion in general statistics but does not enumerate any new countries beyond the 50. (5) No data corrections required - file is accurate as of 2026-06-29.",
+  "validation_notes": "Validated 2026-06-29 against live official sources. Previous validation: 2026-06-27. This run re-fetched: en.nia.gov.cn/n147418/n147463/c183390/content.html (visa-free list, page still dated 2026-02-17 - no update), en.nia.gov.cn/n147418/n147463/c183412/content.html (240-hour transit, dated 2025-07-04), en.nia.gov.cn/n147418/n147463/c180637/content.html (regional policies, dated 2025-02-14), mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202511/t20251110_11749824.html (MFA FAQ on unilateral visa-free policy - confirms 50 countries and expiry dates), english.www.gov.cn/news/202511/04 (Nov 2025 expansion to Sweden + 40-country extension), english.www.gov.cn/news/202505/28 (Gulf countries trial: original June 8, 2026 expiry), english.www.gov.cn/news/202506/02 (LatAm expansion June 2025), en.nia.gov.cn/n147413/c199828 (NIA news Q1 2026 stats). Key findings: (1) Visa-free list confirmed at exactly 50 countries (35 Europe, 7 Asia, 6 Americas, 2 Oceania) - no expansion beyond 50 confirmed. (2) MFA FAQ page directly confirms: Gulf countries (SAU/OMN/KWT/BHR) originally trialled June 9, 2025-June 8, 2026, then extended to Dec 31, 2026 along with all others. LatAm countries (BRA/ARG/CHL/PER/URY) originally trialled June 1, 2025-May 31, 2026, then extended to Dec 31, 2026. All 48 non-Brunei/non-Russia entries in file correctly show Dec 31, 2026 expiry. (3) Russia extension to December 31, 2027 confirmed. Brunei has no stated expiry - confirmed. (4) NIA Q1 2026 report (April 10, 2026) references visa-free expansion in general statistics but does not enumerate any new countries beyond the 50. (5) No data corrections required - file is accurate as of 2026-06-29. | UPDATE (2026-11-23): Kyrgyzstan and Vietnam added to Hainan 30-day visa-free entry (now 61 countries) and 240-hour visa-free transit (now 57 countries), effective 2026-08-20. Source: https://en.nia.gov.cn/n147413/c217834/content.html",
   "gaps": [
    "Full enumerated list of all 158 bilateral mutual visa exemption agreement countries with exact passport types and max stay days was not scraped in full detail - the cs.mfa.gov.cn list page was not re-scraped in this validation run. The NIA summary page confirms 158 agreements exist.",
    "E-visa system eligibility list by nationality was not enumerated from official source. The official portal (evisa.mofa.gov.cn) was not directly scraped.",

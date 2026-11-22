@@ -706,6 +706,38 @@
         "notes": "Tourist. Visa-free up to 90 days - República de Palau is marked 'NO / 90' in the tourist column of Peru's official RREE visa-requirements table (Oceania section). Business (Negocios) requires a visa. Source: Peru MFA/consular official document https://www.consulado.pe/Documents/visas/Requerimientos_de_visa_para_ciudadanos_extranjeros.pdf (verified 2026-07)",
         "source_url": "https://www.consulado.pe/Documents/visas/Requerimientos_de_visa_para_ciudadanos_extranjeros.pdf",
         "source_official": true
+      },
+      {
+        "nationality": "Belarus",
+        "iso3": "BLR",
+        "max_stay_days": 90,
+        "notes": "Tourist. Visa-free up to 90 days, extendable once for an equal period within 365 days (Decreto Supremo 109-2003-RE). Business (Negocios) requires a visa. Listed 'Si / 90*' in Peru RREE official visa-requirements table (updated 12 November 2026).",
+        "source_url": "https://cdn.www.gob.pe/uploads/document/file/10954395/2315744-requerimientos-y-exoneracion-de-visas-para-ciudadanos-extranjeros-que-cuenten-con-pasaportes-ordinarios.pdf",
+        "source_official": true
+      },
+      {
+        "nationality": "Georgia",
+        "iso3": "GEO",
+        "max_stay_days": 90,
+        "notes": "Tourist. Visa-free up to 90 days in any 180-day period (Decisión bilateral N° BI.GE.01.2023). Business (Negocios) requires a visa. Listed 'Si / 90***' in Peru RREE official visa-requirements table (updated 12 November 2026).",
+        "source_url": "https://cdn.www.gob.pe/uploads/document/file/10954395/2315744-requerimientos-y-exoneracion-de-visas-para-ciudadanos-extranjeros-que-cuenten-con-pasaportes-ordinarios.pdf",
+        "source_official": true
+      },
+      {
+        "nationality": "North Macedonia",
+        "iso3": "MKD",
+        "max_stay_days": 90,
+        "notes": "Tourist. Visa-free up to 90 days, extendable once for an equal period within 365 days (Decreto Supremo N° 23-95-RE). Business (Negocios) requires a visa. Listed 'Si / 90*' in Peru RREE official visa-requirements table (updated 12 November 2026).",
+        "source_url": "https://cdn.www.gob.pe/uploads/document/file/10954395/2315744-requerimientos-y-exoneracion-de-visas-para-ciudadanos-extranjeros-que-cuenten-con-pasaportes-ordinarios.pdf",
+        "source_official": true
+      },
+      {
+        "nationality": "Holy See (Vatican)",
+        "iso3": "VAT",
+        "max_stay_days": 90,
+        "notes": "Tourist. Visa-free up to 90 days, extendable once for an equal period within 365 days (Decreto Supremo N° 23-95-RE). Business (Negocios) requires a visa. Listed 'Santa Sede: Si / 90*' in Peru RREE official visa-requirements table (updated 12 November 2026).",
+        "source_url": "https://cdn.www.gob.pe/uploads/document/file/10954395/2315744-requerimientos-y-exoneracion-de-visas-para-ciudadanos-extranjeros-que-cuenten-con-pasaportes-ordinarios.pdf",
+        "source_official": true
       }
     ],
     "visa_on_arrival": [],
@@ -1115,6 +1147,36 @@
       "source_url": "https://andina.pe/ingles/noticia-peru-waives-visa-requirement-for-holy-see-diplomatic-and-service-passport-holders-1065196.aspx",
       "source_official": false,
       "notes": "Primary source is DS 007-2026-RE (busquedas.elperuano.pe - page was not directly accessible during research but confirmed via Actualidad Penal legal aggregator mirror at actualidadpenal.pe). The 90-day max stay and 'Diplomática Temporal u Oficial Temporal' migration status were confirmed from the legal aggregator text. Andina (Peru's official news agency) also confirmed the decree. Source_official remains false until the El Peruano page is directly accessible."
+    },
+    {
+      "basis": "credential",
+      "eligible_nationalities": ["Morocco"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "visa",
+        "subtype": "any valid Schengen visa"
+      },
+      "level": "visa_free",
+      "max_stay_days": 183,
+      "conditions": "Moroccan nationals holding a valid ordinary passport and a Schengen visa are exempt from the tourist visa (calidad migratoria de turista) for up to 183 calendar days, continuous or consecutive, within one year. Passport and visa must each have at least 6 months validity on entry. Business still requires a visa. Decreto Supremo N° 033-2026-RE (dated 24 July 2026), published in El Peruano on 25 July 2026 and in force 60 calendar days after publication (23 September 2026).",
+      "source_url": "https://www.gob.pe/institucion/rree/normas-legales/8433751-033-2026-re",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "eligible_nationalities": ["Morocco"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "US",
+        "type": "visa",
+        "subtype": "any valid visa"
+      },
+      "level": "visa_free",
+      "max_stay_days": 183,
+      "conditions": "Moroccan nationals holding a valid ordinary passport and a United States visa are exempt from the tourist visa (calidad migratoria de turista) for up to 183 calendar days, continuous or consecutive, within one year. Passport and visa must each have at least 6 months validity on entry. Business still requires a visa. Decreto Supremo N° 033-2026-RE (dated 24 July 2026), published in El Peruano on 25 July 2026 and in force 60 calendar days after publication (23 September 2026).",
+      "source_url": "https://www.gob.pe/institucion/rree/normas-legales/8433751-033-2026-re",
+      "source_official": true
     }
   ],
   "cbi": {
@@ -1218,7 +1280,9 @@
       "[2026-06-27] CONFIRMED that China's visa-free policy announced in May 2025 applies to Peruvian nationals traveling to China (outbound) - it does NOT grant Chinese ordinary passport holders visa-free entry to Peru. Peru's existing conditional access for Chinese ordinary passport holders (via US/Schengen/Canada/UK/Australia visa or PR) remains unchanged.",
       "[2026-06-29] RE-VERIFIED Qatar (DS 023-2025-RE) via busquedas.elperuano.pe - confirmed decree exempts Qatar nationals in 'calidad migratoria de turista'. Japan (DS 020-2025-RE) confirmed: exempts Japanese nationals in 'Calidad Migratoria de Negocios'. Both decrees accessible and matching existing record.",
       "[2026-06-29] CORRECTED Holy See conditional_access entry: max_stay_days updated from null to 90. Migration status confirmed as 'Calidad Migratoria Diplomática Temporal u Oficial Temporal'. Effective date confirmed as February 28, 2026 (the day after publication of DS 007-2026-RE). Source confirmed via Actualidad Penal legal aggregator mirror of the decree text; busquedas.elperuano.pe/dispositivo/NL/2490894-1 appears to be the sumario page (not the decree itself). Source_official remains false until El Peruano is directly accessible.",
-      "[2026-06-29] SEARCHED for new ordinary-passport visa exemption decrees in 2026: no new countries found beyond Qatar and Japan (already in record). DS 007-2026-RE (Holy See) covers only diplomatic/service passports. No other RE decrees granting ordinary-passport exemptions in 2026 were found. gob.pe portal still returns HTTP 418; cdn.www.gob.pe PDF still returns HTTP 403."
+      "[2026-06-29] SEARCHED for new ordinary-passport visa exemption decrees in 2026: no new countries found beyond Qatar and Japan (already in record). DS 007-2026-RE (Holy See) covers only diplomatic/service passports. No other RE decrees granting ordinary-passport exemptions in 2026 were found. gob.pe portal still returns HTTP 418; cdn.www.gob.pe PDF still returns HTTP 403.",
+      "UPDATE (2026-11-23): Added conditional_access entries for Moroccan ordinary-passport holders with a Schengen or US visa (tourist, up to 183 days per year; DS 033-2026-RE, in force 23 September 2026). Source: https://www.gob.pe/institucion/rree/normas-legales/8433751-033-2026-re",
+      "CORRECTION (2026-11-23): Belarus, Georgia, North Macedonia and Holy See were missing from visa_free although Peru's official RREE table lists them as visa-exempt for tourism (90 days); added. Source: https://cdn.www.gob.pe/uploads/document/file/10954395/2315744-requerimientos-y-exoneracion-de-visas-para-ciudadanos-extranjeros-que-cuenten-con-pasaportes-ordinarios.pdf"
     ],
     "gaps": [
       "The primary official source document (cdn.www.gob.pe PDF dated Nov 24 2025) returned HTTP 403 Forbidden and could not be directly scraped; the Nov 2025 PDF may contain additional updates not yet captured in this record.",

@@ -552,7 +552,7 @@
         "nationality": "Dominican Republic",
         "iso3": "DOM",
         "max_stay_days": 90,
-        "notes": "Full e-Visa required as of 1 May 2023; must apply via suriname.vfsevisa.com before travel. (verified 2026-07)",
+        "notes": "Full e-Visa required as of 1 May 2023; must apply via suriname.vfsevisa.com before travel. From 1 September 2026, holders of a valid Schengen or U.S. visa may instead enter on payment of the Entry Fee (see conditional_access). (verified 2026-07)",
         "source_url": "https://gov.sr/ministeries/ministerie-van-buitenlandse-zaken-internationale-handel-samenwerking/reizen-naar-suriname/",
         "source_official": true
       },
@@ -719,6 +719,28 @@
       "conditions": "Bilateral visa exemption agreement between India and Suriname for holders of Diplomatic, Official and Service Passports. Agreement signed 28 April 2017; entered into force 23 February 2019. Maximum stay: 30 days. Indian ordinary passport holders require full e-visa. Source: India Ministry of External Affairs bilateral visa waiver agreement list (mea.gov.in).",
       "source_url": "https://www.mea.gov.in/bvwa-passport",
       "source_official": true
+    },
+    {
+      "basis": "credential",
+      "eligible_nationalities": ["Dominican Republic"],
+      "passport_types": ["ordinary"],
+      "credential": {"issuer": "US", "type": "visa", "subtype": "any valid visa"},
+      "level": "e_visa",
+      "max_stay_days": 90,
+      "conditions": "Effective 1 September 2026, Dominican Republic passport holders may enter Suriname upon payment of the applicable entry fee (single or multiple) instead of a full e-Visa, provided they hold a valid U.S. visa at the time of travel. Entry fee paid online via suriname.vfsevisa.com.",
+      "source_url": "https://suriname.vfsevisa.com/",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "eligible_nationalities": ["Dominican Republic"],
+      "passport_types": ["ordinary"],
+      "credential": {"issuer": "Schengen", "type": "visa", "subtype": "any valid visa"},
+      "level": "e_visa",
+      "max_stay_days": 90,
+      "conditions": "Effective 1 September 2026, Dominican Republic passport holders may enter Suriname upon payment of the applicable entry fee (single or multiple) instead of a full e-Visa, provided they hold a valid Schengen visa at the time of travel. Entry fee paid online via suriname.vfsevisa.com.",
+      "source_url": "https://suriname.vfsevisa.com/",
+      "source_official": true
     }
   ],
   "cbi": {
@@ -780,7 +802,8 @@
       "CORRECTION (prior run): Syria (SYR) confirmed in e-visa category.",
       "ADDITION (prior run): Vatican City (VAT) added to visa_free.",
       "ADDITION (prior run): Brazil (BRA) added to the e-tourist card (entry fee) category.",
-      "STRUCTURAL (prior run): The prior record used a single 'e_visa' array to mix two fundamentally different access types - full e-visa and entry fee/e-tourist card. The revised record separates these into 'e_visa' (entry fee / e-tourist card) and 'evisa_required' (full e-visa application required)."
+      "STRUCTURAL (prior run): The prior record used a single 'e_visa' array to mix two fundamentally different access types - full e-visa and entry fee/e-tourist card. The revised record separates these into 'e_visa' (entry fee / e-tourist card) and 'evisa_required' (full e-visa application required).",
+      "UPDATE (2026-11-23): From 1 September 2026, Dominican Republic passport holders with a valid Schengen or U.S. visa may enter on payment of the entry fee (single or multiple) instead of a full e-Visa; added as two conditional_access credential entries; DOM stays in full e-Visa list otherwise. Source: https://suriname.vfsevisa.com/"
     ],
     "gaps": [
       "ACTIVE DISCREPANCY: flyslm.com (Suriname Airways) lists 25 countries requiring full e-visa vs gov.sr MFA 21-country list. The 4 extra countries on flyslm are Colombia, Morocco, Romania, China (People's Republic). If the Suriname government updated policy without updating gov.sr, these 4 could now require full e-visa. Recommend re-checking gov.sr and suriname.vfsevisa.com in 30 days.",

@@ -14,20 +14,20 @@
       "purpose": "For visitors travelling to Bangladesh for tourism, casual visits to friends/relatives, seminars, conferences, workshops, study tours, or religious purposes. No commercial activities permitted.",
       "max_stay_days": 90,
       "validity_days": 90,
-      "entries": "single",
+      "entries": "multiple",
       "fee_usd": null,
       "processing_days_min": 7,
       "processing_days_max": 21,
       "online": true,
       "on_arrival": false,
       "official_url": "https://bhclondon.org.uk/tourist-visa/",
-      "notes": "Standard issuance is single entry for up to 3 months. Double and multiple-entry options available for certain nationalities at different rates. Fees vary by nationality based on reciprocity (e.g. UK £105 single, USA £146). Validity begins from date of issue, not travel date. Extension up to 1 additional month possible through Department of Immigration and Passport (DIP) in Bangladesh. Application form must be completed online, printed, and submitted physically to a Bangladesh mission."
+      "notes": "Under Visa Policy 2026 (in force 3 September 2026), the T (Tourist) visa is issued for a total duration of up to 3 months with multiple entry; if issued for less than 3 months it may be extended for the remaining period with single entry. Fees vary by nationality based on reciprocity (e.g. UK £105 single, USA £146 per BHC London). Validity begins from date of issue, not travel date. Application form must be completed online, printed, and submitted physically to a Bangladesh mission."
     },
     {
       "category": "business",
       "name": "Business Visa",
       "purpose": "For businesspersons visiting Bangladesh for the purpose of trade, commerce, and investment. Requires invitation from a recognised Bangladeshi business organisation.",
-      "max_stay_days": 60,
+      "max_stay_days": 90,
       "validity_days": 365,
       "entries": "multiple",
       "fee_usd": null,
@@ -36,7 +36,7 @@
       "online": true,
       "on_arrival": false,
       "official_url": "https://bhclondon.org.uk/business-visa/",
-      "notes": "Maximum validity 1 year; maximum stay 60 days per visit. Single, double, or multiple entry options available. Extension up to 3 years (max 6-month stays per visit) obtainable from DIP. Fees vary by nationality (UK £105 single/double, USA £146). Online application form must be printed and submitted physically to a Bangladesh mission."
+      "notes": "Under Visa Policy 2026 (in force 3 September 2026), the B (Business) visa is issued for up to 1 year with multiple entry and 90 days stay per entry; it may be extended up to 2 years (90 days stay per entry). Fees vary by nationality (UK £105 single/double, USA £146 per BHC London). Online application form must be printed and submitted physically to a Bangladesh mission."
     },
     {
       "category": "work",
@@ -246,7 +246,7 @@
       "online": false,
       "on_arrival": true,
       "official_url": "https://voa.specialbranch.gov.bd/public/voa-instructions.html",
-      "notes": "Fee of USD 50 paid in cash at Sonali Bank PLC counter at port of entry. Eligible nationalities: US, Canada, Australia, New Zealand, Russia, China, Japan, Singapore, Malaysia, South Korea, UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain, Egypt, Turkey, Brunei, and all European countries. Also available to: citizens of countries with no Bangladesh embassy, foreign embassy officials and UN staff based in Bangladesh, persons of Bangladeshi origin (non-SAARC), and investors with BIDA/BEPZA investment certificate. Issuance is at the sole discretion of the immigration officer and is not guaranteed. Extension beyond 30 days possible through DIP but described as difficult."
+      "notes": "Fee of USD 50 paid in cash at Sonali Bank PLC counter at port of entry. Eligible nationalities: US, Canada, Australia, New Zealand, Russia, China, Japan, Singapore, Malaysia, Indonesia, South Korea, UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain, Egypt, Turkey, Brunei, Brazil, and all European countries. Also available to: citizens of countries with no Bangladesh embassy, foreign embassy officials and UN staff based in Bangladesh, persons of Bangladeshi origin (non-SAARC), and investors with BIDA/BEPZA investment certificate. Issuance is at the sole discretion of the immigration officer and is not guaranteed. Extension beyond 30 days possible through DIP but described as difficult."
     },
     {
       "category": "diplomatic",
@@ -420,6 +420,22 @@
         "source_official": true
       },
       {
+        "nationality": "Indonesia",
+        "iso3": "IDN",
+        "max_stay_days": 30,
+        "notes": "Added to the Visa on Arrival list by Visa Policy 2026 (in force 3 September 2026), clause 12(c): 30 days, single entry, for tourism and business. Fee: USD 50. Issuance at discretion of the visa issuing/immigration authority after examining documents (hotel reservation, return ticket, proof of funds).",
+        "source_url": "https://immi.specialbranch.gov.bd/docs/visa_policy.pdf",
+        "source_official": true
+      },
+      {
+        "nationality": "Brazil",
+        "iso3": "BRA",
+        "max_stay_days": 30,
+        "notes": "Added to the Visa on Arrival list by Visa Policy 2026 (in force 3 September 2026), clause 12(c): 30 days, single entry, for tourism and business. Fee: USD 50. Issuance at discretion of the visa issuing/immigration authority after examining documents (hotel reservation, return ticket, proof of funds).",
+        "source_url": "https://immi.specialbranch.gov.bd/docs/visa_policy.pdf",
+        "source_official": true
+      },
+      {
         "nationality": "All European countries",
         "iso3": null,
         "max_stay_days": 30,
@@ -442,7 +458,8 @@
       "https://voa.specialbranch.gov.bd/public/voa-instructions.html",
       "https://visa.gov.bd/",
       "https://investbangladesh.gov.bd/faq",
-      "https://dip.gov.bd/"
+      "https://dip.gov.bd/",
+      "https://immi.specialbranch.gov.bd/docs/visa_policy.pdf"
     ],
     "notes": "Bangladesh's VOA-eligible country list is published on the official Special Branch portal (voa.specialbranch.gov.bd), operated by Bangladesh Police Special Branch. The e_visa section has been cleared: visa.gov.bd (the MRV portal) is NOT a true electronic visa - it is an online form-filling portal where applicants print the completed form and submit it physically to a Bangladesh mission. No electronically-issued or electronically-delivered visa exists. The NVR (No Visa Required) endorsement is a status-based category for persons of Bangladeshi origin and qualifying investors - not a nationality-based visa-free arrangement. SAARC country nationals are explicitly excluded from NVR. Bangladesh does not have a traditional visa-free arrangement for ordinary passport holders from any nationality. Bangladesh is a SAARC member and participates in the SAARC Visa Exemption Scheme (SVES) for 24 specified categories of dignitaries/officials. VoA issuance is at the sole discretion of the immigration officer at the port of entry and is not guaranteed."
   },
@@ -454,7 +471,7 @@
       "credential": null,
       "level": "visa_free",
       "max_stay_days": null,
-      "conditions": "NVR (No Visa Required) endorsement is available to foreign citizens of Bangladeshi origin (excluding SAARC country nationals), their spouses, and children. Also available to spouses and children of Bangladeshi citizens holding foreign passports (non-SAARC). NVR is valid as long as the passport remains valid; unlimited stay duration within passport validity; multiple entries allowed. Applicants must present a Bangladeshi passport, 17-digit online verifiable Bangladeshi Birth Certificate, or National ID card as proof of Bangladeshi origin. SAARC country nationals are explicitly excluded. Application fee: USD 88 (including surcharge) payable by Money Order/Cashier Check.",
+      "conditions": "NVR (No Visa Required) endorsement is available to foreign citizens of Bangladeshi origin (excluding SAARC country nationals), foreign citizens of Bangladeshi origin of the second and third generation (added by Visa Policy 2026, in force 3 September 2026), their spouses, and children. Also available to spouses and children of Bangladeshi citizens holding foreign passports (non-SAARC); police verification required for the spouse and for children above 15. NVR is valid as long as the passport remains valid; unlimited stay duration within passport validity; multiple entries allowed. Applicants must present a Bangladeshi passport, 17-digit online verifiable Bangladeshi Birth Certificate, or National ID card as proof of Bangladeshi origin. SAARC country nationals are explicitly excluded. Application fee: USD 88 (including surcharge) payable by Money Order/Cashier Check.",
       "source_url": "https://voa.specialbranch.gov.bd/public/voa-instructions.html",
       "source_official": true
     },
@@ -465,8 +482,8 @@
       "credential": null,
       "level": "visa_free",
       "max_stay_days": null,
-      "conditions": "NVR (No Visa Required) endorsement is also available to foreign nationals of any nationality who have invested a minimum of USD 5,000,000 (five million US dollars) in heavy industry or long-term investment in any industry/business in Bangladesh. Applicant must submit a document issued by BIDA, BEPZA, or BEZA confirming the qualifying investment. NVR valid for the life of the passport on which it is affixed; unlimited entries and unlimited stay duration within passport validity.",
-      "source_url": "https://washington.mofa.gov.bd/pages/static-pages/6952669135ce18e1c05aa19e",
+      "conditions": "NVR (No Visa Required) endorsement is also available to foreign investors of any nationality for an investment of USD 100,000 in heavy industry or long-term business in Bangladesh (Visa Policy 2026, in force 3 September 2026; previously USD 5,000,000). Applicant must submit a certificate issued by BIDA, BEPZA, BEZA or the Investment Authority confirming the qualifying investment. NVR valid for the life of the passport on which it is affixed; unlimited entries and unlimited stay duration within passport validity.",
+      "source_url": "https://immi.specialbranch.gov.bd/docs/visa_policy.pdf",
       "source_official": true
     }
   ],
@@ -531,10 +548,14 @@
       "CONFIRMED UNCHANGED (2026-06-29): visa.gov.bd MRV portal re-confirmed NOT a true e-visa; requires physical printing and submission to Bangladesh mission. e_visa array correctly remains empty.",
       "CONFIRMED UNCHANGED (2026-06-29): NVR investor threshold of USD 5,000,000 re-confirmed via WebSearch returning official mofa.gov.bd embassy pages (Washington, Toronto, Los Angeles, Bangkok, Ottawa, Copenhagen, Istanbul, Jakarta). conditional_access investor NVR entry confirmed accurate.",
       "CONFIRMED UNCHANGED (2026-06-29): investbangladesh.gov.bd/faq re-fetched. P1 investor visa process confirmed unchanged; minimum USD 50,000 establishment cost for branch/liaison/representative office registration confirmed. No new programs found.",
-      "CONFIRMED UNCHANGED (2026-06-29): No new visa-free grants, ETA, or e-visa programs found on any official Bangladesh government domain. visa_free and eta arrays correctly remain empty. No policy changes detected for the 2025-2026 period."
+      "CONFIRMED UNCHANGED (2026-06-29): No new visa-free grants, ETA, or e-visa programs found on any official Bangladesh government domain. visa_free and eta arrays correctly remain empty. No policy changes detected for the 2025-2026 period.",
+      "UPDATE (2026-11-23): Visa Policy 2026 replaced Visa Policy 2006 with immediate effect by MoHA order of 3 September 2026. Clause 12(c) VoA list now includes Indonesia and Brazil (30 days, single entry, tourism/business); both added to visa_on_arrival. Source: https://immi.specialbranch.gov.bd/docs/visa_policy.pdf",
+      "UPDATE (2026-11-23): Investor NVR threshold lowered from USD 5,000,000 to USD 100,000 in heavy industry or long-term business (Visa Policy 2026 condition 28(5), in force 3 September 2026). Source: https://immi.specialbranch.gov.bd/docs/visa_policy.pdf",
+      "UPDATE (2026-11-23): NVR for persons of Bangladeshi origin extended to foreign citizens of Bangladeshi origin of the second and third generation (Visa Policy 2026 condition 28, in force 3 September 2026). Source: https://immi.specialbranch.gov.bd/docs/visa_policy.pdf",
+      "UPDATE (2026-11-23): Visa Policy 2026 (in force 3 September 2026) changed the Tourist (T) visa to up to 3 months with multiple entry, and the Business (B) visa to 90 days stay per entry (up to 1 year, extendable to 2 years). visa_types updated. Source: https://immi.specialbranch.gov.bd/docs/visa_policy.pdf"
     ],
     "gaps": [
-      "NVR (No Visa Required) full eligibility details: Most mofa.gov.bd portal static pages (Toronto, LA, Brussels, Copenhagen, Washington static pages) are JavaScript-rendered and their body content is not directly extractable. Investor NVR threshold of USD 5M confirmed via WebSearch returning official Bangladesh embassy pages (Bangkok, Port Louis, Jakarta, Toronto, Washington, Los Angeles, Copenhagen) on mofa.gov.bd - re-confirmed 2026-06-27. Direct page body extraction still not possible due to SSL/rendering issues.",
+      "NVR (No Visa Required) full eligibility details: Most mofa.gov.bd portal static pages (Toronto, LA, Brussels, Copenhagen, Washington static pages) are JavaScript-rendered and their body content is not directly extractable. The investor NVR threshold of USD 5M previously reported on official Bangladesh embassy pages was superseded by Visa Policy 2026 (USD 100,000). Direct page body extraction still not possible due to SSL/rendering issues.",
       "The list of European countries eligible for VoA is stated collectively as 'European countries' on the official source (voa.specialbranch.gov.bd); specific member state enumeration is not provided on the official portal.",
       "Permanent residency minimum investment threshold: investbangladesh.gov.bd FAQ confirms P1 visa process but does not specify a PR-specific minimum investment threshold.",
       "No formal CBI program with an official government page, program name, or application portal was found.",

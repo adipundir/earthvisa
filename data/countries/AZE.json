@@ -238,6 +238,30 @@
         "notes": "Visa-free per official evisa.gov.az country list (** footnote): from July 1, 2026 to July 1, 2027, citizens of the Republic of Korea may enter Azerbaijan visa-free up to 3 times within 1 year, up to 30 days per entry. Upon the 4th entry, a valid visa is required. Not e-visa/VOA during this window.",
         "source_url": "https://evisa.gov.az/en/countries",
         "source_official": true
+      },
+      {
+        "nationality": "Bosnia and Herzegovina",
+        "iso3": "BIH",
+        "max_stay_days": 30,
+        "notes": "Group IV unilateral visa-free by Azerbaijan for ordinary passport holders; valid from August 1, 2026 to August 1, 2027; 3 times and up to 30 days on each entry.",
+        "source_url": "https://www.mfa.gov.az/en/category/visa/visa-free-countries",
+        "source_official": true
+      },
+      {
+        "nationality": "Singapore",
+        "iso3": "SGP",
+        "max_stay_days": 30,
+        "notes": "Group IV unilateral visa-free by Azerbaijan for ordinary passport holders; valid from August 1, 2026 to August 1, 2027; 3 times and up to 30 days on each entry.",
+        "source_url": "https://www.mfa.gov.az/en/category/visa/visa-free-countries",
+        "source_official": true
+      },
+      {
+        "nationality": "Jordan",
+        "iso3": "JOR",
+        "max_stay_days": 90,
+        "notes": "Mutual visa-free regime for holders of valid ordinary passports in force from November 22, 2026 (agreement signed in Baku July 8, 2026); stay of no more than 90 days in each 180-day period. Registration at place of stay required for stays over 15 days.",
+        "source_url": "https://www.migration.gov.az/az/news_detail/16941",
+        "source_official": true
       }
     ],
     "visa_on_arrival": [
@@ -1443,7 +1467,9 @@
       "VALIDATION 2026-06-29: azerbaijan.az/en/related-information/215 loaded. Confirmed visa on arrival for Malaysia, Oman, Japan, China, Qatar, South Korea, Saudi Arabia, Singapore, Turkey, Kuwait, UAE. Also confirms e-visa fee $20 USD + $3 service fee and 81-country e-visa list.",
       "ADDED 2026-06-29: admission_restrictions section added. Kosovo citizens refused entry and transit (confirmed via Wikipedia/multiple sources; no official AZ government page directly states this but it is a known and consistent policy). Armenia entry restrictions confirmed by US State Department (travel.state.gov).",
       "ADDED 2026-06-29: US citizen route-specific airport VOA (New York-Baku flight) promoted from gaps to conditional_access based on migration.gov.az/en/page/49 confirmation.",
-      "NOTED 2026-06-29: E-visa fee: US State Dept confirms $20 USD; azerbaijan.az lists $20 + $3 service fee; Wikipedia cites $25 + $5. The official azerbaijan.az government portal is the most authoritative source available and lists $20 state fee + $3 service fee. Record updated in notes to reflect both components."
+      "NOTED 2026-06-29: E-visa fee: US State Dept confirms $20 USD; azerbaijan.az lists $20 + $3 service fee; Wikipedia cites $25 + $5. The official azerbaijan.az government portal is the most authoritative source available and lists $20 state fee + $3 service fee. Record updated in notes to reflect both components.",
+      "UPDATE (2026-11-23): Bosnia and Herzegovina and Singapore added to visa_free (Group IV unilateral visa-free, from August 1, 2026 to August 1, 2027, 3 times and up to 30 days on each entry). Source: https://www.mfa.gov.az/en/category/visa/visa-free-countries",
+      "UPDATE (2026-11-23): Jordan added to visa_free (mutual visa-free regime for ordinary passport holders in force from November 22, 2026; up to 90 days in each 180-day period). Source: https://www.migration.gov.az/az/news_detail/16941"
     ],
     "gaps": [
       "Group I visa-free list (diplomatic/service passport holders) is published as a PDF (https://mfa.gov.az/files/VIZA/Visa%20Free%20Countries%20List%20-%2029%20April%202026.pdf); 79 countries are listed; individual per-country stay durations vary (30 or 90 days) and should be consulted in the PDF.",

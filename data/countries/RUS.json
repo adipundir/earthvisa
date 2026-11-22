@@ -301,7 +301,7 @@
     "nationality": "Montenegro",
     "iso3": "MNE",
     "max_stay_days": 30,
-    "notes": "Bilateral agreement; 30 days",
+    "notes": "Bilateral agreement; 30 days. SCHEDULED CHANGE: Montenegro terminated the 2008 mutual travel agreement (visas for Russians from Nov 1, 2026); the Russian Embassy in Montenegro announced that Montenegrin citizens will need a visa to enter Russia from December 30, 2026. Visa-free until then.",
     "source_url": "https://electronic-visa.kdmid.ru/index_en.html",
     "source_official": true
    },
@@ -388,9 +388,9 @@
    {
     "nationality": "Vietnam",
     "iso3": "VNM",
-    "max_stay_days": 45,
-    "notes": "Bilateral agreement; 45 days",
-    "source_url": "https://electronic-visa.kdmid.ru/index_en.html",
+    "max_stay_days": 30,
+    "notes": "Temporary visa-free regime under Presidential Executive Order No. 730 of October 12, 2026, in force October 15, 2026 until October 15, 2027 inclusive: ordinary-passport holders may stay up to 30 days for private or business visits, tourism, scientific/cultural/socio-political/economic/sports events, or transit; does not apply to work (including journalism), study or residence.",
+    "source_url": "http://kremlin.ru/acts/news/80977",
     "source_official": true
    },
    {
@@ -453,8 +453,8 @@
     "nationality": "China",
     "iso3": "CHN",
     "max_stay_days": 30,
-    "notes": "Executive Order (signed Dec 1, 2025, in force Dec 1, 2025 - Sep 14, 2026): individual ordinary-passport holders may enter visa-free for up to 30 days for tourism, business, cultural/scientific/sports events, or transit; reciprocal to China's Sep 15, 2025 trial. Separate group-tour visa-free (5-50 persons, 15 days) remains per bilateral treaty. CORRECTION: updated from '15 days group tours only' - individual visa-free now available under executive order through Sep 14, 2026.",
-    "source_url": "http://en.kremlin.ru/acts/news/78616",
+    "notes": "Executive Order No. 872 (signed Dec 1, 2025, in force Dec 1, 2025), extended by Executive Order of July 20, 2026 until December 31, 2027 inclusive: individual ordinary-passport holders may enter visa-free for up to 30 days for tourism, business, cultural/scientific/sports events, or transit; reciprocal to China's visa-free regime for Russians. Separate group-tour visa-free (5-50 persons, 15 days) remains per bilateral treaty.",
+    "source_url": "http://en.kremlin.ru/acts/news/80315",
     "source_official": true
    },
    {
@@ -1344,7 +1344,7 @@
     "nationality": "Vietnam",
     "iso3": "VNM",
     "max_stay_days": 30,
-    "notes": "E-visa available (also has visa-free agreement); valid 120 days from issue; single entry",
+    "notes": "E-visa available (also visa-free for up to 30 days until Oct 15, 2027 under Executive Order No. 730); valid 120 days from issue; single entry",
     "source_url": "https://electronic-visa.kdmid.ru/country.html",
     "source_official": true
    },
@@ -2181,10 +2181,13 @@
    "2026-06-29 CORRECTED: Jordan (JOR) visa_free entry - notes updated to include T-type (temporary) passport restriction: Jordanian T-type passport holders without a national number are excluded from visa-free access and must obtain a traditional consular visa (e-visa also not accepted). Source: Russian Embassy Jordan official Facebook post Dec 13, 2025 (source_official upgraded from false to true; source_url updated to official Russian Embassy post).",
    "2026-06-29 CONFIRMED: e-visa list verified as 64 countries per official electronic-visa.kdmid.ru fetch. Current file has 65 entries due to Barbados and Saint Lucia appearing both in visa_free and e_visa (which is correct - they qualify for both). No countries added or removed from e_visa.",
    "2026-06-29 CONFIRMED: Jordan visa-free (30 days/visit, 90 days/year, in force Dec 13 2025) - verified against Russian Embassy Jordan official post. Saudi Arabia visa-free (90 days/calendar year, in force May 11 2026) - confirmed from multiple secondary sources citing Russian MFA; mid.ru direct access failed. China individual visa-free (30 days, trial to Sep 14 2026) - confirmed. Myanmar visa-free - confirmed. Georgia unlimited-stay visa-free under CIS agreement - confirmed from multiple sources.",
-   "2026-06-29 NOTE: mid.ru and uae.mid.ru direct pages failed to load during this validation run. e_visa list and visa_free list cross-checked against electronic-visa.kdmid.ru (loaded successfully) and secondary official sources. No changes made to entries that could not be re-confirmed."
+   "2026-06-29 NOTE: mid.ru and uae.mid.ru direct pages failed to load during this validation run. e_visa list and visa_free list cross-checked against electronic-visa.kdmid.ru (loaded successfully) and secondary official sources. No changes made to entries that could not be re-confirmed.",
+   "UPDATE (2026-11-23): China (CHN) individual 30-day visa-free regime extended from Sep 14, 2026 to December 31, 2027 inclusive by Executive Order of July 20, 2026 amending Executive Order No. 872. Source: http://en.kremlin.ru/acts/news/80315",
+   "UPDATE (2026-11-23): Vietnam (VNM) visa_free entry replaced: Executive Order No. 730 of October 12, 2026 grants Vietnamese ordinary-passport holders visa-free stays of up to 30 days from October 15, 2026 until October 15, 2027 inclusive (previous entry wrongly showed a 45-day bilateral agreement; Vietnamese citizens needed a visa before this order); e_visa entry note aligned. Source: http://kremlin.ru/acts/news/80977",
+   "UPDATE (2026-11-23): Montenegro (MNE) scheduled change noted: after Montenegro terminated the 2008 mutual travel agreement, the Russian Embassy in Montenegro announced visas for Montenegrin citizens from December 30, 2026 (not yet in force; entry kept in visa_free). Source: https://montenegro.mid.ru/ru/novosti/press-centre/o_predstoyashchem_izmenenii_poryadka_poseshcheniya_rossiyskoy_federatsii_grazhdanami_chernogorii/"
   ],
   "gaps": [
-   "China (CHN) individual visa-free (Dec 2025 executive order) expires Sep 14, 2026 - record will need updating after that date; it reverts to group tours only unless a new permanent agreement is signed.",
+   "China (CHN) individual visa-free (Dec 2025 executive order, extended July 20, 2026) expires December 31, 2027 - record will need updating after that date.",
    "The complete official visa-free country list with specific max-stay days per bilateral agreement could not be directly scraped from mid.ru due to connection errors - the visa-free entries are cross-referenced from mid.ru sub-domains and corroborated by multiple official Russian embassy sources but individual bilateral treaty texts were not retrieved.",
    "Ukraine is listed in some sources as having visa-free access but given current geopolitical situation the status is unclear; omitted.",
    "Abkhazia and South Ossetia visa-free entries omitted as these are contested territories not universally recognized.",

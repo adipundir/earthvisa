@@ -40,9 +40,9 @@
    {
     "nationality": "Moldova",
     "iso3": "MDA",
-    "max_stay_days": null,
-    "notes": "Unlimited stay. CIS freedom of movement agreement.",
-    "source_url": "https://conf2024.dushanbewaterprocess.org/visa-to-tajikistan-2/",
+    "max_stay_days": 90,
+    "notes": "All passport types. 90 days within any 180-day period under a bilateral arrangement maintaining the visa-free regime from 1 April 2026, after Moldova withdrew from the 1992 CIS visa-free movement agreement.",
+    "source_url": "https://mfa.tj/en/mazarisharif/view/18655/on-the-preservation-of-the-visa-free-regime-between-the-republic-of-tajikistan-and-the-republic-of-moldova",
     "source_official": true
    },
    {
@@ -315,6 +315,14 @@
     "max_stay_days": 30,
     "notes": "Ordinary passport.",
     "source_url": "https://conf2024.dushanbewaterprocess.org/visa-to-tajikistan-2/",
+    "source_official": true
+   },
+   {
+    "nationality": "Iran",
+    "iso3": "IRN",
+    "max_stay_days": 30,
+    "notes": "Ordinary passport. Up to 30 days within a 90-day period counted from first entry, at all international border crossings (land checkpoints, international airports, air routes via third countries), under the Tajikistan-Iran visa-abolition MOU fully in force from 5 October 2026 (previously direct Dushanbe-Tehran flights only).",
+    "source_url": "https://www.mfa.tj/tg/tehran/view/19653/nizomi-biduni-ravodid-baini-tojikiston-va-eron-purra-ba-tatbiq-rasid",
     "source_official": true
    },
    {
@@ -844,24 +852,9 @@
    "https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Tajikistan.html",
    "https://en.wikipedia.org/wiki/Visa_policy_of_Tajikistan"
   ],
-  "notes": "Visa policy based on Government Decree No. 464 (26 October 2021) granting visa-free to 52 countries, Government Decree No. 190 (28 March 2024) expanding the list (adding ~25 more countries), and May 1 2024 additions including all remaining EU member states (Bulgaria, Cyprus, Ireland, Malta, Romania, Slovakia, Slovenia). Iran added August 10 2024 (air travel only, 30 days - see conditional_access). Dominica added July 17, 2025. Citizens aged 55+ from 16 specific countries may also enter visa-free for up to 14 days per Government Decree No. 190. NOTE: Turkey was removed from the visa-free list effective 20 April 2024 as a reciprocal response to Turkey cancelling visa-free access for Tajik citizens on the same date."
+  "notes": "Visa policy based on Government Decree No. 464 (26 October 2021) granting visa-free to 52 countries, Government Decree No. 190 (28 March 2024) expanding the list (adding ~25 more countries), and May 1 2024 additions including all remaining EU member states (Bulgaria, Cyprus, Ireland, Malta, Romania, Slovakia, Slovenia). Iran added August 10 2024 (air travel only, 30 days), extended to all border crossings from 5 October 2026. Dominica added July 17, 2025. Citizens aged 55+ from 16 specific countries may also enter visa-free for up to 14 days per Government Decree No. 190. NOTE: Turkey was removed from the visa-free list effective 20 April 2024 as a reciprocal response to Turkey cancelling visa-free access for Tajik citizens on the same date."
  },
  "conditional_access": [
-  {
-   "basis": "transport_mode",
-   "eligible_nationalities": [
-    "Iran"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": null,
-   "level": "visa_free",
-   "max_stay_days": 30,
-   "conditions": "Visa-free 30 days for ordinary Iranian passport holders arriving by air only. Land border crossing requires a visa. Effective 3 February 2025 per MOU signed 8 November 2023 and Tajik Government Decree No. 1 (3 January 2024).",
-   "source_url": "https://cs.gov.tj/en/visa-free-air-travel-announced-between-tajikistan-and-iran/",
-   "source_official": true
-  },
   {
    "basis": "special_status",
    "eligible_nationalities": [
@@ -1102,7 +1095,7 @@
  },
  "agreements": [
   "CIS (Commonwealth of Independent States) - Agreement on Visa-Free Travel / Freedom of Movement",
-  "Tajikistan - Iran MOU on visa abolition for ordinary passports (air travel only), signed 8 November 2023, effective 3 February 2025"
+  "Tajikistan - Iran MOU on visa abolition for ordinary passports, signed 8 November 2023, effective 3 February 2025 (air travel only), fully in force at all international border crossings from 5 October 2026"
  ],
  "official_domains": [
   "mfa.tj",
@@ -1126,7 +1119,9 @@
    "NOTE: cs.gov.tj added to official_domains as it is the Communication Service under the Government of the Republic of Tajikistan.",
    "VERIFIED 2026-06-27: conf2024.dushanbewaterprocess.org re-fetched - table confirms all existing 30-day ordinary-passport visa-free countries. Brunei and South Korea listed as Service/Diplomatic only on that page; however Wikipedia (re-fetched 2026-06-27) explicitly states both are ordinary passport 30-day visa-free. Current record retains both under visa_free per Wikipedia. Iran cs.gov.tj air-travel-only rule re-confirmed. US State Dept page confirms 30-day visa-free for US citizens. No new countries added or removed in 2025-2026 detected beyond Dominica (corrected this run).",
    "CORRECTED 2026-06-29: Turkey REMOVED from visa_policy.visa_free. Tajikistan cancelled visa-free entry for Turkish ordinary passport holders effective 20 April 2024, as a reciprocal measure after Turkey cancelled visa-free entry for Tajik citizens on the same date. Multiple news sources confirm this (Asia Plus Tajikistan, RFERL, The Diplomat, VisaGuide.News, EY Tax Alerts). The prior record entry for Turkey (30 days visa-free, ordinary passport) was therefore incorrect as of April 2024. Turkey now requires a visa to enter Tajikistan on ordinary passport. Turkey conditional_access entry (diplomatic/service 90 days) updated with unconfirmed flag - the general bilateral agreement may have been suspended; official confirmation not obtainable from mfa.tj due to SSL errors.",
-   "VERIFIED 2026-06-29: Iran visa-free regime remains air-travel-only (direct Dushanbe-Tehran flights), effective 3 February 2025. Confirmed via cs.gov.tj announcement and multiple cross-references. Iran correctly remains in conditional_access (not visa_policy.visa_free). US State Dept page re-fetched and confirms 30-day visa-free for US citizens still in effect."
+   "VERIFIED 2026-06-29: Iran visa-free regime remains air-travel-only (direct Dushanbe-Tehran flights), effective 3 February 2025. Confirmed via cs.gov.tj announcement and multiple cross-references. Iran correctly remains in conditional_access (not visa_policy.visa_free). US State Dept page re-fetched and confirms 30-day visa-free for US citizens still in effect.",
+   "UPDATE (2026-11-23): Iran moved from conditional_access (air travel only) to visa_policy.visa_free - the visa-abolition MOU for ordinary passports entered fully into force on 5 October 2026, covering all international crossings, 30 days within a 90-day period from first entry. Source: https://www.mfa.tj/tg/tehran/view/19653/nizomi-biduni-ravodid-baini-tojikiston-va-eron-purra-ba-tatbiq-rasid",
+   "UPDATE (2026-11-23): Moldova changed from unlimited stay (CIS agreement) to 90 days within any 180-day period - Moldova left the 1992 CIS visa-free agreement and the bilateral visa-free regime was maintained from 1 April 2026 on these terms. Source: https://mfa.tj/en/mazarisharif/view/18655/on-the-preservation-of-the-visa-free-regime-between-the-republic-of-tajikistan-and-the-republic-of-moldova"
   ],
   "gaps": [
    "mfa.tj SSL certificate errors persist (2026-06-27) - direct fetch of mfa.tj pages still fails; data sourced from official conference site, mfa.tj embassy sub-pages via search snippets, cs.gov.tj, and Wikipedia.",

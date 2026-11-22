@@ -518,6 +518,14 @@
         "source_official": true
       },
       {
+        "nationality": "Serbia",
+        "iso3": "SRB",
+        "max_stay_days": 90,
+        "notes": "Visa-free for ordinary passport holders under the Venezuela-Serbia Agreement on Visa Suppression for Holders of Ordinary Passports (signed Belgrade, 14 July 2023); MPPRE reported on 1 April 2025 that it had been approved and entered into force. Visits of up to 90 days within 180 days from first entry (reciprocal terms as published by the Serbian MFA). Not shown on the July 2026 MPPRE air-tourism exemption list, but listed as visa-exempt for ordinary passports by the Embassy of Venezuela in France (updated 18/10/2026).",
+        "source_url": "https://mppre.gob.ve/publicacion/4431-venezuela-y-serbia-abordan-temas-de-la-agenda-bilateral-en-reunion-diplomatica",
+        "source_official": true
+      },
+      {
         "nationality": "Sri Lanka",
         "iso3": "LKA",
         "max_stay_days": 90,
@@ -602,7 +610,7 @@
       "https://cancilleriadigital.mppre.gob.ve/login",
       "https://mppre.gob.ve/cancilleria-digital"
     ],
-    "notes": "The official MPPRE list at detalle_turismo/2 specifies 71 nationalities with visa-free tourism entry by air. All 71 nationalities receive a uniform 90-day stay allowance. Nationalities not on the visa-free list must apply for a visa. Since April 2026, Venezuela operates a mandatory electronic visa (e-visa) system via cancilleriadigital.mppre.gob.ve for all visa-required nationalities, with tourist (TR-V) and business (TR-N) categories. The visa-free list does NOT include the USA, Canada, China, India, Kuwait, Serbia, or most African/Middle Eastern/Asian nations except those specifically listed. A MPPRE user manual dated February 2026 confirms the Cancillería Digital system is operational for tourist visa applications, including a specific North America guide."
+    "notes": "The official MPPRE list at detalle_turismo/2 specifies 71 nationalities with visa-free tourism entry by air. All 71 nationalities receive a uniform 90-day stay allowance. Nationalities not on the visa-free list must apply for a visa. Since April 2026, Venezuela operates a mandatory electronic visa (e-visa) system via cancilleriadigital.mppre.gob.ve for all visa-required nationalities, with tourist (TR-V) and business (TR-N) categories. The visa-free list does NOT include the USA, Canada, China, India, Kuwait, or most African/Middle Eastern/Asian nations except those specifically listed. Serbian ordinary-passport holders are additionally visa-exempt under a bilateral agreement in force since 2025, although Serbia is not shown on the MPPRE list. A MPPRE user manual dated February 2026 confirms the Cancillería Digital system is operational for tourist visa applications, including a specific North America guide."
   },
   "conditional_access": [
     {
@@ -633,8 +641,8 @@
       "passport_types": ["diplomatic", "service"],
       "credential": null,
       "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Holders of diplomatic and service passports of Kyrgyzstan are exempt from visa requirements pursuant to the visa suppression agreement ('acuerdo de supresión de visas para titulares de pasaportes diplomáticos y de servicio') signed at the 79th UN General Assembly session in New York on 27 September 2024 - the first such agreement between Venezuela and Kyrgyzstan. Stay limit and other conditions not specified in the MPPRE announcement; full treaty text not yet confirmed in Gaceta Oficial as of validation date.",
+      "max_stay_days": 90,
+      "conditions": "Holders of diplomatic and service passports of Kyrgyzstan are exempt from visa requirements pursuant to the visa suppression agreement ('acuerdo de supresión de visas para titulares de pasaportes diplomáticos y de servicio') signed at the 79th UN General Assembly session in New York on 27 September 2024 - the first such agreement between Venezuela and Kyrgyzstan. MPPRE (27 February 2025) states the agreement provides visa-free entry and stay for a period not exceeding 90 days; Kyrgyzstan ratified it on 27 February 2025. Venezuelan ratification/Gaceta Oficial publication not confirmed as of validation date.",
       "source_url": "https://mppre.gob.ve/publicacion/3019-venezuela-y-kirguistan-firman-acuerdos-bilaterales-para-fortalecer-cooperacion",
       "source_official": true
     }
@@ -697,7 +705,9 @@
       "No new visa-free countries added to the official MPPRE list since last validation.",
       "Re-validated 2026-06-27: Full 71-country visa-free list re-fetched and confirmed unchanged against live mppre.gob.ve/detalle_turismo/2. MPPRE also confirmed 13 visa categories via detalles_servicio/1, all matching existing visa_types entries. Cancillería Digital e-visa system confirmed operational via mppre.gob.ve/cancilleria-digital; a user manual dated February 2026 for tourist visas (North America) is published at MPPRE - confirming the e-visa system is active and used for North American applicants. Oman (mppre.gob.ve/publicacion/2951-0) and Kyrgyzstan (mppre.gob.ve/publicacion/3019) conditional_access agreements re-confirmed: diplomatic/service/official passport types only, no stay limit stated, no ratification date given. SAIME info.saime.gob.ve still returning ECONNREFUSED - cannot verify SAIME-side data.",
       "MINOR UPDATE: Added mppre.gob.ve/cancilleria-digital as an additional source_url in e-visa entry and source_urls array, citing February 2026 user manual evidence of operational e-visa system.",
-      "Re-validated 2026-06-29: Official MPPRE visa-free list (mppre.gob.ve/detalle_turismo/2) re-fetched live - confirmed identical 71 countries, no additions or removals. Cancillería Digital page (mppre.gob.ve/cancilleria-digital) fetched: lists a 'Manual de Registro de Visa Pro 90' updated April 14, 2026 - this appears to be a new e-visa sub-category introduced in 2026. Eligibility, fee, max stay, and exact nationalities for Pro 90 could not be confirmed from fetched page content; added to gaps. Oman agreement (mppre.gob.ve/publicacion/2951-0) re-confirmed: signed September 23, 2024, diplomatic/special/service passports only; ratification status still not stated. SAIME info.saime.gob.ve still ECONNREFUSED. No changes made to visa_free, visa_on_arrival, e_visa, or eta lists - all confirmed unchanged."
+      "Re-validated 2026-06-29: Official MPPRE visa-free list (mppre.gob.ve/detalle_turismo/2) re-fetched live - confirmed identical 71 countries, no additions or removals. Cancillería Digital page (mppre.gob.ve/cancilleria-digital) fetched: lists a 'Manual de Registro de Visa Pro 90' updated April 14, 2026 - this appears to be a new e-visa sub-category introduced in 2026. Eligibility, fee, max stay, and exact nationalities for Pro 90 could not be confirmed from fetched page content; added to gaps. Oman agreement (mppre.gob.ve/publicacion/2951-0) re-confirmed: signed September 23, 2024, diplomatic/special/service passports only; ratification status still not stated. SAIME info.saime.gob.ve still ECONNREFUSED. No changes made to visa_free, visa_on_arrival, e_visa, or eta lists - all confirmed unchanged.",
+      "CORRECTION (2026-11-23): Serbia was wrongly recorded as not visa-free for ordinary passports; the Venezuela-Serbia Agreement on Visa Suppression for Holders of Ordinary Passports is in force (MPPRE, 1 April 2025), so SRB added to visa_free with 90 days in 180 (Venezuelan Embassy in France list updated 18/10/2026 also lists Serbia). Source: https://mppre.gob.ve/publicacion/4431-venezuela-y-serbia-abordan-temas-de-la-agenda-bilateral-en-reunion-diplomatica",
+      "CORRECTION (2026-11-23): Kyrgyzstan diplomatic/service passport waiver stay limit was recorded as unspecified; MPPRE states the agreement allows stays not exceeding 90 days (max_stay_days set to 90). Source: https://mppre.gob.ve/publicacion/4160-ratifican-acuerdo-entre-venezuela-y-kirguistan-sobre-exencion-de-visados"
     ],
     "gaps": [
       "The official MPPRE page (detalle_turismo/2) does not explicitly state the 90-day maximum stay for visa-free visitors; the 90-day figure is derived from uniform immigration practice and embassies.net confirms 90 days, but the SAIME notice at info.saime.gob.ve/noticia/209 was inaccessible (ECONNREFUSED) during this validation.",

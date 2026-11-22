@@ -678,14 +678,6 @@
         "source_official": true
       },
       {
-        "nationality": "Albanian",
-        "iso3": "ALB",
-        "max_stay_days": 90,
-        "notes": "Visa-free entry. 90-day stay.",
-        "source_url": "https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision",
-        "source_official": true
-      },
-      {
         "nationality": "Seychellois",
         "iso3": "SYC",
         "max_stay_days": 90,
@@ -1119,7 +1111,8 @@
       "CONFIRMED Dominica (DMA) = 'No necesita Visa (6)' - correctly in visa_free with Note 6 condition.",
       "CONFIRMED Latvia (LVA) = 'No necesita Visa (6)' - correctly in visa_free with Note 6 condition.",
       "CONFIRMED South Korea (KOR) = 'No necesita Visa (6)' - correctly in visa_free with Note 6 condition.",
-      "NOTE: Prior 2026-06-27 validation note stating 'CONFIRMED Albania (ALB) requires a visa (Necesita Visa (5))' was INCORRECT - the live official page shows Albania as visa-free. Corrected in this run."
+      "NOTE: Prior 2026-06-27 validation note stating 'CONFIRMED Albania (ALB) requires a visa (Necesita Visa (5))' was INCORRECT - the live official page shows Albania as visa-free. Corrected in this run.",
+      "CORRECTION (2026-11-23): Albania (ALB) removed from visa_free - the official Régimen de visas de admisión table lists Albania ordinary passport as 'Necesita Visa (5)' (only diplomatic and service passports are 'No necesita Visa'); the 2026-06-29 addition was a false visa-free grant. Source: https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision"
     ],
     "gaps": [
       "The official Régimen de Visas de Admisión page (gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision) is in Spanish only; full enumeration of all ~140+ visa-required nationalities not captured - only visa-free countries were extracted from the official source.",
@@ -1136,8 +1129,7 @@
       "Complete diplomatic/official passport visa-free exemption list may include additional countries not captured in this record.",
       "Macao SAR (Note 11) - ordinary passport and travel documents confirmed visa-free; unclear whether non-standard Macao travel documents (e.g., laissez-passer) are covered beyond the standard RAE passport.",
       "Sovereign Military Order of Malta (SMOM) added as visa-free; SMOM passport count and exact issuing criteria not confirmed from Uruguay official source.",
-      "Seychelles (SYC) confirmed visa-free; whether Note 6 conditions apply has not been explicitly checked - current record assumes unconditional 90-day entry.",
-      "Albania (ALB) confirmed visa-free; max stay and any note conditions not explicitly stated - current record assumes standard 90-day unconditional entry based on 'No necesita Visa' without footnote."
+      "Seychelles (SYC) confirmed visa-free; whether Note 6 conditions apply has not been explicitly checked - current record assumes unconditional 90-day entry."
     ]
   },
   "outbound_official": {

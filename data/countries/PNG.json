@@ -4,7 +4,16 @@
  "name": "Papua New Guinea",
  "region": "Oceania",
  "visa_policy": {
-  "visa_free": [],
+  "visa_free": [
+   {
+    "nationality": "United Arab Emirates",
+    "iso3": "ARE",
+    "max_stay_days": 30,
+    "notes": "Visa waiver under the PNG-UAE MoU on Mutual Exemption of Entry Visa Requirements (signed February 4, 2026). ICSA 'Do I need a visa' checker: 'Under the visa waiver agreement between Papua New Guinea and the United Arab Emirates, nationals of the United Arab Emirates with an eligible passport do not need a visa.' Condition: 'Only for diplomatic, special, service and ordinary passports that are valid for at least six months.' UAE is not listed on the ICSA visa-on-arrival page. Stay of up to 30 days per the PM's office announcement (pmnec.gov.pg). Digital Arrival Card still required.",
+    "source_url": "https://icsa.gov.pg/do-i-need-a-visa",
+    "source_official": true
+   }
+  ],
   "visa_on_arrival": [
    {
     "nationality": "Fiji",
@@ -159,22 +168,6 @@
     "source_official": true
    },
    {
-    "nationality": "Japan",
-    "iso3": "JPN",
-    "max_stay_days": null,
-    "notes": "Listed on ICA VOA page as 'Japan (all passport types)'. The September 2023 ICA press release originally specified diplomatic/official/service passport holders only; the live ICA VOA page now shows all passport types. Duration not stated on the ICA VOA page.",
-    "source_url": "https://ica.gov.pg/visa-information/visa-on-arrival",
-    "source_official": true
-   },
-   {
-    "nationality": "Indonesia",
-    "iso3": "IDN",
-    "max_stay_days": null,
-    "notes": "Listed on ICA VOA page as 'Indonesia (all Passport types)'. The September 2023 ICA press release originally specified diplomatic/official/service passport holders only; the live ICA VOA page now shows all passport types. Duration not stated on the ICA VOA page.",
-    "source_url": "https://ica.gov.pg/visa-information/visa-on-arrival",
-    "source_official": true
-   },
-   {
     "nationality": "Israel",
     "iso3": "ISR",
     "max_stay_days": 60,
@@ -203,14 +196,6 @@
     "iso3": "GBR",
     "max_stay_days": 60,
     "notes": "Listed on live ICA VOA page. Deputy Prime Minister John Rosso announced expansion of VOA to Canada, Singapore, and UK in early March 2025 for up to 60 days, for tourism, leisure, and visiting family purposes. All passport types. Reciprocal basis. ICA VOA page is the authoritative source; the stay duration is confirmed by the March 2025 DPM announcement.",
-    "source_url": "https://ica.gov.pg/visa-information/visa-on-arrival",
-    "source_official": true
-   },
-   {
-    "nationality": "United Arab Emirates",
-    "iso3": "ARE",
-    "max_stay_days": 30,
-    "notes": "Listed on ICA VOA page as 'United Arab Emirates (Diplomatic, Special, Mission and Ordinary passports)'. Bilateral MoU on Mutual Exemption of Entry Visa Requirements signed February 4, 2026 at World Governments Summit, Dubai. Reciprocal arrangement: UAE passport holders of all categories may enter PNG for up to 30 days without a visa.",
     "source_url": "https://ica.gov.pg/visa-information/visa-on-arrival",
     "source_official": true
    }
@@ -249,7 +234,7 @@
    "https://info.gov.pg/icsa-launches-the-png-digital-arrival-card-and-the-operations-command-center/",
    "https://info.gov.pg/icsa-introduces-png-digital-arrival-cards/"
   ],
-  "notes": "All foreign visitors to Papua New Guinea require a visa unless eligible for VOA or eVisa. Transit under 7 hours does not require a visa; transit over 7 hours requires a visitor visa. APEC Business Travel Card holders with a 'PNG' code on the reverse side may enter for business trips for up to 59 days (minimum stay per ABTC scheme). Authorized entry ports: Jacksons International Airport (Port Moresby) and Wutung Land Border Post (Vanimo). Australia banned from VOA since March 1, 2014 (NEC decision December 2013). Mainland New Zealand, mainland France, and mainland USA are NOT eligible for VOA per ICA page - however, their respective Pacific territories (Cook Islands/Niue/Tokelau; New Caledonia/French Polynesia/Wallis and Futuna; American Samoa/Guam/Northern Mariana Islands) ARE listed on the ICA VOA page. India and South Korea have signed bilateral visa agreements (May 21 and May 29, 2023 respectively) awaiting parliamentary ratification - current status as of June 2026 unconfirmed. The ICA VOA page references 'PNG-USA Defense Cooperation Agreement' as a note alongside the statement that mainland USA is NOT eligible for standard VOA. PNG Digital Arrival Card (PNGDAC): effective October 1, 2025, all travelers entering Papua New Guinea (including VOA/eVisa holders and PNG citizens) must complete the PNGDAC online at pngdac.ica.gov.pg up to 72 hours before arrival. This is a procedural/border data requirement and does NOT replace or affect VOA/eVisa eligibility. It replaces the former paper arrival card. Source: info.gov.pg official announcements."
+  "notes": "All foreign visitors to Papua New Guinea require a visa unless eligible for visa-free entry (UAE visa waiver), VOA or eVisa. Transit under 7 hours does not require a visa; transit over 7 hours requires a visitor visa. APEC Business Travel Card holders with a 'PNG' code on the reverse side may enter for business trips for up to 59 days (minimum stay per ABTC scheme). Authorized entry ports: Jacksons International Airport (Port Moresby) and Wutung Land Border Post (Vanimo). Australia banned from VOA since March 1, 2014 (NEC decision December 2013). Mainland New Zealand, mainland France, and mainland USA are NOT eligible for VOA per ICA page - however, their respective Pacific territories (Cook Islands/Niue/Tokelau; New Caledonia/French Polynesia/Wallis and Futuna; American Samoa/Guam/Northern Mariana Islands) ARE listed on the ICA VOA page. India and South Korea have signed bilateral visa agreements (May 21 and May 29, 2023 respectively) awaiting parliamentary ratification - current status as of June 2026 unconfirmed. The ICA VOA page references 'PNG-USA Defense Cooperation Agreement' as a note alongside the statement that mainland USA is NOT eligible for standard VOA. PNG Digital Arrival Card (PNGDAC): effective October 1, 2025, all travelers entering Papua New Guinea (including VOA/eVisa holders and PNG citizens) must complete the PNGDAC online at pngdac.ica.gov.pg up to 72 hours before arrival. This is a procedural/border data requirement and does NOT replace or affect VOA/eVisa eligibility. It replaces the former paper arrival card. Source: info.gov.pg official announcements."
  },
  "conditional_access": [
   {
@@ -268,6 +253,23 @@
    "max_stay_days": null,
    "conditions": "Chinese nationals holding Diplomatic, Official, Service, or Public passports are eligible for VOA. The 2025 ICA handbook states: 'Citizens of China who are Diplomatic, Official, Service and Public passports holders can get Visa on Arrival (VoA) in Papua New Guinea.' The live ICA VOA page specifies 'China (Diplomatic, Official and Service Passport only)' - the 2025 handbook additionally adds 'Public' passport class. Ordinary Chinese passport holders under tour groups are covered separately. Duration not stated on ICA page.",
    "source_url": "https://ica.gov.pg/uploads/media/post_file_3195072-visa-information-booklet-2025.pdf",
+   "source_official": true
+  },
+  {
+   "basis": "passport_type",
+   "eligible_nationalities": [
+    "JPN",
+    "IDN"
+   ],
+   "passport_types": [
+    "diplomatic",
+    "official"
+   ],
+   "credential": null,
+   "level": "visa_on_arrival",
+   "max_stay_days": null,
+   "conditions": "The ICSA visa-on-arrival page (as at 30 October 2026) lists Japan and Indonesia under 'Some passports only' with the limit 'Only for diplomatic and official passports.' Ordinary passport holders of Japan and Indonesia must obtain a visa (eVisa) before travel. Duration not stated.",
+   "source_url": "https://icsa.gov.pg/travel/visa-on-arrival",
    "source_official": true
   },
   {
@@ -376,8 +378,8 @@
  "agreements": [
   "Melanesian Spearhead Group (MSG) - Fiji, Solomon Islands, Vanuatu (full members); New Caledonia/FLNKS (associate) listed on ICA VOA page individually",
   "Papua New Guinea - United Arab Emirates: MoU on Mutual Exemption of Entry Visa Requirements, signed February 4, 2026 (Dubai, World Governments Summit) - all passport categories, 30 days, reciprocal",
-  "Papua New Guinea - Japan: bilateral visa exemption agreement - VOA for all passport types per current ICA VOA page; originally September 2023 for diplomatic/official/service passports only",
-  "Papua New Guinea - Indonesia: bilateral visa exemption agreement - VOA for all passport types per current ICA VOA page; originally September 2023 for diplomatic/official/service passports only",
+  "Papua New Guinea - Japan: VOA for diplomatic and official passports only per ICSA VOA page (as at 30 October 2026); ordinary passport holders need a visa",
+  "Papua New Guinea - Indonesia: VOA for diplomatic and official passports only per ICSA VOA page (as at 30 October 2026); ordinary passport holders need a visa",
   "Papua New Guinea - Israel: bilateral visa exemption agreement - VOA for all passport types including ordinary passport holders, 60 days, effective September 2023",
   "Papua New Guinea - China (PRC): bilateral visa exemption agreement - VOA for Diplomatic/Official/Service/Public passport holders; ordinary passport holders eligible under registered organized tour groups",
   "Papua New Guinea - India: bilateral visa exemption agreement signed May 21, 2023 - pending parliamentary ratification; status as of June 2026 unconfirmed",
@@ -387,6 +389,7 @@
  ],
  "official_domains": [
   "ica.gov.pg",
+  "icsa.gov.pg",
   "evisa.ica.gov.pg",
   "pngdac.ica.gov.pg",
   "info.gov.pg",
@@ -414,22 +417,24 @@
    "CONFIRMED (June 2026, validation run 3): UAE (ARE) 30-day VOA re-confirmed via info.gov.pg. MoU signed February 4, 2026; covers diplomatic, official, and ordinary passports; up to 30 days; reciprocal. No effective date stated in the announcement article.",
    "CONFIRMED (June 2026, validation run 3): US citizens must obtain visa before travel. Confirmed by US State Department travel.state.gov (no VOA available). No change to existing record.",
    "CONFIRMED (June 2026, validation run 3): India-PNG bilateral visa agreement not yet in force. India MEA (mea.gov.in) does not list PNG in bilateral visa exemption page. No ratification evidence found.",
-   "NOTE (June 2026, validation run 3): PNG Embassy in Washington (pngembassy.org) VOA list as of June 2026 only lists the original 2023 set (Pacific Islands + China/Japan/Indonesia/Israel diplomatic/official passport holders). It does not reflect Canada/Singapore/UK or UAE additions, suggesting the Embassy website lags behind the live ICA VOA page. The ICA page (which was previously scraped showing these additions) and official government announcements are the authoritative sources."
+   "NOTE (June 2026, validation run 3): PNG Embassy in Washington (pngembassy.org) VOA list as of June 2026 only lists the original 2023 set (Pacific Islands + China/Japan/Indonesia/Israel diplomatic/official passport holders). It does not reflect Canada/Singapore/UK or UAE additions, suggesting the Embassy website lags behind the live ICA VOA page. The ICA page (which was previously scraped showing these additions) and official government announcements are the authoritative sources.",
+   "CORRECTION (2026-11-23): Japan (JPN) and Indonesia (IDN) removed from visa_on_arrival (ordinary passports) and added to conditional_access (passport_type: diplomatic, official). The ICSA VOA page (as at 30 October 2026) lists them under 'Some passports only': 'Only for diplomatic and official passports.' Source: https://icsa.gov.pg/travel/visa-on-arrival",
+   "CORRECTION (2026-11-23): United Arab Emirates (ARE) moved from visa_on_arrival to visa_free (30 days). ICSA states UAE nationals with diplomatic, special, service and ordinary passports do not need a visa under the PNG-UAE visa waiver agreement; UAE is not on the ICSA VOA list. Source: https://icsa.gov.pg/do-i-need-a-visa"
   ],
   "gaps": [
    "No official PNG immigration source confirms any conditional entry rule granting VOA/visa-free access to holders of US, UK, Australian, Schengen, or other third-country visas or residence permits. All VOA/bilateral access rules are nationality-based (passport), not credential-based.",
    "PNG-USA Defense Cooperation Agreement (signed May 22, 2023; in force August 16, 2023) is referenced on the ICA VOA page as a note alongside the explicit statement that mainland USA is NOT eligible for standard VOA. The DCA treaty text (state.gov PDF) is image-based and unreadable; exact immigration modalities for US defense/military personnel under the DCA are unconfirmed from official sources.",
-   "Max stay days for Japan and Indonesia bilateral VOA not explicitly stated on the current ICA VOA page (UK, Canada, Singapore confirmed at 60 days from March 2025 DPM announcement).",
+   "Max stay days for Japan and Indonesia diplomatic/official-passport VOA not stated on the ICSA VOA page.",
    "No official ICA press release was found specifically announcing Canada, Singapore, and United Kingdom additions to the VOA list. The 60-day duration was confirmed via secondary media reports of Deputy PM John Rosso's announcement (~March 5, 2025). A direct official ICA press release URL could not be found due to ICA website returning HTTP 403.",
    "India and South Korea bilateral visa agreements confirmed signed (May 2023) but pending parliamentary ratification - current ratification status as of June 2026 unconfirmed from official sources. India MEA bilateral visa exemption page (mea.gov.in/bvwa-passport, fetched June 2026) does NOT list Papua New Guinea, confirming the agreement is not yet in force.",
-   "The live ICA VOA page lists Indonesia and Japan as 'all passport types' (confirmed from prior June 2026 scrape) - the exact date ordinary passport holders of Japan and Indonesia became eligible (vs only diplomatic/official/service as per the original September 2023 press release) is not documented in any official press release found. Secondary media (PNG Business News LinkedIn) confirms Japan expanded to all passport types.",
+   "The ICSA VOA page (as at 30 October 2026) limits Japan and Indonesia VOA to diplomatic and official passports; an earlier June 2026 scrape recorded 'all passport types'. Whether that was a scrape error or a later narrowing is not documented in any official notice found.",
    "No citizenship-by-investment program found on any official source.",
    "RBI minimum investment amounts are in PGK (Papua New Guinea Kina); specific fee schedule not re-verified in this session.",
    "Tokelau residents travel on New Zealand passports; the ICA listing of 'Tokelau' as a separate VOA-eligible entry does not specify what travel document holders would present at the border.",
    "The ICA VOA page does not state whether Cook Islands, Niue, and Tokelau nationals travelling on New Zealand passports are eligible (since NZL is explicitly not eligible) or if only Cook Islands/Niue passports (issued by NZ) qualify. This distinction is unresolved from official sources.",
    "ICA website (ica.gov.pg) returned HTTP 403 for all pages during June 2026 validation runs (runs 2 and 3). The live VOA list could not be directly re-confirmed. Existing VOA entries preserved from prior validated scrape (June 2026 session run 1 via Firecrawl stealth proxy). Any additions or removals to the VOA list since that scrape cannot be confirmed without direct site access.",
    "PNG Digital Arrival Card (PNGDAC): now mandatory for all arrivals from October 1, 2025. The PNGDAC requirement is a procedural/border entry requirement separate from visa eligibility. The pngdac.ica.gov.pg portal also returned 403 during this session; information sourced from info.gov.pg official announcements.",
-   "UAE VOA effective date: the MoU was signed February 4, 2026, but the info.gov.pg announcement does not specify an implementation/effective date. The UAE entry is listed on the ICA VOA page (per prior scrape) confirming it is in force, but the exact date of entry into force is unconfirmed from official sources."
+   "UAE visa waiver effective date: the MoU was signed February 4, 2026; the exact date of entry into force is not stated on official PNG pages found. ICSA confirms the waiver is in force (November 2026)."
   ]
  },
  "visa_types": [

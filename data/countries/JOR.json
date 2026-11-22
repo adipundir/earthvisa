@@ -211,7 +211,7 @@
     {
       "category": "investment",
       "name": "5-Year Renewable Residency Through Property Ownership",
-      "purpose": "Residency permit for foreign nationals who purchase qualifying real estate in Jordan from a developer.",
+      "purpose": "Residency permit for foreign nationals who purchase qualifying real estate in Jordan.",
       "max_stay_days": 1825,
       "validity_days": 1825,
       "entries": "multiple",
@@ -221,7 +221,7 @@
       "online": true,
       "on_arrival": false,
       "official_url": "https://invest.jo/ready-for-doing-business/jordanian-citizenship/",
-      "notes": "Requires purchase of one property exclusively from a real estate developer valued at minimum 200,000 JOD per Department of Lands and Survey appraisal. Property must be retained for 5 years without sale or mortgage. Residency valid for 5 years, renewable. Covers investor and family members. Does NOT lead to citizenship under the July 2025 CBI reforms. Applications via Ministry of Investment e-Services Portal at portal.moin.gov.jo."
+      "notes": "Since the Cabinet decision of 15 July 2026: property purchased from a real estate developer or housing company valued at minimum 200,000 JOD, or minimum 300,000 JOD if bought from a non-developer, or minimum 150,000 JOD if the property is outside the Capital (Amman) Governorate (no developer requirement), per Department of Lands and Survey appraisal. Available to investors and non-investors. Property must be retained for 5 years without sale or mortgage. Residency valid for 5 years, renewable. Covers investor and family members. Does NOT lead to citizenship under the July 2025 CBI reforms. Applications via Ministry of Investment e-Services Portal at portal.moin.gov.jo."
     },
     {
       "category": "investment",
@@ -1122,9 +1122,9 @@
       },
       {
         "type": "fund",
-        "min_amount": 1000000,
+        "min_amount": 1500000,
         "currency": "JOD",
-        "notes": "Stock market investment: purchase new shares >= JOD 1,000,000 distributed among at least 5 companies with max 20% in any single company; purchase completed within 4 months from Ministry of Investment letter to Jordan Securities Commission; trading permitted but profits/proceeds must be reinvested within 30 days. Grants citizenship directly."
+        "notes": "Stock market investment (amended by Cabinet decision of 15 July 2026, previously JOD 1,000,000): new purchase of shares in Jordanian companies >= JOD 1,500,000 via a licensed brokerage; shares may not be pledged, lent or borrowed; purchase completed within 4 months from the Ministry of Investment approval letter; concentration in any single company may not exceed 10% of the total required investment; no amounts (including trading profits) may be withdrawn from the investment account until 5 years after the share purchase. Grants citizenship directly."
       },
       {
         "type": "other",
@@ -1149,6 +1149,12 @@
         "min_amount": 1000000,
         "currency": "JOD",
         "notes": "Purchase of shares in existing project (temporary passport pathway): >= JOD 1,000,000 with 50% allocated to fixed assets; must create 20% new Jordanian jobs; shares locked 3 years. Investor receives temporary Jordanian passport valid 3 years; citizenship recommended upon full compliance."
+      },
+      {
+        "type": "business",
+        "min_amount": 1500000,
+        "currency": "JOD",
+        "notes": "Amra City project (added by Cabinet decision of 15 July 2026, temporary passport pathway): investment >= JOD 1,500,000 per investor in any economic activity in the Amra City project + real jobs for Jordanians per Social Security records (4 months after actual operation to complete headcount; residency granted until then). Investor receives temporary Jordanian passport valid 3 years; citizenship recommended after 3 years of verified compliance."
       }
     ],
     "processing_time": "Not stated on official page",
@@ -1156,20 +1162,20 @@
     "residency_required": false,
     "annual_cap": 500,
     "passive_options_eliminated": true,
-    "notes": "Program comprehensively overhauled 2 July 2025. All passive investment options (bank deposits, treasury bonds, direct real estate for citizenship) eliminated. Eight active investment pathways now required, all requiring job creation. Annual cap of 500 investors. Two tiers: (1) direct citizenship grants; (2) temporary passport (3-year) pathway leading to citizenship. Real estate no longer grants citizenship - only a 5-year renewable residency permit. Applications via Ministry of Investment E-Services Portal at https://portal.moin.gov.jo/Investment/LoginPage. Program administered by the Ministry of Investment in coordination with Ministry of Interior per Council of Ministers criteria. Reforms reviewed every 6 months per July 2025 decree. Re-validation 2026-06-27: invest.jo returned HTTP 403; CBI structure confirmed unchanged via third-party aggregator cross-checks (amounts and structure match July 2025 cabinet decision)."
+    "notes": "Program comprehensively overhauled 2 July 2025. All passive investment options (bank deposits, treasury bonds, direct real estate for citizenship) eliminated. Eight active investment pathways now required, all requiring job creation. Criteria amended by Cabinet decision of 15 July 2026 (stock-market route raised to JOD 1,500,000; Amra City route added, making nine pathways). Annual cap of 500 investors. Two tiers: (1) direct citizenship grants; (2) temporary passport (3-year) pathway leading to citizenship. Real estate no longer grants citizenship - only a 5-year renewable residency permit. Applications via Ministry of Investment E-Services Portal at https://portal.moin.gov.jo/Investment/LoginPage. Program administered by the Ministry of Investment in coordination with Ministry of Interior per Council of Ministers criteria. Reforms reviewed every 6 months per July 2025 decree. Re-validation 2026-06-27: invest.jo returned HTTP 403; CBI structure confirmed unchanged via third-party aggregator cross-checks (amounts and structure match July 2025 cabinet decision)."
   },
   "rbi": {
     "programs": [
       {
         "name": "5-Year Renewable Residency Through Property Ownership",
         "type": "real_estate",
-        "min_amount": 200000,
+        "min_amount": 150000,
         "currency": "JOD",
         "path_to_pr_years": null,
         "path_to_citizenship_years": null,
         "official_url": "https://invest.jo/ready-for-doing-business/jordanian-citizenship/",
         "source_official": true,
-        "notes": "Residency granted for 5 years, renewable, upon purchase of one property exclusively from a real estate developer valued >= JOD 200,000 per Department of Lands and Survey appraisal. Property must be retained 5 years without sale or mortgage. Residency covers investor and family members. This pathway does NOT lead to citizenship under the July 2025 reforms. Commissioner of Minister of Interior at the Ministry of Investment authorized to renew residency after technical committee review. Applications via Ministry of Investment e-Services Portal. Re-validation 2026-06-27: invest.jo returned HTTP 403; amounts kept as previously confirmed."
+        "notes": "Residency granted for 5 years, renewable regardless of prior residence period, to investors or non-investors. Since the Cabinet decision of 15 July 2026: property purchased from a real estate developer or housing company valued >= JOD 200,000, or >= JOD 300,000 if bought from a non-developer, or >= JOD 150,000 if the property is outside the Capital (Amman) Governorate (no developer requirement), per Department of Lands and Survey appraisal (previously developer-only purchase >= JOD 200,000). Property must be retained 5 years without sale or mortgage. Residency covers investor and family members. This pathway does NOT lead to citizenship under the July 2025 reforms. Commissioner of Minister of Interior at the Ministry of Investment authorized to renew residency after technical committee review. Applications via Ministry of Investment e-Services Portal. Re-validation 2026-06-27: invest.jo returned HTTP 403; amounts kept as previously confirmed."
       },
       {
         "name": "Annual Residency for Investors (Investment-Based)",
@@ -1211,7 +1217,10 @@
       "Footnote 3 restricted nationals (Comoros, Djibouti, Mauritania, Somalia, Sudan) have an additional VoA path via residence permits from VoA-eligible countries - noted in visa_on_arrival notes but not yet expanded into separate conditional_access entries (complex circular rule).",
       "ADDED visa_types array (2026-06-20): 16 visa type entries covering tourist VoA (5 tiers including US 5-year), Jordan Pass, e-visa, visa extension, transit, Hajj, medical, work, student, investment residency (2 types), and diplomatic exemption. Sources: US State Dept travel advisory, UK FCDO, Canadian government travel advisory, Jordan Pass official site.",
       "RE-VALIDATION 2026-06-27: moi.gov.jo pages timed out - restricted list kept as previously confirmed from 2026-06-13 scrape. jordanembassy.org.au re-fetched: confirms credential exception list is EU/GCC/Australia/UK/USA/Canada/Japan/South Korea only - matches existing record. Wikipedia/Timatic re-fetched: visa-free list unchanged (GCC 3mo, Lebanon 3mo, Tunisia 3mo, Turkey 3mo, Egypt 1mo, Palestine 1mo, Russia 1mo, Uzbekistan 1mo, Hong Kong SAR 14 days). E-visa exclusions confirmed (AFG/BGD/IRN/NGA/SYR). Hong Kong SAR 14-day limit CONFIRMED - third-party sites claiming 30 days are incorrect; authoritative Timatic/IATA source via Wikipedia and Hong Kong Immigration Department both confirm 14 days. invest.jo returned HTTP 403 - CBI/RBI data kept as previously confirmed. NO CHANGES to visa_free, visa_on_arrival, eta, or e_visa access lists this validation run.",
-      "RE-VALIDATION 2026-06-29: jordanembassy.org.au/visa-restricted/ re-fetched successfully - credential exception list confirmed as AU/EU/UK/USA/Canada/Japan/South Korea/GCC; unconditional exclusions remain Iran, Bangladesh, Nigeria, Afghanistan. Wikipedia/Timatic visa policy of Jordan re-fetched: visa-free list confirmed (GCC 3mo, Lebanon 3mo, Tunisia 3mo, Turkey 3mo, Egypt 1mo, Palestine 1mo, Russia 1mo, Uzbekistan 1mo); Hong Kong SAR not listed in this re-fetch but preserved per 2026-06-27 HKSAR-specific Wikipedia confirmation. E-visa exclusions re-confirmed (AFG/BGD/IRN/NGA/SYR). moi.gov.jo timed out again; data preserved from 2026-06-13 scrape. invest.jo returned HTTP 403; CBI/RBI data preserved. mota.gov.jo timed out. US State Dept and UK FCDO re-fetched: VoA fee tiers and terms consistent with existing record. CORRECTED visa_types entry for 40 JOD VoA: validity_days updated from 30 to 90 (3 months) per US State Dept and UK FCDO re-fetch - the visa is valid for 3 months but max stay per entry is 30 days; visa_policy.visa_on_arrival max_stay_days: 30 is correct and unchanged. NO CHANGES to visa_free, visa_on_arrival, eta, or e_visa access lists (by-nationality entries) this validation run. Official pages reached: 3 (jordanembassy.org.au, travel.state.gov, gov.uk/FCDO). Non-official pages reached: 1 (Wikipedia)."
+      "RE-VALIDATION 2026-06-29: jordanembassy.org.au/visa-restricted/ re-fetched successfully - credential exception list confirmed as AU/EU/UK/USA/Canada/Japan/South Korea/GCC; unconditional exclusions remain Iran, Bangladesh, Nigeria, Afghanistan. Wikipedia/Timatic visa policy of Jordan re-fetched: visa-free list confirmed (GCC 3mo, Lebanon 3mo, Tunisia 3mo, Turkey 3mo, Egypt 1mo, Palestine 1mo, Russia 1mo, Uzbekistan 1mo); Hong Kong SAR not listed in this re-fetch but preserved per 2026-06-27 HKSAR-specific Wikipedia confirmation. E-visa exclusions re-confirmed (AFG/BGD/IRN/NGA/SYR). moi.gov.jo timed out again; data preserved from 2026-06-13 scrape. invest.jo returned HTTP 403; CBI/RBI data preserved. mota.gov.jo timed out. US State Dept and UK FCDO re-fetched: VoA fee tiers and terms consistent with existing record. CORRECTED visa_types entry for 40 JOD VoA: validity_days updated from 30 to 90 (3 months) per US State Dept and UK FCDO re-fetch - the visa is valid for 3 months but max stay per entry is 30 days; visa_policy.visa_on_arrival max_stay_days: 30 is correct and unchanged. NO CHANGES to visa_free, visa_on_arrival, eta, or e_visa access lists (by-nationality entries) this validation run. Official pages reached: 3 (jordanembassy.org.au, travel.state.gov, gov.uk/FCDO). Non-official pages reached: 1 (Wikipedia).",
+      "UPDATE (2026-11-23): CBI stock-market route amended by Cabinet decision of 15 July 2026 - minimum raised from JOD 1,000,000 to JOD 1,500,000 of new shares, max 10% concentration in any one company, no withdrawals (incl. profits) for 5 years from purchase. Source: https://www.pm.gov.jo/AR/NewsDetails/am0847",
+      "UPDATE (2026-11-23): CBI Amra City route added by Cabinet decision of 15 July 2026 - investment >= JOD 1,500,000 per investor with Jordanian job creation; temporary passport (3 years) then citizenship recommendation. Source: https://www.pm.gov.jo/AR/NewsDetails/am0847",
+      "UPDATE (2026-11-23): RBI 5-year property residency criteria amended by Cabinet decision of 15 July 2026 - JOD 200,000 from developer/housing company, JOD 300,000 from non-developer, JOD 150,000 outside the Capital Governorate (any seller); min_amount 200000 -> 150000. Source: https://www.pm.gov.jo/AR/NewsDetails/am0847"
     ],
     "gaps": [
       "The official MoI restricted/non-restricted page does not enumerate a visa-free list separately - it only lists restricted countries requiring prior approval. The visa-free bilateral partners (GCC, Lebanon, Tunisia, Turkey, Egypt, Palestine, Russia, Uzbekistan, Hong Kong) are sourced from Wikipedia/Timatic, not a dedicated official Jordanian government visa-free page.",

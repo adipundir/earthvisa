@@ -205,31 +205,9 @@
    "https://en.wikipedia.org/wiki/Visa_policy_of_Cambodia",
    "https://foreign.gov.mv/index.php/en/consular/for-maldivian/visa-information/visa/cambodia"
   ],
-  "notes": "Cambodia's ordinary-passport visa-free list consists of 10 ASEAN members (Brunei 14d, Indonesia 30d, Lao PDR 30d, Malaysia 30d, Myanmar 14d, Philippines 30d, Singapore 30d, Thailand 7d, Vietnam 30d) plus Maldives (30d) and Seychelles (15d). Kuwait (2016 agreement) and all other non-ASEAN agreements remain 'Not yet' for ordinary passports in the official 2023 PDF. Kuwait is therefore removed from visa_free and moved to conditional_access. Thailand's stay was reduced from 14 to 7 days due to the 2025 Cambodian-Thai border crisis; land borders with Thailand are closed. A temporary pilot visa-free program for mainland China, Hong Kong SAR, and Macao SAR ordinary-passport holders (14 days, multiple entries, no fee) runs 15 June to 15 October 2026 only - this is a time-limited pilot, not a permanent bilateral agreement, so it is classified under conditional_access. The MFAIC main site (mfaic.gov.kh) returned 'URL rejected' errors during all access attempts. The Osaka embassy PDF (updated 09-05-2023) remains the most current official public document found."
+  "notes": "Cambodia's ordinary-passport visa-free list consists of 10 ASEAN members (Brunei 14d, Indonesia 30d, Lao PDR 30d, Malaysia 30d, Myanmar 14d, Philippines 30d, Singapore 30d, Thailand 7d, Vietnam 30d) plus Maldives (30d) and Seychelles (15d). Kuwait (2016 agreement) and all other non-ASEAN agreements remain 'Not yet' for ordinary passports in the official 2023 PDF. Kuwait is therefore removed from visa_free and moved to conditional_access. Thailand's stay was reduced from 14 to 7 days due to the 2025 Cambodian-Thai border crisis; land borders with Thailand are closed. A temporary pilot visa-free program for mainland China, Hong Kong SAR, and Macao SAR ordinary-passport holders (14 days, multiple entries, no fee) ran 15 June to 15 October 2026 only and has expired; no official extension was announced, so PRC/HKG/MAC ordinary-passport holders again need an e-Visa or visa on arrival. The MFAIC main site (mfaic.gov.kh) returned 'URL rejected' errors during all access attempts. The Osaka embassy PDF (updated 09-05-2023) remains the most current official public document found."
  },
  "conditional_access": [
-  {
-   "basis": "temporary_visa_free_pilot",
-   "eligible_nationalities": [
-    "China",
-    "Hong Kong SAR (China)",
-    "Macao SAR (China)"
-   ],
-   "eligible_nationalities_iso3": [
-    "CHN",
-    "HKG",
-    "MAC"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": null,
-   "level": "visa_free",
-   "max_stay_days": 14,
-   "conditions": "Temporary pilot visa-free entry for holders of ordinary PRC passports (mainland China), Hong Kong SAR travel documents, and Macao SAR passports. Valid ONLY from 15 June 2026 to 15 October 2026. Multiple entries permitted. No visa fee. E-Arrival card required. Announced by Cambodia's Council of Ministers in December 2025 as part of China-Cambodia Tourism Year. This is a time-limited pilot, NOT a permanent bilateral agreement.",
-   "source_url": "https://www.globaltimes.cn/page/202512/1349635.shtml",
-   "source_official": false
-  },
   {
    "basis": "passport_type",
    "eligible_nationalities": [
@@ -357,7 +335,7 @@
    "credential": null,
    "level": "visa_free",
    "max_stay_days": 30,
-   "conditions": "Bilateral visa exemption agreement for holders of diplomatic and service/official passports only. Ordinary PRC passport holders may additionally benefit from the temporary June - October 2026 pilot program (see conditional_access: temporary_visa_free_pilot). Agreement date listed in Osaka embassy PDF.",
+   "conditions": "Bilateral visa exemption agreement for holders of diplomatic and service/official passports only. The temporary ordinary-passport visa-free pilot for PRC/Hong Kong/Macao passport holders (15 June - 15 October 2026) has expired. Agreement date listed in Osaka embassy PDF.",
    "source_url": "https://www.cambodia-osaka.com/news/wp-content/uploads/Lastest-update-of-Cam-others-Agreement-on-Visa-Exemption.pdf",
    "source_official": true
   },
@@ -1068,7 +1046,8 @@
    "ADDED: Kosovo entry restriction noted - Kosovo nationals are refused entry and transit to Cambodia.",
    "FIXED: Removed duplicate China entry in conditional_access (was listed twice - once for mainland and once for 'Hong Kong SAR'). Now consolidated into one entry for CHN diplomatic/service, with pilot handled separately.",
    "RETAINED: All other conditional_access entries (diplomatic/service passport exemptions for Azerbaijan, Bangladesh, Belarus, Brazil, Chile, Colombia, Cuba, Dominica, Ecuador, Georgia, Hungary, India, Iran, Japan, South Korea, Mongolia, Morocco, Nepal, Peru, Romania, Russia, Serbia, Sri Lanka, Timor-Leste, Turkey, Uruguay) - verified against 2023 Osaka PDF; no changes detected.",
-   "CORRECTED: India (IND) ordinary passport - airline aggregator claim of 'visa-free' is FALSE. Added explicit India entry to visa_on_arrival (Tourist VOA USD 30, 30 days, single entry; e-Visa also available via evisa.gov.kh). India is NOT on Cambodia's visa-exemption list (only 9 ASEAN nations exempt). Confirmed from Cambodia's official e-Visa portal evisa.gov.kh/information/visa_type/4 (last updated Jan 01, 2025) successfully scraped on 2026-06-14."
+   "CORRECTED: India (IND) ordinary passport - airline aggregator claim of 'visa-free' is FALSE. Added explicit India entry to visa_on_arrival (Tourist VOA USD 30, 30 days, single entry; e-Visa also available via evisa.gov.kh). India is NOT on Cambodia's visa-exemption list (only 9 ASEAN nations exempt). Confirmed from Cambodia's official e-Visa portal evisa.gov.kh/information/visa_type/4 (last updated Jan 01, 2025) successfully scraped on 2026-06-14.",
+   "UPDATE (2026-11-23): Temporary visa-free pilot for ordinary PRC (mainland China), Hong Kong SAR and Macao SAR passport holders (14 days, multiple entry) expired on 15 October 2026 as scheduled; no official extension announced (Ministry of Tourism extension-to-year-end proposal not approved as of November 2026). conditional_access temporary_visa_free_pilot entry removed. Source: https://www.akp.gov.kh/post/detail/359142"
   ],
   "gaps": [
    "The MFAIC main website (mfaic.gov.kh) returned 'URL rejected' errors during all access attempts; the updated March 2025 visa exemption list (mfaic.gov.kh/Page/2025-03-26...) could not be directly verified.",

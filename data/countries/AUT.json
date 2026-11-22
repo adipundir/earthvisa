@@ -549,7 +549,7 @@
         "nationality": "All visa-exempt third-country nationals (forthcoming ETIAS requirement)",
         "iso3": null,
         "max_stay_days": 90,
-        "notes": "ETIAS (European Travel Information and Authorization System) will be required for all currently visa-free third-country nationals entering the Schengen area. As of June 2026, ETIAS is NOT yet operational; the official EU timeline targets Q4 2026 for launch. No ETIAS applications are being accepted yet. EES (Entry/Exit System) became operational on 10 April 2026, a prerequisite for ETIAS. Once operational, ETIAS will function as a pre-travel authorisation (not a visa) for stays up to 90 days; the ETIAS fee is EUR 20 (updated from the original EUR 7 plan).",
+        "notes": "ETIAS (European Travel Information and Authorization System) will be required for all currently visa-free third-country nationals entering the Schengen area. ETIAS is NOT yet operational; launch now planned for 2027 (no fixed date as of November 2026). No ETIAS applications are being accepted yet. EES (Entry/Exit System) became operational on 10 April 2026, a prerequisite for ETIAS. Once operational, ETIAS will function as a pre-travel authorisation (not a visa) for stays up to 90 days; the ETIAS fee is EUR 20 (updated from the original EUR 7 plan).",
         "source_url": "https://travel-europe.europa.eu/en/etias/about-etias/news-corner/revised-timeline-ees-and-etias",
         "source_official": true
       }
@@ -561,7 +561,7 @@
       "https://www.bmeia.gv.at/en/travel-stay/entrance-and-residence-in-austria/ees-and-etias",
       "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R1806-20250203"
     ],
-    "notes": "Austria is a Schengen member; visa policy is governed by EU Regulation 2018/1806. Visa-free access for nationals listed in Annex II is for max 90 days within any 180-day period for non-employment purposes. Airport transit visas (Category A) are required for nationals of Afghanistan, Bangladesh, Democratic Republic of Congo, Eritrea, Ethiopia, Ghana, Iran, Iraq, Nigeria, Pakistan, Somalia, Sri Lanka, and Syria. ETIAS pre-travel authorization is a forthcoming requirement for visa-exempt third-country nationals, targeted for Q4 2026 (EES became operational 10 April 2026). Croatia joined the EU and Schengen Area in 2023 and is covered under EU Member States, not as a third-country entry. Kosovo nationals with biometric passports have been visa-free since 1 January 2024. Serbia entry in Annex II was amended by Regulation (EU) 2024/2495 (effective 13 October 2024) to require biometric passports and to extend visa-free to holders of Serbian passports issued by the Coordination Directorate. Vanuatu was removed from Annex II and made visa-required effective 3 February 2025 (Regulation (EU) 2025/11); Vanuatu was never in this record's visa-free list."
+    "notes": "Austria is a Schengen member; visa policy is governed by EU Regulation 2018/1806. Visa-free access for nationals listed in Annex II is for max 90 days within any 180-day period for non-employment purposes. Airport transit visas (Category A) are required for nationals of Afghanistan, Bangladesh, Democratic Republic of Congo, Eritrea, Ethiopia, Ghana, Iran, Iraq, Nigeria, Pakistan, Somalia, Sri Lanka, and Syria. ETIAS pre-travel authorization is a forthcoming requirement for visa-exempt third-country nationals; launch now planned for 2027 (no fixed date as of November 2026) (EES became operational 10 April 2026). Croatia joined the EU and Schengen Area in 2023 and is covered under EU Member States, not as a third-country entry. Kosovo nationals with biometric passports have been visa-free since 1 January 2024. Serbia entry in Annex II was amended by Regulation (EU) 2024/2495 (effective 13 October 2024) to require biometric passports and to extend visa-free to holders of Serbian passports issued by the Coordination Directorate. Vanuatu was removed from Annex II and made visa-required effective 3 February 2025 (Regulation (EU) 2025/11); Vanuatu was never in this record's visa-free list."
   },
   "conditional_access": [
     {
@@ -972,12 +972,45 @@
     },
     {
       "basis": "passport_type",
+      "eligible_nationalities": ["Jamaica"],
+      "passport_types": ["diplomatic", "service"],
+      "credential": null,
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "National visa exemption (Art. 6 Regulation (EU) 2018/1806), in force since 11 April 2026. Jamaican holders of diplomatic and service passports may enter Austria visa-free for up to 90 days within any 180-day period (prior short Schengen stays count). Bilateral agreement BGBl. Nr. 306/1970, amended BGBl. III Nr. 216/2002.",
+      "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
+      "source_official": true
+    },
+    {
+      "basis": "passport_type",
+      "eligible_nationalities": ["Kazakhstan"],
+      "passport_types": ["diplomatic"],
+      "credential": null,
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "Bilateral visa-free agreement for holders of biometric diplomatic passports only, in force since 1 May 2026. Up to 90 days within any 180-day period (prior short Schengen stays count). BGBl. III Nr. 60/2026.",
+      "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
+      "source_official": true
+    },
+    {
+      "basis": "passport_type",
+      "eligible_nationalities": ["Philippines"],
+      "passport_types": ["diplomatic", "service"],
+      "credential": null,
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "National visa exemption (Art. 6 Regulation (EU) 2018/1806), in force since 11 April 2026. Philippine holders of diplomatic and service passports may enter Austria visa-free for up to 90 days within any 180-day period (prior short Schengen stays count). Bilateral agreement BGBl. Nr. 573/1977 (partly suspended by BGBl. Nr. 405/1981).",
+      "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
+      "source_official": true
+    },
+    {
+      "basis": "passport_type",
       "eligible_nationalities": ["Uzbekistan"],
       "passport_types": ["diplomatic"],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
-      "conditions": "Bilateral visa-free travel agreement for holders of diplomatic passports, signed 7 May 2026 in Tashkent by Austrian Foreign Minister Beate Meinl-Reisinger and Interior Minister Gerhard Karner. No BGBl reference published as of signing date.",
+      "conditions": "Bilateral visa-free travel agreement for holders of biometric diplomatic passports, signed 7 May 2026 in Tashkent by Austrian Foreign Minister Beate Meinl-Reisinger and Interior Minister Gerhard Karner. Enters into force 1 December 2026 (not yet published in BGBl). Up to 90 days within any 180-day period.",
       "source_url": "https://www.bmeia.gv.at/en/ministerium/presse/aktuelles/alle/musterjahr/05-1-1/austria-and-uzbekistan-deepen-partnership-in-economy-and-migration",
       "source_official": true
     }
@@ -1144,14 +1177,17 @@
       "2026-06-29 CONFIRMED Georgia (GEO): Ordinary passport holders remain visa-free under Annex II - correctly recorded in visa_free[]. NOTE: EU Commission suspended visa-free travel for Georgian diplomatic, service, and official passport holders effective 6 March 2026 (first use of reinforced visa suspension mechanism; valid 12 months to 6 March 2027). Source: EEAS press release 6 March 2026. Georgia has no bilateral diplomatic passport waiver entry in this record's conditional_access - no change needed. Ordinary citizen visa-free status (GEO in visa_free[]) is unaffected.",
       "2026-06-29 CONFIRMED EES operational status: Entry/Exit System (EES) fully operational across all Schengen borders as of 10 April 2026 (phased rollout began 12 October 2025). ETIAS not yet operational; targets Q4 2026 launch. ETIAS fee confirmed EUR 20 (official EU source travel-europe.europa.eu). Source: travel-europe.europa.eu/en/etias and web search.",
       "2026-06-29 UPDATED source_url for Annex II citations: EUR-Lex consolidated Regulation 2018/1806 version 20251230 now available (https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng); December 2025 version includes all amendments through the Serbia biometric requirement and Vanuatu removal. Source URLs in visa_free[] referencing 20250203 remain valid as the 20250203 version is cited in this record; updated to note 20251230 is the latest consolidated version.",
-      "2026-06-29 CONFIRMED all visa_free[] entries: No new Annex II additions or removals detected beyond Vanuatu (removed Feb 2025) and the December 2025 consolidated version changes. All nationalities currently listed in visa_free[] confirmed as correct based on available source information. No entries added or removed in this validation run."
+      "2026-06-29 CONFIRMED all visa_free[] entries: No new Annex II additions or removals detected beyond Vanuatu (removed Feb 2025) and the December 2025 consolidated version changes. All nationalities currently listed in visa_free[] confirmed as correct based on available source information. No entries added or removed in this validation run.",
+      "UPDATE (2026-11-23): ETIAS launch no longer targeted for Q4 2026; launch now planned for 2027 (no fixed date as of November 2026). ETIAS still not operational; visa-exempt nationals remain in visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
+      "CORRECTION (2026-11-23): Added missing conditional_access entries: Jamaica and Philippines diplomatic + service passports visa-free 90/180 days (national exemption in force 11 April 2026, Council doc 8142/26); Kazakhstan biometric diplomatic passports visa-free 90/180 days (agreement in force 1 May 2026, BGBl. III Nr. 60/2026). Source: https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
+      "CORRECTION (2026-11-23): Uzbekistan diplomatic-passport agreement enters into force 1 December 2026 (biometric diplomatic passports only); conditions text updated. Source: https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx"
     ],
     "gaps": [
-      "ETIAS exact launch date within Q4 2026 not confirmed; EU has not published a specific date as of June 2026. EES became operational 10 April 2026.",
+      "ETIAS exact launch date not confirmed; launch now planned for 2027 with no fixed date as of November 2026. EES became operational 10 April 2026.",
       "The CBI provision (§10 Abs. 6 Staatsbürgerschaftsgesetz) has no published minimum investment amount on any official government source. Non-official sources cite €3-10 million figures but these cannot be verified and are omitted.",
       "EU Blue Card minimum salary figure (exact annual EUR amount) not specified on official bmi.gv.at source page; stated as 'at least the average gross annual salary for full-time employees' without quoting the current figure.",
       "No dedicated digital nomad visa exists in Austria as of sources checked; freelancers may use the self-employed key worker route.",
-      "The BMI visa requirements page (bmi.gv.at) bilateral diplomatic/service passport agreements may be incomplete; the page content truncates after Indonesia alphabetically in all fetch attempts. Additional countries with passport-type-only waivers beyond Indonesia (names starting J - Z, excluding Uzbekistan confirmed separately) cannot be confirmed from the live page.",
+      "conditional_access passport-type waivers are incomplete: the BMI visa requirements page (bmi.gv.at, read in full 2026-11-23) also lists national exemptions for diplomatic/service/special passports of Kuwait, Maldives, Morocco, Mongolia, Pakistan, South Africa, Thailand, Tunisia and Türkiye, which are not yet captured in conditional_access.",
       "Venezuela visa-free status requires monitoring: EU reinforced visa suspension mechanism entered into force December 2025; no suspension against Venezuela enacted as of June 2026 but situation remains subject to monitoring.",
       "Croatia's conditional_access entry for airport transit visa exemption (based on holding a Croatian visa) may be moot post-Schengen accession - Croatian visas issued post-2024 are Schengen visas and would already be covered by the Schengen visa exemption. Retained for completeness pending official BMI page update.",
       "UAE (ARE) biometric passport requirement for Annex II visa-free: confirmed in principle but specific ICAO-standard biometric document requirements not separately stated on Austrian official pages; deferred to Annex II regulation text.",

@@ -195,6 +195,17 @@
       "conditions": "Holders of diplomatic, official, and service passports issued by the Dominican Republic may enter Equatorial Guinea without a visa for a maximum of 90 days within any 180-day period following first entry. Reciprocal agreement signed September 26, 2024 in New York; approved by Dominican Republic Chamber of Deputies May 19, 2026. No income-generating activity permitted.",
       "source_url": "https://www.elfarord.com/2026/05/camara-de-diputados-aprueba-acuerdos.html",
       "source_official": false
+    },
+    {
+      "basis": "passport_type",
+      "eligible_nationalities": ["Bahamas"],
+      "passport_types": ["diplomatic", "service"],
+      "credential": null,
+      "level": "visa_free",
+      "max_stay_days": null,
+      "conditions": "Holders of diplomatic and service passports issued by the Bahamas may enter Equatorial Guinea without a visa under a reciprocal visa exemption agreement signed in Nassau on July 11, 2026 (alongside the establishment of diplomatic relations). Stay duration not specified in the Equatorial Guinea source; the Bahamas Immigration Department applies the reciprocal exemption for up to 3 months to Equatorial Guinean diplomatic and official/service passport holders.",
+      "source_url": "https://www.guineaecuatorialpress.com/index.php/noticias/guinea_ecuatorial_y_bahamas_firman_un_acuerdo_de_exencion_de_visados_para_pasaportes_diplomaticos_y_de_servicios",
+      "source_official": true
     }
   ],
   "visa_types": [
@@ -374,7 +385,8 @@
       "ADDED Gambia, Mauritania, Mozambique diplomatic/service passport visa exemptions - previously missing; confirmed by guineaecuatorialpress.com Senate approval article.",
       "CORRECTED e-visa source_url changed from equatorialguinea-evisa.com/information (a VFS-operated portal, source_official: false) to guineaecuatorialpress.com official launch article (source_official: true). The VFS portal URL is retained in source_urls for reference.",
       "ADDED CPLP note to agreements array - Equatorial Guinea is a CPLP member; an intra-CPLP diplomatic passport exemption is under parliamentary study.",
-      "ADDED gov.uk to official_domains."
+      "ADDED gov.uk to official_domains.",
+      "UPDATE (2026-11-23): Added Bahamas diplomatic/service passport visa exemption to conditional_access - reciprocal agreement signed in Nassau July 11, 2026. Source: https://www.guineaecuatorialpress.com/index.php/noticias/guinea_ecuatorial_y_bahamas_firman_un_acuerdo_de_exencion_de_visados_para_pasaportes_diplomaticos_y_de_servicios"
     ],
     "gaps": [
       "No official Equatorial Guinea government source (including minexteriores.gob.gq or egembassydc.com) publishes a complete enumerated list of visa-exempt or visa-on-arrival nationalities.",

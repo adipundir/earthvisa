@@ -791,7 +791,7 @@
       "https://www.general-security.gov.lb/en/posts/38",
       "https://www.general-security.gov.lb/en/posts/159"
     ],
-    "notes": "Admission and transit refused to nationals of Israel; passports stamped with Israeli visa or seal also refused at Lebanese border. Visa fee for most categories: 2,000,000 LBP. Lebanon does not operate an e-visa or ETA system; visas are issued at border/airport or through Lebanese embassies abroad. Ivory Coast, Ghana, and Nigeria require prior General Security authorization and are classified under conditional_access rather than visa_on_arrival. Worker-exporting countries (Bangladesh, Philippines, India, Pakistan, Sri Lanka, etc.) require prior authorization from General Security for work-related entry."
+    "notes": "Admission and transit refused to nationals of Israel; passports stamped with Israeli visa or seal also refused at Lebanese border. Visa fee for most categories: 2,000,000 LBP. Lebanon does not operate an e-visa or ETA system; visas are issued at border/airport or through Lebanese embassies abroad. Ivory Coast, Ghana, and Nigeria require prior General Security authorization and are classified under conditional_access rather than visa_on_arrival. Worker-exporting countries (Bangladesh, Philippines, India, Pakistan, Sri Lanka, etc.) require prior authorization from General Security for work-related entry. Issuance of all types of entry visas (work / visit) to nationals of the Democratic Republic of the Congo and Uganda is suspended due to the spread of the Ebola virus (General Security, general-security.gov.lb/en/posts/552)."
   },
   "conditional_access": [
     {
@@ -806,6 +806,7 @@
       "level": "visa_on_arrival",
       "max_stay_days": 330,
       "conditions": "Holder must be a businessman, banker, director, CEO, doctor, engineer, or lawyer; valid GCC residency permit required; visa granted at airport or border post for 11 months; visa validity cannot exceed passport or residence permit validity; spouses and children without their own GCC residency follow standard nationality-based rules.",
+      "excluded_nationalities": ["Democratic Republic of the Congo", "Uganda"],
       "source_url": "https://www.general-security.gov.lb/en/posts/38",
       "source_official": true
     },
@@ -922,6 +923,21 @@
       "conditions": "Prior authorization from Lebanese General Security is required before travel. Once approved, a visa on arrival (1 month, extendable to 3 months) is issued at the airport. Conditions: two-way non-refundable ticket, hotel reservation or residential address, and USD 2,000 cash equivalent. Female citizens of Ghana and Ivory Coast require additional prior authorization for tourism. Nigeria requires General Security pre-approval for all travelers.",
       "source_url": "https://www.general-security.gov.lb/en/posts/38",
       "source_official": true
+    },
+    {
+      "basis": "credential",
+      "eligible_nationalities": ["Syria"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "other",
+        "type": "residence_permit",
+        "subtype": "valid Arab or foreign residence permit (valid more than one month) issued by a country whose nationals are admitted to Lebanon automatically"
+      },
+      "level": "visa_on_arrival",
+      "max_stay_days": 30,
+      "conditions": "Under General Security entry criteria for Syrian nationals (annex dated 24/09/2026): holder of a valid Arab or foreign residence permit valid for more than one month, from a country whose nationals are entitled to automatic entry to Lebanon, plus a valid ID card or passport valid at least one month, is granted an entry permit of one month maximum, not exceeding the residence permit validity; accompanying spouse and minor children included and must depart with the holder. Other Syrian entry categories (property owners, transit, tourism via accredited Lebanese travel agencies only, etc.) are purpose-based; there is no nationality-only entry grant for Syrians.",
+      "source_url": "https://www.general-security.gov.lb/uploads/syrian-entrance2026.pdf",
+      "source_official": true
     }
   ],
   "cbi": {
@@ -977,7 +993,9 @@
       "RE-VERIFIED 2026-06-27: Seychelles NOT included in visa_free or visa_on_arrival. Wikipedia notes a visa-free agreement was 'signed but not ratified'; the official General Security page lists Seychelles only under the worker-exporting countries requiring prior authorization. No ratified visa-free agreement confirmed - entry not added.",
       "RE-VERIFIED 2026-06-27: RBI minimum of 150,000,000 LBP in blocked account re-confirmed against general-security.gov.lb/en/posts/171. Path to permanent residency remains case-by-case discretionary; no publicly published eligibility criteria.",
       "RE-VERIFIED 2026-06-27: No CBI program - re-confirmed, no official source advertising a structured program found.",
-      "RE-VERIFIED 2026-06-29: Full re-fetch of general-security.gov.lb/en/posts/38 confirms all visa_free (GCC + Jordan), all visa_on_arrival nationality lists, and all conditional_access entries remain unchanged. Turkey confirmed as visa_on_arrival (cost-free multi-entry 3-month visa at airport/border). Seychelles still listed only under worker-export prior-authorization category, not visa-free - confirmed not added. Syria still not referenced as tourist-entry eligible on official page - confirmed not added. No e-visa or ETA system found. RBI 150,000,000 LBP minimum re-confirmed via general-security.gov.lb/en/posts/171. MFA page (mfa.gov.lb) confirmed to not enumerate visa-free nationalities. No policy changes detected; record is current as of 2026-06-29."
+      "RE-VERIFIED 2026-06-29: Full re-fetch of general-security.gov.lb/en/posts/38 confirms all visa_free (GCC + Jordan), all visa_on_arrival nationality lists, and all conditional_access entries remain unchanged. Turkey confirmed as visa_on_arrival (cost-free multi-entry 3-month visa at airport/border). Seychelles still listed only under worker-export prior-authorization category, not visa-free - confirmed not added. Syria still not referenced as tourist-entry eligible on official page - confirmed not added. No e-visa or ETA system found. RBI 150,000,000 LBP minimum re-confirmed via general-security.gov.lb/en/posts/171. MFA page (mfa.gov.lb) confirmed to not enumerate visa-free nationalities. No policy changes detected; record is current as of 2026-06-29.",
+      "UPDATE (2026-11-23): General Security suspended issuance of all types of entry visas (work / visit) to nationals of the Democratic Republic of the Congo and Uganda due to the Ebola outbreak; recorded in visa_policy.notes (neither nationality was in any visa_policy list) and both excluded from the any-nationality GCC-residency visa-on-arrival entry in conditional_access. Source: https://www.general-security.gov.lb/en/posts/552",
+      "UPDATE (2026-11-23): General Security adopted new entry criteria for Syrian nationals (annex dated 24/09/2026); added conditional_access entry for Syrians holding a valid Arab/foreign residence permit (>1 month) from an automatic-entry country (entry permit up to 1 month); Syria remains outside visa_policy as all categories are purpose/credential-based. Source: https://www.general-security.gov.lb/uploads/syrian-entrance2026.pdf"
     ],
     "gaps": [
       "Lebanon does not operate an e-visa or ETA system - confirmed from official General Security site.",
@@ -992,7 +1010,7 @@
       "Bilateral diplomatic passport waiver agreement dates not published on general-security.gov.lb for any of the countries listed; exact agreement dates and formal treaty names remain unconfirmed.",
       "Lebanese-origin diaspora rule confirmed via general-security.gov.lb/en/posts/38 reference but verbatim text not machine-extracted; recorded with source_official=true based on official page content.",
       "Benin, Cameroon, Ethiopia, Kenya, Liberia, Mali, Pakistan, Sri Lanka, Bangladesh, Philippines, Indonesia, Sierra Leone nationalities also require prior General Security authorization per official sources; these are work-visa-related restrictions and not included in visa_policy or conditional_access as their tourist-entry classification remains ambiguous from the official page alone.",
-      "Syria: Official General Security page references prior authorization requirement (Article Ninth) for Syrian nationals but does not articulate clear tourist-entry terms. Syria is not added to any visa_policy list or conditional_access pending confirmation of exact terms from an official Lebanese source.",
+      "Syria: General Security published category-based entry criteria for Syrian nationals on 24/09/2026 (general-security.gov.lb/uploads/syrian-entrance2026.pdf). No nationality-only grant exists, so Syria stays out of visa_policy; only the residence-permit-holder category is recorded in conditional_access. Purpose-based categories (property owners 15 days/1 month, transit 24 hours, embassy appointments 48 hours, tourism only through accredited Lebanese travel agencies) are not recorded as access grants.",
       "Seychelles: Wikipedia notes a Lebanon-Seychelles visa-free agreement was signed but not yet ratified as of 2026. The official General Security page only lists Seychelles under worker-exporting countries requiring prior authorization. Seychelles NOT added to visa_free until ratification is confirmed on an official Lebanese government source."
     ]
   },

@@ -1014,7 +1014,7 @@
   "processing_time": "Not stated verbatim on cip.gov.ag fetched pages",
   "dual_citizenship_allowed": true,
   "residency_required": true,
-  "notes": "Program established 2013. August 2024 price increase raised NDF minimum from US$100,000 to US$230,000. ECCIRA framework (signed September 2025): all five Eastern Caribbean CBI states (Antigua and Barbuda, Dominica, Grenada, Saint Kitts and Nevis, and Saint Lucia) have now ratified the ECCIRA agreement. Saint Lucia completed ratification after its December 1, 2025 general election reconstituted the National Assembly; implementation was formally postponed to June 2026 pending this ratification. As of June 2026, all five jurisdictions have ratified; the 30-day aggregate physical residency requirement within the first 5 years, mandatory interview protocols for all applicants and dependents aged 12+, enhanced due diligence, and biometric data collection are entering into force in June 2026. Applications submitted before June 30, 2026 bypass the new 30-day physical residency requirement. Post-June 2026 applicants are subject to the 30-day minimum aggregate physical presence within first 5 years (with a minimum of 5 days in the first year) plus mandatory participation in an integration or orientation programme. Restricted Countries List (Afghanistan, Iran, North Korea, Somalia, Yemen, Sudan) confirmed on cip.gov.ag/faq/ - nationals may apply only if they migrated before age of majority OR maintained permanent residence outside those countries for at least 10 years. Applicants must take an oath of allegiance either in Antigua and Barbuda or at a diplomatic mission abroad. All fees subject to change per official schedule page."
+  "notes": "Program established 2013. August 2024 price increase raised NDF minimum from US$100,000 to US$230,000. ECCIRA framework (signed September 2025): all five Eastern Caribbean CBI states (Antigua and Barbuda, Dominica, Grenada, Saint Kitts and Nevis, and Saint Lucia) have now ratified the ECCIRA agreement. ECCIRA's proposed 30-day aggregate physical presence requirement within the first 5 years is NOT yet in force (the regional regulator had not begun operating and no common start date had been agreed as of November 2026). The physical presence rule stated by the official Citizenship by Investment Unit remains at least 5 days in Antigua and Barbuda during the five calendar years after obtaining citizenship; failure may lead to deprivation of citizenship without repayment of the investment. A Citizenship by Investment (Amendment) Bill 2026 raising the requirement to 30 days was tabled in Parliament on 14 July 2026 (the Prime Minister told Parliament the 30-day rule had already been applied administratively) but the CIU still publishes the 5-day rule. Restricted Countries List (Afghanistan, Iran, North Korea, Somalia, Yemen, Sudan) confirmed on cip.gov.ag/faq/ - nationals may apply only if they migrated before age of majority OR maintained permanent residence outside those countries for at least 10 years. Applicants must take an oath of allegiance either in Antigua and Barbuda or at a diplomatic mission abroad. All fees subject to change per official schedule page."
  },
  "rbi": {
   "programs": [
@@ -1088,12 +1088,13 @@
    "CHANGED (2026-06-29): CBI residency_required corrected from false to true. ECCIRA framework ratification is now complete by all five Eastern Caribbean CBI states including Saint Lucia (post-December 2025 election ratification). The 30-day aggregate physical residency requirement is entering into force in June 2026. Applications before June 30, 2026 bypass the requirement; post-June 2026 applicants face the 30-day minimum within first 5 years. Source: multiple secondary sources reporting on ECCIRA June 2026 launch (bayatgroup.com, alphaimmigration.net, citizensinternational.com). Direct official confirmation from cip.gov.ag not obtained in this run (page did not surface ECCIRA implementation announcement); CBI notes updated to reflect best available public reporting of confirmed ratification.",
    "CONFIRMED (2026-06-29): CBI investment minimums and fee schedule re-verified from cip.gov.ag/schedule-of-fees/ (direct fetch). NDF US$230,000, Real Estate US$300,000, Business US$1,500,000 solo / US$5,000,000 joint / US$400,000 per person, UWI Fund US$260,000, processing US$10,000 single / US$20,000 family - all confirmed unchanged.",
    "CONFIRMED (2026-06-29): CBI Restricted Countries List (Afghanistan, Iran, North Korea, Somalia, Yemen, Sudan) re-verified on cip.gov.ag/faq/ (direct fetch).",
-   "UNCONFIRMED (2026-06-29): immigration.gov.ag SSL certificate errors continue. The visa_free list and VoA conditional_access details could not be re-confirmed by direct fetch. Official WebSearch snippet confirms the China+Cuba 30-day footnote remains on the live immigration.gov.ag page. Existing visa_free data preserved per data preservation policy."
+   "UNCONFIRMED (2026-06-29): immigration.gov.ag SSL certificate errors continue. The visa_free list and VoA conditional_access details could not be re-confirmed by direct fetch. Official WebSearch snippet confirms the China+Cuba 30-day footnote remains on the live immigration.gov.ag page. Existing visa_free data preserved per data preservation policy.",
+   "CORRECTION (2026-11-23): CBI notes, the four CBI visa_types notes and the ECCIRA gap wrongly stated that the ECCIRA 30-day physical presence requirement entered into force in June 2026 for post-June 2026 applicants. It is not in force; the official CIU page still states the 5-day rule ('does not spend at least 5 days in Antigua and Barbuda during the period of five calendar years after having obtained citizenship'). residency_required stays true. Source: https://cip.gov.ag/citizenship/"
   ],
   "gaps": [
    "immigration.gov.ag SSL certificate errors on 2026-06-27: direct WebFetch failed for all immigration.gov.ag pages (countries-exempt-from-visa, visa-on-arrival, general-visa-information, visa-application-process). Visa_free list, VoA details cannot be re-confirmed until SSL is resolved.",
    "Cuba visa_free entry (added 2026-06-27) is based on official page footnote confirmed via WebSearch snippet, not a direct page fetch. Source URL is official (immigration.gov.ag) but direct page verification was blocked by SSL error.",
-   "ECCIRA 30-day residency requirement: as of 2026-06-29 all five Eastern Caribbean CBI states have ratified. Implementation entering into force June 2026. Applications before June 30, 2026 reportedly bypass the requirement. Exact enforcement commencement date for new applications not confirmed from cip.gov.ag direct fetch - check cip.gov.ag for official June-July 2026 announcement. CBI notes and residency_required have been updated to reflect confirmed ratification.",
+   "ECCIRA 30-day residency requirement: as of November 2026 not in force (regional regulator not yet operating, no common start date). Citizenship by Investment (Amendment) Bill 2026 (5 to 30 days) tabled 14 July 2026; the Prime Minister told Parliament the 30-day rule was already applied administratively, but cip.gov.ag/citizenship/ still states the 5-day rule. Commencement date of the 30-day rule not published on cip.gov.ag.",
    "legalaffairs.gov.ag Permanent Residence Scheme PDF could not be fetched (SSL/404 errors); RBI details for the tax residency scheme are from previous validated record.",
    "CBI processing time (3-6 months) is widely cited in secondary sources but not found verbatim on cip.gov.ag pages fetched.",
    "UAE visa waiver agreement (diplomatic/official passports) mentioned in earlier research - terms and whether it also covers ordinary passports not confirmed from the current official immigration.gov.ag page fetch.",
@@ -1732,7 +1733,7 @@
    "online": false,
    "on_arrival": false,
    "official_url": "https://cip.gov.ag/",
-   "notes": "Minimum contribution US$230,000 (non-refundable) to the NDF. Additional fees: processing US$10,000 (single) or US$20,000 (family up to 4); due diligence US$8,500 (principal), US$5,000 (spouse), free (child 0-11), US$2,000 (child 12-17), US$4,000 (adult dependent 18+); passport US$300/person. Physical residency requirement: 30 days within the first 5 years. Mandatory interview required. Restricted nationalities from Afghanistan, Iran, North Korea, Somalia, Yemen, Sudan face additional scrutiny. Applications via licensed agents only."
+   "notes": "Minimum contribution US$230,000 (non-refundable) to the NDF. Additional fees: processing US$10,000 (single) or US$20,000 (family up to 4); due diligence US$8,500 (principal), US$5,000 (spouse), free (child 0-11), US$2,000 (child 12-17), US$4,000 (adult dependent 18+); passport US$300/person. Physical residency requirement: at least 5 days during the five calendar years after obtaining citizenship (ECCIRA 30-day rule not yet in force). Mandatory interview required. Restricted nationalities from Afghanistan, Iran, North Korea, Somalia, Yemen, Sudan face additional scrutiny. Applications via licensed agents only."
   },
   {
    "category": "investment",
@@ -1747,7 +1748,7 @@
    "online": false,
    "on_arrival": false,
    "official_url": "https://cip.gov.ag/",
-   "notes": "Minimum real estate purchase of US$300,000 in an approved project. Property cannot be re-sold until 5 years after purchase unless an alternative approved real estate is purchased. Same processing, due diligence, and passport fee structure as NDF option. Physical residency: 30 days within first 5 years. Mandatory interview required."
+   "notes": "Minimum real estate purchase of US$300,000 in an approved project. Property cannot be re-sold until 5 years after purchase unless an alternative approved real estate is purchased. Same processing, due diligence, and passport fee structure as NDF option. Physical residency: at least 5 days during the five calendar years after obtaining citizenship (ECCIRA 30-day rule not yet in force). Mandatory interview required."
   },
   {
    "category": "investment",
@@ -1762,7 +1763,7 @@
    "online": false,
    "on_arrival": false,
    "official_url": "https://cip.gov.ag/",
-   "notes": "Single applicant: minimum US$1,500,000 in an approved business. Joint investment (minimum 2 persons): total US$5,000,000 with each person contributing at least US$400,000. Business must receive prior CIU approval. The fee shown reflects single applicant minimum. Same processing, due diligence, and passport fee structure. Physical residency: 30 days within first 5 years. Mandatory interview required."
+   "notes": "Single applicant: minimum US$1,500,000 in an approved business. Joint investment (minimum 2 persons): total US$5,000,000 with each person contributing at least US$400,000. Business must receive prior CIU approval. The fee shown reflects single applicant minimum. Same processing, due diligence, and passport fee structure. Physical residency: at least 5 days during the five calendar years after obtaining citizenship (ECCIRA 30-day rule not yet in force). Mandatory interview required."
   },
   {
    "category": "investment",
@@ -1777,7 +1778,7 @@
    "online": false,
    "on_arrival": false,
    "official_url": "https://cip.gov.ag/",
-   "notes": "Minimum US$260,000 contribution (processing fees included) for a family of 6 or more. One family member receives a one-year tuition-only scholarship at UWI. Families of 7+ incur an additional US$10,000 per additional dependent. Available only to families of 6 or more. Physical residency: 30 days within first 5 years. Mandatory interview required."
+   "notes": "Minimum US$260,000 contribution (processing fees included) for a family of 6 or more. One family member receives a one-year tuition-only scholarship at UWI. Families of 7+ incur an additional US$10,000 per additional dependent. Available only to families of 6 or more. Physical residency: at least 5 days during the five calendar years after obtaining citizenship (ECCIRA 30-day rule not yet in force). Mandatory interview required."
   },
   {
    "category": "retirement",

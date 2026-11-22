@@ -403,7 +403,7 @@
       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/evisitor-651",
       "https://immi.homeaffairs.gov.au/entering-and-leaving-australia/new-zealand-citizens/entry-requirements"
     ],
-    "notes": "Australia does not grant visa-free entry to most nationalities - most travellers require at least an ETA or eVisitor (both pre-obtained online, not on arrival). The eVisitor (subclass 651) is free and covers European passport holders (EU member states + Andorra, Iceland, Liechtenstein, Monaco, Norway, San Marino, Switzerland, UK British Citizens, Vatican). The ETA (subclass 601) covers non-European nationalities (Brunei, Canada, Hong Kong SAR, Japan, Malaysia, Singapore, South Korea, Taiwan ordinary passports, UK BNO, USA) and carries an AUD 20 service fee via the Australian ETA app. Many European nationalities appear on the official ETA eligible list too, but eVisitor is the recommended free option. New Zealand is the only true visa-free arrangement (Trans-Tasman). All other nationalities require a Visitor Visa (subclass 600) or another applicable visa."
+    "notes": "Australia does not grant visa-free entry to most nationalities - most travellers require at least an ETA or eVisitor (both pre-obtained online, not on arrival). The eVisitor (subclass 651) is free and covers European passport holders (EU member states + Andorra, Iceland, Liechtenstein, Monaco, Norway, San Marino, Switzerland, UK British Citizens, Vatican). The ETA (subclass 601) covers non-European nationalities (Brunei, Canada, Hong Kong SAR, Japan, Malaysia, Singapore, South Korea, Taiwan ordinary passports, UK BNO, USA) and carries an AUD 20 service fee via the Australian ETA app. Many European nationalities appear on the official ETA eligible list too, but eVisitor is the recommended free option. New Zealand is the only true visa-free arrangement (Trans-Tasman). All other nationalities require a Visitor Visa (subclass 600) or another applicable visa. Scheduled change: under the Migration Amendment (Preventing Further Stay for Visitor Visas) Regulations 2026, condition 8503 (No Further Stay) must be imposed on ETA (601), eVisitor (651) and Visitor (600) visas applied for on or after 28 November 2026; eligibility lists are unaffected."
   },
   "conditional_access": [
     {
@@ -495,7 +495,7 @@
         "path_to_citizenship_years": null,
         "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/business-innovation-and-investment-888",
         "source_official": true,
-        "notes": "Permanent residence visa for holders of subclass 188 (provisional) granted before program closure. Multiple streams: Business Innovation, Investor, Significant Investor, Entrepreneur, Premium Investor. Applicants must have held the provisional visa and continued to meet requirements. Still being processed for existing subclass 188 holders."
+        "notes": "Permanent residence visa for holders of subclass 188 (provisional) granted before program closure. Multiple streams: Business Innovation, Investor, Significant Investor, Entrepreneur, Premium Investor. Applicants must have held the provisional visa and continued to meet requirements. Still being processed for existing subclass 188 holders. The 2026-27 Permanent Migration Program (from 1 July 2026) includes only 20 places for the Business Innovation & Investment visas (within the Talent and Innovation planning level of 3,500), so very few grants are expected for pending applicants in 2026-27."
       }
     ]
   },
@@ -564,7 +564,9 @@
       "CONFIRMED UNCHANGED: Australia has no CBI program.",
       "REVALIDATED (2026-06-27): Full re-verification run. immi.homeaffairs.gov.au returned HTTP 403 for direct page fetches; verification performed via multiple independent registered-migration-agent and official-reference sources. Findings: (1) eVisitor (651) eligible country list is unchanged at 35 nationalities - confirmed via onederland.com.au (registered migration agent) and multiple independent sources. Western Balkans countries (Serbia, Albania, Montenegro, Bosnia and Herzegovina, North Macedonia) are NOT eligible for eVisitor despite one unreliable third-party source (worldtraveldocs.com) claiming otherwise - this claim was rejected as unsupported by any official or authoritative secondary source. (2) ETA (601) list remains at 34 passport types, no new countries added. (3) NZ SCV (subclass 444) arrangement unchanged. (4) NIV 858 FWHIT remains AUD 183,100 for 2025-26 period - confirmed via multiple migration agent sources. The 1 July 2026 indexed figure is not yet confirmed (see gaps). (5) No new bilateral visa-free agreements, VoA arrangements, or conditional access changes detected. All visa_policy entries confirmed accurate; no changes made to policy data.",
       "CORRECTED (2026-06-29): NIV 858 salary threshold updated from AUD 183,100 to AUD 190,100 effective 1 July 2026. The Fair Work High Income Threshold (FWIT) is indexed annually on 1 July; for 2026-27 it increases from AUD 183,100 to AUD 190,100. Confirmed from Addisons law firm article (addisons.com) and corroborated by Hartman Immigration and other authoritative secondary sources citing Fair Work Commission announcement. The gap item about the 1 July 2026 figure is now resolved.",
-      "REVALIDATED (2026-06-29): immi.homeaffairs.gov.au continues to return HTTP 403. Verification via Wikipedia visa policy of Australia page, ternvisa.com (updated May 2026), and multiple secondary sources confirms: (1) eVisitor (651) eligible country list unchanged at 36 entries. (2) ETA (601) eligible list unchanged at 34 passport types (9 non-European + UK BNO + 24 European countries that prefer eVisitor). (3) No new countries added to either list. (4) No new bilateral visa-free agreements or VoA arrangements. (5) ETA fee remains AUD 20; eVisitor remains free. All visa_policy and conditional_access entries confirmed accurate."
+      "REVALIDATED (2026-06-29): immi.homeaffairs.gov.au continues to return HTTP 403. Verification via Wikipedia visa policy of Australia page, ternvisa.com (updated May 2026), and multiple secondary sources confirms: (1) eVisitor (651) eligible country list unchanged at 36 entries. (2) ETA (601) eligible list unchanged at 34 passport types (9 non-European + UK BNO + 24 European countries that prefer eVisitor). (3) No new countries added to either list. (4) No new bilateral visa-free agreements or VoA arrangements. (5) ETA fee remains AUD 20; eVisitor remains free. All visa_policy and conditional_access entries confirmed accurate.",
+      "UPDATE (2026-11-23): Migration Amendment (Preventing Further Stay for Visitor Visas) Regulations 2026 (made 12 November 2026) make condition 8503 (No Further Stay) mandatory on ETA (601), eVisitor (651) and Visitor (600, all streams) visas applied for on or after 28 November 2026; noted as scheduled in visa_policy.notes and visa_types. No change to eligibility lists. Source: https://www.legislation.gov.au/F2026L01503/asmade/text",
+      "UPDATE (2026-11-23): 2026-27 Permanent Migration Program planning levels (effective 1 July 2026) allocate only 20 places to the closed Business Innovation & Investment visas (subclass 188/888 pipeline); noted on the subclass 888 RBI entry. Source: https://immi.homeaffairs.gov.au/what-we-do/migration-program-planning-levels"
     ],
     "gaps": [
       "The subclass 188 investor stream minimum investment amount shown on the live official page is AUD 2.5 million, but the stream is closed to new applications so this figure is historical. The corrected amount is recorded for documentation accuracy.",
@@ -612,7 +614,7 @@
       "online": true,
       "on_arrival": false,
       "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600",
-      "notes": "Applied for online via ImmiAccount. Tourist Stream, Business Visitor Stream, Sponsored Family Stream and Frequent Traveller Stream. Stay is typically up to 3 months per visit; some grants allow 6 or 12 months. Base charge for the Tourist stream applied outside Australia is AUD 250 from 1 July 2026 (onshore Tourist stream is around AUD 630)."
+      "notes": "Applied for online via ImmiAccount. Tourist Stream, Business Visitor Stream, Sponsored Family Stream and Frequent Traveller Stream. Stay is typically up to 3 months per visit; some grants allow 6 or 12 months. Base charge for the Tourist stream applied outside Australia is AUD 250 from 1 July 2026 (onshore Tourist stream is around AUD 630). For applications made on or after 28 November 2026, condition 8503 (No Further Stay) becomes mandatory on all Subclass 600 streams (previously discretionary for some Tourist and Business Visitor stream grants)."
     },
     {
       "category": "tourist",
@@ -627,7 +629,7 @@
       "online": true,
       "on_arrival": false,
       "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/evisitor-651",
-      "notes": "Free online visa for eligible European passport holders (EU member states plus Andorra, Iceland, Liechtenstein, Monaco, Norway, San Marino, Switzerland, UK British Citizens, Vatican). No visa application charge. Multiple entries within 12-month validity, up to 3 months per visit. Cannot work but may do business visitor activities."
+      "notes": "Free online visa for eligible European passport holders (EU member states plus Andorra, Iceland, Liechtenstein, Monaco, Norway, San Marino, Switzerland, UK British Citizens, Vatican). No visa application charge. Multiple entries within 12-month validity, up to 3 months per visit. Cannot work but may do business visitor activities. From 28 November 2026, eVisitors applied for on or after that date carry condition 8503 (No Further Stay)."
     },
     {
       "category": "tourist",
@@ -642,7 +644,7 @@
       "online": true,
       "on_arrival": false,
       "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601",
-      "notes": "For eligible passport holders (e.g. USA, Canada, Japan, Singapore, South Korea, Malaysia, Hong Kong SAR, Brunei, Taiwan ordinary passports, UK BNO). No visa application charge but an AUD 20 service fee applies when applying via the official Australian ETA app. Multiple entries within 12-month validity, up to 3 months per visit."
+      "notes": "For eligible passport holders (e.g. USA, Canada, Japan, Singapore, South Korea, Malaysia, Hong Kong SAR, Brunei, Taiwan ordinary passports, UK BNO). No visa application charge but an AUD 20 service fee applies when applying via the official Australian ETA app. Multiple entries within 12-month validity, up to 3 months per visit. From 28 November 2026, ETAs applied for on or after that date carry condition 8503 (No Further Stay)."
     },
     {
       "category": "business",
@@ -657,7 +659,7 @@
       "online": true,
       "on_arrival": false,
       "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/business-visitor-stream",
-      "notes": "Business Visitor stream of the subclass 600 Visitor visa. For short business visits such as attending conferences, negotiations or exploratory visits - not for working or being employed in Australia. Stay usually up to 3 months. Base charge AUD 250 from 1 July 2026."
+      "notes": "Business Visitor stream of the subclass 600 Visitor visa. For short business visits such as attending conferences, negotiations or exploratory visits - not for working or being employed in Australia. Stay usually up to 3 months. Base charge AUD 250 from 1 July 2026. For applications made on or after 28 November 2026, condition 8503 (No Further Stay) must be imposed."
     },
     {
       "category": "student",

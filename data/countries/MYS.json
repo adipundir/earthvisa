@@ -22,7 +22,7 @@
   {
    "category": "tourist",
    "name": "Multiple Entry Visa (Social Visit) - Indian Nationals",
-   "purpose": "Allows Indian nationals to make multiple visits to Malaysia for social/tourist purposes within the visa validity period.",
+   "purpose": "Allowed Indian nationals to make multiple visits to Malaysia within the visa validity period. No longer available to Indian nationals: since 1 September 2026 the MEV is limited to 31 eligible nationalities (India is not one of them) and to Fly & Cruise, Business, Medical Treatment and Wedding Tourism purposes.",
    "max_stay_days": 30,
    "validity_days": 365,
    "entries": "multiple",
@@ -32,7 +32,7 @@
    "online": true,
    "on_arrival": false,
    "official_url": "https://www.imi.gov.my/index.php/en/main-services/visa/types-of-visas/",
-   "notes": "Fee: MYR 100. Valid 1 year from issue date; maximum 30 days per entry. For Indian citizens only. Tour groups are not eligible. Requires proof of sufficient funds and valid confirmed return ticket. Note: Indian nationals currently enjoy visa-free access until 31 December 2026, so this MEV is an alternative for those needing multi-entry documentation."
+   "notes": "Fee: MYR 100. Valid 1 year from issue date; maximum 30 days per entry. For Indian citizens only. Tour groups are not eligible. Requires proof of sufficient funds and valid confirmed return ticket. Effective 1 September 2026, MEV is no longer available for all nationalities and is limited to 31 eligible nationalities for Fly & Cruise, Business, Medical Treatment and Wedding Tourism purposes (MyVISA announcement 18 September 2026, malaysiavisa.imi.gov.my); the MyVISA eligibility check (November 2026) shows MEV not available for Indian nationals (Single Entry Visa only). Note: Indian nationals enjoy visa-free access until 31 December 2026; the exemption ends on 1 January 2027, after which a visa is required."
   },
   {
    "category": "tourist",
@@ -47,7 +47,7 @@
    "online": true,
    "on_arrival": false,
    "official_url": "https://www.imi.gov.my/index.php/en/main-services/visa/types-of-visas/",
-   "notes": "Fee: MYR 30. Valid 1 year from issue date; maximum 30 days per entry. For PRC citizens only. Tour groups not eligible. Requires proof of sufficient funds and valid confirmed return ticket. Note: Chinese nationals enjoy mutual visa exemption (30 days per entry, max 90 days per 180-day period) in force since 17 July 2025."
+   "notes": "Fee: MYR 30. Valid 1 year from issue date; maximum 30 days per entry. For PRC citizens only. Tour groups not eligible. Requires proof of sufficient funds and valid confirmed return ticket. Note: Chinese nationals enjoy mutual visa exemption (30 days per entry, max 90 days per 180-day period) in force since 17 July 2025. Per the MyVISA FAQ (malaysiavisa.imi.gov.my/faq), starting 1 September 2026 MEV facilities for Chinese citizens are 'no longer required or available'."
   },
   {
    "category": "business",
@@ -62,7 +62,7 @@
    "online": true,
    "on_arrival": false,
    "official_url": "https://www.imi.gov.my/index.php/en/main-services/visa/types-of-visas/",
-   "notes": "Valid 3-12 months from issue date (up to 1 year). Issued via MyVISA portal or Malaysian embassy abroad. Maximum stay per entry determined by immigration officer on arrival. Tour groups not eligible."
+   "notes": "Valid 3-12 months from issue date (up to 1 year). Issued via MyVISA portal or Malaysian embassy abroad. Maximum stay per entry determined by immigration officer on arrival. Tour groups not eligible. Effective 1 September 2026, MEV is limited to 31 eligible nationalities for Fly & Cruise, Business, Medical Treatment and Wedding Tourism purposes (malaysiavisa.imi.gov.my)."
   },
   {
    "category": "transit",
@@ -458,7 +458,7 @@
     "nationality": "India",
     "iso3": "IND",
     "max_stay_days": 30,
-    "notes": "Visa exemption valid until 31 December 2026 per official imi.gov.my. 30 days maximum per entry. Exemption is for social/tourist visits only. Extended from December 2023 exemption. Citizens of India may also apply for Multiple Entry Visa (MEV) valid 1 year with 30 days per entry. All foreign visitors also submit the free Malaysia Digital Arrival Card (MDAC) online within 3 days before arrival (imigresen-online.imi.gov.my) - a digital arrival declaration, not a visa.",
+    "notes": "Visa exemption valid until 31 December 2026 per official imi.gov.my. 30 days maximum per entry. Exemption is for social/tourist visits only. Extended from December 2023 exemption. NOT RENEWED: per Immigration Department notice of 17 November 2026 on the MyVISA portal, the visa exemption for Indian nationals will no longer be available with effect from 1 January 2027; Indian nationals entering from that date need a valid visa obtained before arrival (MyVISA eVISA applications open from 1 December 2026). All foreign visitors also submit the free Malaysia Digital Arrival Card (MDAC) online within 3 days before arrival (imigresen-online.imi.gov.my) - a digital arrival declaration, not a visa.",
     "source_url": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/",
     "source_official": true
    },
@@ -1222,7 +1222,9 @@
    "Employment Pass salary thresholds revised effective June 2026 per esd.imi.gov.my; succession plan mandate also introduced June 2026.",
    "RE-VERIFIED 2026-06-27: Re-fetched imi.gov.my/visa-requirement-by-country. IMI page confirms 51 named visa-free countries plus ASEAN (handled separately) plus Myanmar (14-day bilateral). Visa-required list confirmed includes Afghanistan, Angola, Bangladesh, Bhutan, Burkina Faso, Burundi, Cameroon, CAR, Colombia, DRC, Congo, Djibouti, Equatorial Guinea, Eritrea, Ethiopia, Ghana, Guinea-Bissau, India (with exemption note until Dec 2026), Ivory Coast, Liberia, Mali, Montenegro, Mozambique, Nepal, Nigeria, Niger, Pakistan, Rwanda, Serbia, Sri Lanka. India exemption re-confirmed at 30 days until 31 Dec 2026 via IMI page. China bilateral agreement re-confirmed as permanent treaty via IMI FAQ and Chinese Embassy sources. Myanmar 14-day bilateral re-confirmed via web search corroborating kln.gov.my/mmr_yangon announcement. UPDATED China source_url from kln.gov.my/chn_beijing (SSL error) to imi.gov.my FAQ page. UPDATED China notes to clarify the agreement is a permanent bilateral treaty. No visa_free entries added or removed in this run.",
    "RE-VERIFIED 2026-06-29: imi.gov.my main page timed out during this session; kln.gov.my pages return SSL certificate errors on all WebFetch attempts. ADDED United States (USA) to visa_free list at 90 days: confirmed by US State Department travel advisory (travel.state.gov - official US government) which states 'No visa is required for 90 days or less if you visit for tourism or business.' ADDED United Arab Emirates (ARE) to visa_free list at 90 days: confirmed via official Malaysian Embassy Abu Dhabi and Consulate General Dubai pages (kln.gov.my domains) - search snippets from those pages state 'Citizens of United Arab Emirates (UAE) do not require a visa to enter Malaysia for any social visit not exceeding 90 days.' UPDATED United Kingdom (GBR) source_url to gov.uk/foreign-travel-advice/malaysia which explicitly confirms 90-day visa-free entry. India and China exemptions re-confirmed via web search citing imi.gov.my snippets. NOTE: Major gap identified - the visa_free list is likely still significantly incomplete. Multiple widely-known visa-free nationalities (all EU member states, GCC beyond UAE, South Korea, Turkey, Brazil, Russia, Argentina, Mexico, etc.) are not recorded in the file because the IMI official page was inaccessible and kln.gov.my had SSL errors this session. See gaps.",
-   "SOURCE NOTE 2026-06-27: kln.gov.my pages for Beijing and New Delhi returned SSL certificate errors during this run; data for those entries was verified via IMI official page (imi.gov.my) and web search corroborating kln.gov.my content. kln.gov.my remains official but SSL issues prevent direct fetch."
+   "SOURCE NOTE 2026-06-27: kln.gov.my pages for Beijing and New Delhi returned SSL certificate errors during this run; data for those entries was verified via IMI official page (imi.gov.my) and web search corroborating kln.gov.my content. kln.gov.my remains official but SSL issues prevent direct fetch.",
+   "UPDATE (2026-11-23): India visa exemption will not be renewed - Immigration Department notice of 17 November 2026: 'the visa exemption facility for Indian nationals will no longer be available with effect from 1 January 2027'. India stays in visa_free until 31 December 2026; from 1 January 2027 Indian nationals need a visa (MyVISA applications from 1 December 2026). Source: https://malaysiavisa.imi.gov.my/",
+   "UPDATE (2026-11-23): Multiple Entry Visa restricted effective 1 September 2026 to 31 eligible nationalities for Fly & Cruise, Business, Medical Treatment and Wedding Tourism purposes; MEV for Chinese citizens no longer required or available from 1 September 2026; MyVISA eligibility check shows MEV not available for Indian nationals. India MEV purpose, PRC MEV and business MEV notes updated. Source: https://malaysiavisa.imi.gov.my/faq"
   ],
   "gaps": [
    "MM2H category-specific financial requirements (Platinum, Gold, Silver, SEZ/SFZ minimum fixed deposit amounts) not text-extractable from any accessible official government page - mm2h.gov.my returns HTTP 403 on category pages; MOTAC PDF (January 2026) is binary-only and not text-extractable by available tools",
@@ -1235,7 +1237,6 @@
    "RP-T (Residence Pass - Talent) full eligibility criteria not detailed on accessible official pages",
    "Broader diplomatic/official/service passport exemption list beyond Bangladesh and Saudi Arabia is not comprehensively documented on any accessible official Malaysian government page",
    "PVIP program amounts confirmed from official IMI FAQ PDF but PDF is binary-only; text confirmation relies on prior research session",
-   "India exemption: whether the 30-day exemption will be renewed beyond 31 December 2026 is unknown; no official announcement as of June 2026",
    "Employment Pass revised salary thresholds (June 2026) not specifically enumerated in text-extractable form from esd.imi.gov.my (403 errors on direct category pages)",
    "Transit visa: specific fee, maximum airside duration, and list of nationalities requiring it not enumerated on accessible official pages",
    "Visa With Reference: fees and validity not stated on the IMI page; processing time not specified",
