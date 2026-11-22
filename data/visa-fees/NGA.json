@@ -1,7 +1,7 @@
 {
   "iso3": "NGA",
   "name": "Nigeria",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -25,8 +25,8 @@
       "validity": "typically 90 days validity, single entry",
       "applies": "nationals of ~25 countries not eligible for e-visa; fee varies by nationality",
       "official": true,
-      "source_url": "https://immigration.gov.ng/visa-fees/",
-      "notes": "Nigeria publishes a per-country reciprocity fee table (Embassy VISA Fees, immigration.gov.ng/visa-fees; archived copy via cscs.ng dated 19/06/2019, still the last published schedule). Single-entry fees range from gratis (e.g. ECOWAS, Singapore, Barbados) to USD 253 (India, Bangladesh). No single flat fee exists; see reciprocity_variations."
+      "source_url": "https://immigration.gov.ng/wp-content/uploads/2026/04/SERVICE-LEVEL-AGREEMENT-2026_.pdf",
+      "notes": "Nigeria publishes a per-country reciprocity fee table, now Appendix I 'Table of Visa Fee' of the NIS Service Level Agreement, Revised Edition April 2026 (the former immigration.gov.ng/visa-fees page returns 404 as of 2026-11-23). Single-entry fees range from gratis (Afghanistan, Barbados, Georgia, South Africa) or USD 0 (ECOWAS) to USD 253 (India, Bangladesh). No single flat fee exists; see reciprocity_variations."
     },
     {
       "kind": "business_visa",
@@ -38,7 +38,7 @@
       "applies": "all non-exempt nationalities; fee varies by nationality (reciprocity)",
       "official": true,
       "source_url": "https://immigration.gov.ng/info-center/business-single-entry-visa-f4a/",
-      "notes": "Same reciprocity schedule as short-visit visas; multiple-entry fees are higher (e.g. UK: USD 472/1yr, USD 944/2yr, USD 2360/5yr; Canada USD 150; Russia USD 200 per the NIS table)."
+      "notes": "Same reciprocity schedule as short-visit visas; multiple-entry fees are higher (e.g. UK: USD 472/1yr, USD 944/2yr, USD 2360/5yr; Canada USD 150; Russia USD 250 per the NIS April 2026 table)."
     },
     {
       "kind": "transit_visa",
@@ -71,10 +71,10 @@
     { "nationalities": ["GBR"], "kind": "tourist_visa", "amount": 144, "currency": "USD", "note": "single entry USD 144; multiple entry USD 472 (1yr) / 944 (2yr) / 2360 (5yr)" },
     { "nationalities": ["CHN"], "kind": "tourist_visa", "amount": 64, "currency": "USD", "note": "single and multiple entry USD 64" },
     { "nationalities": ["NGA"], "kind": "tourist_visa", "amount": 0, "currency": "USD", "note": "not applicable - Nigerian citizens" },
-    { "nationalities": ["PAK"], "kind": "tourist_visa", "amount": 68, "currency": "USD", "note": "single entry USD 68; no multiple entry" },
-    { "nationalities": ["PHL"], "kind": "tourist_visa", "amount": 39, "currency": "USD", "note": "single entry USD 39; multiple entry USD 78" },
+    { "nationalities": ["PAK"], "kind": "tourist_visa", "amount": 175, "currency": "USD", "note": "single and multiple entry USD 175 (NIS SLA April 2026, Appendix I)" },
+    { "nationalities": ["PHL"], "kind": "tourist_visa", "amount": 3, "currency": "USD", "note": "single entry USD 3; multiple entry USD 3* (NIS SLA April 2026, Appendix I)" },
     { "nationalities": ["BGD"], "kind": "tourist_visa", "amount": 253, "currency": "USD", "note": "single and multiple entry USD 253" },
-    { "nationalities": ["RUS"], "kind": "tourist_visa", "amount": 84, "currency": "USD", "note": "single entry USD 84; multiple entry USD 200" },
+    { "nationalities": ["RUS"], "kind": "tourist_visa", "amount": 134, "currency": "USD", "note": "single entry USD 134; multiple entry USD 250 (NIS SLA April 2026, Appendix I)" },
     { "nationalities": ["CAN"], "kind": "tourist_visa", "amount": 75, "currency": "USD", "note": "single entry USD 75; multiple entry USD 150" }
   ],
   "vfs": {
@@ -87,6 +87,7 @@
   },
   "sources": [
     "https://immigration.gov.ng/visa-fees/",
+    "https://immigration.gov.ng/wp-content/uploads/2026/04/SERVICE-LEVEL-AGREEMENT-2026_.pdf",
     "https://www.cscs.ng/wp-content/uploads/2025/04/Visa-Fees-%E2%80%93-Nigeria-Immigration-Service.pdf",
     "https://evisa.immigration.gov.ng/",
     "https://immigration.gov.ng/info-center/tourism-visa-f5a/",
@@ -95,5 +96,5 @@
     "https://visa.vfsglobal.com/usa/en/nga/",
     "https://visa.vfsglobal.com/can/en/nga/apply-visa"
   ],
-  "free_visa_notes": "ECOWAS citizens (15 West African states) are visa-free. Several other nationalities are gratis on the reciprocity table (e.g. Afghanistan, Barbados, Liberia, Macedonia, Sierra Leone, Singapore, Trinidad and Tobago)."
+  "free_visa_notes": "ECOWAS citizens (15 West African states) are visa-free. Other nationalities gratis on the NIS April 2026 reciprocity table: Afghanistan, Barbados, South Africa (all categories) and Georgia (single entry only)."
 }

@@ -1,7 +1,7 @@
 {
   "iso3": "GEO",
   "name": "Georgia",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "high",
   "fees": [
     {
@@ -14,7 +14,35 @@
       "applies": "eligible nationalities not covered by Georgia's visa-free regime",
       "official": true,
       "source_url": "https://www.evisa.gov.ge/GeoVisa/en/Home/FAQ",
-      "notes": "USD 20 state fee + 2% service fee, paid by Visa/MasterCard on the official evisa.gov.ge portal. Non-refundable even if refused."
+      "notes": "USD 20 state fee + 2% service fee, paid by Visa/MasterCard on the official evisa.gov.ge portal. Non-refundable even if refused. The application page also requires a mandatory second step, a 'DuVerify' application completed within 24 hours of the first, with an additional fee of USD 15 per applicant."
+    },
+    {
+      "kind": "e_visa",
+      "name": "Georgia e-Visa C5 (tourism, up to one year)",
+      "amount": 300,
+      "currency": "USD",
+      "amount_usd": 300,
+      "validity": "up to one year",
+      "applies": "only nationalities enabled for C5 on evisa.gov.ge (as of 2026-11-23: Algeria, Cambodia, Cameroon, China, Egypt, Indonesia, Laos, Morocco, Nepal, Nigeria, Pakistan, Philippines, Tunisia, Vietnam)",
+      "applies_nationalities": [
+        "DZA",
+        "KHM",
+        "CMR",
+        "CHN",
+        "EGY",
+        "IDN",
+        "LAO",
+        "MAR",
+        "NPL",
+        "NGA",
+        "PAK",
+        "PHL",
+        "TUN",
+        "VNM"
+      ],
+      "official": true,
+      "source_url": "https://www.evisa.gov.ge/GeoVisa/en/VisaApp",
+      "notes": "The evisa.gov.ge application page states that the C5 visa (tourism, up to one year) costs USD 300. Its per-nationality lookup (VisaApp/CheckCountry) returned CanGetC5Visa=true with FeeForC5Visa=300 for the 14 nationalities listed. Decision takes up to 5 working days, extendable to 10. The mandatory DuVerify step (USD 15 per applicant) also applies."
     },
     {
       "kind": "tourist_visa",

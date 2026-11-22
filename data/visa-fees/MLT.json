@@ -1,7 +1,7 @@
 {
   "iso3": "MLT",
   "name": "Malta",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -91,11 +91,18 @@
   ],
   "reciprocity_variations": [
     {
-      "nationalities": ["ARM", "AZE", "CPV"],
+      "nationalities": ["ARM", "AZE", "BLR"],
       "kind": "tourist_visa",
       "amount": 35,
       "currency": "EUR",
-      "note": "Reduced EUR 35 fee under EU visa facilitation agreements (applies EU-wide, including Malta). Verify per nationality; the EU-Russia and EU-Belarus facilitation agreements are suspended, so RUS/BLR applicants pay the full EUR 90."
+      "note": "Reduced EUR 35 fee under EU visa facilitation agreements (applies EU-wide, including Malta), per the European Commission: 'EUR 35 for applicants from Armenia, Azerbaijan, and Belarus'. The EU-Russia facilitation agreement is suspended, so RUS applicants pay the full EUR 90."
+    },
+    {
+      "nationalities": ["CPV"],
+      "kind": "tourist_visa",
+      "amount": 67.5,
+      "currency": "EUR",
+      "note": "Cabo Verde applicants pay EUR 67.50 (European Commission, applying for a Schengen visa)."
     },
     {
       "nationalities": ["RUS"],
@@ -126,7 +133,8 @@
     "https://identita.gov.mt/frequently-asked-questions/visa/",
     "https://visa.vfsglobal.com/ind/en/mlt",
     "https://visa.vfsglobal.com/one-pager/malta/india/english/",
-    "https://travel-europe.europa.eu/etias_en"
+    "https://travel-europe.europa.eu/etias_en",
+    "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en"
   ],
   "free_visa_notes": "EU/EEA/Swiss citizens and ~60 visa-exempt nationalities (incl. USA, GBR, CAN, AUS, JPN) need no visa and pay no fee for stays up to 90/180 days. Children under 6 exempt from the visa fee for all nationalities."
 }

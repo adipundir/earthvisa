@@ -1,7 +1,7 @@
 {
  "iso3": "GNQ",
  "name": "Equatorial Guinea",
- "updated": "2026-07-02",
+ "updated": "2026-11-23",
  "confidence": "medium",
  "fees": [
   {
@@ -19,14 +19,14 @@
   {
    "kind": "tourist_visa",
    "name": "Embassy-issued sticker visa (tourist)",
-   "amount": null,
+   "amount": 200,
    "currency": "USD",
-   "amount_usd": null,
-   "validity": null,
-   "applies": "all",
-   "official": false,
-   "source_url": "https://www.fragomen.com/insights/equatorial-guinea-e-visa-portal-to-be-operational-in-july.html",
-   "notes": "The e-visa platform replaced routine embassy visa applications from 1 July 2023; no current official embassy fee schedule could be verified. Amount left null rather than estimated."
+   "amount_usd": 200,
+   "validity": "single entry; must be used within 60 days of issuance",
+   "applies": "applicants through the Embassy of Equatorial Guinea in Washington DC (tourist/business/transit)",
+   "official": true,
+   "source_url": "https://www.egembassydc.com/visas",
+   "notes": "Embassy of Equatorial Guinea in Washington DC: standard tourist/business/transit visa fee USD 200; expedited processing (1-3 business days) +USD 50 (USD 250 total); diplomatic/official/UN passports exempt. Payment online (Square) or money order; cash not accepted since 7 February 2025. The online e-visa system is separate from embassy services."
   },
   {
    "kind": "business_visa",
@@ -67,14 +67,14 @@
   {
    "kind": "tourist_visa",
    "name": "Embassy visa (90-180 day stay)",
-   "amount": 300,
+   "amount": 200,
    "currency": "USD",
-   "amount_usd": null,
+   "amount_usd": 200,
    "validity": "90-180 day stays",
    "applies": null,
    "official": true,
-   "source_url": "https://www.egembassydc.com/",
-   "notes": "Embassy of Equatorial Guinea in Washington DC lists USD 300 for 90-180 day stays (USD 200 standard), per the country visa_policy e_visa note. Cash no longer accepted as of 7 February 2025; online or money order only."
+   "source_url": "https://www.egembassydc.com/visas",
+   "notes": "Corrected 2026-11-23: the Embassy of Equatorial Guinea in Washington DC no longer publishes a separate USD 300 tier; its visa application offers a 'More than 90 Days (up to 180 Days)' stay option under the single regular visa fee of USD 200 (expedited +USD 50). Cash no longer accepted as of 7 February 2025; online or money order only."
   }
  ],
  "reciprocity_variations": [],

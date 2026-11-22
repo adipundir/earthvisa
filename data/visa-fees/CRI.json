@@ -1,7 +1,7 @@
 {
   "iso3": "CRI",
   "name": "Costa Rica",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -43,14 +43,14 @@
     {
       "kind": "transit_visa",
       "name": "Land transit visa to Panama (VT1 single / VT2 double)",
-      "amount": null,
+      "amount": 30,
       "currency": "USD",
-      "amount_usd": null,
+      "amount_usd": 30,
       "validity": "transit only",
       "applies": "visa-required nationalities transiting by land to Panama",
       "official": true,
-      "source_url": "https://rree.go.cr/?cat=consulares&cont=612&sec=servicios",
-      "notes": "Search snippets of the rree.go.cr tariff reference VT1 USD 30 (single) and VT2 USD 60 (double land transit to Panama), but the amounts could not be confirmed on the fetched tariff page, so left null. Business travel uses the same consular tourist/visitor visa; there is no separate business visa fee category."
+      "source_url": "https://www.rree.go.cr/files/includes/files.php?id=2783&tipo=documentos",
+      "notes": "Official Costa Rican Consulate General in Nicaragua notice (rree.go.cr, Feb 2025): 'Visa de un solo tránsito terrestre hacia Panamá (VT1 - $30)' and 'Visa de doble tránsito terrestre hacia Panamá (VT2 - $60)'; amount shown is VT1 (single), VT2 (double) is USD 60. Business travel uses the same consular tourist/visitor visa; there is no separate business visa fee category."
     }
   ],
   "reciprocity_variations": [],

@@ -1,7 +1,7 @@
 {
   "iso3": "PHL",
   "name": "Philippines",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -19,26 +19,26 @@
     {
       "kind": "tourist_visa",
       "name": "9(a) Temporary Visitor's Visa - multiple entry (consular)",
-      "amount": null,
+      "amount": 60,
       "currency": "USD",
-      "amount_usd": null,
+      "amount_usd": 60,
       "validity": "6 or 12 months",
-      "applies": "all visa-required applicants; availability varies by nationality",
+      "applies": "visa-free (E.O. 408) nationals applying at a Philippine embassy/consulate (6-month multiple entry)",
       "official": true,
-      "source_url": "https://services.vfsglobal.com/one-pager/philippines/china/english/",
-      "notes": "No single USD schedule published; local-currency examples (China): 6-month CNY 456 (E.O. 408 nationals) / CNY 608 (others) / CNY 760 (Chinese); 12-month CNY 684 / CNY 912. Norway: NOK 720 multiple 6-month."
+      "source_url": "https://philippineembassy-dc.org/schedule-and-fees/",
+      "notes": "Official USD schedule (Philippine Embassy Washington DC): visa-free nationals USD 60 (6 months) / USD 90 (1 year); non-visa-free nationals USD 80 / USD 120; Chinese nationals USD 50 / USD 100. Posts publish local-currency equivalents, e.g. China: 6-month CNY 456 (E.O. 408 nationals) / CNY 608 (others) / CNY 760 (Chinese); 12-month CNY 684 / CNY 912. Norway: NOK 720 multiple 6-month."
     },
     {
       "kind": "e_visa",
       "name": "Philippine e-Visa (9(a) Temporary Visitor, evisa.gov.ph)",
-      "amount": null,
+      "amount": 30,
       "currency": "USD",
-      "amount_usd": null,
+      "amount_usd": 30,
       "validity": "single entry (7-12 working days processing) or multiple entry (15-21 working days)",
       "applies": "eligible nationalities (rollout includes China, India, Taiwan and others)",
       "official": true,
-      "source_url": "https://evisa.gov.ph/",
-      "notes": "Fee is displayed dynamically per nationality during application on evisa.gov.ph and is not published as a static schedule; could not verify a universal amount on an official source. Reports indicate USD 25 for Chinese nationals, consistent with the consular reciprocity rate."
+      "source_url": "https://philippineembassy-dc.org/visa/",
+      "notes": "Per the Philippine Embassy in Washington DC, the e-Visa fee is the same as the corresponding regular 9(a) visa fee (USD 30 single entry for visa-free nationals; USD 40 non-visa-free; USD 25 Chinese; multiple entry USD 60/90, 80/120, 50/100), plus a separate USD 25 convenience fee charged by that post. Applications are lodged on evisa.gov.ph with the post having jurisdiction over the applicant's residence; local-currency amounts and convenience fees vary by post."
     },
     {
       "kind": "business_visa",
@@ -54,15 +54,15 @@
     },
     {
       "kind": "transit_visa",
-      "name": "Transit",
-      "amount": null,
-      "currency": null,
-      "amount_usd": null,
+      "name": "9(b) Transit Visa (consular)",
+      "amount": 20,
+      "currency": "USD",
+      "amount_usd": 20,
       "validity": null,
-      "applies": "all",
+      "applies": "visa-required nationals transiting the Philippines",
       "official": true,
-      "source_url": "https://immigration.gov.ph/",
-      "notes": "The Philippines has no separate transit visa category; transiting passengers who leave the airport need a 9(a) visa if visa-required. No visa-on-arrival or eTA regime exists; visa-required nationals must obtain a visa (consular or e-visa) before travel."
+      "source_url": "https://philippineembassy-dc.org/schedule-and-fees/",
+      "notes": "The Philippine Embassy in Washington DC schedule lists a 9(b) Transit Visa at USD 20. No visa-on-arrival or eTA regime exists; visa-required nationals must obtain a visa (consular or e-visa) before travel."
     }
   ],
   "reciprocity_variations": [

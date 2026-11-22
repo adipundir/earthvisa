@@ -1,7 +1,7 @@
 {
   "iso3": "KAZ",
   "name": "Kazakhstan",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -75,6 +75,18 @@
       "official": false,
       "source_url": "https://egov.kz/cms/en/services/for_foreigners/pass540_mid",
       "notes": "Available only as a pre-arranged visa issued at the airport; fee follows the standard consular fee schedule for the visa category. Exact published on-arrival amount not verified on an official page, so amount left null (third-party sources cite ~USD 80)."
+    },
+    {
+      "kind": "eta",
+      "name": "QazETA electronic travel authorisation",
+      "amount": 0,
+      "currency": "KZT",
+      "amount_usd": 0,
+      "validity": "180 calendar days",
+      "applies": "nationals of the 85 visa-free countries; phased in from 1 November 2026, voluntary until 30 June 2027, mandatory from 1 July 2027",
+      "official": true,
+      "source_url": "https://www.gov.kz/org/mfa-helsinki/press/news/details/1319051?lang=en",
+      "notes": "Introduced by amendments to Government Decree No. 148 of 21 January 2012. Apply via qazeta.kz at least 72 hours before entry. Issued free of charge (KZT 0). Phase-in: from 1 November 2026 at Aktau airport and selected road crossings; from 1 January 2027 at Astana and Almaty airports; from 1 March 2027 at all remaining border crossings."
     }
   ],
   "reciprocity_variations": [],
@@ -86,7 +98,8 @@
     "https://egov.kz/cms/en/articles/consular_fee",
     "https://egov.kz/cms/en/articles/rk_visa_obtaining",
     "https://www.vmp.gov.kz/en/services/visa-service",
-    "https://egov.kz/cms/en/services/for_foreigners/pass540_mid"
+    "https://egov.kz/cms/en/services/for_foreigners/pass540_mid",
+    "https://www.gov.kz/org/mfa-helsinki/press/news/details/1319051?lang=en"
   ],
   "free_visa_notes": "Kazakhstan grants visa-free entry (typically 14-90 days) to nationals of roughly 80 countries, including USA, UK, Canada, EU states, China and (14 days) India; EAEU/CIS nationals such as Russians enter visa-free. For these travellers no visa fee applies for short stays. E-visa/consular fees above apply only to nationalities outside the visa-free list or for longer/other-purpose stays."
 }

@@ -1,7 +1,7 @@
 {
   "iso3": "YEM",
   "name": "Yemen",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "low",
   "fees": [
     {
@@ -43,14 +43,38 @@
     {
       "kind": "e_visa",
       "name": "Yemen e-Visa (yemenevisa.org)",
-      "amount": null,
-      "currency": null,
-      "amount_usd": null,
+      "amount": 75,
+      "currency": "USD",
+      "amount_usd": 75,
       "validity": null,
-      "applies": "unclear",
+      "applies": "Visit Visa / Visit Groups Tourism via the official e-visa portal (tourist group applications are submitted by accredited travel agencies)",
       "official": true,
       "source_url": "https://yemenevisa.org/visas",
-      "notes": "Yemen's Immigration, Passports and Nationality Authority launched an e-visa portal (yemenevisa.org) around June 2025, but no fee schedule or online payment is currently published on the portal's visas/FAQ pages. Amount left null - could not verify."
+      "notes": "Fee per the official e-visa portal's visa catalogue (Immigration, Passports and Nationality Authority): Visit Visa, Vist Groups Tourism, Urgent tourist visa, Visit visa for study purpose and Family visit visa each FeeAmount 75.00 USD; Multi-entry visa 300.00 USD; Work Visa 100.00 USD; Diplomatic visa 0.00 USD. Corrected 2026-11-23 (previously recorded as unpublished)."
+    },
+    {
+      "kind": "business_visa",
+      "name": "Yemen e-Visa - Business Visa (yemenevisa.org)",
+      "amount": 150,
+      "currency": "USD",
+      "amount_usd": 150,
+      "validity": null,
+      "applies": "all (business applicants via the official e-visa portal)",
+      "official": true,
+      "source_url": "https://yemenevisa.org/visas",
+      "notes": "Business Visa FeeAmount 150.00 USD per the official e-visa portal's visa catalogue."
+    },
+    {
+      "kind": "transit_visa",
+      "name": "Yemen e-Visa - Transit visa 72 Hour (yemenevisa.org)",
+      "amount": 75,
+      "currency": "USD",
+      "amount_usd": 75,
+      "validity": "72 hours",
+      "applies": "all (transit applicants via the official e-visa portal)",
+      "official": true,
+      "source_url": "https://yemenevisa.org/visas",
+      "notes": "Transit visa 72 Hour FeeAmount 75.00 USD per the official e-visa portal's visa catalogue."
     }
   ],
   "reciprocity_variations": [],
@@ -65,5 +89,5 @@
     "https://yemenevisa.org/FAQ",
     "https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Yemen.html"
   ],
-  "free_visa_notes": "Yemen is not visa-free for any major nationality. Due to the ongoing internal conflict, most Yemeni diplomatic missions (including the Washington DC embassy) have suspended issuance of tourist visas; visas are largely restricted to persons of Yemeni origin, international-organization staff, journalists/media delegates, and diplomats. No reciprocity-based fee schedule could be verified for IND, USA, GBR, CHN, NGA, PAK, PHL, BGD, RUS, or CAN nationals; no VFS/outsourced visa centre was found for Yemen. A new e-visa portal (yemenevisa.org) exists but does not publish a verifiable fee schedule as of this record's date."
+  "free_visa_notes": "Yemen is not visa-free for any major nationality. Due to the ongoing internal conflict, most Yemeni diplomatic missions (including the Washington DC embassy) have suspended issuance of tourist visas; visas are largely restricted to persons of Yemeni origin, international-organization staff, journalists/media delegates, and diplomats. No reciprocity-based fee schedule could be verified for IND, USA, GBR, CHN, NGA, PAK, PHL, BGD, RUS, or CAN nationals; no VFS/outsourced visa centre was found for Yemen. The official e-visa portal (yemenevisa.org) publishes a fee per visa type in its visa catalogue (e.g. Visit Visa 75 USD, Business Visa 150 USD, Transit visa 72 Hour 75 USD)."
 }

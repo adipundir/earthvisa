@@ -1,30 +1,31 @@
 {
-  "iso3": "SUR", "name": "Suriname", "updated": "2026-07-02",
+  "iso3": "SUR", "name": "Suriname", "updated": "2026-11-23",
   "confidence": "high",
   "fees": [
     {
       "kind": "eta",
-      "name": "Entry Fee (formerly E-Tourist Card)",
-      "amount": 40,
-      "currency": "USD",
-      "amount_usd": 40,
-      "validity": "None (single entry, max stay 90 days)",
-      "applies": "eligible nationalities (list of ~52 countries published on official portal, e.g. many EU states, Bolivia, etc.)",
-      "official": true,
-      "source_url": "https://suriname.vfsevisa.com/suriname/online/home/e-tourist-card",
-      "notes": "Plus a non-refundable online processing/service fee of USD 14 (or USD 18 per the fee-schedule page, which appears to be the standardized service fee for all application types). Payable in USD or EUR (EUR 35 for the entry fee itself)."
-    },
-    {
-      "kind": "e_visa",
-      "name": "Entry Fee (single entry, general)",
+      "name": "Entry Fee (single entry)",
       "amount": 50,
       "currency": "USD",
       "amount_usd": 50,
       "validity": "None (single entry, max stay 90 days)",
-      "applies": "nationalities requiring a full visa/entry fee (not on the 52-country tourist-card list)",
+      "applies": "nationalities eligible for the Entry Fee (all nationalities not visa-exempt and not on Suriname's full e-Visa list)",
       "official": true,
-      "source_url": "https://suriname.vfsevisa.com/suriname/online/home/visa-fees",
-      "notes": "Also payable as EUR 50. Plus service fee (see vfs.service_fee)."
+      "source_url": "https://suriname.vfsevisa.com/visa-fees.html",
+      "notes": "Also payable as EUR 50. Plus VFS service fee USD 8 / EUR 8 per the official fee schedule. CORRECTION (2026-11-23): previously listed as USD 40; USD 40 / EUR 35 is the separate eTourist Card for Cuba, Dominican Republic and Venezuela nationals."
+    },
+    {
+      "kind": "e_visa",
+      "name": "eTourist Card",
+      "amount": 40,
+      "currency": "USD",
+      "amount_usd": 40,
+      "validity": "90 days (single entry, max stay 90 days)",
+      "applies": "nationals of Cuba, Dominican Republic and Venezuela travelling for tourism or family/friend visits",
+      "applies_nationalities": ["CUB", "DOM", "VEN"],
+      "official": true,
+      "source_url": "https://suriname.vfsevisa.com/etourist-card.html",
+      "notes": "Also payable as EUR 35. Plus VFS service fee USD 18 / EUR 17. CORRECTION (2026-11-23): this row previously described a USD 50 'general' entry fee for full-visa nationalities, which duplicated the Entry Fee row; the official portal lists the eTourist Card (USD 40 / EUR 35) for Cuba, Dominican Republic and Venezuela only."
     },
     {
       "kind": "e_visa",
@@ -32,11 +33,11 @@
       "amount": 75,
       "currency": "USD",
       "amount_usd": 75,
-      "validity": "None (multiple entry, max stay 90 days)",
+      "validity": "3 months (multiple entry, 5 entries, max stay 90 days)",
       "applies": "all eligible applicants",
       "official": true,
       "source_url": "https://suriname.vfsevisa.com/suriname/online/home/visa-fees",
-      "notes": "Also payable as EUR 75. Plus service fee."
+      "notes": "Also payable as EUR 75. Plus VFS service fee USD 8 / EUR 8."
     },
     {
       "kind": "business_visa",
@@ -123,10 +124,10 @@
   "vfs": {
     "used": true,
     "operator": "VFS Global",
-    "service_fee": "14-18",
+    "service_fee": "8-18",
     "currency": "USD",
-    "note": "VFS Global is the official government-authorized partner operating Suriname's e-Visa/Entry Fee portal. A non-refundable online processing/service fee applies to all application types: the Entry Fee (tourist card) page states USD 14 (EUR equivalent not separately listed), while the general fee-schedule page lists a flat service fee of USD 18 or EUR 17 for all application types. This is charged in addition to the visa/entry fee itself.",
-    "source_url": "https://suriname.vfsevisa.com/suriname/online/home/visa-fees"
+    "note": "VFS Global is the official government-authorized partner operating Suriname's e-Visa/Entry Fee portal. A non-refundable service fee is charged in addition to the visa/entry fee: USD 8 / EUR 8 for the Entry Fee and Multiple Entry Fee, and USD 18 / EUR 17 for the eTourist Card, tourist, business, transit and Short Stay (MKV) visas, per the official fee schedule.",
+    "source_url": "https://suriname.vfsevisa.com/visa-fees.html"
   },
   "sources": [
     "https://suriname.vfsevisa.com/suriname/online/home/visa-fees",

@@ -1,7 +1,7 @@
 {
   "iso3": "NRU",
   "name": "Nauru",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -11,7 +11,7 @@
       "currency": "AUD",
       "amount_usd": null,
       "validity": "up to 1 month",
-      "applies": "all nationalities not eligible for free visa on arrival",
+      "applies": "all nationalities not on the Schedule 3 Visitor's Visa fee-exempt list",
       "official": true,
       "source_url": "https://justice.gov.nr/immigration-division/",
       "notes": "Fee schedule on the Department of Justice & Border Control Immigration Division page lists $50; currency not explicitly stated on the page - Nauru's legal tender is the Australian dollar (AUD). Applications are made by email to Nauru Immigration; there is no e-visa portal."
@@ -23,7 +23,7 @@
       "currency": "AUD",
       "amount_usd": null,
       "validity": "up to 2 months",
-      "applies": "all nationalities not eligible for free visa on arrival",
+      "applies": "all nationalities not on the Schedule 3 Visitor's Visa fee-exempt list",
       "official": true,
       "source_url": "https://justice.gov.nr/immigration-division/",
       "notes": "Currency not explicitly stated on the page; assumed AUD (Nauru's legal tender)."
@@ -35,22 +35,22 @@
       "currency": "AUD",
       "amount_usd": null,
       "validity": "up to 3 months",
-      "applies": "all nationalities not eligible for free visa on arrival",
+      "applies": "all nationalities not on the Schedule 3 Visitor's Visa fee-exempt list",
       "official": true,
       "source_url": "https://justice.gov.nr/immigration-division/",
       "notes": "Currency not explicitly stated on the page; assumed AUD (Nauru's legal tender)."
     },
     {
-      "kind": "visa_on_arrival",
-      "name": "Free visa on arrival (eligible nationalities)",
+      "kind": "tourist_visa",
+      "name": "Visitor visa - fee exempt (Schedule 3 countries)",
       "amount": 0,
       "currency": "AUD",
       "amount_usd": 0,
-      "validity": "short stay (typically up to 30 days)",
-      "applies": "eligible nationalities: Cook Islands, Fiji, Israel, Kiribati, Marshall Islands, Micronesia, Niue, Palau, Papua New Guinea, Russia, Samoa, Solomon Islands, Taiwan, Tonga, Tuvalu, Vanuatu",
-      "official": false,
-      "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Nauru",
-      "notes": "Eligibility list corroborated by multiple secondary sources; the official Immigration Division fee schedule does not list a visa-on-arrival class. Verify with Nauru Immigration before travel."
+      "validity": "up to 1, 2 or 3 months (as for the paid visitor visa)",
+      "applies": "nationals of the 17 Schedule 3 'Visitor's Visa Fee Exempt Countries': Cook Islands, Federated States of Micronesia, Fiji, Israel, Kiribati, Marshall Islands, Niue, Palau, Papua New Guinea, People's Republic of China, Russian Federation, Samoa, Solomon Islands, Thailand, Tonga, Tuvalu, Vanuatu",
+      "official": true,
+      "source_url": "https://ronlaw.gov.nr/assets/docs/acts/2014/Immigration%20Act%202014_serv5.pdf",
+      "notes": "CORRECTION (2026-11-23): this row was previously a 'free visa on arrival' sourced from Wikipedia, listing Taiwan and omitting China and Thailand. Nauru has no visa on arrival; Schedule 3 of the Immigration Regulations 2014 (consolidated RONLAW Service 5, 19 May 2026) only exempts these nationals from the Visitor's Visa fee - the visa must still be obtained in advance. Taiwan is no longer listed. Russian ordinary-passport holders are additionally visa-exempt for 14 days under Schedule 5."
     },
     {
       "kind": "business_visa",
@@ -92,10 +92,10 @@
   "reciprocity_variations": [
     {
       "nationalities": ["RUS"],
-      "kind": "visa_on_arrival",
+      "kind": "visa_free",
       "amount": 0,
       "currency": "AUD",
-      "note": "Russian citizens are among nationalities eligible for a free visa on arrival in Nauru (secondary sources; not on the official fee schedule page)."
+      "note": "CORRECTION (2026-11-23): previously described as a free visa on arrival. Russia is a Schedule 5 visa waiver agreement country (ordinary passports, 14 days) and is also on the Schedule 3 Visitor's Visa fee-exempt list (Immigration Regulations 2014, RONLAW Service 5, 19 May 2026)."
     }
   ],
   "vfs": {
@@ -104,7 +104,8 @@
   "sources": [
     "https://justice.gov.nr/immigration-division/",
     "http://naurugov.nr/about-nauru/visiting-nauru/visa-requirements.aspx",
-    "https://en.wikipedia.org/wiki/Visa_policy_of_Nauru"
+    "https://en.wikipedia.org/wiki/Visa_policy_of_Nauru",
+    "https://ronlaw.gov.nr/assets/docs/acts/2014/Immigration%20Act%202014_serv5.pdf"
   ],
-  "free_visa_notes": "Nauru has no e-visa or eTA system; visas are arranged by emailing Nauru Immigration before travel. Citizens of 16 mostly Pacific states (plus Israel, Russia, Taiwan) receive a free visa on arrival. IND, USA, GBR, CHN, NGA, PAK, PHL, BGD and CAN nationals must obtain a visitor visa in advance ($50/$150/$250 for 1/2/3 months)."
+  "free_visa_notes": "Nauru has no e-visa, eTA or visa on arrival; visas are arranged by emailing Nauru Immigration before travel. Nationals of the 17 Schedule 3 countries (Pacific states plus China, Israel, Russia and Thailand) are exempt from the Visitor's Visa fee but still need an advance visa; Russian ordinary-passport holders are visa-exempt for 14 days under Schedule 5. Other nationals (e.g. IND, USA, GBR, NGA, PAK, PHL, BGD, CAN) pay $50/$150/$250 AUD for a 1/2/3-month visitor visa."
 }

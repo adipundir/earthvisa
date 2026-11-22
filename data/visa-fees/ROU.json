@@ -1,5 +1,5 @@
 {
-  "iso3": "ROU", "name": "Romania", "updated": "2026-07-02",
+  "iso3": "ROU", "name": "Romania", "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -29,14 +29,14 @@
     {
       "kind": "transit_visa",
       "name": "Airport/Transit Visa (Type A/B)",
-      "amount": null,
+      "amount": 90,
       "currency": "EUR",
-      "amount_usd": null,
+      "amount_usd": 99,
       "validity": null,
       "applies": "nationals requiring airport transit visa",
-      "official": false,
-      "source_url": "https://www.evisa-card.com/en/romania-visa-fees.html",
-      "notes": "Secondary sources report transit visa fees are typically the same as the short-stay visa fee, but this was not confirmed on an official government page; amount withheld pending direct MFA verification."
+      "official": true,
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02009R0810-20240611",
+      "notes": "CORRECTION (2026-11-23): EU Visa Code (Regulation (EC) No 810/2009 as amended by Regulation (EU) 2024/1415), Article 16(1): \"Applicants shall pay a visa fee of EUR 90.\" The fee applies to all visa applications under the Visa Code, including airport transit visas (Type A); reduced EUR 45 for children aged 6-12 and facilitation-agreement rates apply as for Type C. Romania applies the Visa Code. Previously amount was withheld and sourced to a non-government site (evisa-card.com). amount_usd computed at the 22 Nov 2026 EUR rate."
     },
     {
       "kind": "business_visa",

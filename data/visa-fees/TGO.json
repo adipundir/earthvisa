@@ -1,7 +1,7 @@
 {
   "iso3": "TGO",
   "name": "Togo",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -9,48 +9,72 @@
       "name": "Tourist e-Visa (single entry, 15 days)",
       "amount": 25000,
       "currency": "XOF",
-      "amount_usd": 40,
-      "validity": "15 days, single entry",
-      "applies": "all nationalities requiring a visa",
-      "official": false,
-      "source_url": "https://www.jsdbiz.com/togo-visa/visa-fees/",
-      "notes": "Togo's official e-visa portal (voyage.gouv.tg / dgdn.gouv.tg) confirms all foreign nationals must obtain an e-visa and that fees apply, but its published pages are JavaScript-rendered and did not expose exact fee figures to automated fetch. This amount (25,000 XOF, ~USD 40) is corroborated by multiple third-party visa-service aggregators citing the government eVisa fee schedule; treat as indicative pending direct confirmation on voyage.gouv.tg."
+      "amount_usd": 42,
+      "validity": "1 to 15 days, single entry",
+      "applies": "all non-African nationalities (all African nationals are visa-exempt for up to 30 days)",
+      "official": true,
+      "source_url": "https://beta.voyage.gouv.tg/a-propos",
+      "notes": "Official Togo Voyage e-Visa portal (Types of Visas, 2.1 Tourist Visa): '1 to 15 days Single 25 000 Fr CFA'. Verified 2026-11-23. The portal states visas on arrival and express visas are suspended until further notice; applications must be submitted at least 5 days before arrival."
     },
     {
       "kind": "e_visa",
-      "name": "Tourist e-Visa (multiple entry, 30 days)",
+      "name": "Tourist e-Visa (multiple entry, 15 days)",
+      "amount": 35000,
+      "currency": "XOF",
+      "amount_usd": 59,
+      "validity": "1 to 15 days, multiple entry",
+      "applies": "all non-African nationalities (all African nationals are visa-exempt for up to 30 days)",
+      "official": true,
+      "source_url": "https://beta.voyage.gouv.tg/a-propos",
+      "notes": "Official Togo Voyage e-Visa portal (2.1 Tourist Visa): '1 to 15 days Multiple 35 000 Fr CFA'. Verified 2026-11-23."
+    },
+    {
+      "kind": "e_visa",
+      "name": "Tourist e-Visa (multiple entry, 16-30 days)",
       "amount": 45000,
       "currency": "XOF",
-      "amount_usd": 80,
-      "validity": "30 days, multiple entry",
-      "applies": "all nationalities requiring a visa",
-      "official": false,
-      "source_url": "https://www.jsdbiz.com/togo-visa/visa-fees/",
-      "notes": "Reported as USD 80 by aggregator sources; some list 45,000 XOF for this tier and others cite differing XOF/USD splits. Not independently confirmed on the official government portal - verify directly at voyage.gouv.tg before relying on this figure."
+      "amount_usd": 75,
+      "validity": "16 to 30 days, multiple entry",
+      "applies": "all non-African nationalities (all African nationals are visa-exempt for up to 30 days)",
+      "official": true,
+      "source_url": "https://beta.voyage.gouv.tg/a-propos",
+      "notes": "Official Togo Voyage e-Visa portal (2.1 Tourist Visa): '16 to 30 days Multiple 45 000 Fr CFA'. Verified 2026-11-23; earlier USD 80 figure came from aggregators."
     },
     {
       "kind": "e_visa",
-      "name": "Tourist e-Visa (multiple entry, 90 days)",
+      "name": "Tourist e-Visa (multiple entry, 31-90 days)",
       "amount": 65000,
       "currency": "XOF",
-      "amount_usd": 115,
-      "validity": "90 days, multiple entry",
-      "applies": "all nationalities requiring a visa",
-      "official": false,
-      "source_url": "https://www.jsdbiz.com/togo-visa/visa-fees/",
-      "notes": "Reported as USD 115 by aggregator sources; XOF figure (65,000) reported by another aggregator for the same tier. Not independently confirmed on the official government portal - verify directly at voyage.gouv.tg before relying on this figure."
+      "amount_usd": 109,
+      "validity": "31 to 90 days, multiple entry",
+      "applies": "all non-African nationalities (all African nationals are visa-exempt for up to 30 days)",
+      "official": true,
+      "source_url": "https://beta.voyage.gouv.tg/a-propos",
+      "notes": "Official Togo Voyage e-Visa portal (2.1 Tourist Visa): '31 to 90 days Multiple 65 000 Fr CFA'. The immigration visa (31 to 90 days, multiple) carries the same 65 000 Fr CFA fee. Verified 2026-11-23; earlier USD 115 figure came from aggregators."
     },
     {
       "kind": "business_visa",
-      "name": "Business visa",
-      "amount": null,
-      "currency": null,
-      "amount_usd": null,
-      "validity": null,
-      "applies": "all",
-      "official": false,
-      "source_url": "https://dgdn.gouv.tg/en/title-and-documents/visa",
-      "notes": "Official DGDN (Direction Générale de la Documentation Nationale) page confirms a business visa category exists and is subject to fees, but does not publish an amount. No verified figure found."
+      "name": "Work visa (incl. business activities), 1-15 days single entry",
+      "amount": 25000,
+      "currency": "XOF",
+      "amount_usd": 42,
+      "validity": "1 to 15 days, single entry",
+      "applies": "all non-African nationalities (all African nationals are visa-exempt for up to 30 days)",
+      "official": true,
+      "source_url": "https://beta.voyage.gouv.tg/a-propos",
+      "notes": "Togo's work visa (2.3 Work Visa) covers business and other professional activities. Official tiers: 1-15 days single 25 000 Fr CFA; 1-15 days multiple 35 000; 16-30 days multiple 45 000; 31-90 days multiple 65 000; 91-365 days multiple 100 000 (one-year visa for company promoters / non-resident professionals). Tourist visa also covers attending meetings, trade shows, seminars or conferences on invitation. Verified 2026-11-23."
+    },
+    {
+      "kind": "business_visa",
+      "name": "Work visa (multiple entry, 91-365 days)",
+      "amount": 100000,
+      "currency": "XOF",
+      "amount_usd": 167,
+      "validity": "91 to 365 days, multiple entry",
+      "applies": "foreign promoters of Togolese companies or non-resident professionals with significant activities in Togo",
+      "official": true,
+      "source_url": "https://beta.voyage.gouv.tg/a-propos",
+      "notes": "Official Togo Voyage e-Visa portal (2.3 Work Visa): '91 to 365 days Multiple 100 000 Fr CFA'. Verified 2026-11-23."
     },
     {
       "kind": "transit_visa",
@@ -61,8 +85,8 @@
       "validity": null,
       "applies": "all",
       "official": false,
-      "source_url": "https://dgdn.gouv.tg/en/title-and-documents/visa",
-      "notes": "No official published fee amount found for a transit visa category."
+      "source_url": "https://beta.voyage.gouv.tg/a-propos",
+      "notes": "The official Togo Voyage portal lists only four visa types (tourist, immigration, work, courtesy); no transit visa category or fee is published."
     }
   ],
   "reciprocity_variations": [],
@@ -71,8 +95,8 @@
     "https://dgdn.gouv.tg/en/title-and-documents/visa",
     "https://beta.voyage.gouv.tg/",
     "https://beta.voyage.gouv.tg/about/e-visa",
-    "https://www.jsdbiz.com/togo-visa/visa-fees/",
+    "https://beta.voyage.gouv.tg/a-propos",
     "https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Togo.html"
   ],
-  "free_visa_notes": "Togo operates ECOWAS free movement for other ECOWAS member-state nationals (no visa required). All other nationalities generally require a visa, obtainable via the official e-visa portal (voyage.gouv.tg) administered by DGDN; no reciprocity/nationality-based fee schedule was found on official sources. No VFS or other outsourced visa application centre was identified for Togo - applications are processed directly online or via the DGDN office/embassies."
+  "free_visa_notes": "All African nationals holding a valid passport may enter Togo without a visa for stays of up to 30 days, provided they complete the online immigration form at least 24 hours before arrival (official Togo Voyage portal, 55 countries listed). All other nationalities require a visa, obtained online via the official e-visa portal (voyage.gouv.tg) administered by DGDN; visas on arrival and express visas are suspended until further notice. Courtesy visas for official representatives are free of charge. No reciprocity/nationality-based fee schedule was found on official sources. No VFS or other outsourced visa application centre was identified for Togo - applications are processed directly online or via the DGDN office/embassies."
 }

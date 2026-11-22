@@ -1,7 +1,7 @@
 {
   "iso3": "BGD",
   "name": "Bangladesh",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -55,14 +55,14 @@
     {
       "kind": "transit_visa",
       "name": "Transit visa",
-      "amount": null,
+      "amount": 20,
       "currency": "USD",
-      "amount_usd": null,
-      "validity": null,
-      "applies": "all (reciprocity-based)",
+      "amount_usd": 20,
+      "validity": "Up to the next connecting flight, max 72 hours",
+      "applies": "transit passengers at the port of entry (Visa Policy 2026 clause 12(h), in force 3 September 2026)",
       "official": true,
-      "source_url": "https://visa.gov.bd/",
-      "notes": "Transit visa fees follow the same nationality-based reciprocity schedule; not verified as a distinct published amount on a central official source, so amount left null."
+      "source_url": "https://immi.specialbranch.gov.bd/docs/visa_policy.pdf",
+      "notes": "Bangladesh Visa Policy 2026 (MoHA, in force 3 September 2026), clause 12(h): transit visa issued on arrival up to the next connecting flight but not more than 72 hours, with a charge of USD 20 or equivalent foreign currency. Longer transits via a mission follow the nationality-based reciprocity schedule."
     }
   ],
   "reciprocity_variations": [

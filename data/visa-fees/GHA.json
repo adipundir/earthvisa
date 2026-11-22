@@ -1,7 +1,7 @@
 {
   "iso3": "GHA",
   "name": "Ghana",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -91,14 +91,14 @@
     {
       "kind": "eta",
       "name": "Electronic Travel Authorisation (ETA)",
-      "amount": null,
+      "amount": 0,
       "currency": "USD",
-      "amount_usd": null,
-      "validity": null,
-      "applies": "certain nationalities per e-visa portal eligibility checker",
+      "amount_usd": 0,
+      "validity": "90 days, single entry",
+      "applies": "African Union nationals other than ECOWAS/AES (ETA replaces visa on arrival) and Asian/Caribbean bilateral visa-waiver nationals, per e-visa portal eligibility checker",
       "official": true,
       "source_url": "https://evisa.immigration.gov.gh/",
-      "notes": "The e-visa portal's eligibility checker distinguishes Visa Free / ETA / e-Visa by nationality, but no ETA fee is published; amount unverified."
+      "notes": "Free ETA launched 25 May 2026 on the official e-visa portal. Portal eligibility checker (checked 2026-11-23) returns 'fee':0, 'validity_days':90, 'entry_type':'single' for each ETA category (e.g. 'African Union citizen - ETA replaces Visa on Arrival', 'Asian visa-waiver country - ETA required', 'Caribbean visa-waiver country - ETA required'). ECOWAS/AES nationals need no visa or ETA."
     }
   ],
   "reciprocity_variations": [

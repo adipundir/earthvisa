@@ -1,7 +1,7 @@
 {
   "iso3": "SEN",
   "name": "Senegal",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -11,10 +11,10 @@
       "currency": "EUR",
       "amount_usd": 54,
       "validity": "Short-stay, single entry (varies by nationality/purpose)",
-      "applies": "nationalities not visa-exempt and without a reciprocity waiver",
-      "official": true,
-      "source_url": "https://www.visasenegal.sn",
-      "notes": "Official Senegal e-visa/pre-enrolment portal. Base fee of EUR 50 plus a card-processing fee of EUR 2.50-5.00 depending on payment method, non-refundable if refused. WebFetch of visasenegal.sn returned only header content (JS-rendered site); amount corroborated via secondary aggregator sources citing the official portal, not independently confirmed on-page by this session. Senegal announced in 2025 a move to a broader reciprocity-based e-visa policy; exact country-by-country fee schedule under that new system was not found on an official source as of this record's date."
+      "applies": "none - biometric pre-enrolment visa abolished 1 May 2015; visas are now issued by Senegalese consulates (see tourist_visa row)",
+      "official": false,
+      "source_url": "https://diplomatie.gouv.sn/index.php/demande-de-visa",
+      "notes": "CORRECTION (2026-11-23): this row described a system no longer in force. The Senegal MFA visa page states 'Depuis le 01 mai 2015, les modalités du visa d'entrée au Sénégal ont changé' and that 'Le visa est délivré au Consulat'; it mentions no online pre-enrolment or e-visa fee. The former portal domain visasenegal.sn now resolves to a parked 'This domain may be for sale' page (checked 2026-11-23). The EUR 50 amount (plus EUR 2.50-5.00 card fee) is the historical biometric-visa fee, never confirmed on an official page by this dataset. The reciprocity-based e-visa announced in August 2025 has no official portal, fee or launch date published as of 2026-11-23."
     },
     {
       "kind": "tourist_visa",
@@ -73,5 +73,5 @@
     "https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Senegal.html",
     "https://visa.vfsglobal.com/sen/en/fra"
   ],
-  "free_visa_notes": "Senegal is not visa-free for all nationalities; many nationalities require the online e-visa/pre-enrolment (visasenegal.sn) plus consular issuance, though a number of nationalities benefit from visa exemptions or reciprocity waivers (e.g., U.S. citizens pay no fee per State Department reciprocity data). A 2025 government announcement indicated a broader reciprocity-based e-visa policy was being rolled out; a detailed, current official fee table by nationality was not locatable on an official Senegalese government source as of 2026-07-02."
+  "free_visa_notes": "Senegal is not visa-free for all nationalities; nationalities that are not exempt obtain a visa from a Senegalese consulate (the online biometric pre-enrolment via visasenegal.sn was abolished on 1 May 2015 and that domain is now parked), though a number of nationalities benefit from visa exemptions or reciprocity waivers (e.g., U.S. citizens pay no fee per State Department reciprocity data). A 2025 government announcement indicated a broader reciprocity-based e-visa policy; as of 2026-11-23 no official portal, fee or launch date had been published, and a detailed, current official fee table by nationality was not locatable on an official Senegalese government source."
 }

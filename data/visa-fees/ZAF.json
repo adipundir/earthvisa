@@ -1,5 +1,5 @@
 {
-  "iso3": "ZAF", "name": "South Africa", "updated": "2026-07-02",
+  "iso3": "ZAF", "name": "South Africa", "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -65,14 +65,14 @@
     {
       "kind": "eta",
       "name": "South African Electronic Travel Authorisation (ETA)",
-      "amount": null,
-      "currency": null,
-      "amount_usd": null,
+      "amount": 500,
+      "currency": "ZAR",
+      "amount_usd": 28.52,
       "validity": null,
-      "applies": "eligible nationalities per DHA ETA rollout (reported free for some nationalities, e.g. India, at launch Oct 2025)",
+      "applies": "all ETA applications: nationalities required to use the DHA ETA platform (launched officially 12 August 2026), and visa-exempt travellers who opt to use it; visa-required travellers who are not visa-fee-exempt pay the applicable visa fee in addition",
       "official": true,
-      "source_url": "https://eta.dha.gov.za/",
-      "notes": "DHA has not published a fixed public ETA fee schedule as of 2026-07-02; fee is reportedly based on reciprocal visa-fee arrangements with each applicant's country and is only shown inside the application portal at payment step. Reported as free/gratis for Indian nationals at the Oct 2025 ETA launch, per secondary reporting - not independently confirmed on an official page with a fee figure, so amount left null."
+      "source_url": "https://www.dha.gov.za/index.php/fees",
+      "notes": "DHA official tariff lists 'Electronic processing fee (applicable to the ETA)' under section 7(1)(i) of the Immigration Act at R500,00, gazetted and in force from 17 August 2026 (ending the fee-free launch period). The R500 fee is charged even to visa-fee-exempt nationalities (e.g. India); where a visa fee is payable it is charged on top. Apply at https://eta.dha.gov.za/."
     }
   ],
   "reciprocity_variations": [

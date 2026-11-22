@@ -1,7 +1,7 @@
 {
   "iso3": "COD",
   "name": "Democratic Republic of the Congo",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -13,7 +13,7 @@
       "validity": "1 month",
       "applies": "all",
       "official": true,
-      "source_url": "https://www.ambadrcusa.org/consular-affairs/passport-visa-tenant-lieu/",
+      "source_url": "https://www.ambadrcusa.org/consular-affairs/all-consular-affairs-related-fees/",
       "notes": "Embassy of the DRC (Washington DC) fee schedule. Single entry: 1 month $100, 2 months $135, 6 months $400. Fees non-refundable."
     },
     {
@@ -25,7 +25,7 @@
       "validity": "1 month (tiers up to 6 months)",
       "applies": "all",
       "official": true,
-      "source_url": "https://www.ambadrcusa.org/consular-affairs/passport-visa-tenant-lieu/",
+      "source_url": "https://www.ambadrcusa.org/consular-affairs/all-consular-affairs-related-fees/",
       "notes": "Multiple entry: 1 month $120, 2 months $150, 3 months $160, 6 months $450."
     },
     {
@@ -37,7 +37,7 @@
       "validity": "1-6 months per tier",
       "applies": "all",
       "official": true,
-      "source_url": "https://www.ambadrcusa.org/consular-affairs/passport-visa-tenant-lieu/",
+      "source_url": "https://www.ambadrcusa.org/consular-affairs/all-consular-affairs-related-fees/",
       "notes": "Business travel uses the ordinary visa fee tiers (single entry from $100, multiple entry from $120). US citizens instead pay $185 for a 2-year visa under the US-DRC reciprocity agreement."
     },
     {
@@ -49,7 +49,7 @@
       "validity": "transit",
       "applies": "all",
       "official": true,
-      "source_url": "https://www.ambadrcusa.org/consular-affairs/passport-visa-tenant-lieu/",
+      "source_url": "https://www.ambadrcusa.org/consular-affairs/all-consular-affairs-related-fees/",
       "notes": "One-way transit $45; round-trip transit $75."
     },
     {
@@ -57,12 +57,14 @@
       "name": "e-Visa (evisa.gouv.cd, DGM)",
       "amount": 300,
       "currency": "USD",
-      "amount_usd": null,
+      "amount_usd": 300,
+      "amount_usd_official": true,
+      "amount_usd_source_url": "https://evisa.gouv.cd/helps/faqs",
       "validity": null,
       "applies": "eligible nationalities",
       "official": true,
-      "source_url": "https://evisa.gouv.cd/",
-      "notes": "DRC operates an official e-visa portal run by the Direction Generale de Migration (DGM), but the fee schedule is only shown inside the JavaScript application and could not be verified directly; third-party sources cite around $300 online plus the $90 border entry fee (VAP). Amount left null rather than guessed. Related DGM 'visa volant' authorization fees are reported at $250 (ordinary) / $800 (specific) plus $50 file fees. Official portal FAQ (evisa.gouv.cd/helps/faqs, per prior confirmed session) states total e-visa cost USD 300 (USD 50 non-refundable admin fee + USD 250 visa fee); processing 72 hours; single entry; VAP of USD 90 payable separately at the border."
+      "source_url": "https://evisa.gouv.cd/helps/faqs",
+      "notes": "Official DGM e-visa portal FAQ (evisa.gouv.cd/helps/faqs, checked 2026-11-23): e-visa costs USD 300, of which USD 50 is a non-refundable administrative fee and USD 250 the visa itself; processing 72 hours; must be used within three months of issue; gives a 7-day single-entry VAP (visa aeroportuaire), which costs a further USD 90 payable at the point of entry. Types: visa volant specifique, visa volant ordinaire, visa volant pour visite de famille."
     },
     {
       "kind": "visa_on_arrival",
@@ -84,7 +86,7 @@
       "amount_usd": null,
       "validity": "30 days",
       "applies": null,
-      "official": true,
+      "official": false,
       "source_url": "https://www.aeroport-kinshasa.com/en/visa_on_arrival_congo.php",
       "notes": "Applies only to Zimbabwean transport drivers: DRC abolished their visa exemption in April 2025 and they now require a 30-day visa costing USD 50. General Zimbabwean visitors remain visa-free."
     }
@@ -103,7 +105,8 @@
     "note": "No outsourced visa application centre (VFS Global/TLScontact/BLS) found for DRC visas; applications go through DRC embassies/consulates or the official DGM e-visa portal."
   },
   "sources": [
-    "https://www.ambadrcusa.org/consular-affairs/passport-visa-tenant-lieu/",
+    "https://www.ambadrcusa.org/consular-affairs/all-consular-affairs-related-fees/",
+    "https://www.ambadrcusa.org/consular-affairs/tenant-lieu/",
     "https://evisa.gouv.cd/",
     "https://evisa.gouv.cd/helps/faqs",
     "https://dgm.cd/"

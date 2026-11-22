@@ -1,7 +1,7 @@
 {
   "iso3": "VUT",
   "name": "Vanuatu",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -55,14 +55,14 @@
     {
       "kind": "e_visa",
       "name": "eVisa (evisa.gov.vu)",
-      "amount": null,
-      "currency": null,
-      "amount_usd": null,
-      "validity": null,
+      "amount": 5150,
+      "currency": "VUV",
+      "amount_usd": 43,
+      "validity": "up to 120 days, single entry",
       "applies": "eligible nationalities applying online",
       "official": true,
-      "source_url": "https://evisa.gov.vu/visas",
-      "notes": "Vanuatu operates an official eVisa portal (evisa.gov.vu) but the fetchable page content did not expose a fee schedule or nationality-based pricing table. Amount left null; needs a follow-up crawl of the portal's visa-type/eligibility subpages."
+      "source_url": "https://evisa.gov.vu/Types-Of-Visas",
+      "notes": "The official eVisa portal's Types of Visas page lists the Tourist Visa fee as \"5,150 VUV for non-exempt person\" (single entry, extension not allowed); the same portal lists the Visitor Visa at 7,420 vatu and the Transit Visa at 1,855 vatu. Verified 2026-11-23."
     },
     {
       "kind": "visa_on_arrival",

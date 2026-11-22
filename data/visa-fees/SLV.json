@@ -1,20 +1,20 @@
 {
   "iso3": "SLV",
   "name": "El Salvador",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
       "kind": "visa_on_arrival",
       "name": "Tourist card (tarjeta de turismo) on arrival",
-      "amount": 12,
+      "amount": null,
       "currency": "USD",
-      "amount_usd": 12,
+      "amount_usd": null,
       "validity": "90 or 180 days depending on passport validity/purpose; single entry",
-      "applies": "visa-exempt (Category A) nationalities, e.g. USA, CAN, GBR, EU",
+      "applies": "abolished",
       "official": true,
-      "source_url": "https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/ElSalvador.html",
-      "notes": "Not a visa - an entry tourist card purchased at the port of entry. El Salvador is part of the CA-4 agreement (free movement with Guatemala, Honduras, Nicaragua for 90 days total). Fee confirmed on US State Dept country page; DGME does not publish it online."
+      "source_url": "https://www.asamblea.gob.sv/node/13554",
+      "notes": "Abolished. Legislative Decree 286 (issued 30 April 2025, Diario Oficial No. 81, vol. 447, 5 May 2025) repealed art. 328 of the Ley Especial de Migración y de Extranjería and removed the Tarjeta Migratoria de Ingreso (TMI) fee from art. 325; Category A (visa-exempt) nationals now enter with no entry card fee. Previously USD 12. Decree record: https://www.asamblea.gob.sv/leyes-y-decretos/view/6211"
     },
     {
       "kind": "tourist_visa",
@@ -64,7 +64,9 @@
     "https://www.migracion.gob.sv/servicios/solicitud-y-pago-de-permiso-especial-de-ingreso-para-nacionales-que-no-portan-visa-consular-o-visa-consultada/",
     "https://www.migracion.gob.sv/servicios/listado-visa/",
     "https://www.migracion.gob.sv/wp-content/uploads/2022/04/F.46-VISA-CONSULTADA-1.pdf",
-    "https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/ElSalvador.html"
+    "https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/ElSalvador.html",
+    "https://www.asamblea.gob.sv/node/13554",
+    "https://www.asamblea.gob.sv/leyes-y-decretos/view/6211"
   ],
-  "free_visa_notes": "Most Western/Latin American nationalities (Category A) need no visa - only the USD 12 tourist card on arrival. Visa fees by nationality reciprocity are not published; El Salvador instead uses a three-tier category system (A exempt / B consular / C consulted) and no per-nationality fee schedule could be verified on official sources."
+  "free_visa_notes": "Most Western/Latin American nationalities (Category A) need no visa and pay no entry fee - the former USD 12 tourist card (TMI) was abolished by Legislative Decree 286 of 30 April 2025. Visa fees by nationality reciprocity are not published; El Salvador instead uses a three-tier category system (A exempt / B consular / C consulted) and no per-nationality fee schedule could be verified on official sources."
 }

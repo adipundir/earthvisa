@@ -1,20 +1,20 @@
 {
   "iso3": "SLB",
   "name": "Solomon Islands",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "high",
   "fees": [
     {
       "kind": "tourist_visa",
       "name": "Visitor Visa - Tourist (e-visa)",
-      "amount": 100,
+      "amount": 50,
       "currency": "USD",
-      "amount_usd": 100,
-      "validity": "30 days on arrival, single entry, max stay up to 150 days",
-      "applies": "nationalities requiring a visa (not covered by visa-free/visitor-permit arrangements)",
+      "amount_usd": 50,
+      "validity": "stay up to 3 months, multiple entries, visa valid for 1 year",
+      "applies": "nationalities not visa-exempt; since the 6 September 2026 visa regime, must be obtained via the online e-Visa portal before travel (concessional on-arrival visitor visas repealed)",
       "official": true,
       "source_url": "https://immigration.gov.sb/visitor-visa-tourist/",
-      "notes": "Standard visa fee is USD 100, plus a USD 50 online application/administration fee (total commonly cited as USD 150 for the e-visa). Fees are levied in USD and converted to Solomon Islands Dollars (SBD) at time of payment. Extension fee is also USD 100."
+      "notes": "Official fee table: visa fee USD 50 plus USD 50 online lodgement fee = USD 100 total (lodgement fee payable online by Visa/Mastercard). Extension fee USD 100, paid at the Finance & Treasury cashier in Solomon Islands."
     },
     {
       "kind": "e_visa",
@@ -23,10 +23,10 @@
       "currency": "USD",
       "amount_usd": 50,
       "validity": null,
-      "applies": "all e-visa applicants",
+      "applies": "all e-Visa portal applicants (incl. MSG visa, where the visa fee itself is free)",
       "official": true,
       "source_url": "https://immigration.gov.sb/visitor-visa-tourist/",
-      "notes": "Non-refundable online application/administration fee charged in addition to the underlying visa fee (e.g. USD 50 + USD 100 tourist visa = USD 150 total). Site notes online payment 'will be operational soon'; applications currently also accepted in person in Honiara."
+      "notes": "Non-refundable online lodgement fee charged in addition to the underlying visa fee (e.g. USD 50 tourist visa fee + USD 50 lodgement fee = USD 100 total; USD 450 business visa + USD 50 = USD 500). Payable online by Visa card or Mastercard."
     },
     {
       "kind": "business_visa",
@@ -34,23 +34,23 @@
       "amount": 450,
       "currency": "USD",
       "amount_usd": 450,
-      "validity": "90 days, multiple entry, non-extendable",
+      "validity": "stay up to 3 months, multiple entries, visa valid for 1 year, no extension",
       "applies": "all",
       "official": true,
-      "source_url": "https://immigration.gov.sb/visas/",
-      "notes": "Short-term business visa fee as published on the Immigration Division visa types page."
+      "source_url": "https://immigration.gov.sb/business-visa-short-term-single-or-multiple-entry/",
+      "notes": "Visa fee USD 450 plus USD 50 online lodgement fee = USD 500 total, applied for via the e-Visa portal."
     },
     {
       "kind": "transit_visa",
       "name": "Transit Visa (Commercial Maritime)",
-      "amount": null,
-      "currency": null,
-      "amount_usd": null,
-      "validity": "issued on arrival, 7 days (max stay up to 14 days)",
+      "amount": 50,
+      "currency": "USD",
+      "amount_usd": 50,
+      "validity": "7 days permitted stay, valid for 14 days, single entry",
       "applies": "commercial maritime transit passengers",
       "official": true,
-      "source_url": "https://immigration.gov.sb/visas/",
-      "notes": "Listed as a visa-on-arrival category for commercial maritime transit; no fee amount published on the official site, so left null rather than guessed."
+      "source_url": "https://immigration.gov.sb/transiting-visa-commercial-vessel/",
+      "notes": "For transiting maritime crew arriving on international flights and boarding commercial vessels. Visa fee USD 50 plus USD 50 online fee (USD 100 total); applied for via the e-Visa portal. Air transit under 24 hours connecting to another flight needs no visa (free)."
     }
   ],
   "reciprocity_variations": [],
@@ -60,5 +60,5 @@
     "https://immigration.gov.sb/visas/",
     "https://immigration.gov.sb/"
   ],
-  "free_visa_notes": "Citizens of the US and most Commonwealth/EU/MSG (Melanesian Spearhead Group) countries can enter visa-free or receive a free visitor permit on arrival for up to 3 months within any 1-year period; the MSG visitor visa category is also listed as free (60 days, single entry). No official reciprocity fee schedule by nationality was found on immigration.gov.sb, so no per-nationality variations are recorded; only the general 'not required for many nationalities' vs 'visa required' distinction applies."
+  "free_visa_notes": "EU passport holders and PRC ordinary passport holders are visa-exempt under mutual visa exemption arrangements (no fee). Since the 6 September 2026 visa regime the free on-arrival visitor permits were repealed; MSG citizens (Fiji, Papua New Guinea, Vanuatu) apply via the e-Visa portal for the MSG visa, whose visa fee is free but which carries the USD 50 online lodgement fee (stay up to 3 months, multiple entries, 1-year validity). Air transit under 24 hours is visa-free. No official reciprocity fee schedule by nationality was found on immigration.gov.sb, so no per-nationality variations are recorded."
 }

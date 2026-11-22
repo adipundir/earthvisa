@@ -1,7 +1,7 @@
 {
   "iso3": "BFA",
   "name": "Burkina Faso",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "high",
   "fees": [
     {
@@ -69,12 +69,12 @@
       "name": "Visa on arrival (airport and land borders)",
       "amount": 94000,
       "currency": "XOF",
-      "amount_usd": 190,
-      "validity": "Up to 1 month",
+      "amount_usd": 157,
+      "validity": "Up to 3 months",
       "applies": "eligible nationalities (approx. 52 nationalities)",
-      "official": true,
+      "official": false,
       "source_url": "https://bf.usembassy.gov/traveling-to-burkina-faso/",
-      "notes": "US Embassy Ouagadougou states visas not obtained in advance cost 94,000 F CFA (approx USD 190) at the port of entry. Not published on the visaburkina.bf tariff pages; verify at the border. Significantly more expensive than the e-visa."
+      "notes": "US Embassy Ouagadougou (a US government page, last modified March 2023, not a Burkina Faso government source) states visas not obtained in advance cost 94,000 F CFA for a single entry visa with a maximum validity of 3 months, or 122,000 F CFA for a multiple entry visa. Not published on the visaburkina.bf tariff pages; verify at the border. Significantly more expensive than the e-visa. Not available to US citizens since 1 January 2026 (Burkina Faso reciprocal visa and entry restriction)."
     },
     {
       "kind": "tourist_visa",
@@ -83,10 +83,10 @@
       "currency": "USD",
       "amount_usd": 140,
       "validity": "5-year multiple entry",
-      "applies": "applicants via the Washington DC embassy (incl. US citizens)",
-      "official": true,
+      "applies": "applicants via the Washington DC embassy (US citizens excluded since 1 January 2026)",
+      "official": false,
       "source_url": "https://bf.usembassy.gov/traveling-to-burkina-faso/",
-      "notes": "Per US Embassy guidance, the Burkina Faso Embassy in Washington DC issues a 5-year multiple-entry visa for USD 140. Embassy fees vary by mission."
+      "notes": "Per US Embassy guidance (US government page last modified March 2023), the Burkina Faso Embassy in Washington DC issues a 5-year multiple-entry visa for USD 140; this fee is not published by the Burkina Faso embassy (burkina-usa.org), which now directs visa applicants to the official eVisa portal applicant.visaburkina.bf. Since 1 January 2026 Burkina Faso applies a reciprocal total restriction on visas and entry for US nationals (gouvernement.gov.bf communiqué of 30 December 2025). Embassy fees vary by mission."
     }
   ],
   "reciprocity_variations": [],
@@ -98,7 +98,8 @@
     "https://www.visaburkina.bf/en/entry-visas-to-burkina-faso-the-short-term-visa/",
     "https://www.visaburkina.bf/en/entry-visas-to-burkina-faso-the-transit-visa/",
     "https://www.visaburkina.bf/en/home/",
-    "https://bf.usembassy.gov/traveling-to-burkina-faso/"
+    "https://bf.usembassy.gov/traveling-to-burkina-faso/",
+    "https://gouvernement.gov.bf/actualites/synthese-du-conseils-des-ministres-du-11-septembre-2025-gratuite-de-visa-pour-les-ressortissants-africains/"
   ],
-  "free_visa_notes": ""
+  "free_visa_notes": "Since the Council of Ministers of 11 September 2025, visa fees are waived for nationals of all African countries (fee waiver only, not a visa exemption: the visa must still be applied for via applicant.visaburkina.bf). Source: https://gouvernement.gov.bf/actualites/synthese-du-conseils-des-ministres-du-11-septembre-2025-gratuite-de-visa-pour-les-ressortissants-africains/"
 }

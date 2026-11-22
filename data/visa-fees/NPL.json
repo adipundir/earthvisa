@@ -1,7 +1,7 @@
 {
   "iso3": "NPL",
   "name": "Nepal",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "high",
   "fees": [
     {
@@ -13,7 +13,7 @@
       "validity": "15 days",
       "applies": "all eligible nationalities (most nationalities; some must obtain visa in advance)",
       "official": true,
-      "source_url": "https://tia.immigration.gov.np/en/page/on-arrival-tourist-visa",
+      "source_url": "https://immigration.gov.np/visa-information",
       "notes": "Payable in cash at entry points (USD preferred, major convertible currencies accepted). Confirmed on Embassy of Nepal Beijing (cn.nepalembassy.gov.np) and TIA Immigration Office pages."
     },
     {
@@ -25,7 +25,7 @@
       "validity": "30 days",
       "applies": "all eligible nationalities",
       "official": true,
-      "source_url": "https://tia.immigration.gov.np/en/page/on-arrival-tourist-visa",
+      "source_url": "https://immigration.gov.np/visa-information",
       "notes": "Extension: USD 45 for minimum 15 days, then USD 3/day; max 150 days per calendar year on tourist visa."
     },
     {
@@ -37,8 +37,44 @@
       "validity": "90 days",
       "applies": "all eligible nationalities",
       "official": true,
-      "source_url": "https://tia.immigration.gov.np/en/page/on-arrival-tourist-visa",
+      "source_url": "https://immigration.gov.np/visa-information",
       "notes": ""
+    },
+    {
+      "kind": "e_visa",
+      "name": "Online tourist visa ('ETA Visa') - 15 days (multiple entry)",
+      "amount": 30,
+      "currency": "USD",
+      "amount_usd": 30,
+      "validity": "15 days",
+      "applies": "same nationalities as visa on arrival; in force (full rollout 17 August 2026)",
+      "official": true,
+      "source_url": "https://immigration.gov.np/eta-visa-nepal",
+      "notes": "Fully online tourist visa issued by the Department of Immigration via nepaliport-new.immigration.gov.np; fee paid online by card, approved visa emailed before travel; must be used within 6 months of issue. Fees non-refundable. Visa on arrival remains available alongside it."
+    },
+    {
+      "kind": "e_visa",
+      "name": "Online tourist visa ('ETA Visa') - 30 days (multiple entry)",
+      "amount": 50,
+      "currency": "USD",
+      "amount_usd": 50,
+      "validity": "30 days",
+      "applies": "same nationalities as visa on arrival; in force (full rollout 17 August 2026)",
+      "official": true,
+      "source_url": "https://immigration.gov.np/eta-visa-nepal",
+      "notes": "Gratis for SAARC citizens once per calendar year."
+    },
+    {
+      "kind": "e_visa",
+      "name": "Online tourist visa ('ETA Visa') - 90 days (multiple entry)",
+      "amount": 125,
+      "currency": "USD",
+      "amount_usd": 125,
+      "validity": "90 days",
+      "applies": "same nationalities as visa on arrival; in force (full rollout 17 August 2026)",
+      "official": true,
+      "source_url": "https://immigration.gov.np/eta-visa-nepal",
+      "notes": "Additional re-entry fee: USD 25. Extension: USD 3/day (min 15 days). Overstay fine: USD 5/day."
     },
     {
       "kind": "tourist_visa",
@@ -61,20 +97,20 @@
       "validity": "24 hours (transit through Nepal)",
       "applies": "all",
       "official": true,
-      "source_url": "https://immigration.gov.np/en/page/transit-visa",
+      "source_url": "https://immigration.gov.np/visa-information",
       "notes": "Fill online visa application, pay USD 5 at the bank counter, then proceed to the Transit Visa desk on arrival."
     },
     {
       "kind": "business_visa",
       "name": "Business (non-tourist) visa",
-      "amount": null,
+      "amount": 30,
       "currency": "USD",
-      "amount_usd": null,
-      "validity": null,
-      "applies": "investors/business visitors via Department of Immigration, Kathmandu",
+      "amount_usd": 30,
+      "validity": "1 month (also issued for 1 year or 5 years)",
+      "applies": "investors/businesspersons investing or undertaking business in Nepal, via Department of Immigration, Kathmandu",
       "official": true,
-      "source_url": "https://immigration.gov.np/",
-      "notes": "Business visas are issued/converted by the Department of Immigration in Kathmandu (not on arrival); the fee schedule is not published on the pages verified for this record, so no amount is recorded. Embassy of Nepal Beijing directs applicants to the Department of Immigration for pricing."
+      "source_url": "https://immigration.gov.np/visa-information",
+      "notes": "Fee depends on investment amount: less than NRS 10 million - USD 30/month, USD 300/year, USD 1,000/5 years; more than NRS 10 million - USD 10/month, USD 100/year, USD 300/5 years; more than NRS 100 million - no charge. Issued/converted by the Department of Immigration (not on arrival)."
     }
   ],
   "reciprocity_variations": [
@@ -116,9 +152,10 @@
     "source_url": "https://visa.vfsglobal.com/sau/en/npl/visa-type"
   },
   "sources": [
-    "https://tia.immigration.gov.np/en/page/on-arrival-tourist-visa",
+    "https://immigration.gov.np/visa-information",
+    "https://immigration.gov.np/eta-visa-nepal",
     "https://cn.nepalembassy.gov.np/pages/visa/",
-    "https://immigration.gov.np/en/page/transit-visa",
+    "https://immigration.gov.np/visa-fees-and-documents",
     "https://visa.vfsglobal.com/sau/en/npl/visa-type"
   ],
   "free_visa_notes": "Not free for everyone, but gratis for: Indian citizens (visa-exempt), Chinese nationals, children under 10 (except US citizens per Embassy Beijing note), SAARC nationals (except Afghanistan) for 30 days on first visit each calendar year, and NRN card holders."

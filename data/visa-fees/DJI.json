@@ -1,7 +1,7 @@
 {
   "iso3": "DJI",
   "name": "Djibouti",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -11,10 +11,10 @@
       "currency": "USD",
       "amount_usd": 23,
       "validity": "15-90 days stay, single entry",
-      "applies": "all (e-visa required for most nationalities)",
-      "official": true,
+      "applies": "all (optional; a tourist visa can also be bought on arrival)",
+      "official": false,
       "source_url": "https://www.evisa.gouv.dj/",
-      "notes": "Fee published on the official Djibouti e-visa portal evisa.gouv.dj. The portal is a JavaScript app so the amount was cross-checked against multiple sources citing the portal; verify at application time."
+      "notes": "Amount is not published on any official Djibouti government page: the evisa.gouv.dj portal serves only an empty 'Evisa' shell (its application script returns 404 as of 2026-11-23), so the USD 23 figure comes from third-party sources and is unverified. The US Embassy Djibouti visa supplement (Aug 2025) says the Government of Djibouti discontinued the e-visa; France (diplomatie.gouv.fr) and the UK FCDO still list evisa.gouv.dj. Verify at application time."
     },
     {
       "kind": "transit_visa",
@@ -24,9 +24,9 @@
       "amount_usd": 12,
       "validity": "1-14 days, single entry",
       "applies": "all",
-      "official": true,
+      "official": false,
       "source_url": "https://www.evisa.gouv.dj/",
-      "notes": "Issued via the official e-visa portal for short transits up to 14 days."
+      "notes": "Listed for short transits up to 14 days via evisa.gouv.dj (France's MFA confirms the portal covers 'visas de transit et de court séjour'). The USD 12 amount is not published on any official Djibouti government page (portal non-functional as of 2026-11-23); third-party figure, unverified."
     },
     {
       "kind": "visa_on_arrival",
@@ -35,10 +35,10 @@
       "currency": "USD",
       "amount_usd": null,
       "validity": null,
-      "applies": "limited cases only",
+      "applies": "all (tourist visa bought on arrival, cash USD)",
       "official": false,
       "source_url": "https://www.evisa.gouv.dj/",
-      "notes": "Djibouti has largely replaced visa on arrival with the mandatory e-visa; arrival issuance is reported only in exceptional cases and no official current VOA fee schedule could be verified. Amount left null rather than guessed."
+      "notes": "Visa on arrival is the main entry route: the UK FCDO says a tourist visa can be bought on arrival with payment in cash in US dollars, and the US State Department country page (June 2026) gives a USD 23 fee. No Djibouti government page publishes the VOA fee, and the US page could not be re-fetched on 2026-11-23, so the amount is left null rather than guessed."
     },
     {
       "kind": "business_visa",
