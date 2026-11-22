@@ -2,7 +2,7 @@
  "_readme": "GENERATED FILE - do not hand-edit. Central index of every official source URL per country, derived from data/countries/*.json (the single source of truth). Regenerate: node scripts/extract-update-sources.mjs. Use this to find which pages to re-check when updating a country's visa data.",
  "generated_from": "data/countries/*.json",
  "countries": 199,
- "total_source_urls": 5157,
+ "total_source_urls": 5203,
  "index": {
   "AFG": {
    "name": "Afghanistan",
@@ -292,7 +292,7 @@
     "minfin.gov.ao",
     "angola.or.jp"
    ],
-   "source_count": 22,
+   "source_count": 23,
    "sources": [
     {
      "url": "https://www.sme.gov.ao/ao/perguntas-frequentes/evisa-english-version/",
@@ -466,6 +466,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://sys.portais.gov.ao/uploads/COMUNICADO_DE_IMPRENSA_8_SESSAO_CM_ec18cf333e.pdf",
+     "description": "Up to 30 days per entry, up to 90 days per calendar year; tourism only. Added to the Annex of Presidential Decree No. 18",
+     "official": true,
+     "used_in": [
+      "visa_policy"
      ]
     },
     {
@@ -1153,7 +1161,7 @@
     "boletinoficial.gob.ar",
     "mercosur.int"
    ],
-   "source_count": 46,
+   "source_count": 47,
    "sources": [
     {
      "url": "https://ctoro.cancilleria.gob.ar/en/passport-holders-exempt-visa-requirements-certain-immigration-categories",
@@ -1485,7 +1493,7 @@
     },
     {
      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-524-2025-415710",
-     "description": "NOT OPERATIONAL as of August 2026 - legally authorized but suspended and contested. Framework: Decreto 524/2025 (signed ",
+     "description": "NOT YET OPERATIONAL as of November 2026 - officially announced for launch (applications to open during Q4 2026) but not ",
      "official": true,
      "used_in": [
       "cbi",
@@ -1541,6 +1549,14 @@
      ]
     },
     {
+     "url": "https://www.argentina.gob.ar/normativa/nacional/431505/texto",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
+     ]
+    },
+    {
      "url": "https://www.argentina.gob.ar/obtener-una-residencia-transitoria-especial-para-realizar-negocios-inversiones-o-estudios-de-mercado",
      "description": "Short-term (2 months, extendable) transitional residence for conducting business negotiations, investments, commercial r",
      "official": true,
@@ -1557,7 +1573,7 @@
     "evisa.mfa.am",
     "eaeunion.org"
    ],
-   "source_count": 18,
+   "source_count": 19,
    "sources": [
     {
      "url": "https://www.mfa.am/en/visa/",
@@ -1666,7 +1682,6 @@
      "description": "",
      "official": true,
      "used_in": [
-      "conditional_access",
       "sources_checked"
      ]
     },
@@ -1709,6 +1724,14 @@
      "official": true,
      "used_in": [
       "sources_checked"
+     ]
+    },
+    {
+     "url": "https://www.mfa.am/filemanager/consular/visa/2025/2026-06-30-LIST-OF-COUNTRIES-TEMPORARY-VISA-EXEMPTION.pdf",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
@@ -2502,7 +2525,7 @@
     "migration.gov.az",
     "azerbaijan.az"
    ],
-   "source_count": 14,
+   "source_count": 16,
    "sources": [
     {
      "url": "https://mfa.gov.az/en/category/viza/vizasiz-gedis-gelis-rejimi-tetbiq-olunan-olkeler",
@@ -2614,6 +2637,22 @@
     {
      "url": "https://evisa.gov.az/en/countries",
      "description": "Visa-free per official evisa.gov.az country list (** footnote): from July 1, 2026 to July 1, 2027, citizens of Japan may",
+     "official": true,
+     "used_in": [
+      "visa_policy"
+     ]
+    },
+    {
+     "url": "https://www.mfa.gov.az/en/category/visa/visa-free-countries",
+     "description": "Group IV unilateral visa-free by Azerbaijan for ordinary passport holders; valid from August 1, 2026 to August 1, 2027; ",
+     "official": true,
+     "used_in": [
+      "visa_policy"
+     ]
+    },
+    {
+     "url": "https://www.migration.gov.az/az/news_detail/16941",
+     "description": "Mutual visa-free regime for holders of valid ordinary passports in force from November 22, 2026 (agreement signed in Bak",
      "official": true,
      "used_in": [
       "visa_policy"
@@ -3587,7 +3626,7 @@
     "dip.gov.bd",
     "mofa.gov.bd"
    ],
-   "source_count": 41,
+   "source_count": 42,
    "sources": [
     {
      "url": "https://voa.specialbranch.gov.bd/public/voa-instructions.html",
@@ -3631,7 +3670,6 @@
      "description": "",
      "official": true,
      "used_in": [
-      "conditional_access",
       "sources_checked"
      ]
     },
@@ -3930,6 +3968,15 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://immi.specialbranch.gov.bd/docs/visa_policy.pdf",
+     "description": "Added to the Visa on Arrival list by Visa Policy 2026 (in force 3 September 2026), clause 12(c): 30 days, single entry, ",
+     "official": true,
+     "used_in": [
+      "conditional_access",
+      "visa_policy"
      ]
     }
    ]
@@ -4492,7 +4539,7 @@
     "bahamasembdc.org",
     "bahighco.ca"
    ],
-   "source_count": 32,
+   "source_count": 33,
    "sources": [
     {
      "url": "https://www.immigration.gov.bs/entry-requirements/",
@@ -4509,6 +4556,7 @@
      "description": "",
      "official": true,
      "used_in": [
+      "conditional_access",
       "sources_checked"
      ]
     },
@@ -4758,6 +4806,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://mofa.gov.bs/visa-information-for-foreigners/",
+     "description": "Diplomatic, ordinary and official passport holders are exempt from a visa for up to 3 months per the MOFA Visa Informati",
+     "official": true,
+     "used_in": [
+      "visa_policy"
      ]
     },
     {
@@ -5580,7 +5636,7 @@
     "portaldeimigracao.mj.gov.br",
     "sistemas.mre.gov.br"
    ],
-   "source_count": 54,
+   "source_count": 55,
    "sources": [
     {
      "url": "https://cop30.br/pt-br/servicos-da-cop30/visto/2025-04_quadrogeral-regime-de-vistos_pt.pdf/@@download/file",
@@ -5653,7 +5709,7 @@
     },
     {
      "url": "https://www.gov.br/mre/en/contact-us/press-area/press-releases/reciprocal-visa-exemption-between-brazil-and-china-2013-joint-press-release-by-the-ministries-of-foreign-affairs-and-of-tourism",
-     "description": "Visa-free up to 30 days under Inter-Ministerial Ordinance 18/2026 (Open Doors 2026, effective 24 February 2026); extenda",
+     "description": "Visa-free up to 30 days, not extendable, multiple entries allowed provided total stay does not exceed 30 days per year (",
      "official": true,
      "used_in": [
       "sources_checked",
@@ -5834,11 +5890,10 @@
     },
     {
      "url": "https://www.visahq.com/news/2026-03-05/br/brazil-launches-open-doors-2026-visa-free-pilot-for-eight-new-countries/",
-     "description": "Visa-free up to 30 days under Inter-Ministerial Ordinance 18/2026 (Open Doors 2026, effective 24 February 2026); extenda",
+     "description": "",
      "official": false,
      "used_in": [
-      "sources_checked",
-      "visa_policy"
+      "sources_checked"
      ]
     },
     {
@@ -6007,6 +6062,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://www.gov.br/mre/pt-br/assuntos/portal-consular/vistos/qgrv-simples-port-07out26.pdf",
+     "description": "Max 90 days per 180-day period (QGRV code 4*, updated 7 October 2026).",
+     "official": true,
+     "used_in": [
+      "visa_policy"
      ]
     },
     {
@@ -7244,7 +7307,7 @@
     },
     {
      "url": "https://www.sem.admin.ch/sem/en/home/themen/einreise/faq.html",
-     "description": "ETIAS (European Travel Information and Authorisation System) launching final quarter of 2026. Will apply to visa-exempt ",
+     "description": "ETIAS (European Travel Information and Authorisation System) launch now planned for 2027 (no fixed date as of November 2",
      "official": true,
      "used_in": [
       "conditional_access",
@@ -8730,7 +8793,7 @@
     "portal.migracioncolombia.gov.co",
     "unstats.un.org"
    ],
-   "source_count": 32,
+   "source_count": 33,
    "sources": [
     {
      "url": "https://unstats.un.org/unsd/undataforum/faq/ENTRY_INTO_COLOMBIA_NWDF_EN.pdf",
@@ -8999,6 +9062,14 @@
      "used_in": [
       "visa_policy"
      ]
+    },
+    {
+     "url": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_12189_2026.htm",
+     "description": "Exempt from Visitor (V) visa for short stay; restored by Resolution 12189 of 2026 (repealing Resolution 8558 of 2025), i",
+     "official": true,
+     "used_in": [
+      "visa_policy"
+     ]
     }
    ]
   },
@@ -9099,7 +9170,7 @@
     "travel.gov.cv",
     "boe.incv.cv"
    ],
-   "source_count": 38,
+   "source_count": 39,
    "sources": [
     {
      "url": "https://www.gov.cv/paises-isentos-de-visto-para-cabo-verde [re-verified 2026-06-29]",
@@ -9286,10 +9357,9 @@
     },
     {
      "url": "https://visasnews.com/en/cape-verde-visa-on-arrival-suspended-for-citizens-of-96-countries/",
-     "description": "Advance-visa note (AFG, ARM, AZE, BDI, BGD, BHR, BLR, BOL, BRN, BTN, BWA, CAF, CHL, CMR, COD, COG, COL, COM, CRI, DJI, DMA, DOM, DZA, ECU, EGY, ERI, ETH, GAB, GTM, GUY, HND, HTI, IDN, IND, IRN, IRQ, JAM, JOR, KAZ, KGZ, KHM, KIR, LAO, LBN, LBY, LKA, LSO, MDG, MEX, MMR, MNG, MRT, MWI, NAM, NIC, NPL, NRU, OMN, PAK, PAN, PER, PHL, PLW, PNG, PRK, PRY, PSE, RWA, SDN, SLV, SOM, SSD, SUR, SWZ, SYR, TCD, TJK, TKM, TON, TTO, TUN, TUR, TUV, TWN, TZA, UGA, UZB, VEN, VNM, VUT, WSM, YEM, ZMB, ZWE)",
+     "description": "",
      "official": false,
      "used_in": [
-      "advance_visa_notes",
       "sources_checked"
      ]
     },
@@ -9387,6 +9457,14 @@
      "official": false,
      "used_in": [
       "sources_checked"
+     ]
+    },
+    {
+     "url": "https://www.gov.cv/en/paises-com-visto-obrigatorio-para-cabo-verde",
+     "description": "Advance-visa note (AFG, ARM, AZE, BDI, BGD, BHR, BLR, BOL, BRN, BTN, BWA, CAF, CHL, COD, COG, COL, COM, CRI, DJI, DMA, DOM, DZA, ECU, EGY, ERI, ETH, GAB, GTM, GUY, HND, HTI, IDN, IRN, IRQ, JAM, JOR, KAZ, KGZ, KHM, KIR, LAO, LBN, LBY, LKA, LSO, MDG, MEX, MMR, MNG, MRT, MWI, NAM, NIC, NPL, NRU, OMN, PAK, PAN, PER, PHL, PLW, PNG, PRK, PRY, PSE, SDN, SLV, SOM, SSD, SUR, SWZ, SYR, TCD, TJK, TKM, TON, TTO, TUN, TUV, TZA, UGA, UZB, VEN, VNM, VUT, WSM, YEM, ZMB, ZWE)",
+     "official": true,
+     "used_in": [
+      "advance_visa_notes"
      ]
     },
     {
@@ -9613,7 +9691,7 @@
     },
     {
      "url": "https://en.granma.cu/cuba/2026-05-06/new-immigration-foreigners-and-citizenship-laws-transform-cubas-migration-system",
-     "description": "Under Law 172 (Aliens Act, approved July 2024, effective ~November 2026), foreign nationals may obtain permanent residen",
+     "description": "Under the new migration laws (Law 171 Migration Act, art. 49, and Law 173 Aliens Act; approved July 2024, published in G",
      "official": false,
      "used_in": [
       "rbi",
@@ -12069,7 +12147,7 @@
     },
     {
      "url": "https://ericon.org.au/services/visa/",
-     "description": "Consulate of the State of Eritrea in Melbourne, Australia - official visa services page; confirms Tourist (AUD 90/45), Family Visit (AUD 120/60), Business/Employment (AUD 170-240), Official (gratis) categories; processing up to 4 weeks; validity 90 days from issue. Re-verified 2026-06-29.",
+     "description": "Consulate of the State of Eritrea in Melbourne, Australia - official visa services page; confirms Tourist (AUD 120/80), Family Visit (AUD 150/100), Business/Employment (AUD 170-240), Official (gratis) categories; processing up to 4 weeks; validity 90 days from issue. Re-verified 2026-06-29.",
      "official": true,
      "used_in": [
       "sources_checked"
@@ -14869,7 +14947,7 @@
     "mfa.gov.ge",
     "georgia.travel"
    ],
-   "source_count": 20,
+   "source_count": 21,
    "sources": [
     {
      "url": "https://matsne.gov.ge/en/document/view/2867361",
@@ -15037,6 +15115,14 @@
      "official": true,
      "used_in": [
       "sources_checked"
+     ]
+    },
+    {
+     "url": "https://matsne.gov.ge/ka/document/view/6910359",
+     "description": "D6 Immigration Visa (Study by Minors) official page",
+     "official": true,
+     "used_in": [
+      "visa_types"
      ]
     },
     {
@@ -15778,7 +15864,7 @@
     "mfa.gov.rs",
     "gov.uk"
    ],
-   "source_count": 26,
+   "source_count": 27,
    "sources": [
     {
      "url": "https://www.egembassydc.com/visas",
@@ -16000,6 +16086,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://www.guineaecuatorialpress.com/index.php/noticias/guinea_ecuatorial_y_bahamas_firman_un_acuerdo_de_exencion_de_visados_para_pasaportes_diplomaticos_y_de_servicios",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
@@ -17178,7 +17272,7 @@
     "sde.gob.hn",
     "gov.uk"
    ],
-   "source_count": 48,
+   "source_count": 49,
    "sources": [
     {
      "url": "https://inm.gob.hn/visas.html",
@@ -17571,6 +17665,14 @@
     {
      "url": "https://www.mofa.gov.ae/en/visa-exemptions-for-non-citizen",
      "description": "Visa-exempt for ordinary passport holders under the reciprocal Honduras-United Arab Emirates visa waiver agreement signe",
+     "official": true,
+     "used_in": [
+      "visa_policy"
+     ]
+    },
+    {
+     "url": "https://tnh.gob.hn/television/honduras-promociona-su-oferta-turistica-en-la-world-travel-market-de-londres-2026",
+     "description": "Category A (Exento de Visa) again from 31 October 2026: Acuerdo Ministerial No. 005-SG-2026 (SRECI), published in La Gac",
      "official": true,
      "used_in": [
       "visa_policy"
@@ -18107,7 +18209,7 @@
     },
     {
      "url": "https://travel-europe.europa.eu/en/etias",
-     "description": "ETIAS (European Travel Information and Authorisation System) will be mandatory for all visa-exempt third-country nationa",
+     "description": "EU official ETIAS portal - ETIAS launch (now planned for 2027, no fixed date as of November 2026) with 6-month transition period",
      "official": true,
      "used_in": [
       "sources_checked",
@@ -18344,7 +18446,7 @@
     "jakartapusat.imigrasi.go.id",
     "ponorogo.imigrasi.go.id"
    ],
-   "source_count": 29,
+   "source_count": 30,
    "sources": [
     {
      "url": "https://www.imigrasi.go.id/wna/daftar-negara-voa-bvk-calling-visa/daftar-negara-subjek-visa-on-arrival",
@@ -18357,7 +18459,7 @@
     },
     {
      "url": "https://www.imigrasi.go.id/wna/daftar-negara-voa-bvk-calling-visa/daftar-negara-bebas-visa-kunjungan",
-     "description": "Bebas Visa Kunjungan (BVK) - Hong Kong SAR. Resumed via Presidential Regulation 95/2024. Non-extendable.",
+     "description": "Bebas Visa Kunjungan (BVK). Added to BVK via Peraturan Menteri Imigrasi dan Pemasyarakatan No. 10 Tahun 2026 (promulgate",
      "official": false,
      "used_in": [
       "conditional_access",
@@ -18428,10 +18530,9 @@
     },
     {
      "url": "https://www.imigrasi.go.id/siaran_pers/2022/10/25/siaran-pers-ditjen-imigrasi-resmi-luncurkan-aturan-second-home-visa?lang=en-US",
-     "description": "Launched October 25, 2022 via Circular Letter IMI-0740.GR.01.01 of 2022. Allows foreign nationals or ex-Indonesian citiz",
+     "description": "",
      "official": false,
      "used_in": [
-      "rbi",
       "sources_checked"
      ]
     },
@@ -18589,6 +18690,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://www.imigrasi.go.id/wna/daftar-visa-indonesia/E33",
+     "description": "Visa index E33 (Visa Rumah Kedua). Originally launched October 25, 2022 via Circular Letter IMI-0740.GR.01.01 of 2022. F",
+     "official": true,
+     "used_in": [
+      "rbi"
      ]
     }
    ]
@@ -19802,12 +19911,10 @@
     },
     {
      "url": "https://work.iceland.is/working/long-term-visa-for-remote-workers/",
-     "description": "Iceland's Long-Term Visa for Remote Work (application form L-802). Allows up to 180 days in Iceland for remote workers e",
+     "description": "",
      "official": false,
      "used_in": [
-      "fast_track",
-      "sources_checked",
-      "visa_types"
+      "sources_checked"
      ]
     },
     {
@@ -20101,7 +20208,7 @@
     "itrade.gov.il",
     "mfa.gov.sc"
    ],
-   "source_count": 32,
+   "source_count": 33,
    "sources": [
     {
      "url": "https://israel-entry.piba.gov.il/",
@@ -20369,6 +20476,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://embassies.gov.il/colombia/en/news/visa-exemption",
+     "description": "Visa exemption restored under the Israel-Colombia mutual visa exemption agreed August 2026, in force from 2026-09-01 (it",
+     "official": true,
+     "used_in": [
+      "visa_policy"
      ]
     }
    ]
@@ -21144,7 +21259,7 @@
     },
     {
      "url": "https://www.mofa.go.jp/j_info/visit/visa/index.html",
-     "description": "Temporary Visitor Visa (Tourist) official page",
+     "description": "Transit Visa (discontinued from July 1, 2026) official page",
      "official": true,
      "used_in": [
       "visa_types"
@@ -22077,7 +22192,6 @@
      "description": "",
      "official": false,
      "used_in": [
-      "conditional_access",
       "sources_checked"
      ]
     },
@@ -22693,10 +22807,11 @@
    "sources": [
     {
      "url": "https://www.k-eta.go.kr/portal/guide/viewetaalification.do",
-     "description": "Official K-ETA eligibility and country list - Korea Immigration Service",
+     "description": "K-ETA required online before boarding (KRW 10,000, ~USD 7-8); not visa-free per taxonomy",
      "official": true,
      "used_in": [
-      "sources_checked"
+      "sources_checked",
+      "visa_policy"
      ]
     },
     {
@@ -23599,7 +23714,7 @@
     "mfa.gov.lb",
     "lebanon-embassy.org"
    ],
-   "source_count": 11,
+   "source_count": 12,
    "sources": [
     {
      "url": "https://www.general-security.gov.lb/en/posts/37",
@@ -23695,6 +23810,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://www.general-security.gov.lb/uploads/syrian-entrance2026.pdf",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
@@ -25701,7 +25824,7 @@
     },
     {
      "url": "https://www.pmlp.gov.lv/en/investments",
-     "description": "Minimum EUR 280,000 in subordinate liabilities to a Latvian credit institution for a minimum 5-year term. First-time per",
+     "description": "ABOLISHED from 15 September 2026: the new Immigration Law (adopted 20 August 2026, in force 15 September 2026, likumi.lv",
      "official": true,
      "used_in": [
       "rbi",
@@ -25719,7 +25842,7 @@
     },
     {
      "url": "https://www.pmlp.gov.lv/en/person-investing-bonds",
-     "description": "Acquisition of interest-free government bonds designated for special purposes with nominal value of EUR 250,000. Applica",
+     "description": "ABOLISHED from 15 September 2026: the new Immigration Law (adopted 20 August 2026, in force 15 September 2026, likumi.lv",
      "official": true,
      "used_in": [
       "rbi",
@@ -25728,7 +25851,7 @@
     },
     {
      "url": "https://www.pmlp.gov.lv/en/real-estate-owner-01072016",
-     "description": "For real estate acquired from 1 July 2016. Minimum EUR 250,000 property value in Riga, Jurmala or specified municipaliti",
+     "description": "ABOLISHED from 15 September 2026: under the new Immigration Law (adopted 20 August 2026, in force 15 September 2026, lik",
      "official": true,
      "used_in": [
       "rbi",
@@ -28001,7 +28124,7 @@
     "myanmarconsulatehk.org",
     "meriyadh.org"
    ],
-   "source_count": 17,
+   "source_count": 22,
    "sources": [
     {
      "url": "https://www.mofa.gov.mm/wp-content/uploads/2025/10/visa-update.pdf",
@@ -28044,8 +28167,7 @@
      "description": "Myanmar Ministry of Hotels and Tourism: Visa on Arrival page - confirmed Japan/Korea/Macau pilot second year (21-10-2025 active); Hong Kong original pilot 11-3-2024. LOADED June 2026 (2026-06-29).",
      "official": true,
      "used_in": [
-      "sources_checked",
-      "visa_policy"
+      "sources_checked"
      ]
     },
     {
@@ -28053,8 +28175,7 @@
      "description": "Myanmar Ministry of Hotels and Tourism: Confirmed second pilot for China and India VOA - 30 Aug 2025 through 29 Aug 2026. LOADED June 2026 (2026-06-29).",
      "official": true,
      "used_in": [
-      "sources_checked",
-      "visa_policy"
+      "sources_checked"
      ]
     },
     {
@@ -28080,8 +28201,7 @@
      "description": "Myanmar Consulate Hong Kong: VOA page - Hong Kong pilot confirmed 11 March 2025 through 10 March 2026 (EXPIRED). No renewal text found. LOADED June 2026 (2026-06-29).",
      "official": true,
      "used_in": [
-      "sources_checked",
-      "visa_policy"
+      "sources_checked"
      ]
     },
     {
@@ -28089,8 +28209,7 @@
      "description": "Myanmar Consulate Hong Kong: Announcement page - confirmed Malaysia ordinary passport 14-day exemption; Japan/Korea/Macau VOA 21-10-2025. LOADED June 2026 (2026-06-29).",
      "official": true,
      "used_in": [
-      "sources_checked",
-      "visa_policy"
+      "sources_checked"
      ]
     },
     {
@@ -28144,8 +28263,48 @@
      ]
     },
     {
+     "url": "https://myanmarconsulatehk.org/announcement-on-mutual-abolition-of-visas-between-myanmar-and-belarus/",
+     "description": "Holders of valid passports (incl. ordinary): visa-free stay up to 30 days per entry, max 90 days within a calendar year.",
+     "official": true,
+     "used_in": [
+      "visa_policy"
+     ]
+    },
+    {
+     "url": "https://myanmarconsulatehk.org/visa-exemption-for-the-ordinary-passport-holders-of-malaysia-for-14-days/",
+     "description": "Ordinary passport holders: 14 days, granted from 1 October 2025 on a reciprocal basis (Myanmar Consulate HK announcement",
+     "official": true,
+     "used_in": [
+      "visa_policy"
+     ]
+    },
+    {
      "url": "http://www.moi.gov.mm/moi:eng/news/20107",
      "description": "Ordinary passport holders: visa-free 30 days per visit, capped at 90 days within a year. Mutual Russia-Myanmar visa-free",
+     "official": true,
+     "used_in": [
+      "visa_policy"
+     ]
+    },
+    {
+     "url": "https://www.myanmargeneva.org/announcement-2/",
+     "description": "Tourist Visa on Arrival. Fee: USD 50. Originally launched 30 August 2023 (first one-year pilot). Second one-year pilot 3",
+     "official": true,
+     "used_in": [
+      "visa_policy"
+     ]
+    },
+    {
+     "url": "https://myanmarconsulatehk.org/extension-of-tourist-visa-on-arrival-in-myanmar-for-the-hong-kong-passport-holders/",
+     "description": "Tourist Visa on Arrival. Fee: USD 50, stay 30 days. Originally launched 11 March 2024 (first one-year pilot); second per",
+     "official": true,
+     "used_in": [
+      "visa_policy"
+     ]
+    },
+    {
+     "url": "https://www.myanmargeneva.org/announcement-3/",
+     "description": "Tourist Visa on Arrival. Fee: USD 50. Originally launched 21 October 2024 (first one-year pilot). Renewed 21 October 202",
      "official": true,
      "used_in": [
       "visa_policy"
@@ -28235,20 +28394,18 @@
     },
     {
      "url": "https://www.gov.me/en/diplomatic-missions/embassies-and-consulates-of-montenegro/russian-federation",
-     "description": "30 days visa-free by bilateral/international agreement. As of June 27, 2026, this remains in force. However, Montenegro'",
+     "description": "",
      "official": true,
      "used_in": [
-      "sources_checked",
-      "visa_policy"
+      "sources_checked"
      ]
     },
     {
      "url": "https://www.gov.me/en/diplomatic-missions/embassies-and-consulates-of-montenegro/belarus",
-     "description": "30 days visa-free by bilateral/international agreement. Confirmed live as of June 2026.",
+     "description": "",
      "official": true,
      "used_in": [
-      "sources_checked",
-      "visa_policy"
+      "sources_checked"
      ]
     },
     {
@@ -28293,11 +28450,10 @@
     },
     {
      "url": "https://www.gov.me/en/diplomatic-missions/embassies-and-consulates-of-montenegro/kazakhstan",
-     "description": "TEMPORARY: Citizens of Kazakhstan may enter, transit through, and stay in Montenegro for up to 30 days with a valid trav",
+     "description": "",
      "official": true,
      "used_in": [
-      "sources_checked",
-      "visa_policy"
+      "sources_checked"
      ]
     },
     {
@@ -28310,11 +28466,10 @@
     },
     {
      "url": "https://www.gov.me/en/article/press-release-from-the-98th-cabinet-session",
-     "description": "Added to visa-free list by Cabinet decree aligning with EU Regulation (EU) 2018/1806.",
+     "description": "",
      "official": true,
      "used_in": [
-      "sources_checked",
-      "visa_policy"
+      "sources_checked"
      ]
     },
     {
@@ -28327,11 +28482,10 @@
     },
     {
      "url": "https://www.gov.me/en/article/montenegro-continues-to-align-its-visa-policy-with-the-eu",
-     "description": "Previously 90 days visa-free; suspended Oct 2025 then reinstated Dec 2025 with reduced 30-day stay per Decree Amending t",
+     "description": "",
      "official": true,
      "used_in": [
-      "sources_checked",
-      "visa_policy"
+      "sources_checked"
      ]
     },
     {
@@ -28886,7 +29040,7 @@
     "edbmauritius.org",
     "pmo.govmu.org"
    ],
-   "source_count": 28,
+   "source_count": 29,
    "sources": [
     {
      "url": "https://passport.govmu.org/passport/?page_id=605",
@@ -28956,12 +29110,10 @@
     },
     {
      "url": "https://residency.mu/invest/investment-of-usd-50000/",
-     "description": "Minimum investment of USD 50,000. Occupation Permit valid for 10 years, renewable. Eligible for 20-year Permanent Reside",
+     "description": "Residency in Mauritius (official EDB portal) - Investment page",
      "official": true,
      "used_in": [
-      "rbi",
-      "sources_checked",
-      "visa_types"
+      "sources_checked"
      ]
     },
     {
@@ -29103,6 +29255,15 @@
      "official": false,
      "used_in": [
       "sources_checked"
+     ]
+    },
+    {
+     "url": "https://residency.mu/invest/investment-of-usd-100000/",
+     "description": "Minimum investment of USD 100,000 (the former USD 50,000 investor option is no longer offered on the official EDB reside",
+     "official": true,
+     "used_in": [
+      "rbi",
+      "visa_types"
      ]
     },
     {
@@ -30170,7 +30331,7 @@
     "migob.gob.ni",
     "mific.gob.ni"
    ],
-   "source_count": 34,
+   "source_count": 35,
    "sources": [
     {
      "url": "https://www.mint.gob.ni/migracion/disposicion-n-002-2026-cambio-de-categorias-migratorias-de-visa-para-ingresar-a-nicaragua/",
@@ -30451,6 +30612,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://www.info.gov.hk/gia/general/202607/27/P2026072700708.htm",
+     "description": "Visa-free under Disposición N° 002-2026. Listed as 'Hong Kong (Región Administrativa Especial de China)'. Holders of HKS",
+     "official": false,
+     "used_in": [
+      "visa_policy"
      ]
     }
    ]
@@ -31014,7 +31183,7 @@
     "hkg.nepalconsulate.gov.np",
     "ca.nepalembassy.gov.np"
    ],
-   "source_count": 35,
+   "source_count": 36,
    "sources": [
     {
      "url": "https://ntb.gov.np/plan-your-trip/before-you-come/tourist-visa",
@@ -31096,11 +31265,10 @@
     },
     {
      "url": "https://nepaliport.immigration.gov.np/onlinevisa-mission/application",
-     "description": "Nepal offers an online pre-arrival visa application via nepaliport.immigration.gov.np. Available to the same nationaliti",
+     "description": "",
      "official": true,
      "used_in": [
-      "sources_checked",
-      "visa_policy"
+      "sources_checked"
      ]
     },
     {
@@ -31307,6 +31475,14 @@
      "used_in": [
       "visa_types"
      ]
+    },
+    {
+     "url": "https://immigration.gov.np/eta-visa-nepal",
+     "description": "The Department of Immigration now issues a fully online tourist visa (branded 'ETA Visa', fee-paying, so classified here",
+     "official": true,
+     "used_in": [
+      "visa_policy"
+     ]
     }
    ]
   },
@@ -31321,7 +31497,7 @@
     "ronlaw.gov.nr",
     "cs.mfa.gov.cn"
    ],
-   "source_count": 16,
+   "source_count": 17,
    "sources": [
     {
      "url": "https://nauru.tradeportal.org/media/Immigration%20Regulations%202014.pdf",
@@ -31456,6 +31632,15 @@
      "official": true,
      "used_in": [
       "sources_checked"
+     ]
+    },
+    {
+     "url": "https://ronlaw.gov.nr/assets/docs/acts/2014/Immigration%20Act%202014_serv5.pdf",
+     "description": "Russia is item 2 of Schedule 5 (Visa Waiver Agreement Countries) of the Immigration Regulations 2014, with no passport-t",
+     "official": true,
+     "used_in": [
+      "conditional_access",
+      "visa_policy"
      ]
     }
    ]
@@ -31699,7 +31884,7 @@
     "gcc-sg.org",
     "decree.om"
    ],
-   "source_count": 37,
+   "source_count": 38,
    "sources": [
     {
      "url": "https://www.fm.gov.om/en/visitors/entry-visas/",
@@ -31983,6 +32168,14 @@
      ]
     },
     {
+     "url": "https://www.fm.gov.om/en/52262/",
+     "description": "Free 14-Day Tourist Visa official page",
+     "official": true,
+     "used_in": [
+      "visa_types"
+     ]
+    },
+    {
      "url": "https://gov.om/en/w/get-land-transit-visa",
      "description": "Land Transit Visa official page",
      "official": true,
@@ -32007,9 +32200,9 @@
      ]
     },
     {
-     "url": "https://www.visahq.com/news/2026-01-04/es/spain-and-oman-ratify-mutual-visa-free-travel-for-diplomatic-and-service-passports/",
+     "url": "https://www.fm.gov.om/en/41716/",
      "description": "",
-     "official": false,
+     "official": true,
      "used_in": [
       "conditional_access"
      ]
@@ -32325,7 +32518,7 @@
     "panaconsul.net",
     "embassyofpanama.org"
    ],
-   "source_count": 31,
+   "source_count": 32,
    "sources": [
     {
      "url": "https://www.migracion.gob.pa/",
@@ -32440,7 +32633,7 @@
     },
     {
      "url": "https://mici.gob.pa/programa-de-inversionista-calificado/",
-     "description": "Established by Decreto Ejecutivo 722 (and subsequent amendments including Decreto 109 and Decreto 193 of 2024). Grants i",
+     "description": "Established by Decreto Ejecutivo 722 of 2020 (and subsequent amendments including Decreto 109 and Decreto 193 of 2024), ",
      "official": true,
      "used_in": [
       "rbi",
@@ -32450,12 +32643,11 @@
     },
     {
      "url": "https://www.embassyofpanama.org/visas-1",
-     "description": "Visa-free up to 3 months. Listed as 'Saint Thomas and Prince' in the 'No Visa Required' section of the official Embassy ",
+     "description": "Visa Diplomática / Exención para Pasaporte Diplomático (Diplomatic Visa / Diplomatic Passport Exemption) official page",
      "official": false,
      "used_in": [
       "conditional_access",
       "sources_checked",
-      "visa_policy",
       "visa_types"
      ]
     },
@@ -32588,6 +32780,14 @@
      "used_in": [
       "visa_types"
      ]
+    },
+    {
+     "url": "https://www.migracion.gob.pa/wp-content/uploads/2026/10/NacionalesquerequierenVisadeAcuerdoaPasaporteordinario.pdf",
+     "description": "Visa-free since 30 June 2026: Executive Decree 12 of 30 June 2026 (Gaceta Oficial No. 30557-C) repealed the 2015 stamped",
+     "official": true,
+     "used_in": [
+      "visa_policy"
+     ]
     }
    ]
   },
@@ -32603,7 +32803,7 @@
     "travel.state.gov",
     "mofa.gov.qa"
    ],
-   "source_count": 26,
+   "source_count": 28,
    "sources": [
     {
      "url": "https://www.gob.pe/en/36240-apply-for-a-tourist-visa-to-enter-peru",
@@ -32832,6 +33032,22 @@
      "official": true,
      "used_in": [
       "visa_policy"
+     ]
+    },
+    {
+     "url": "https://cdn.www.gob.pe/uploads/document/file/10954395/2315744-requerimientos-y-exoneracion-de-visas-para-ciudadanos-extranjeros-que-cuenten-con-pasaportes-ordinarios.pdf",
+     "description": "Tourist. Visa-free up to 90 days, extendable once for an equal period within 365 days (Decreto Supremo 109-2003-RE). Bus",
+     "official": true,
+     "used_in": [
+      "visa_policy"
+     ]
+    },
+    {
+     "url": "https://www.gob.pe/institucion/rree/normas-legales/8433751-033-2026-re",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
@@ -33247,13 +33463,14 @@
    "name": "Papua New Guinea",
    "official_domains": [
     "ica.gov.pg",
+    "icsa.gov.pg",
     "evisa.ica.gov.pg",
     "pngdac.ica.gov.pg",
     "info.gov.pg",
     "pmnec.gov.pg",
     "travel.state.gov"
    ],
-   "source_count": 13,
+   "source_count": 15,
    "sources": [
     {
      "url": "https://ica.gov.pg/visa-information/visa-on-arrival",
@@ -33352,11 +33569,27 @@
      ]
     },
     {
+     "url": "https://icsa.gov.pg/do-i-need-a-visa",
+     "description": "Visa waiver under the PNG-UAE MoU on Mutual Exemption of Entry Visa Requirements (signed February 4, 2026). ICSA 'Do I n",
+     "official": true,
+     "used_in": [
+      "visa_policy"
+     ]
+    },
+    {
      "url": "https://www.ica.gov.pg/visa/visit/visitor",
      "description": "Papua New Guinea's Immigration and Citizenship Authority explicitly excludes the United States (mainland) from its Visa-",
      "official": true,
      "used_in": [
       "visa_policy"
+     ]
+    },
+    {
+     "url": "https://icsa.gov.pg/travel/visa-on-arrival",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     },
     {
@@ -35147,11 +35380,11 @@
     "en.mvd.ru",
     "en.kremlin.ru"
    ],
-   "source_count": 31,
+   "source_count": 33,
    "sources": [
     {
      "url": "https://electronic-visa.kdmid.ru/index_en.html",
-     "description": "Bilateral agreement for organized tourist groups only (5-50 persons); 15 days; max 90 per 180 days; individual visa-free",
+     "description": "Bilateral agreement; 30 days. SCHEDULED CHANGE: Montenegro terminated the 2008 mutual travel agreement (visas for Russia",
      "official": false,
      "used_in": [
       "sources_checked",
@@ -35187,11 +35420,10 @@
     },
     {
      "url": "http://en.kremlin.ru/acts/news/78616",
-     "description": "Executive Order (signed Dec 1, 2025, in force Dec 1, 2025 - Sep 14, 2026): individual ordinary-passport holders may ente",
+     "description": "",
      "official": false,
      "used_in": [
-      "sources_checked",
-      "visa_policy"
+      "sources_checked"
      ]
     },
     {
@@ -35412,6 +35644,22 @@
      "official": true,
      "used_in": [
       "advance_visa_notes"
+     ]
+    },
+    {
+     "url": "http://kremlin.ru/acts/news/80977",
+     "description": "Temporary visa-free regime under Presidential Executive Order No. 730 of October 12, 2026, in force October 15, 2026 unt",
+     "official": true,
+     "used_in": [
+      "visa_policy"
+     ]
+    },
+    {
+     "url": "http://en.kremlin.ru/acts/news/80315",
+     "description": "Executive Order No. 872 (signed Dec 1, 2025, in force Dec 1, 2025), extended by Executive Order of July 20, 2026 until D",
+     "official": true,
+     "used_in": [
+      "visa_policy"
      ]
     }
    ]
@@ -35712,7 +35960,7 @@
     "gcc-sg.org",
     "moi.gov.sa"
    ],
-   "source_count": 36,
+   "source_count": 37,
    "sources": [
     {
      "url": "https://visa.visitsaudi.com/",
@@ -36017,6 +36265,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://www.visitsaudi.com/en/campaigns/package-visa",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
@@ -36618,7 +36874,7 @@
     "mfaet.gov.sb",
     "eur-lex.europa.eu"
    ],
-   "source_count": 22,
+   "source_count": 23,
    "sources": [
     {
      "url": "https://immigration.gov.sb/",
@@ -36630,20 +36886,20 @@
     },
     {
      "url": "https://immigration.gov.sb/visas/",
-     "description": "Citizens of MSG member states (Fiji, PNG, Vanuatu) receive a complimentary 60-day single-entry visitor visa with no exte",
+     "description": "Family Relationship Visa - Solomon Islands Citizen Dependent official page",
      "official": true,
      "used_in": [
       "sources_checked",
-      "visa_policy",
       "visa_types"
      ]
     },
     {
      "url": "https://immigration.gov.sb/visitor-visa-tourist/",
-     "description": "Visitor Visa - Tourist official page",
+     "description": "Since the new visa regime was implemented (officially announced 6 September 2026), the concessional arrangement under wh",
      "official": true,
      "used_in": [
       "sources_checked",
+      "visa_policy",
       "visa_types"
      ]
     },
@@ -36694,11 +36950,10 @@
     },
     {
      "url": "https://www.un.int/solomonislands/solomonislands/visa-information",
-     "description": "Visitors with a valid passport (6 months validity), return/onward ticket, and sufficient funds receive a visitor's permi",
+     "description": "",
      "official": false,
      "used_in": [
-      "sources_checked",
-      "visa_policy"
+      "sources_checked"
      ]
     },
     {
@@ -36807,6 +37062,15 @@
      "description": "Extended Stay Visitor Visa official page",
      "official": true,
      "used_in": [
+      "visa_types"
+     ]
+    },
+    {
+     "url": "https://immigration.gov.sb/visitor-visa-melanesian-spearhead-group-msg/",
+     "description": "Citizens of MSG member states (Fiji, PNG, Vanuatu) must fill in the MSG form in the e-Visa portal before travel (passpor",
+     "official": true,
+     "used_in": [
+      "visa_policy",
       "visa_types"
      ]
     }
@@ -38410,7 +38674,7 @@
     "icf.sr",
     "mea.gov.in"
    ],
-   "source_count": 18,
+   "source_count": 19,
    "sources": [
     {
      "url": "https://gov.sr/ministeries/ministerie-van-buitenlandse-zaken-internationale-handel-samenwerking/reizen-naar-suriname/",
@@ -38553,6 +38817,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://suriname.vfsevisa.com/",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     },
     {
@@ -39175,7 +39447,7 @@
     },
     {
      "url": "https://travel-europe.europa.eu/en/etias",
-     "description": "ETIAS (European Travel Information and Authorisation System) is expected to launch in Q4 2026. Once operational, all vis",
+     "description": "ETIAS (European Travel Information and Authorisation System) launch now planned for 2027 (no fixed date as of November 2",
      "official": true,
      "used_in": [
       "sources_checked",
@@ -40210,7 +40482,7 @@
     },
     {
      "url": "https://image.mfa.go.th/mfa/0/zE6021nSnu/0303/Bilat_Ordinary.pdf",
-     "description": "Bilateral visa exemption agreement for ordinary passport holders, 30-day stay. Confirmed in Thai MFA Department of Consu",
+     "description": "Bilateral visa exemption agreement for ordinary passport holders, 30-day stay (MFA Department of Consular Affairs bilate",
      "official": true,
      "used_in": [
       "sources_checked",
@@ -40411,7 +40683,7 @@
     },
     {
      "url": "https://doha.thaiembassy.org/en/publicservice/tourist-visa-exemption-visa-on-arrival?page=5d7e6a3c15e39c032c006dba&menu=5d7e6a3c15e39c032c006dbb",
-     "description": "Visa exemption for tourism and short-term business, effective 15 July 2024. Upcoming change: Cabinet (19 May 2026) appro",
+     "description": "Visa exemption for tourism, up to 30 days (ordinary passport), in force from 15 September 2026 under the Ministry of Int",
      "official": true,
      "used_in": [
       "visa_policy"
@@ -40452,7 +40724,7 @@
     "conf2024.dushanbewaterprocess.org",
     "travel.state.gov"
    ],
-   "source_count": 29,
+   "source_count": 30,
    "sources": [
     {
      "url": "https://mfa.tj/en/main/entry-visa/visa-information (SSL error, could not fetch)",
@@ -40643,6 +40915,14 @@
      ]
     },
     {
+     "url": "https://mfa.tj/en/mazarisharif/view/18655/on-the-preservation-of-the-visa-free-regime-between-the-republic-of-tajikistan-and-the-republic-of-moldova",
+     "description": "All passport types. 90 days within any 180-day period under a bilateral arrangement maintaining the visa-free regime fro",
+     "official": true,
+     "used_in": [
+      "visa_policy"
+     ]
+    },
+    {
      "url": "https://en.wikipedia.org/wiki/Visa_policy_of_Tajikistan",
      "description": "Ordinary passport. Added May 2024 (EU member state expansion). Diplomatic/service passports receive 90 days (see conditi",
      "official": false,
@@ -40659,19 +40939,19 @@
      ]
     },
     {
-     "url": "https://mfa.tj/en/dubai/consular-issues/consular-services/standard-visa",
-     "description": "Ordinary passport holders require an e-visa via www.evisa.tj (not visa-free). Eligible for Tajikistan's simplified e-vis",
+     "url": "https://www.mfa.tj/tg/tehran/view/19653/nizomi-biduni-ravodid-baini-tojikiston-va-eron-purra-ba-tatbiq-rasid",
+     "description": "Ordinary passport. Up to 30 days within a 90-day period counted from first entry, at all international border crossings ",
      "official": true,
      "used_in": [
       "visa_policy"
      ]
     },
     {
-     "url": "https://cs.gov.tj/en/visa-free-air-travel-announced-between-tajikistan-and-iran/",
-     "description": "",
+     "url": "https://mfa.tj/en/dubai/consular-issues/consular-services/standard-visa",
+     "description": "Ordinary passport holders require an e-visa via www.evisa.tj (not visa-free). Eligible for Tajikistan's simplified e-vis",
      "official": true,
      "used_in": [
-      "conditional_access"
+      "visa_policy"
      ]
     },
     {
@@ -40704,7 +40984,7 @@
     "migration.gov.tm",
     "invest.gov.tm"
    ],
-   "source_count": 28,
+   "source_count": 29,
    "sources": [
     {
      "url": "https://www.mfa.gov.tm/en",
@@ -40794,12 +41074,11 @@
     },
     {
      "url": "https://migration.gov.tm/en",
-     "description": "Electronic Visa (e-Visa) - Enacted, Not Yet Operational official page",
+     "description": "",
      "official": true,
      "used_in": [
       "conditional_access",
-      "sources_checked",
-      "visa_types"
+      "sources_checked"
      ]
     },
     {
@@ -40933,6 +41212,14 @@
      ]
     },
     {
+     "url": "https://evisa.migration.gov.tm/web/",
+     "description": "Electronic Visa (e-Visa) official page",
+     "official": true,
+     "used_in": [
+      "visa_types"
+     ]
+    },
+    {
      "url": "https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Turkmenistan.html",
      "description": "Advance-visa note (USA)",
      "official": true,
@@ -40949,7 +41236,7 @@
     "timor-leste.gov.tl",
     "customs.gov.tl"
    ],
-   "source_count": 39,
+   "source_count": 40,
    "sources": [
     {
      "url": "https://www.migracao.gov.tl/html/sub0301.php",
@@ -41042,11 +41329,10 @@
     },
     {
      "url": "https://customs.gov.tl/travelers/obtaining-a-visa/",
-     "description": "US nationals are visa-exempt for tourism per Timor-Leste Customs Authority (customs.gov.tl). US nationals (along with Po",
+     "description": "",
      "official": true,
      "used_in": [
-      "sources_checked",
-      "visa_policy"
+      "sources_checked"
      ]
     },
     {
@@ -41281,6 +41567,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://migracao.gov.tl/wp/tourist-visa/",
+     "description": "Tourist visa on arrival available at all official border posts (air, land, or sea) open to foreign nationals and with a ",
+     "official": true,
+     "used_in": [
+      "visa_policy"
      ]
     }
    ]
@@ -41916,7 +42210,7 @@
     },
     {
      "url": "https://www.evisa.gov.tr/en/info/who-is-eligible-for-e-visa/",
-     "description": "E-visa eligible; age restrictions apply for ordinary passport holders ages 15-64. Travelers under 15 or over 65 may be v",
+     "description": "E-visa required; visa issuance at borders terminated January 2, 2026. Must obtain e-visa online before travel.",
      "official": true,
      "used_in": [
       "conditional_access",
@@ -41988,11 +42282,10 @@
     },
     {
      "url": "https://en.wikipedia.org/wiki/Visa_policy_of_Turkey",
-     "description": "90 days within 180-day period, ordinary passport; bilateral visa exemption agreement",
+     "description": "",
      "official": false,
      "used_in": [
-      "sources_checked",
-      "visa_policy"
+      "sources_checked"
      ]
     },
     {
@@ -42197,7 +42490,7 @@
    "sources": [
     {
      "url": "https://www.boca.gov.tw/cp-149-4486-7785a-2.html",
-     "description": "Ordinary passport holders and Certificate of Identity holders; scheme valid until July 31, 2026; proof of accommodation ",
+     "description": "Ordinary passport holders and Certificate of Identity holders; scheme valid until July 31, 2027 (extended from August 1,",
      "official": true,
      "used_in": [
       "sources_checked",
@@ -42224,7 +42517,7 @@
     },
     {
      "url": "https://www.boca.gov.tw/cp-181-8051-69fbd-2.html",
-     "description": "Must be recommended by Taiwan External Trade Development Council (TAITRA) overseas offices",
+     "description": "Must be recommended by Taiwan External Trade Development Council (TAITRA) overseas offices. Sri Lanka was also in this g",
      "official": true,
      "used_in": [
       "conditional_access",
@@ -42606,7 +42899,7 @@
     "www.immigration.go.tz",
     "immigration.go.tz"
    ],
-   "source_count": 17,
+   "source_count": 18,
    "sources": [
     {
      "url": "https://visa.immigration.go.tz/guidelines",
@@ -42751,6 +43044,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://www.immigration.go.tz/websiteportal/uploads/media/media_20260925_183600_6abc49cf7e.pdf",
+     "description": "Excluded from visa-free under Commonwealth exception. Removed from the Referred Visa Category with immediate effect on 2",
+     "official": true,
+     "used_in": [
+      "visa_policy"
      ]
     }
    ]
@@ -43099,7 +43400,7 @@
    "sources": [
     {
      "url": "https://mfa.gov.ua/en/consular-affairs/entry-and-stay-foreigners-ukraine/entry-regime-ukraine-foreign-citizens",
-     "description": "Visa-free entry for up to 90 days within any 180-day period for business, tourist, and private trips, provided documents",
+     "description": "Visa-free entry for up to 90 days within any 180-day period (official MFA entry-regime table: 'visa-free up to 90 days w",
      "official": true,
      "used_in": [
       "sources_checked",
@@ -43592,7 +43893,7 @@
     "ecfr.gov",
     "fam.state.gov"
    ],
-   "source_count": 52,
+   "source_count": 53,
    "sources": [
     {
      "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visa-waiver-program.html",
@@ -43981,6 +44282,14 @@
      ]
     },
     {
+     "url": "https://www.trumpcard.gov/",
+     "description": "Established by Executive Order 14351 (The Gold Card); applications open via trumpcard.gov. Individual applicants pay a n",
+     "official": true,
+     "used_in": [
+      "rbi"
+     ]
+    },
+    {
      "url": "https://www.uscis.gov/working-in-the-united-states/temporary-workers/o-1-visa-individuals-with-extraordinary-ability-or-achievement",
      "description": "Nonimmigrant visa. Can serve as a stepping stone to EB-1A (Alien of Extraordinary Ability) permanent residency. No annua",
      "official": true,
@@ -44033,7 +44342,7 @@
     "uzbekistan.org",
     "un.int/uzbekistan"
    ],
-   "source_count": 20,
+   "source_count": 21,
    "sources": [
     {
      "url": "https://gov.uz/en/mfa/activity_page/o-zbekiston-respublikasi-vizasi",
@@ -44195,6 +44504,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://lex.uz/ru/docs/8450765",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     },
     {
@@ -44513,7 +44830,7 @@
     "argentina.embajada.gob.ve",
     "historico.tsj.gob.ve"
    ],
-   "source_count": 39,
+   "source_count": 40,
    "sources": [
     {
      "url": "https://mppre.gob.ve/detalle_turismo/2",
@@ -44834,6 +45151,14 @@
      "used_in": [
       "visa_types"
      ]
+    },
+    {
+     "url": "https://mppre.gob.ve/publicacion/4431-venezuela-y-serbia-abordan-temas-de-la-agenda-bilateral-en-reunion-diplomatica",
+     "description": "Visa-free for ordinary passport holders under the Venezuela-Serbia Agreement on Visa Suppression for Holders of Ordinary",
+     "official": true,
+     "used_in": [
+      "visa_policy"
+     ]
     }
    ]
   },
@@ -44847,7 +45172,7 @@
     "vietnam.gov.vn",
     "prearrival.immigration.gov.vn"
    ],
-   "source_count": 20,
+   "source_count": 22,
    "sources": [
     {
      "url": "https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html",
@@ -45019,6 +45344,22 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://safetravel.kemlu.go.id/appeal/1/3604cf0d-b4aa-4136-ab85-6a3e8a8b5dbe",
+     "description": "Visa exemption for ordinary passport holders under the ASEAN Framework Agreement on Visa Exemption: up to 14 days, for t",
+     "official": false,
+     "used_in": [
+      "visa_policy"
+     ]
+    },
+    {
+     "url": "https://baochinhphu.vn/thi-diem-mien-thi-thuc-cho-cong-dan-trung-quoc-di-du-lich-theo-doan-den-khanh-hoa-102261012185353656.htm",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
@@ -45673,7 +46014,7 @@
     "gov.za",
     "saembassy.org"
    ],
-   "source_count": 26,
+   "source_count": 27,
    "sources": [
     {
      "url": "https://dirco.gov.za/paris/wp-content/uploads/sites/6/2024/12/COUNTRIES-EXEMPT-FROM-VISAS.pdf",
@@ -45898,6 +46239,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://dirco.gov.za/venezuela/2026/10/19/countries-currently-live-on-the-eta-platform/",
+     "description": "Ordinary passport holders are visa-required (not on the DHA visa-exemption list, issued 9 December 2025). Short-stay (to",
+     "official": true,
+     "used_in": [
+      "visa_policy"
      ]
     }
    ]
