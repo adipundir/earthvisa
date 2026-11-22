@@ -568,7 +568,14 @@ for (const f of files) {
       // Conditional entries (held-credential or diplomatic/service-only) must NOT be inverted
       // as ordinary nationality reach - that mis-maps "valid Schengen visa" onto Schengen
       // passports and counts diplomatic-only waivers for ordinary travellers.
-      const credObjs = credObjsFromLabel(entry.nationality);
+      // An entry that carries an explicit iso3 IS a nationality edge; its label is just
+      // qualified prose ("Australia (citizens and permanent residents)", "Serbia
+      // (biometric passport holders)"). credObjsFromLabel matches on words like
+      // "permanent resident" and "holders", so without this guard it reclassified 27 such
+      // entries as held-credential rules and dropped them - including Australia -> New
+      // Zealand, which made New Zealand publish zero inbound visa-free nationalities.
+      // A genuine credential rule ("holders of a valid US visa") never carries an iso3.
+      const credObjs = entry.iso3 ? [] : credObjsFromLabel(entry.nationality);
       const ptypes = restrictedPassportTypes(entry.nationality, entry.notes, level);
       if (credObjs.length) {
         if (!hasStructured) {
@@ -655,9 +662,18 @@ for (const f of files) {
     // is not enough - the compute engine never reads prose, only nationalityScope). An
     // "any" grant with an unresolvable/unenumerated exclusion should not appear here at
     // all - see EGY/JAM (resolvable, listed) vs GTM/SLV (unenumerable, entry omitted).
-    if (scope === null && ca.basis === "credential" && ca.excluded_nationalities) {
-      const excluded = new Set(resolveNatList(ca.excluded_nationalities) || []);
+    // Two spellings exist in data/ for the same idea. KOR.json writes its 23-nationality
+    // carve-out as `ineligible_nationalities`; everything else writes
+    // `excluded_nationalities`. Reading only the latter silently published Korea's
+    // credential waiver to all 199 nationalities including the 23 it explicitly bars -
+    // a false-permissive edge, which is the worst error this project can ship. Accept
+    // both keys rather than rewriting the record, so a future file using either spelling
+    // is safe by default.
+    const carveOut = ca.excluded_nationalities || ca.ineligible_nationalities;
+    if (scope === null && ca.basis === "credential" && carveOut) {
+      const excluded = new Set(resolveNatList(carveOut) || []);
       if (excluded.size) scope = ALL_ISO3.filter((x) => !excluded.has(x));
+      else negationGaps.push(`${iso3} [${level}] credential carve-out did not resolve to any iso3, grant left unscoped: ${JSON.stringify(carveOut).slice(0, 80)}`);
     }
     if (ca.basis === "passport_type") {
       const types = (Array.isArray(ca.passport_types) ? ca.passport_types : []).filter((t) => t !== "ordinary" && t !== "any");
