@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://earthvisa.in/terms" },
 };
 
-const UPDATED = "6 August 2026";
+const UPDATED = "7 December 2026";
 
 export default function TermsPage() {
   return (
@@ -29,14 +29,49 @@ export default function TermsPage() {
         <section className="space-y-3">
           <h2 className="text-[20px] font-bold text-ink">What Earth Visa is</h2>
           <p>
-            Earth Visa is an information tool. It collects visa rules that governments publish and
-            presents them for a given passport and destination, with a link to the official source
-            for every fact.
+            Earth Visa collects visa rules that governments publish and presents them for a given
+            passport and destination, with a link to the official source for every fact. In the iOS
+            app it is also a visa application service: for the destinations listed there, we prepare
+            your application and file it with the government on your behalf.
           </p>
           <p className="font-semibold text-ink">
-            Earth Visa is not an immigration adviser, a law firm or a travel agent, and nothing here
-            is legal advice.
+            Earth Visa is not a government, an immigration adviser or a law firm, and nothing here is
+            legal advice.
           </p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-[20px] font-bold text-ink">Applying through the app</h2>
+          <p>When you apply, we check your details and documents, file the application on the
+            official portal or with the visa centre the government appoints, keep you updated, and
+            pass on the government&apos;s decision and any visa it issues.</p>
+          <ul className="ml-5 list-disc space-y-1.5">
+            <li>
+              The government decides. We cannot guarantee that a visa will be granted, or when.
+              Decision times we show are what usually happens, not a promise.
+            </li>
+            <li>
+              You confirm that everything you give us is true, complete and matches your documents,
+              that the documents are genuine, and that you are each traveller or have their consent
+              to apply for them.
+            </li>
+            <li>
+              You authorise us to submit the application and its documents to the government on
+              your behalf and to pay the government fee for you.
+            </li>
+            <li>
+              Before you pay you see the government fee and the Earth Visa fee for each traveller.
+              Government fees are set by governments and may change before we file; if one rises, we
+              ask you before filing.
+            </li>
+            <li>
+              Refunds follow our{" "}
+              <Link className="text-accent underline underline-offset-2" href="/refunds">
+                refund policy
+              </Link>
+              . You can withdraw for a full refund until we file.
+            </li>
+          </ul>
         </section>
 
         <section className="space-y-3">
@@ -85,7 +120,7 @@ export default function TermsPage() {
         <section className="space-y-3">
           <h2 className="text-[20px] font-bold text-ink">Accounts</h2>
           <p>
-            You do not need an account to look anything up. If you create one, keep your phone and
+            You do not need an account to look anything up. If you create one, keep your email and
             sign-in method secure, and tell us if you think someone else has access. You can delete
             your account at any time from the app, which permanently removes your data.
           </p>
@@ -115,7 +150,8 @@ export default function TermsPage() {
           <p>
             Earth Visa is provided as is, without warranty. To the extent the law allows, we are not
             liable for loss arising from reliance on it, including missed travel, refused
-            applications, or fees you cannot recover. Nothing here limits liability that cannot be
+            applications, or fees you cannot recover, and our liability for an application is
+            limited to the fees you paid us for it. Nothing here limits liability that cannot be
             limited by law.
           </p>
         </section>

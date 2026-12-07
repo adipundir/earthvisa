@@ -137,6 +137,20 @@ export default function SiteFooter() {
               Terms
             </Link>
             <span className="h-3 w-px bg-hair-strong" aria-hidden="true" />
+            <Link
+              href="/refunds"
+              className="relative text-[13px] text-ink-2 underline-offset-2 transition after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[''] hover:text-ink hover:underline"
+            >
+              Refunds
+            </Link>
+            <span className="h-3 w-px bg-hair-strong" aria-hidden="true" />
+            <Link
+              href="/support"
+              className="relative text-[13px] text-ink-2 underline-offset-2 transition after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[''] hover:text-ink hover:underline"
+            >
+              Help
+            </Link>
+            <span className="h-3 w-px bg-hair-strong" aria-hidden="true" />
             <a
               href="https://instagram.com/earthvisa.in"
               target="_blank"

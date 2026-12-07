@@ -5,9 +5,10 @@ import Link from "next/link";
 //
 // Written against what the code actually does, not from a template. Every claim
 // here is checkable against a file: /api/subscribe, /api/report, /api/auth/*,
-// src/lib/subscribers.ts, src/lib/reports.ts, src/lib/auth/store.ts, and the
-// analytics scripts in layout.tsx. If any of those change, this page changes in
-// the same commit.
+// /api/applications/*, /api/checkouts/*, /api/devices, src/lib/subscribers.ts,
+// src/lib/reports.ts, src/lib/auth/store.ts, src/lib/filing/*, src/lib/payments/*,
+// src/lib/notify/*, src/lib/edge.ts, and the analytics scripts in layout.tsx. If
+// any of those change, this page changes in the same commit.
 //
 // Required by App Store Guideline 5.1.1(i) before the iOS app can be submitted,
 // and required independently of the app because the site already collects
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://earthvisa.in/privacy" },
 };
 
-const UPDATED = "11 October 2026";
+const UPDATED = "7 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -39,7 +40,8 @@ export default function PrivacyPage() {
           </p>
           <p>
             We only hold personal data when you deliberately give it to us: by creating an account,
-            reporting an inaccuracy, asking to be notified, or claiming an Earthling profile.
+            applying for a visa through the app, reporting an inaccuracy, asking to be notified, or
+            claiming an Earthling profile.
           </p>
         </section>
 
@@ -48,14 +50,36 @@ export default function PrivacyPage() {
 
           <h3 className="pt-2 text-[16.5px] font-semibold text-ink">If you create an account in the iOS app</h3>
           <p>
-            We store your phone number, or the identifier and email address Apple gives us if you use
-            Sign in with Apple. If you use Sign in with Apple and choose to hide your address, Apple
+            We store your email address if you sign in with a code sent by email, the identifier and
+            email address Apple gives us if you use Sign in with Apple, or your phone number if you
+            sign in with one. If you use Sign in with Apple and choose to hide your address, Apple
             gives us a relay address and never your real one. We also store a session token so you
-            stay signed in.
+            stay signed in, and your name if you add it.
           </p>
           <p>
             Verification codes are stored only as a one-way hash, never as the code itself, and are
             deleted as soon as they are used or expire.
+          </p>
+
+          <h3 className="pt-2 text-[16.5px] font-semibold text-ink">If you apply for a visa through the app</h3>
+          <p>
+            An application needs what the destination&apos;s government asks for, so we store, for each
+            traveller: the details in their passport (names, sex, dates and place of birth,
+            nationality, passport number and dates), contact details and address, travel dates and
+            where they will stay, any other answers the visa form needs, and the documents attached,
+            such as the passport bio page, a photo and supporting documents. We also store the
+            messages you exchange with us and a record of every step the application goes through.
+          </p>
+          <p>
+            We use this only to check, prepare and file that application with the destination&apos;s
+            government, its official visa portal or the visa centre it appoints, to tell you how it is
+            going, to answer you, and to refund you when our refund policy says so. Only the Earth Visa
+            team members handling your application can open it, and every time they do is logged.
+          </p>
+          <p>
+            When you pay, Razorpay processes the payment. We receive the amount, its status and
+            Razorpay&apos;s reference numbers, never your card, UPI or bank details. If you allow
+            notifications, we store the token Apple gives us to send them to your phone.
           </p>
 
           <h3 className="pt-2 text-[16.5px] font-semibold text-ink">If you report an inaccuracy</h3>
@@ -80,8 +104,8 @@ export default function PrivacyPage() {
 
           <h3 className="pt-2 text-[16.5px] font-semibold text-ink">When you simply browse the website</h3>
           <p>
-            Google Cloud&apos;s load balancer tells us the two-letter country your
-            request came from so we can guess your passport. We do not store it. On some pages we use Microsoft
+            Cloudflare, which delivers the site, tells us the two-letter country your request came
+            from so we can guess your passport. We do not store it. On some pages we use Microsoft
             Clarity, which records how people scroll and click and can capture a replay of a browsing
             session, so we can see where the site confuses people. You can opt out of Clarity at{" "}
             <a
@@ -100,21 +124,21 @@ export default function PrivacyPage() {
           <h2 className="text-[20px] font-bold text-ink">What the iOS app does not do</h2>
           <p>
             The app contains no advertising identifier, no tracking SDK, no third-party analytics and
-            no crash-reporting service. It does not ask for your location. It works fully offline, and
-            the only times it contacts us are to check for updated visa data, and to sign you in if
-            you choose to.
+            no crash-reporting service. It does not ask for your location. It works offline for visa
+            information. It contacts us to check for updated visa data and, if you sign in, to keep
+            your applications in step, upload the documents you attach, and register for
+            notifications if you allow them.
           </p>
         </section>
 
         <section className="space-y-3">
           <h2 className="text-[20px] font-bold text-ink">Documents</h2>
           <p>
-            If a future version of the app lets you store documents such as a passport scan or a bank
-            statement, those stay encrypted on your device. We will only ever receive a document if
-            you explicitly ask Earth Visa to submit an application on your behalf, and then only the
-            documents that application needs. We will describe that clearly at the point you are asked,
-            before anything leaves your phone. This paragraph will be updated with specifics before any
-            such feature ships.
+            Documents you attach to an application go straight from your phone to Google Cloud
+            Storage in Mumbai over an encrypted connection, and are stored encrypted with a key we
+            control. Visa documents a government issues to you are stored the same way so you can
+            open them in the app. Your passport and photo are scanned on your phone: the scan itself
+            does not leave it unless you attach it to an application.
           </p>
         </section>
 
@@ -122,13 +146,21 @@ export default function PrivacyPage() {
           <h2 className="text-[20px] font-bold text-ink">Who else processes your data</h2>
           <ul className="ml-5 list-disc space-y-1.5">
             <li>
-              Google Cloud, for hosting, the database that stores accounts, reports and sign-ups,
-              encrypted document uploads, and the network location estimate used for country
-              suggestions. Our servers and database are in Mumbai.
+              Cloudflare, which delivers the website and the app&apos;s connection to our servers.
             </li>
-            <li>Google Workspace, for profile-confirmation email.</li>
+            <li>
+              Google Cloud, for hosting and for encrypted storage of application documents. Our
+              servers and document storage are in Mumbai.
+            </li>
+            <li>Neon, which hosts our database on Amazon Web Services.</li>
+            <li>Razorpay, for payments.</li>
+            <li>Resend and Google Workspace, for email we send and receive.</li>
             <li>Microsoft Clarity, for website behaviour analytics and session replay.</li>
-            <li>Apple, if you use Sign in with Apple.</li>
+            <li>Apple, if you use Sign in with Apple, and to deliver notifications.</li>
+            <li>
+              The government, official visa portal or visa centre of the country you apply to, which
+              receives what its application asks for when we file.
+            </li>
           </ul>
           <p>We do not sell your data, and we do not share it for advertising.</p>
         </section>
@@ -136,10 +168,13 @@ export default function PrivacyPage() {
         <section className="space-y-3">
           <h2 className="text-[20px] font-bold text-ink">How long we keep it</h2>
           <p>
-            Account data is kept until you delete your account. Verification codes are deleted within
-            minutes. Rate-limiting records are deleted within hours. Inaccuracy reports are kept while
-            we check them against official sources and then deleted. Earthling profiles are kept until
-            you ask us to remove them.
+            Account data, applications and their documents are kept until you delete your account,
+            or until you ask us to delete a particular application sooner. Records of payments and
+            refunds (amounts, dates and references, without documents) are kept for as long as
+            Indian tax and accounting law requires. Verification codes are deleted within minutes.
+            Rate-limiting records are deleted within hours. Inaccuracy reports are kept while we check
+            them against official sources and then deleted. Earthling profiles are kept until you ask
+            us to remove them.
           </p>
         </section>
 
@@ -147,7 +182,8 @@ export default function PrivacyPage() {
           <h2 className="text-[20px] font-bold text-ink">Deleting your data</h2>
           <p>
             In the iOS app, go to Account and choose Delete account. That permanently removes your
-            account, your saved applications and any documents, and it cannot be undone. Visa
+            account, your applications, their documents and your notification tokens, and it cannot
+            be undone. Payment records the law requires us to keep are kept without them. Visa
             information keeps working without an account.
           </p>
           <p>
