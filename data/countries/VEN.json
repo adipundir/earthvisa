@@ -430,6 +430,14 @@
         "source_official": true
       },
       {
+        "nationality": "Panama",
+        "iso3": "PAN",
+        "max_stay_days": null,
+        "notes": "Visa requirement for citizens of Panama (in force since October 2017) abolished; announced by Foreign Minister Oliver Blanco on 28 November 2026. The announcement does not state a maximum stay (other visa-exempt tourists are recorded at 90 days).",
+        "source_url": "https://mippci.gob.ve/gobierno-venezolano-suprime-requisito-de-visado-para/",
+        "source_official": true
+      },
+      {
         "nationality": "Paraguay",
         "iso3": "PRY",
         "max_stay_days": 90,
@@ -707,7 +715,8 @@
       "MINOR UPDATE: Added mppre.gob.ve/cancilleria-digital as an additional source_url in e-visa entry and source_urls array, citing February 2026 user manual evidence of operational e-visa system.",
       "Re-validated 2026-06-29: Official MPPRE visa-free list (mppre.gob.ve/detalle_turismo/2) re-fetched live - confirmed identical 71 countries, no additions or removals. Cancillería Digital page (mppre.gob.ve/cancilleria-digital) fetched: lists a 'Manual de Registro de Visa Pro 90' updated April 14, 2026 - this appears to be a new e-visa sub-category introduced in 2026. Eligibility, fee, max stay, and exact nationalities for Pro 90 could not be confirmed from fetched page content; added to gaps. Oman agreement (mppre.gob.ve/publicacion/2951-0) re-confirmed: signed September 23, 2024, diplomatic/special/service passports only; ratification status still not stated. SAIME info.saime.gob.ve still ECONNREFUSED. No changes made to visa_free, visa_on_arrival, e_visa, or eta lists - all confirmed unchanged.",
       "CORRECTION (2026-11-23): Serbia was wrongly recorded as not visa-free for ordinary passports; the Venezuela-Serbia Agreement on Visa Suppression for Holders of Ordinary Passports is in force (MPPRE, 1 April 2025), so SRB added to visa_free with 90 days in 180 (Venezuelan Embassy in France list updated 18/10/2026 also lists Serbia). Source: https://mppre.gob.ve/publicacion/4431-venezuela-y-serbia-abordan-temas-de-la-agenda-bilateral-en-reunion-diplomatica",
-      "CORRECTION (2026-11-23): Kyrgyzstan diplomatic/service passport waiver stay limit was recorded as unspecified; MPPRE states the agreement allows stays not exceeding 90 days (max_stay_days set to 90). Source: https://mppre.gob.ve/publicacion/4160-ratifican-acuerdo-entre-venezuela-y-kirguistan-sobre-exencion-de-visados"
+      "CORRECTION (2026-11-23): Kyrgyzstan diplomatic/service passport waiver stay limit was recorded as unspecified; MPPRE states the agreement allows stays not exceeding 90 days (max_stay_days set to 90). Source: https://mppre.gob.ve/publicacion/4160-ratifican-acuerdo-entre-venezuela-y-kirguistan-sobre-exencion-de-visados",
+      "UPDATE (2026-12-07): Panama (PAN) added to visa_free - the Government announced on 28 November 2026 'la supresión del requisito de visado para los ciudadanos de la República de Panamá' (requirement in force since October 2017); max stay not stated in the announcement, so max_stay_days left null. Source: https://mippci.gob.ve/gobierno-venezolano-suprime-requisito-de-visado-para/"
     ],
     "gaps": [
       "The official MPPRE page (detalle_turismo/2) does not explicitly state the 90-day maximum stay for visa-free visitors; the 90-day figure is derived from uniform immigration practice and embassies.net confirms 90 days, but the SAIME notice at info.saime.gob.ve/noticia/209 was inaccessible (ECONNREFUSED) during this validation.",
@@ -718,7 +727,7 @@
       "No official data found confirming Venezuela's active participation in Mercosur or Andean Community free-movement frameworks - Venezuela was suspended from Mercosur in 2016 and withdrew from the Andean Community in 2006.",
       "No digital nomad, startup, or fast-track skilled worker visa program found on any official Venezuelan government source.",
       "The complete list of nationalities eligible only for e-visa (vs visa-free) has not been enumerated on any official page accessed.",
-      "Cuba, Panama, Honduras, Guatemala, Dominican Republic, Haiti, El Salvador are not on the visa-free list; their e-visa eligibility was not confirmed from official sources.",
+      "Cuba, Honduras, Guatemala, Dominican Republic, Haiti, El Salvador are not on the visa-free list; their e-visa eligibility was not confirmed from official sources.",
       "No official Venezuelan government source found confirming entry benefits for holders of third-country visas (US, Schengen, UK, Canada, etc.) or residence permits.",
       "Approximately 47 additional countries cited in Wikipedia as having diplomatic/service/official passport waivers could not be verified from official Venezuelan government sources (Gaceta Oficial) during this validation. Only Serbia (Gaceta Oficial 2012), Oman (MPPRE 2024), and Kyrgyzstan (MPPRE 2024) were confirmed.",
       "The Oman and Kyrgyzstan conditional_access agreements (signed September 2024) may not yet be formally in force - MPPRE announcements confirm signing but not ratification/entry-into-force dates.",

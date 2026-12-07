@@ -404,6 +404,14 @@
         "source_official": true
       },
       {
+        "nationality": "Azerbaijan",
+        "iso3": "AZE",
+        "max_stay_days": 90,
+        "notes": "Mutual visa exemption agreement for holders of valid ordinary passports in force from November 22, 2026: entry, exit and transit without a visa for stays of up to 90 days within any 180-day period. Passport must be valid for at least 180 days from the intended date of entry. Stays beyond 90 days, residence, employment or study require the relevant visa before entry.",
+        "source_url": "https://petra.gov.jo/en/news/jordan-azerbaijan-mutual-visa-waiver-agreement-enters-into-force",
+        "source_official": true
+      },
+      {
         "nationality": "Egypt",
         "iso3": "EGY",
         "max_stay_days": 30,
@@ -1220,7 +1228,8 @@
       "RE-VALIDATION 2026-06-29: jordanembassy.org.au/visa-restricted/ re-fetched successfully - credential exception list confirmed as AU/EU/UK/USA/Canada/Japan/South Korea/GCC; unconditional exclusions remain Iran, Bangladesh, Nigeria, Afghanistan. Wikipedia/Timatic visa policy of Jordan re-fetched: visa-free list confirmed (GCC 3mo, Lebanon 3mo, Tunisia 3mo, Turkey 3mo, Egypt 1mo, Palestine 1mo, Russia 1mo, Uzbekistan 1mo); Hong Kong SAR not listed in this re-fetch but preserved per 2026-06-27 HKSAR-specific Wikipedia confirmation. E-visa exclusions re-confirmed (AFG/BGD/IRN/NGA/SYR). moi.gov.jo timed out again; data preserved from 2026-06-13 scrape. invest.jo returned HTTP 403; CBI/RBI data preserved. mota.gov.jo timed out. US State Dept and UK FCDO re-fetched: VoA fee tiers and terms consistent with existing record. CORRECTED visa_types entry for 40 JOD VoA: validity_days updated from 30 to 90 (3 months) per US State Dept and UK FCDO re-fetch - the visa is valid for 3 months but max stay per entry is 30 days; visa_policy.visa_on_arrival max_stay_days: 30 is correct and unchanged. NO CHANGES to visa_free, visa_on_arrival, eta, or e_visa access lists (by-nationality entries) this validation run. Official pages reached: 3 (jordanembassy.org.au, travel.state.gov, gov.uk/FCDO). Non-official pages reached: 1 (Wikipedia).",
       "UPDATE (2026-11-23): CBI stock-market route amended by Cabinet decision of 15 July 2026 - minimum raised from JOD 1,000,000 to JOD 1,500,000 of new shares, max 10% concentration in any one company, no withdrawals (incl. profits) for 5 years from purchase. Source: https://www.pm.gov.jo/AR/NewsDetails/am0847",
       "UPDATE (2026-11-23): CBI Amra City route added by Cabinet decision of 15 July 2026 - investment >= JOD 1,500,000 per investor with Jordanian job creation; temporary passport (3 years) then citizenship recommendation. Source: https://www.pm.gov.jo/AR/NewsDetails/am0847",
-      "UPDATE (2026-11-23): RBI 5-year property residency criteria amended by Cabinet decision of 15 July 2026 - JOD 200,000 from developer/housing company, JOD 300,000 from non-developer, JOD 150,000 outside the Capital Governorate (any seller); min_amount 200000 -> 150000. Source: https://www.pm.gov.jo/AR/NewsDetails/am0847"
+      "UPDATE (2026-11-23): RBI 5-year property residency criteria amended by Cabinet decision of 15 July 2026 - JOD 200,000 from developer/housing company, JOD 300,000 from non-developer, JOD 150,000 outside the Capital Governorate (any seller); min_amount 200000 -> 150000. Source: https://www.pm.gov.jo/AR/NewsDetails/am0847",
+      "UPDATE (2026-12-07): Azerbaijan (AZE) added to visa_free - Jordan-Azerbaijan mutual visa exemption agreement for ordinary passports in force from November 22, 2026; up to 90 days within any 180-day period (previously covered only by the general visa on arrival). Source: https://petra.gov.jo/en/news/jordan-azerbaijan-mutual-visa-waiver-agreement-enters-into-force"
     ],
     "gaps": [
       "The official MoI restricted/non-restricted page does not enumerate a visa-free list separately - it only lists restricted countries requiring prior approval. The visa-free bilateral partners (GCC, Lebanon, Tunisia, Turkey, Egypt, Palestine, Russia, Uzbekistan, Hong Kong) are sourced from Wikipedia/Timatic, not a dedicated official Jordanian government visa-free page.",

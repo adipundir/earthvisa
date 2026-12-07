@@ -107,6 +107,17 @@
       "conditions": "Mutual Visa Exemption Agreement between Kingdom of Saudi Arabia and Solomon Islands signed 9 October 2024 in Riyadh. Agreement covers holders of diplomatic, private (ordinary), and official passports ('short-stay visa requirements' mutually exempted per SPA press release title). Maximum stay duration not confirmed from any directly accessible official source (spa.gov.sa returned HTTP 403 during 2026-06-29 verification run; solomons.gov.sb page returned HTTP 307 redirect). Saudi nationals otherwise require prior approval from Director of Immigration.",
       "source_url": "https://www.spa.gov.sa/en/N2183858",
       "source_official": false
+    },
+    {
+      "basis": "special_status",
+      "eligible_nationalities": ["any"],
+      "passport_types": ["ordinary"],
+      "credential": null,
+      "level": "visa_on_arrival",
+      "max_stay_days": 30,
+      "conditions": "Temporary festive-season arrangement, effective 17 November 2026 to 31 January 2027: Solomon Islanders (family members) holding foreign passports who visit family in Solomon Islands are not required to apply for a visa before travelling and are granted a 30-day Visa on Arrival on entry; a visa extension may be applied for. Applies only to persons of Solomon Islands origin, not to other holders of the same foreign passport.",
+      "source_url": "https://immigration.gov.sb/travel-arrangement-for-solomon-islanders-with-foreign-passport/",
+      "source_official": true
     }
   ],
   "visa_required": {
@@ -765,7 +776,8 @@
       "PRIOR CORRECTIONS (from 2026-06-27 run): EU agreement source upgraded from solomonislandsembassy.com to EUR-Lex official treaty text; EU citizens correctly placed in visa_policy.visa_free; India/UAE/Indonesia pre-approval nature clarified; China ordinary passport agreement added to visa_policy.visa_free; China agreement entry-into-force date and stay terms confirmed.",
       "UPDATE (2026-11-23): New visa regime officially implemented 6 September 2026 - concessional on-arrival visitor visas repealed; tourists not covered by an exemption must obtain the Tourist Visa (USD 100, up to 3 months, multiple entry, 1-year validity) via the online e-Visa portal before travel. Moved the 'all nationalities not on the prior-approval list' entry from visa_free to e_visa and updated the Tourist visa_types entry. Source: https://immigration.gov.sb/visitor-visa-tourist/ and https://solomons.gov.sb/solomon-islands-launches-new-electronic-visa-system-and-border-management-reforms/",
       "UPDATE (2026-11-23): MSG visa (Fiji, Papua New Guinea, Vanuatu) is now applied for via the e-Visa portal (visa fee free, USD 50 lodgement fee, up to 3 months, multiple entry, 1-year validity); moved from visa_free (60 days on arrival) to e_visa with 90 days and updated the MSG visa_types entry. Source: https://immigration.gov.sb/visitor-visa-melanesian-spearhead-group-msg/",
-      "UPDATE (2026-11-23): Mutual Visa category now limited to the PRC and EU member countries; India, UAE and Indonesia ordinary passport holders no longer eligible for the fee-exempt mutual e-visa (subclasses now officials/diplomats only). Removed IND/ARE/IDN from visa_policy.e_visa and restricted their conditional_access entries to diplomatic/official passports. Source: https://immigration.gov.sb/visas/"
+      "UPDATE (2026-11-23): Mutual Visa category now limited to the PRC and EU member countries; India, UAE and Indonesia ordinary passport holders no longer eligible for the fee-exempt mutual e-visa (subclasses now officials/diplomats only). Removed IND/ARE/IDN from visa_policy.e_visa and restricted their conditional_access entries to diplomatic/official passports. Source: https://immigration.gov.sb/visas/",
+      "UPDATE (2026-12-07): Added conditional_access (special_status) entry: temporary 30-day Visa on Arrival for Solomon Islanders holding foreign passports, effective 17 November 2026 to 31 January 2027 (no pre-travel visa application needed). Source: https://immigration.gov.sb/travel-arrangement-for-solomon-islanders-with-foreign-passport/"
     ],
     "gaps": [
       "The official immigration.gov.sb site does not publish a complete enumerated list of visa-free nationalities; the prior-approval country list (from the UN Mission page) was used to infer which nationalities fall under the general Tourist e-Visa entry (formerly on-arrival permits).",
