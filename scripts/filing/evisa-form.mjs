@@ -20,7 +20,13 @@ const isoDate = { type: "string", format: "date" };
 const iso3 = { type: "string", pattern: "^[A-Z]{3}$" };
 // Brackets are refused by most portals and by the passport's own MRZ rules;
 // other characters are left alone rather than guessed at.
-const passportName = { type: "string", minLength: 1, maxLength: 64, not: { pattern: "[()\\[\\]{}<>]" } };
+const passportName = {
+  type: "string",
+  minLength: 1,
+  maxLength: 64,
+  not: { pattern: "[()\\[\\]{}<>]" },
+  "x-patternMessage": "Type it as printed in your passport, without brackets.",
+};
 
 function documentRef() {
   return {
@@ -93,7 +99,7 @@ export function buildEvisaForm(corridor) {
           place_of_birth: { type: "string", minLength: 1, maxLength: 100 },
           nationality_iso3: iso3,
           country_of_residence_iso3: iso3,
-          passport_number: { type: "string", pattern: "^[A-Z0-9]{6,12}$" },
+          passport_number: { type: "string", pattern: "^[A-Z0-9]{6,12}$", "x-patternMessage": "Capital letters and digits, 6 to 12, as printed." },
           passport_issue_date: isoDate,
           passport_expiry_date: isoDate,
           passport_place_of_issue: { type: "string", maxLength: 100 },

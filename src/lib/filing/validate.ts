@@ -29,7 +29,8 @@ export interface FieldError {
 // version 1's $id: the second compile would throw "already exists" on the
 // validate path of a live application. The cache below is keyed by form
 // version id instead, which is the identity that actually means "same rules".
-const ajv = addFormats(new Ajv2020({ allErrors: true, strict: false, addUsedSchema: false }));
+// `verbose` so each error carries its schema, for `x-patternMessage`.
+const ajv = addFormats(new Ajv2020({ allErrors: true, strict: false, addUsedSchema: false, verbose: true }));
 
 /** Compiled validators by form version id. Safe forever: published form rows
  *  are immutable and a change is a new row with a new id. Schemas without an id
@@ -58,13 +59,46 @@ function toFieldErrors(errors: ErrorObject[] | null | undefined): FieldError[] {
     const key = `${path}:${e.keyword}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    out.push({
-      path,
-      message: e.keyword === "required" ? "This is required." : (e.message ?? "This is not valid."),
-      rule: e.keyword,
-    });
+    out.push({ path, message: humanMessage(e), rule: e.keyword });
   }
   return out;
+}
+
+/** What the app shows under the field and on the review screen. Ajv's own
+ *  messages are written for schema authors ("must NOT be valid", "must match
+ *  pattern \"^[A-Z0-9]{6,12}$\"") and reached people verbatim. A property can
+ *  say it better itself with `x-patternMessage`, the same annotation the app
+ *  reads for its client-side check; otherwise each keyword has a plain line.
+ *  Needs `verbose: true` on the Ajv instance for `parentSchema`. */
+function humanMessage(e: ErrorObject): string {
+  const own = (e.parentSchema as Record<string, unknown> | undefined)?.["x-patternMessage"];
+  const params = e.params as Record<string, unknown>;
+  switch (e.keyword) {
+    case "required":
+      return "This is required.";
+    case "pattern":
+    case "not":
+      return typeof own === "string" ? own : "Check this against the format asked for.";
+    case "minLength":
+      return Number(params.limit) <= 1 ? "This is required." : `Use at least ${params.limit} characters.`;
+    case "maxLength":
+      return `Use at most ${params.limit} characters.`;
+    case "enum":
+    case "const":
+      return "Choose one of the listed answers.";
+    case "format":
+      if (params.format === "date") return "Enter a date.";
+      if (params.format === "email") return "Enter an email address.";
+      return "This is not valid.";
+    case "minimum":
+    case "exclusiveMinimum":
+      return `Use ${params.limit} or more.`;
+    case "maximum":
+    case "exclusiveMaximum":
+      return `Use ${params.limit} or less.`;
+    default:
+      return "This is not valid.";
+  }
 }
 
 /** Answers against a form's JSON Schema. Pure; no database. */

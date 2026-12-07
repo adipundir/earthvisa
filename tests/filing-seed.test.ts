@@ -95,6 +95,20 @@ test("the universal form validates a complete traveller and names what is missin
     { ...completeAnswers(), applicant: { ...completeAnswers().applicant, sex: "Male" } },
   );
   assert.ok(bad.some((e) => e.path === "/applicant/sex" && e.rule === "enum"));
+
+  // Messages reach people verbatim: never Ajv's schema-author wording.
+  const worded = validateAnswers(
+    { jsonSchema: buildEvisaForm(dryRun()[0]).jsonSchema as Record<string, unknown> },
+    {
+      ...completeAnswers(),
+      applicant: { ...completeAnswers().applicant, surname: "SHARMA (TEST)", passport_number: "z12" },
+    },
+  );
+  const surname = worded.find((e) => e.path === "/applicant/surname");
+  const passport = worded.find((e) => e.path === "/applicant/passport_number");
+  assert.equal(surname?.message, "Type it as printed in your passport, without brackets.");
+  assert.equal(passport?.message, "Capital letters and digits, 6 to 12, as printed.");
+  for (const e of [...bad, ...worded]) assert.doesNotMatch(e.message, /must|pattern|NOT/, e.message);
 });
 
 describe("seeding a database", { skip: SKIP_REASON }, () => {
