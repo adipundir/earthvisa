@@ -30,26 +30,30 @@ export function loadEnv() {
  * whose security depends on which driver version is installed is not a
  * connection anyone can reason about.
  *
- * The certificate is VERIFIED, against the RDS certificate authority when the
- * bundle is present. RDS presents a cert from its OWN CA, which is not in
- * Node's trust store, so verification fails with SELF_SIGNED_CERT_IN_CHAIN
- * unless that CA is supplied. The tempting fix is `rejectUnauthorized: false`,
- * which "works" by no longer checking who it is talking to - on a database
- * holding passport numbers. The public bundle is committed instead.
+ * The certificate is always VERIFIED, never `rejectUnauthorized: false` - on a
+ * database holding passport numbers, an unverified connection is talking to
+ * whoever answers. What it is verified against depends on the host:
+ *
+ * - RDS presents a cert from Amazon's OWN CA, which is not in Node's trust
+ *   store (SELF_SIGNED_CERT_IN_CHAIN), so the committed RDS bundle is supplied.
+ *   Supplying `ca` REPLACES the system store, which is why it is RDS-only.
+ * - Hosted Postgres with a publicly trusted certificate (Neon and the like)
+ *   verifies against the system store, exactly as src/lib/db.ts does.
+ * - localhost is a local Postgres or the Cloud SQL Auth Proxy, which encrypts
+ *   the hop itself: no TLS, again matching src/lib/db.ts.
  */
 export function clientConfig(rawUrl) {
   const url = new URL(rawUrl);
   url.searchParams.delete("sslmode");
-  let ca;
-  try {
-    ca = readFileSync(new URL("../../certs/rds-ap-south-1.pem", import.meta.url), "utf8");
-  } catch {
-    // Absent when pointed at a local Postgres, where the system store is right.
+  const connectionString = url.toString();
+  if (url.hostname === "localhost" || url.hostname === "127.0.0.1") {
+    return { connectionString, ssl: false };
   }
-  return {
-    connectionString: url.toString(),
-    ssl: { rejectUnauthorized: true, ca },
-  };
+  if (!url.hostname.endsWith(".rds.amazonaws.com")) {
+    return { connectionString, ssl: { rejectUnauthorized: true } };
+  }
+  const ca = readFileSync(new URL("../../certs/rds-ap-south-1.pem", import.meta.url), "utf8");
+  return { connectionString, ssl: { rejectUnauthorized: true, ca } };
 }
 
 /**

@@ -1,24 +1,18 @@
 import { isIP } from "node:net";
-import { trustsGcpLoadBalancer } from "@/lib/gcp-config";
-
-// The external Application Load Balancer must overwrite this header with its
-// {client_ip_address} variable. It is trusted only when Cloud Run ingress is
-// restricted to "internal-and-cloud-load-balancing"; otherwise callers could
-// reach the run.app origin and forge it.
-export const GCP_CLIENT_IP_HEADER = "x-earthvisa-client-ip";
+import { EDGE_CLIENT_IP_HEADER, trustsEdgeHeaders } from "@/lib/edge";
 
 export function clientIp(req: Request): string {
-  if (trustsGcpLoadBalancer()) {
-    const observed = req.headers.get(GCP_CLIENT_IP_HEADER)?.trim() ?? "";
+  if (trustsEdgeHeaders(req.headers)) {
+    const observed = req.headers.get(EDGE_CLIENT_IP_HEADER)?.trim() ?? "";
     if (isIP(observed)) return observed;
-    console.error(`[client-ip] missing or invalid ${GCP_CLIENT_IP_HEADER}`);
+    console.error(`[client-ip] missing or invalid ${EDGE_CLIENT_IP_HEADER}`);
     return "unknown";
   }
 
   if (process.env.NODE_ENV === "production") {
     console.error(
-      "[client-ip] GCP load-balancer header trust is disabled; rate limiting " +
-        "is degraded to one shared bucket",
+      "[client-ip] edge header trust is off (no EDGE_SHARED_SECRET or " +
+        "GCP_TRUST_LOAD_BALANCER_HEADERS); rate limiting is degraded to one shared bucket",
     );
     return "unknown";
   }

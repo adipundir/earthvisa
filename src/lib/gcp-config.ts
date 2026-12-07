@@ -1,3 +1,5 @@
+import { edgeConfigErrors } from "@/lib/edge";
+
 const BUCKET_RE = /^[a-z0-9][a-z0-9._-]{1,220}[a-z0-9]$/;
 const KMS_KEY_RE =
   /^projects\/[^/]+\/locations\/[^/]+\/keyRings\/[^/]+\/cryptoKeys\/[^/]+$/;
@@ -81,23 +83,64 @@ export function getGmailConfig(env: Environment = process.env) {
   return { from, fromEmail, delegatedUser, serviceAccountEmail };
 }
 
-export function trustsGcpLoadBalancer(env: Environment = process.env): boolean {
-  return env.GCP_TRUST_LOAD_BALANCER_HEADERS === "1";
+function getDatabaseUrlConfig(env: Environment) {
+  const raw = required(env, "DATABASE_URL");
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new GcpConfigurationError("DATABASE_URL is not a valid URL");
+  }
+  if (url.protocol !== "postgres:" && url.protocol !== "postgresql:") {
+    throw new GcpConfigurationError("DATABASE_URL must be a postgres:// URL");
+  }
+  return { url };
+}
+
+// Each backend capability is optional. Absent entirely, it is off and its
+// stores fail closed (the API answers 503 with a plain sentence), which is how
+// the information site runs without paying for Cloud SQL, KMS or a mail seat.
+// Present at all, it must be complete and valid, or the server refuses to start
+// rather than run half-configured.
+const CAPABILITIES: {
+  name: string;
+  vars: string[];
+  read: (env: Environment) => unknown;
+}[] = [
+  {
+    name: "database",
+    vars: ["CLOUD_SQL_CONNECTION_NAME", "PGUSER", "PGDATABASE", "DATABASE_URL"],
+    // Cloud SQL wins when both are present, matching createPool() in db.ts.
+    read: (env) =>
+      env.DATABASE_URL?.trim() && !env.CLOUD_SQL_CONNECTION_NAME?.trim()
+        ? getDatabaseUrlConfig(env)
+        : getCloudSqlConfig(env),
+  },
+  {
+    name: "document uploads",
+    vars: ["GCS_DOCS_QUARANTINE_BUCKET", "GCS_DOCS_KMS_KEY"],
+    read: getGcsUploadConfig,
+  },
+  {
+    name: "email",
+    vars: ["EMAIL_FROM", "GMAIL_DELEGATED_USER", "GMAIL_SERVICE_ACCOUNT_EMAIL"],
+    read: getGmailConfig,
+  },
+];
+
+export function disabledCapabilities(env: Environment = process.env): string[] {
+  return CAPABILITIES.filter((c) => !c.vars.some((v) => env[v]?.trim())).map((c) => c.name);
 }
 
 export function validateGcpRuntimeConfig(env: Environment = process.env): string[] {
-  const errors: string[] = [];
-  for (const read of [getCloudSqlConfig, getGcsUploadConfig, getGmailConfig]) {
+  const errors: string[] = edgeConfigErrors(env);
+  for (const { vars, read } of CAPABILITIES) {
+    if (!vars.some((v) => env[v]?.trim())) continue;
     try {
       read(env);
     } catch (error) {
       errors.push(error instanceof Error ? error.message : String(error));
     }
-  }
-  if (!trustsGcpLoadBalancer(env)) {
-    errors.push(
-      "GCP_TRUST_LOAD_BALANCER_HEADERS must be 1 after Cloud Run ingress is restricted to the load balancer",
-    );
   }
   return errors;
 }

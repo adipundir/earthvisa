@@ -1,16 +1,16 @@
 import { NextResponse } from "next/server";
-import { trustsGcpLoadBalancer } from "@/lib/gcp-config";
+import { EDGE_CLIENT_COUNTRY_HEADER, trustsEdgeHeaders } from "@/lib/edge";
 
-// The GCP load balancer overwrites this header from its client-region variable.
-// As with client-ip.ts, it is trusted only after direct Cloud Run ingress is
-// disabled. An absent or malformed edge signal honestly returns null.
+// The edge overwrites this header with the caller's country. As with
+// client-ip.ts, it is trusted only when edge.ts can tell the request came
+// through the edge. An absent or malformed signal honestly returns null.
 export const dynamic = "force-dynamic";
 
 export function GET(req: Request) {
   const h = req.headers;
   const cc = (
-    trustsGcpLoadBalancer()
-      ? h.get("x-earthvisa-client-country")
+    trustsEdgeHeaders(h)
+      ? h.get(EDGE_CLIENT_COUNTRY_HEADER)
       : process.env.NODE_ENV !== "production"
         ? h.get("x-country-code")
         : ""
