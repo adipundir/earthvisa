@@ -1,15 +1,17 @@
 # Deploying Earth Visa
 
-Earth Visa's supported runtime is Google Cloud. The former CloudFormation,
-CodeBuild, ECS and CloudFront deployment files have been removed. Historical
-records remain under `docs/`; they are not deployment instructions.
+Earth Visa runs on Cloud Run behind an edge: Cloudflare with the Worker in
+`cloudflare/` (recommended, about $0/month), or Google's external Application
+Load Balancer (+$18.25/month). The former CloudFormation, CodeBuild, ECS and
+CloudFront deployment files have been removed; historical records remain under
+`docs/` and are not deployment instructions.
 
-The build-only configuration is in `gcp/cloudbuild.yaml`. Infrastructure and
-runtime requirements are documented in `gcp/README.md`. Neither file performs
-DNS changes or deletes resources.
+Build, deploy, edge setup and cost guardrails: `gcp/README.md`. The build-only
+configuration is `gcp/cloudbuild.yaml`. None of these files change DNS or
+delete resources.
 
-Before making Cloud Run public, provision the required GCP resources, restrict
-Cloud Run ingress to `internal-and-cloud-load-balancing`, and run the repository
-checks. Do not expose the default `run.app` origin as a substitute for the load
-balancer because the application trusts load-balancer-injected IP and country
-headers for abuse controls.
+Cloud Run is only ever public behind one of the two edges. With Cloudflare,
+run.app accepts requests but trusts client IP and country headers only when they
+carry the Worker's `EDGE_SHARED_SECRET`, and sends everything else to
+https://earthvisa.in. With the load balancer, ingress is restricted to
+`internal-and-cloud-load-balancing` and `GCP_TRUST_LOAD_BALANCER_HEADERS=1`.

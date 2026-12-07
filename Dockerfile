@@ -58,9 +58,9 @@ ENV NODE_OPTIONS=$NODE_OPTIONS
 # src/data/.build-manifest.json matches the sources, which makes the pipeline
 # skip the dataset stage entirely. If it does not match, the stage runs, finds
 # no history, and REFUSES to emit a dataset - the build fails here rather than
-# shipping a sitemap that re-dates every URL at once. deploy/deploy.sh runs
-# `npm run data:check` before packaging so that failure surfaces in a second
-# locally instead of forty minutes into a remote build.
+# shipping a sitemap that re-dates every URL at once. The deploy steps in
+# deploy/gcp/README.md run `npm run data:check` before submitting the build so
+# that failure surfaces in a second locally instead of minutes into a remote one.
 RUN npm run build
 
 # ── runtime ──────────────────────────────────────────────────────────────────
