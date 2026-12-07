@@ -12,5 +12,9 @@ export async function GET(req: Request) {
   if (!holdings) {
     return NextResponse.json({ error: "invalid holdings" }, { status: 400 });
   }
-  return NextResponse.json(reachFor(holdings.passports, holdings.credentials));
+  // Pure function of the query string and the deployed dataset, so the CDN
+  // may answer repeats; a day keeps it within one data release.
+  return NextResponse.json(reachFor(holdings.passports, holdings.credentials), {
+    headers: { "cache-control": "public, max-age=3600, s-maxage=86400" },
+  });
 }

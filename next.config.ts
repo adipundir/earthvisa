@@ -15,6 +15,16 @@ const nextConfig: NextConfig = {
     "/passport/[slug]/[dest]": ["./data/vfs/**"],
     "/api/vfs": ["./data/vfs/**"],
   },
+  experimental: {
+    // Corridors outside the prerendered set render on first request. By
+    // default Next also writes each one to .next/server on disk, and on Cloud
+    // Run that "disk" is RAM: a crawler walking 36,000 on-demand corridors
+    // grows the container until it is killed, and the restart throws the
+    // cache away anyway. Off, they live only in the bounded in-memory LRU
+    // (cacheMaxMemorySize, 50 MB) and the CDN in front holds the long-term
+    // copy. Prerendered pages are still read from the image as before.
+    isrFlushToDisk: false,
+  },
   async rewrites() {
     return [
       // Vanity Earthling profiles: earthvisa.in/@aditya -> /earthling/aditya

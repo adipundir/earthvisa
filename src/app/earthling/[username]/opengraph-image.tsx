@@ -7,7 +7,9 @@ export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 // The share card: username + the number. Shows the primary passport flag
-// (user-initiated sharing) but never the credential list.
+// (user-initiated sharing) but never the credential list. Rank moves as other
+// members verify, so the edge keeps it for an hour, not until the next deploy.
+const EDGE_CACHE_SECONDS = 3600;
 export default async function Image({ params }: { params: Promise<{ username: string }> }) {
   const { username } = await params;
   const e = await getEarthling(username);
@@ -18,6 +20,7 @@ export default async function Image({ params }: { params: Promise<{ username: st
       name: "Earth Visa",
       subtitle: "How far can you go? Claim your Earthling ID",
       stats: [],
+      edgeCacheSeconds: EDGE_CACHE_SECONDS,
     });
   }
 
@@ -32,5 +35,6 @@ export default async function Image({ params }: { params: Promise<{ username: st
       { label: "Beats", value: `${e.percentile}% of passports` },
       { label: "Earthling", value: `#${rank}` },
     ],
+    edgeCacheSeconds: EDGE_CACHE_SECONDS,
   });
 }

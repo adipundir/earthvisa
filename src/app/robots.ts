@@ -30,12 +30,23 @@ export default function robots(): MetadataRoute.Robots {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      // The /api routes are data endpoints, not indexable pages.
-      disallow: "/api/",
-    },
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        // The /api routes are data endpoints, not indexable pages.
+        disallow: "/api/",
+      },
+      {
+        // Backlink and SEO-tool crawlers walk all ~40,000 URLs on a schedule
+        // and send no visitors; every uncached page they pull is a container
+        // render. Search engines and AI answer engines (Googlebot, Bingbot,
+        // OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot,
+        // Applebot) are how people find the site and stay under "*".
+        userAgent: ["AhrefsBot", "SemrushBot", "MJ12bot", "DotBot", "BLEXBot", "DataForSeoBot", "Barkrowler", "Bytespider"],
+        disallow: "/",
+      },
+    ],
     sitemap: "https://earthvisa.in/sitemap.xml",
     host: "https://earthvisa.in",
   };

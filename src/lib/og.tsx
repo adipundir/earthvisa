@@ -59,11 +59,16 @@ export async function countryOgImage({
   name,
   subtitle,
   stats,
+  edgeCacheSeconds = 31_536_000,
 }: {
   iso2: string;
   name: string;
   subtitle: string;
   stats: OgStat[];
+  /** Cards built only from the deployed dataset may sit in the edge cache until
+   *  the next deploy empties it. next/og's default is max-age=0, which makes
+   *  the CDN re-render every card on every fetch - about a CPU-second each. */
+  edgeCacheSeconds?: number;
 }) {
   const flag = await fetchFlag(iso2);
   return new ImageResponse(
@@ -180,6 +185,6 @@ export async function countryOgImage({
         </div>
       </div>
     ),
-    { ...OG_SIZE },
+    { ...OG_SIZE, headers: { "cache-control": `public, s-maxage=${edgeCacheSeconds}` } },
   );
 }
