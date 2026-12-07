@@ -3,6 +3,7 @@ import Link from "next/link";
 import { dataset, flagFor, nameFor, nameToSlug } from "@/lib/dataset";
 import { isUsefulCorridor, DEMONYM } from "@/lib/corridors";
 import CorridorLinks from "@/components/CorridorLinks";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 // ---------------------------------------------------------------------------
 // /guide/esta - "esta", "esta application", "esta requirements", "visa waiver
@@ -57,9 +58,9 @@ const PRESENCE_BAR = [
 // The dual-nationality bar - deliberately a separate, shorter list.
 const NATIONALITY_BAR = ["IRQ", "SYR", "IRN", "PRK", "SDN", "CUB"];
 
-const title = "ESTA 2026: US Travel Authorisation, Fees & What Disqualifies You";
+const title = `ESTA ${SEO_YEAR}: US Travel Authorisation, Fees & What Disqualifies You`;
 const description =
-  "ESTA explained for 2026: what it is, the current fee, and the nine countries where past travel can disqualify you from the Visa Waiver Program entirely - including one where CBP revokes an ESTA you already hold. Sourced from CBP, DHS and the statute.";
+  `ESTA explained for ${SEO_YEAR}: what it is, the current fee, and the nine countries where past travel can disqualify you from the Visa Waiver Program entirely - including one where CBP revokes an ESTA you already hold. Sourced from CBP, DHS and the statute.`;
 
 export const metadata: Metadata = {
   title,
@@ -194,7 +195,7 @@ export default function EstaGuidePage() {
 
             <div className="mt-6">
               <h1 className="text-display text-ink">
-                ESTA Explained 2026
+                ESTA Explained {SEO_YEAR}
                 <span className="block text-2xl font-normal italic text-ink-soft sm:text-3xl">
                   The US travel authorisation, and the travel history that quietly disqualifies you
                 </span>

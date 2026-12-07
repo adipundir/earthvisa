@@ -12,6 +12,7 @@ import {
   schengenStatus,
   type SchengenStatus,
 } from "@/lib/schengen";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 // Only the curated top nationalities get a Schengen guide; anything else 404s.
 export const dynamicParams = false;
@@ -55,11 +56,11 @@ function verdictLine(status: SchengenStatus, plural: string, stayDays: number | 
 function titleFor(status: SchengenStatus, plural: string): string {
   switch (status) {
     case "member":
-      return `Schengen Visa for ${plural} 2026 - Not Needed (Schengen Member)`;
+      return `Schengen Visa for ${plural} ${SEO_YEAR} - Not Needed (Schengen Member)`;
     case "exempt":
-      return `Schengen Visa for ${plural} 2026 - Not Required for Short Stays`;
+      return `Schengen Visa for ${plural} ${SEO_YEAR} - Not Required for Short Stays`;
     default:
-      return `Schengen Visa for ${plural} 2026: Requirements, Fee & Documents`;
+      return `Schengen Visa for ${plural} ${SEO_YEAR}: Requirements, Fee & Documents`;
   }
 }
 
@@ -135,7 +136,7 @@ export default async function SchengenNationalityPage({ params }: { params: Prom
 
   const faqs = [
     {
-      q: `Do ${plural} need a Schengen visa in 2026?`,
+      q: `Do ${plural} need a Schengen visa in ${SEO_YEAR}?`,
       a: verdict,
     },
     ...(status === "visa_required"
@@ -167,7 +168,7 @@ export default async function SchengenNationalityPage({ params }: { params: Prom
         ]),
     {
       q: `Which countries does a Schengen ${status === "visa_required" ? "visa" : "trip"} cover for ${plural}?`,
-      a: `The Schengen Area has ${memberCount} member countries in 2026: ${SCHENGEN_MEMBERS.map((m) => nameFor(m)).sort().join(", ")}. ${
+      a: `The Schengen Area has ${memberCount} member countries in ${SEO_YEAR}: ${SCHENGEN_MEMBERS.map((m) => nameFor(m)).sort().join(", ")}. ${
         status === "visa_required"
           ? "One short-stay visa is valid in all of them."
           : "The same visa-free rules apply in all of them."
@@ -222,7 +223,7 @@ export default async function SchengenNationalityPage({ params }: { params: Prom
             <div className="mt-6">
               <h1 className="text-display text-ink">
                 <span className="mr-2.5 align-baseline text-[0.9em] leading-none sm:mr-3" aria-hidden="true">{flag}</span>
-                Schengen Visa for {plural} 2026
+                Schengen Visa for {plural} {SEO_YEAR}
                 <span className="block text-xl font-normal italic text-ink-soft sm:text-3xl">
                   {status === "visa_required"
                     ? "Requirements, Fee, Documents & Where to Apply"

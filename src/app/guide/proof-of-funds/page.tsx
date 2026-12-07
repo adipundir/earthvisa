@@ -3,10 +3,11 @@ import Link from "next/link";
 import { allPof, pofFor, fmtMoney } from "@/lib/pof";
 import { flagFor } from "@/lib/dataset";
 import ReportLine from "@/components/ReportLine";
+import { SEO_YEAR } from "@/lib/seo-year";
 
-const TITLE = "Proof of Funds for Visa 2026: How Much Bank Balance to Show";
+const TITLE = `Proof of Funds for Visa ${SEO_YEAR}: How Much Bank Balance to Show`;
 const DESCRIPTION =
-  "How much money to show in your bank statement for a Schengen, UK, US, Canada, Australia or other visa in 2026. Official minimums where they exist, plus what applicants actually report getting approved - from official sources and community reports.";
+  `How much money to show in your bank statement for a Schengen, UK, US, Canada, Australia or other visa in ${SEO_YEAR}. Official minimums where they exist, plus what applicants actually report getting approved - from official sources and community reports.`;
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | Earth Visa` },
@@ -133,7 +134,7 @@ export default function ProofOfFundsHub() {
             <h1 className="text-display text-ink">
               Proof of Funds for a Visa
               <span className="block text-2xl font-normal italic text-ink-soft sm:text-3xl">
-                How much bank balance to show in 2026
+                How much bank balance to show in {SEO_YEAR}
               </span>
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-soft">
@@ -316,7 +317,7 @@ export default function ProofOfFundsHub() {
           <p className="text-body mt-8 max-w-3xl text-ink-soft">
             Related:{" "}
             <Link href="/guide/schengen" className="text-stamp underline-offset-2 hover:underline">Schengen visa guide</Link>,{" "}
-            <Link href="/rankings" className="text-stamp underline-offset-2 hover:underline">passport ranking 2026</Link>.
+            <Link href="/rankings" className="text-stamp underline-offset-2 hover:underline">passport ranking {SEO_YEAR}</Link>.
           </p>
         </div>
         <ReportLine />

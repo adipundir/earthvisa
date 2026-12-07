@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { dataset } from "@/lib/dataset";
+import { SEO_YEAR } from "@/lib/seo-year";
 const TOTAL_PASSPORTS = dataset.allCountries.length;
 import { fmtDate } from "@/lib/format";
 import BrandMark from "@/components/BrandMark";
@@ -16,8 +17,8 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/visit", label: "Do I need a visa?" },
       { href: "/passport", label: "All passports" },
       { href: "/destination", label: "All destinations" },
-      { href: "/rankings", label: "Passport ranking 2026" },
-      { href: "/rankings/visa-fees", label: "Visa fee ranking 2026" },
+      { href: "/rankings", label: `Passport ranking ${SEO_YEAR}` },
+      { href: "/rankings/visa-fees", label: `Visa fee ranking ${SEO_YEAR}` },
       { href: "/earthling", label: "Claim your Earthling ID" },
     ],
   },
@@ -116,7 +117,7 @@ export default function SiteFooter() {
             "Official sources only" lives in the brand blurb above - once. */}
         <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 border-t border-hair pt-5 text-[13px] text-ink-2">
           <span className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-            <span title={`Data last updated ${fmtDate(dataset.meta.lastUpdated)}`}>© 2026 Earth Visa</span>
+            <span title={`Data last updated ${fmtDate(dataset.meta.lastUpdated)}`}>© {SEO_YEAR} Earth Visa</span>
             <FooterReportLink className="relative text-[13px] text-ink-2 underline-offset-2 transition after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[''] hover:text-ink hover:underline" />
             <span className="h-3 w-px bg-hair-strong" aria-hidden="true" />
             {/* Reachable from every page. App Store Guideline 5.1.1(i) needs a

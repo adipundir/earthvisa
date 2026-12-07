@@ -5,6 +5,7 @@ import { isUsefulCorridor, DEMONYM, nameToSlug } from "@/lib/corridors";
 import { LEVEL_LABEL } from "@/lib/compute";
 import type { AccessLevel } from "@/lib/types";
 import CorridorLinks from "@/components/CorridorLinks";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 // ---------------------------------------------------------------------------
 // /guide/applying-from-your-country-of-residence
@@ -51,7 +52,7 @@ const DEST_HEADER: Record<string, string> = {
   NZL: "New Zealand",
 };
 
-const title = "Applying for a Visa from Your Country of Residence (Gulf Residents) 2026";
+const title = `Applying for a Visa from Your Country of Residence (Gulf Residents) ${SEO_YEAR}`;
 const description =
   "Living in the UAE, Qatar or Saudi Arabia but not a citizen? Your nationality decides whether you need a visa; your residence decides where you apply. How to apply for a UK, Schengen or US visa from where you live - with your passport's actual requirements.";
 

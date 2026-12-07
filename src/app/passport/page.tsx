@@ -4,6 +4,7 @@ import Link from "next/link";
 import { dataset } from "@/lib/dataset";
 import CountryIndex from "@/components/CountryIndex";
 import { buildRegions } from "@/lib/regions";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 export const metadata: Metadata = {
   title: "Passport Index - Visa-Free Travel by Passport",
@@ -71,7 +72,7 @@ export default function PassportIndex() {
       <div className="mx-auto w-full max-w-6xl px-5 pt-10 -mb-6 sm:px-8">
         <h2 className="text-section text-ink">All Passports A - Z</h2>
         <p className="text-body mt-2 max-w-3xl text-ink-soft">
-          Each passport links to its full visa-free country list, 2026 rank and per-destination visa guides.
+          Each passport links to its full visa-free country list, {SEO_YEAR} rank and per-destination visa guides.
         </p>
       </div>
       <Suspense fallback={null}>

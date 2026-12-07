@@ -11,6 +11,7 @@ import {
 } from "@/lib/programs";
 import ProgramsNav from "@/components/ProgramsNav";
 import ReportLine from "@/components/ReportLine";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 // ---------------------------------------------------------------------------
 // Data (all derived from dataset.fastTrack + dataset.rbi - nothing invented)
@@ -80,8 +81,8 @@ const noIncomeCountries = [
 // SEO
 // ---------------------------------------------------------------------------
 
-const title = `Digital Nomad Visa Countries 2026: ${countryCount} Countries with Remote Work Visas`;
-const description = `Digital nomad visa countries in 2026: ${countryCount} countries with a remote-work visa or residence route, grouped by region with official-source eligibility text and processing times. Includes announced and discontinued programs, clearly flagged.`;
+const title = `Digital Nomad Visa Countries ${SEO_YEAR}: ${countryCount} Countries with Remote Work Visas`;
+const description = `Digital nomad visa countries in ${SEO_YEAR}: ${countryCount} countries with a remote-work visa or residence route, grouped by region with official-source eligibility text and processing times. Includes announced and discontinued programs, clearly flagged.`;
 
 export const metadata: Metadata = {
   title,
@@ -106,7 +107,7 @@ const faqs = [
     a: `A visa or residence permit that lets you live in a country while working remotely for employers or clients based outside it. Unlike a work visa it does not authorise local employment, and unlike tourist entry it lets you work legally.`,
   },
   {
-    q: "How many countries offer digital nomad visas in 2026?",
+    q: `How many countries offer digital nomad visas in ${SEO_YEAR}?`,
     a: `${countryCount} countries, across ${entries.length} programs - ${openCount} open and ${notOpenCount} announced-but-not-yet-open or discontinued per their official sources (data refreshed ${lastUpdated}).`,
   },
   {
@@ -155,7 +156,7 @@ const jsonLd = {
     },
     {
       "@type": "ItemList",
-      name: "Digital Nomad Visa Countries 2026",
+      name: `Digital Nomad Visa Countries ${SEO_YEAR}`,
       numberOfItems: entries.length,
       itemListElement: entries.map((e, i) => ({
         "@type": "ListItem",
@@ -358,7 +359,7 @@ export default function DigitalNomadVisaPage() {
 
 
             <h1 className="text-display mt-6 text-ink">
-              Digital Nomad Visa Countries 2026
+              Digital Nomad Visa Countries {SEO_YEAR}
               <span className="block text-2xl font-normal italic text-ink-soft sm:text-3xl">
                 {countryCount}{" "}Countries with Remote Work Visas &amp; Residence Routes
               </span>

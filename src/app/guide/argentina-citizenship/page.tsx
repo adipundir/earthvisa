@@ -3,6 +3,7 @@ import Link from "next/link";
 import { dataset, flagFor } from "@/lib/dataset";
 import { fmtMoney } from "@/lib/compute";
 import ReportLine from "@/components/ReportLine";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 // ---------------------------------------------------------------------------
 // /guide/argentina-citizenship - "argentina citizenship", "how to get argentine
@@ -37,9 +38,9 @@ const DNU_366_URL = "https://www.argentina.gob.ar/normativa/nacional/decreto-366
 const DECRETO_524_URL = "https://www.argentina.gob.ar/normativa/nacional/decreto-524-2025-415710";
 const CANCILLERIA_DNI_URL = "https://www.cancilleria.gob.ar/es/servicios/dni/primer-ejemplar-por-naturalizacion-carta-de-ciudadania";
 
-const title = "Argentina Citizenship 2026: The Real 2-Year Residency Path";
+const title = `Argentina Citizenship ${SEO_YEAR}: The Real 2-Year Residency Path`;
 const description =
-  "How to get Argentine citizenship in 2026: the constitutional 2-year residency path, what Ley 346 actually requires, how to start the clock as a resident, and why the 'buy your way in' investment shortcut was struck down by the courts. Sourced from Argentina's Constitution, Ley 346 and official government publications.";
+  `How to get Argentine citizenship in ${SEO_YEAR}: the constitutional 2-year residency path, what Ley 346 actually requires, how to start the clock as a resident, and why the 'buy your way in' investment shortcut was struck down by the courts. Sourced from Argentina's Constitution, Ley 346 and official government publications.`;
 
 export const metadata: Metadata = {
   title,

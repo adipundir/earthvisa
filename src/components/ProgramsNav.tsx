@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { dataset } from "@/lib/dataset";
+import { SEO_YEAR } from "@/lib/seo-year";
 const TOTAL_PASSPORTS = dataset.allCountries.length;
 
 // Cross-link mesh between the /programs/* guides and the rankings page.
@@ -38,7 +39,7 @@ export const GUIDES = [
   },
   {
     href: "/rankings",
-    title: "Passport Rankings 2026",
+    title: `Passport Rankings ${SEO_YEAR}`,
     desc: `All ${TOTAL_PASSPORTS} passports ranked by visa-free access, from official sources.`,
   },
 ];

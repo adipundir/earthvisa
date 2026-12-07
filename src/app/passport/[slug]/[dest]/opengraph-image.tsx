@@ -3,6 +3,7 @@ import { compute } from "@/lib/compute";
 import { countryOgImage, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
 import { nameToSlug, DEMONYM } from "@/lib/corridors";
 import { SHORT_NAME } from "@/lib/colloquial";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 export const alt = "Earth Visa corridor visa-requirement card";
 export const size = OG_SIZE;
@@ -56,7 +57,7 @@ export default async function Image({
   return countryOgImage({
     iso2: d.iso2,
     name: `${short} Visa for ${nd} Citizens`,
-    subtitle: `${label} - 2026`,
+    subtitle: `${label} - ${SEO_YEAR}`,
     stats: [
       { label: "Status", value: label },
       { label: "Max stay", value: maxStayDays ? `${maxStayDays} days` : "Varies" },

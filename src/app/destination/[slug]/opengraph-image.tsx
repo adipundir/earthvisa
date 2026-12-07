@@ -1,6 +1,7 @@
 import { dataset } from "@/lib/dataset";
 import type { AccessLevel } from "@/lib/types";
 import { countryOgImage, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 export const alt = "Earth Visa destination entry requirements card";
 export const size = OG_SIZE;
@@ -52,7 +53,7 @@ export default async function Image({
   return countryOgImage({
     iso2: country.iso2,
     name: `${country.name} Visa Requirements`,
-    subtitle: "Who can enter visa-free, on arrival & by eTA - 2026",
+    subtitle: `Who can enter visa-free, on arrival & by eTA - ${SEO_YEAR}`,
     stats: [
       { label: "Visa-free", value: vfCount },
       { label: "On arrival", value: voaCount },

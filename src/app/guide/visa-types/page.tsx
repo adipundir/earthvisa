@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { dataset } from "@/lib/dataset";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 // ---------------------------------------------------------------------------
 // Data (a handful of grounded counts used sparingly - this page is fundamentally
@@ -14,7 +15,7 @@ const euMemberCount = dataset.groups.EU?.length ?? 0;
 // SEO
 // ---------------------------------------------------------------------------
 
-const TITLE = "Visa Types Explained 2026: Visa-Free vs Visa on Arrival vs eTA vs e-Visa";
+const TITLE = `Visa Types Explained ${SEO_YEAR}: Visa-Free vs Visa on Arrival vs eTA vs e-Visa`;
 const DESCRIPTION =
   "What visa-free, visa on arrival, eTA, e-visa, visa required, freedom of movement and transit visa actually mean, and how they differ from each other. The plain-language reference behind every access-level badge on Earth Visa.";
 

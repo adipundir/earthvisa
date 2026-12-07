@@ -4,6 +4,7 @@ import { dataset, flagFor, nameToSlug } from "@/lib/dataset";
 import { fmtDate } from "@/lib/format";
 import { feesFor, fmtFee, type FeeEntry } from "@/lib/fees";
 import FeesTable, { type FeeRow } from "@/components/FeesTable";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 // Distinct destinations covered by the access data - same computation /rankings
 // uses, so the two Rankings pages agree on how many destinations the site covers
@@ -203,7 +204,7 @@ const feeUpdated =
     .sort()
     .at(-1) ?? dataset.meta.lastUpdated;
 
-const TITLE = "The Real Cost of a Tourist Visa 2026: Fees Compared Across 199 Destinations | Earth Visa";
+const TITLE = `The Real Cost of a Tourist Visa ${SEO_YEAR}: Fees Compared Across 199 Destinations | Earth Visa`;
 const DESCRIPTION = `What a tourist visa actually costs, destination by destination: ${rankedCount} countries ranked by official published fee, from ${freeRows.length} that charge nothing to ${priciest.name} at $${priciest.feeUsd}. Sourced from government fee schedules, dated ${fmtDate(feeUpdated)}.`;
 
 export const metadata: Metadata = {
@@ -224,16 +225,16 @@ export const metadata: Metadata = {
 
 const FAQS = [
   {
-    q: "What is the most expensive tourist visa in the world in 2026?",
-    a: `Among destinations with a single published flat fee, ${priciest.name} has the highest tourist-visa cost we could confirm from an official source in 2026, at ${priciest.feeLabel}. The United Kingdom's Standard Visitor visa and several embassy-issued African visas (Algeria, Niger, Sudan) also sit near the top. Destinations that price per requesting nationality on a reciprocity schedule aren't included.`,
+    q: `What is the most expensive tourist visa in the world in ${SEO_YEAR}?`,
+    a: `Among destinations with a single published flat fee, ${priciest.name} has the highest tourist-visa cost we could confirm from an official source in ${SEO_YEAR}, at ${priciest.feeLabel}. The United Kingdom's Standard Visitor visa and several embassy-issued African visas (Algeria, Niger, Sudan) also sit near the top. Destinations that price per requesting nationality on a reciprocity schedule aren't included.`,
   },
   {
-    q: "Which countries have a completely free tourist visa or e-visa in 2026?",
-    a: `${freeRows.length} destinations charge nothing for standard tourist entry in 2026, including ${freeRows.slice(0, 6).map((r) => r.name).join(", ")}. Some of these are free visas-on-arrival, others are mandatory-but-free digital arrival forms (an eTA or arrival card) rather than a visa in the traditional sense - the table above labels each one.`,
+    q: `Which countries have a completely free tourist visa or e-visa in ${SEO_YEAR}?`,
+    a: `${freeRows.length} destinations charge nothing for standard tourist entry in ${SEO_YEAR}, including ${freeRows.slice(0, 6).map((r) => r.name).join(", ")}. Some of these are free visas-on-arrival, others are mandatory-but-free digital arrival forms (an eTA or arrival card) rather than a visa in the traditional sense - the table above labels each one.`,
   },
   {
     q: "How much does the average tourist visa cost?",
-    a: `Across the ${paidRows.length} destinations that charge something, the median published fee is $${medianPaid} in 2026. Including the ${freeRows.length} destinations that charge nothing at all, ${rankedCount} destinations in total have a directly comparable official fee.`,
+    a: `Across the ${paidRows.length} destinations that charge something, the median published fee is $${medianPaid} in ${SEO_YEAR}. Including the ${freeRows.length} destinations that charge nothing at all, ${rankedCount} destinations in total have a directly comparable official fee.`,
   },
   {
     q: "Why do some countries charge an extra 'service fee' on top of the visa fee?",
@@ -274,7 +275,7 @@ export default function VisaFeesRankingPage() {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Earth Visa", item: "https://earthvisa.in" },
           { "@type": "ListItem", position: 2, name: "Rankings", item: "https://earthvisa.in/rankings" },
-          { "@type": "ListItem", position: 3, name: "Visa Fee Comparison 2026", item: "https://earthvisa.in/rankings/visa-fees" },
+          { "@type": "ListItem", position: 3, name: `Visa Fee Comparison ${SEO_YEAR}`, item: "https://earthvisa.in/rankings/visa-fees" },
         ],
       },
       {
@@ -287,7 +288,7 @@ export default function VisaFeesRankingPage() {
       },
       {
         "@type": "ItemList",
-        name: "Most Expensive Tourist Visas in the World 2026",
+        name: `Most Expensive Tourist Visas in the World ${SEO_YEAR}`,
         itemListOrder: "https://schema.org/ItemListOrderAscending",
         numberOfItems: priciest10.length,
         itemListElement: priciest10.map((r, i) => ({
@@ -299,11 +300,11 @@ export default function VisaFeesRankingPage() {
       },
       {
         "@type": "Dataset",
-        name: "Global Tourist Visa Fee Comparison 2026",
+        name: `Global Tourist Visa Fee Comparison ${SEO_YEAR}`,
         description: `Official tourist-visa, e-visa, visa-on-arrival and eTA fees for ${rankedCount} destinations, converted to USD, sourced from government fee schedules`,
         url: "https://earthvisa.in/rankings/visa-fees",
         creator: { "@type": "Organization", name: "Earth Visa" },
-        temporalCoverage: "2026",
+        temporalCoverage: `${SEO_YEAR}`,
         dateModified: feeUpdated,
         variableMeasured: "Cheapest official published fee for standard tourist entry, in USD",
         measurementTechnique: "Official government and immigration-authority fee schedules",
@@ -334,7 +335,7 @@ export default function VisaFeesRankingPage() {
             <h1 className="max-w-3xl text-[clamp(32px,4.6vw,54px)] font-extrabold leading-[1.04] tracking-[-0.02em] text-ink">
               The real cost of a tourist visa
               <span className="mt-3 block text-[17px] font-medium leading-relaxed tracking-normal text-ink-2 sm:text-[19px]">
-                Fees compared across {TOTAL_DESTINATIONS} destinations, 2026
+                Fees compared across {TOTAL_DESTINATIONS} destinations, {SEO_YEAR}
               </span>
             </h1>
             <p className="mt-3 text-[13px] font-medium tabular-nums text-ink-3">
@@ -413,7 +414,7 @@ export default function VisaFeesRankingPage() {
           {/* Most expensive */}
           <section className="mt-14">
             <h2 className={H2}>
-              The 10 most expensive tourist visas in 2026
+              The 10 most expensive tourist visas in {SEO_YEAR}
             </h2>
             <ol className={LIST_COL_OL}>
               {priciest10.map((r) => (
@@ -456,7 +457,7 @@ export default function VisaFeesRankingPage() {
           {/* Cheapest paid - the "you don't need $0 to travel cheap" complement to the free list */}
           <section className="mt-14 max-w-3xl">
             <h2 className={H2}>
-              Cheapest paid tourist visas in 2026
+              Cheapest paid tourist visas in {SEO_YEAR}
             </h2>
             <p className={LEDE}>
               The ten lowest confirmed paid fees: {cheapestPaid.map((r) => `${r.name} ($${r.feeUsd})`).join(", ")}.
@@ -570,7 +571,7 @@ export default function VisaFeesRankingPage() {
           {/* FAQ */}
           <section className="mt-14">
             <h2 className={H2}>
-              Visa fee comparison 2026: FAQ
+              Visa fee comparison {SEO_YEAR}: FAQ
             </h2>
             <div className="mt-3 max-w-3xl divide-y divide-hair border-y border-hair">
               {FAQS.map(({ q, a }) => (
@@ -593,7 +594,7 @@ export default function VisaFeesRankingPage() {
             <p className="mt-2 text-[13.5px] font-medium text-ink-3">
               Fee is only half the story - reach is the other:{" "}
               <Link href="/rankings" className={A_ACCENT}>
-                the 2026 passport ranking
+                the {SEO_YEAR} passport ranking
               </Link>
             </p>
             <Link

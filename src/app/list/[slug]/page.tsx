@@ -8,6 +8,7 @@ import CorridorLinks from "@/components/CorridorLinks";
 import SearchableLedger from "@/components/SearchableLedger";
 import type { AccessLevel } from "@/lib/types";
 import ReportLine from "@/components/ReportLine";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 // Only the slugs below are served; anything else 404s at build time.
 export const dynamicParams = false;
@@ -271,18 +272,18 @@ function buildListData(cfg: ListConfig): ListData | null {
     const n = main.length;
     const notableVf = pickNotable(dVf, ["MEX", "SRB", "ARG", "PER", "MNE", "PAN"]);
     const balkans = dVf.filter((e) => ["ALB", "SRB", "MNE", "MKD", "BIH"].includes(e.dest)).map((e) => nameFor(e.dest));
-    const title = `Countries ${cfg.peopleTitle} Can Visit with a US Visa (2026) - Full List (${n})`;
-    const description = `A valid US visa unlocks ${n} extra destinations for ${cfg.people} in 2026: ${dVf.length} become visa-free including ${joinNames(notableVf)}, plus ${dVoa.length} visa on arrival and ${dE.length} easier e-visas. Conditions from official sources.`;
+    const title = `Countries ${cfg.peopleTitle} Can Visit with a US Visa (${SEO_YEAR}) - Full List (${n})`;
+    const description = `A valid US visa unlocks ${n} extra destinations for ${cfg.people} in ${SEO_YEAR}: ${dVf.length} become visa-free including ${joinNames(notableVf)}, plus ${dVoa.length} visa on arrival and ${dE.length} easier e-visas. Conditions from official sources.`;
     return {
       cfg, country, natSlug, adj, base, main, usDelta, title, description,
       faqs: [
         {
-          q: `How many countries can ${cfg.people} visit with a valid US visa in 2026?`,
-          a: `A valid US visa unlocks ${n} additional destinations for ${adj} passport holders in 2026: ${dVf.length} become visa-free, ${dVoa.length} grant a visa on arrival, and ${dE.length} offer an easier e-visa or eTA. Each destination applies its own conditions - most require a multiple-entry visa physically affixed in the passport.`,
+          q: `How many countries can ${cfg.people} visit with a valid US visa in ${SEO_YEAR}?`,
+          a: `A valid US visa unlocks ${n} additional destinations for ${adj} passport holders in ${SEO_YEAR}: ${dVf.length} become visa-free, ${dVoa.length} grant a visa on arrival, and ${dE.length} offer an easier e-visa or eTA. Each destination applies its own conditions - most require a multiple-entry visa physically affixed in the passport.`,
         },
         {
           q: `Which countries are visa-free for ${cfg.people} with a US visa?`,
-          a: `With a valid US visa, ${adj} passport holders can enter ${dVf.length} countries visa-free in 2026: ${joinNames(dVf.map((e) => nameFor(e.dest)))}. Exact visa-type and validity conditions differ per destination and are listed on this page from official sources.`,
+          a: `With a valid US visa, ${adj} passport holders can enter ${dVf.length} countries visa-free in ${SEO_YEAR}: ${joinNames(dVf.map((e) => nameFor(e.dest)))}. Exact visa-type and validity conditions differ per destination and are listed on this page from official sources.`,
         },
         {
           q: `Does an ESTA or US visa waiver count as a US visa?`,
@@ -305,14 +306,14 @@ function buildListData(cfg: ListConfig): ListData | null {
     const n = main.length;
     const notable = pickNotable(main, ["MDV", "IDN", "JOR", "BHR", "ETH", "KEN", "MDG", "BOL"]);
     const usVoaNames = usDelta.filter((e) => e.level === "visa_on_arrival").map((e) => nameFor(e.dest));
-    const title = `Visa on Arrival Countries for ${cfg.peopleTitle} 2026 - Full List (${n})`;
-    const description = `${n} countries offer visa on arrival to ${cfg.people} in 2026, including ${joinNames(notable)}. The full list with maximum stays and entry conditions from official government sources.`;
+    const title = `Visa on Arrival Countries for ${cfg.peopleTitle} ${SEO_YEAR} - Full List (${n})`;
+    const description = `${n} countries offer visa on arrival to ${cfg.people} in ${SEO_YEAR}, including ${joinNames(notable)}. The full list with maximum stays and entry conditions from official government sources.`;
     return {
       cfg, country, natSlug, adj, base, main, usDelta, title, description,
       faqs: [
         {
-          q: `How many countries offer visa on arrival to ${cfg.people} in 2026?`,
-          a: `${n} countries offer a visa on arrival to ${adj} passport holders in 2026, including ${joinNames(pickNotable(main, ["MDV", "IDN", "JOR", "BHR", "ETH"], 5))}.`,
+          q: `How many countries offer visa on arrival to ${cfg.people} in ${SEO_YEAR}?`,
+          a: `${n} countries offer a visa on arrival to ${adj} passport holders in ${SEO_YEAR}, including ${joinNames(pickNotable(main, ["MDV", "IDN", "JOR", "BHR", "ETH"], 5))}.`,
         },
         {
           q: `What is a visa on arrival?`,
@@ -342,14 +343,14 @@ function buildListData(cfg: ListConfig): ListData | null {
     const main = [...base.reachByLevel.e_visa].sort(byName);
     const n = main.length;
     const notable = pickNotable(main, ["VNM", "EGY", "GEO", "RUS", "AZE", "KEN", "TZA", "UZB"]);
-    const title = `e-Visa Countries for ${cfg.peopleTitle} 2026 - Full List (${n})`;
-    const description = `${n} countries let ${cfg.people} apply for a visa entirely online in 2026, including ${joinNames(notable)} - no embassy visit. The full e-visa list with stay limits from official government sources.`;
+    const title = `e-Visa Countries for ${cfg.peopleTitle} ${SEO_YEAR} - Full List (${n})`;
+    const description = `${n} countries let ${cfg.people} apply for a visa entirely online in ${SEO_YEAR}, including ${joinNames(notable)} - no embassy visit. The full e-visa list with stay limits from official government sources.`;
     return {
       cfg, country, natSlug, adj, base, main, usDelta, title, description,
       faqs: [
         {
-          q: `How many countries offer an e-visa to ${cfg.people} in 2026?`,
-          a: `${n} countries let ${adj} passport holders apply for a visa entirely online in 2026, including ${joinNames(pickNotable(main, ["VNM", "EGY", "GEO", "RUS", "AZE"], 5))}.`,
+          q: `How many countries offer an e-visa to ${cfg.people} in ${SEO_YEAR}?`,
+          a: `${n} countries let ${adj} passport holders apply for a visa entirely online in ${SEO_YEAR}, including ${joinNames(pickNotable(main, ["VNM", "EGY", "GEO", "RUS", "AZE"], 5))}.`,
         },
         {
           q: `What is an e-visa and how is it different from an eTA?`,
@@ -380,18 +381,18 @@ function buildListData(cfg: ListConfig): ListData | null {
   const notable = pickNotable(main, ["THA", "MYS", "NPL", "MUS", "KAZ", "PHL", "SGP", "IDN", "BRA", "KEN", "SYC", "BRB", "FJI"]);
   const longest = [...main].filter((e) => e.maxStayDays != null).sort((a, b) => (b.maxStayDays ?? 0) - (a.maxStayDays ?? 0));
   const usVf = usDelta.filter((e) => e.level === "visa_free");
-  const title = `List of Visa Free Countries for ${cfg.peopleTitle} 2026 - All ${n} + ${voaCount} on Arrival`;
-  const description = `${adj} passport holders can visit ${n} countries visa-free in 2026, including ${joinNames(notable)}. Plus ${voaCount} visa on arrival and ${eCount} e-visa destinations. The complete official-source list with stay limits.`;
+  const title = `List of Visa Free Countries for ${cfg.peopleTitle} ${SEO_YEAR} - All ${n} + ${voaCount} on Arrival`;
+  const description = `${adj} passport holders can visit ${n} countries visa-free in ${SEO_YEAR}, including ${joinNames(notable)}. Plus ${voaCount} visa on arrival and ${eCount} e-visa destinations. The complete official-source list with stay limits.`;
   return {
     cfg, country, natSlug, adj, base, main, usDelta, title, description,
     faqs: [
       {
-        q: `How many visa free countries are there for ${cfg.people} in 2026?`,
-        a: `${adj} passport holders can travel to ${n} countries completely visa-free in 2026${longest.length ? ` - the longest stay is ${nameFor(longest[0].dest)} at up to ${longest[0].maxStayDays} days` : ""}.`,
+        q: `How many visa free countries are there for ${cfg.people} in ${SEO_YEAR}?`,
+        a: `${adj} passport holders can travel to ${n} countries completely visa-free in ${SEO_YEAR}${longest.length ? ` - the longest stay is ${nameFor(longest[0].dest)} at up to ${longest[0].maxStayDays} days` : ""}.`,
       },
       {
         q: `Which countries can ${cfg.people} visit without a visa?`,
-        a: `The ${n} visa-free countries for ${adj} passport holders in 2026 are: ${vfEnum}. Stay limits vary per country - see the list above.`,
+        a: `The ${n} visa-free countries for ${adj} passport holders in ${SEO_YEAR} are: ${vfEnum}. Stay limits vary per country - see the list above.`,
       },
       {
         q: `Which visa free country gives ${cfg.people} the longest stay?`,
@@ -401,7 +402,7 @@ function buildListData(cfg: ListConfig): ListData | null {
       },
       {
         q: `What is the difference between visa free and visa on arrival?`,
-        a: `Visa-free means no visa is issued at all - you enter with just your passport. Visa on arrival means a visa is still required but is issued at the border for a fee. ${adj} passport holders get a visa on arrival in ${voaCount} additional countries in 2026.`,
+        a: `Visa-free means no visa is issued at all - you enter with just your passport. Visa on arrival means a visa is still required but is issued at the border for a fee. ${adj} passport holders get a visa on arrival in ${voaCount} additional countries in ${SEO_YEAR}.`,
       },
       {
         q: `Does a US visa give ${cfg.people} more visa free countries?`,
@@ -560,12 +561,12 @@ export default async function ListPage({ params }: { params: Promise<{ slug: str
       : `Visa Free Countries for ${cfg.peopleTitle}`;
   const h1Sub =
     cfg.kind === "us_visa"
-      ? `${main.length} Extra Destinations Unlocked in 2026`
+      ? `${main.length} Extra Destinations Unlocked in ${SEO_YEAR}`
       : cfg.kind === "voa"
-      ? `Get Stamped at the Border - the Full 2026 List (${main.length})`
+      ? `Get Stamped at the Border - the Full ${SEO_YEAR} List (${main.length})`
       : cfg.kind === "e_visa"
-      ? `Apply Online, Skip the Embassy - the Full 2026 List (${main.length})`
-      : `The Complete ${adj} Passport List for 2026 (${main.length})`;
+      ? `Apply Online, Skip the Embassy - the Full ${SEO_YEAR} List (${main.length})`
+      : `The Complete ${adj} Passport List for ${SEO_YEAR} (${main.length})`;
   const stampLine =
     cfg.kind === "us_visa"
       ? `${main.length} extra destinations with a valid US visa · official sources`
@@ -672,9 +673,9 @@ export default async function ListPage({ params }: { params: Promise<{ slug: str
               <>
                 <p className="text-body text-ink-soft">
                   A valid US visa in a <Link href={`/passport/${natSlug}`} className="font-medium text-stamp underline decoration-stamp/40 underline-offset-2 transition hover:decoration-stamp">{country.name} passport</Link>{" "}
-                  unlocks <strong className="text-ink">extra destinations</strong> in 2026 that would otherwise require a full embassy visa - some waive it entirely, others switch to a visa on arrival or an easy e-visa.
+                  unlocks <strong className="text-ink">extra destinations</strong> in {SEO_YEAR} that would otherwise require a full embassy visa - some waive it entirely, others switch to a visa on arrival or an easy e-visa.
                   On its own, the {country.name} passport reaches {total} destinations - see the{" "}
-                  <Link href="/rankings" className="font-medium text-stamp underline decoration-stamp/40 underline-offset-2 transition hover:decoration-stamp">2026 passport rankings</Link> for how that compares.
+                  <Link href="/rankings" className="font-medium text-stamp underline decoration-stamp/40 underline-offset-2 transition hover:decoration-stamp">{SEO_YEAR} passport rankings</Link> for how that compares.
                 </p>
                 <p className="card-doc mt-5 max-w-2xl px-4 py-3 text-[13px] leading-relaxed text-ink-soft">
                   Every entry below requires a valid US visa - typically a multiple-entry B1/B2 visitor visa physically affixed in your passport. An ESTA is not a visa.
@@ -686,20 +687,20 @@ export default async function ListPage({ params }: { params: Promise<{ slug: str
             {cfg.kind === "voa" && (
               <p className="text-body text-ink-soft">
                 <strong className="text-ink">{main.length} countries</strong> issue {cfg.people} a{" "}
-                <strong className="text-ink">visa on arrival</strong> in 2026 - you land, pay the fee at the border counter, and get stamped in without an embassy appointment.
+                <strong className="text-ink">visa on arrival</strong> in {SEO_YEAR} - you land, pay the fee at the border counter, and get stamped in without an embassy appointment.
                 Fees, stay limits and documents vary per country. See how the{" "}
                 <Link href={`/passport/${natSlug}`} className="font-medium text-stamp underline decoration-stamp/40 underline-offset-2 transition hover:decoration-stamp">{country.name} passport</Link>{" "}
                 compares in the{" "}
-                <Link href="/rankings" className="font-medium text-stamp underline decoration-stamp/40 underline-offset-2 transition hover:decoration-stamp">2026 passport rankings</Link>.
+                <Link href="/rankings" className="font-medium text-stamp underline decoration-stamp/40 underline-offset-2 transition hover:decoration-stamp">{SEO_YEAR} passport rankings</Link>.
               </p>
             )}
             {cfg.kind === "visa_free" && (
               <p className="text-body text-ink-soft">
-                {adj} passport holders can visit <strong className="text-ink">{main.length} countries without any visa</strong> in 2026 - no application, no fee, no embassy queue.
+                {adj} passport holders can visit <strong className="text-ink">{main.length} countries without any visa</strong> in {SEO_YEAR} - no application, no fee, no embassy queue.
                 See how the{" "}
                 <Link href={`/passport/${natSlug}`} className="font-medium text-stamp underline decoration-stamp/40 underline-offset-2 transition hover:decoration-stamp">{country.name} passport</Link>{" "}
                 compares in the{" "}
-                <Link href="/rankings" className="font-medium text-stamp underline decoration-stamp/40 underline-offset-2 transition hover:decoration-stamp">2026 passport rankings</Link>.
+                <Link href="/rankings" className="font-medium text-stamp underline decoration-stamp/40 underline-offset-2 transition hover:decoration-stamp">{SEO_YEAR} passport rankings</Link>.
               </p>
             )}
           </section>
@@ -764,13 +765,13 @@ export default async function ListPage({ params }: { params: Promise<{ slug: str
             <section className="mt-12">
               <h2 className="text-section text-ink">
                 {cfg.kind === "voa"
-                  ? `All ${main.length} Visa on Arrival Countries for ${cfg.peopleTitle} (2026)`
-                  : `All ${main.length} Visa Free Countries for ${cfg.peopleTitle} (2026)`}
+                  ? `All ${main.length} Visa on Arrival Countries for ${cfg.peopleTitle} (${SEO_YEAR})`
+                  : `All ${main.length} Visa Free Countries for ${cfg.peopleTitle} (${SEO_YEAR})`}
               </h2>
               <p className="text-body mt-2 max-w-3xl text-ink-soft">
                 {cfg.kind === "voa"
-                  ? `Alphabetical list of every country issuing ${cfg.people} a visa on arrival in 2026, with the maximum stay where officially published.`
-                  : `Alphabetical list of every country ${cfg.people} can enter with just a passport in 2026, with the maximum stay where officially published.`}
+                  ? `Alphabetical list of every country issuing ${cfg.people} a visa on arrival in ${SEO_YEAR}, with the maximum stay where officially published.`
+                  : `Alphabetical list of every country ${cfg.people} can enter with just a passport in ${SEO_YEAR}, with the maximum stay where officially published.`}
               </p>
               <SearchableLedger count={main.length} noun={cfg.kind === "voa" ? "visa-on-arrival countries" : "visa-free countries"}>
                 <ul className={`${LEDGER_GRID_UL} mt-3`}>

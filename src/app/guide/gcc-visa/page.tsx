@@ -4,6 +4,7 @@ import { dataset, flagFor, nameFor, nameToSlug } from "@/lib/dataset";
 import { isUsefulCorridor, DEMONYM } from "@/lib/corridors";
 import CorridorLinks from "@/components/CorridorLinks";
 import type { AccessLevel } from "@/lib/types";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 // ---------------------------------------------------------------------------
 // /guide/gcc-visa - "gcc unified visa", "gcc grand tours visa"
@@ -43,9 +44,9 @@ function accessTo(nat: string, dest: string) {
   return (dataset.passportAccess[nat] ?? []).find((e) => e.dest === dest) ?? null;
 }
 
-const title = "GCC Unified Visa 2026: Grand Tours Visa Status & Current Gulf Entry Rules";
+const title = `GCC Unified Visa ${SEO_YEAR}: Grand Tours Visa Status & Current Gulf Entry Rules`;
 const description =
-  "GCC unified tourist visa (Grand Tours visa) explained for 2026: the six Gulf states approved a Schengen-style joint visa covering UAE, Saudi Arabia, Qatar, Oman, Bahrain and Kuwait. Rollout status, and the individual visa rules that apply per state until it launches.";
+  `GCC unified tourist visa (Grand Tours visa) explained for ${SEO_YEAR}: the six Gulf states approved a Schengen-style joint visa covering UAE, Saudi Arabia, Qatar, Oman, Bahrain and Kuwait. Rollout status, and the individual visa rules that apply per state until it launches.`;
 
 export const metadata: Metadata = {
   title,
@@ -187,7 +188,7 @@ export default function GccVisaGuidePage() {
 
             <div className="mt-6">
               <h1 className="text-display text-ink">
-                GCC Unified Visa 2026
+                GCC Unified Visa {SEO_YEAR}
                 <span className="block text-2xl font-normal italic text-ink-soft sm:text-3xl">
                   The &quot;Grand Tours&quot; Visa - Status &amp; Today&apos;s Gulf Entry Rules
                 </span>
@@ -387,7 +388,7 @@ export default function GccVisaGuidePage() {
               <li>
                 <Link href="/rankings" className="card-doc group flex min-h-[44px] items-center gap-3 px-3.5 py-2.5">
                   <span className="text-xl">🛂</span>
-                  <span className="font-display text-sm font-medium text-ink transition group-hover:text-stamp">Passport rankings 2026</span>
+                  <span className="font-display text-sm font-medium text-ink transition group-hover:text-stamp">Passport rankings {SEO_YEAR}</span>
                   <span aria-hidden className="mono ml-auto text-ink-mute transition group-hover:text-stamp">→</span>
                 </Link>
               </li>

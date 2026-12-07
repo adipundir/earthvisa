@@ -10,6 +10,7 @@ import { buildReverseIndex } from "../reverse-index";
 import type { AccessLevel } from "@/lib/types";
 import ReportLine from "@/components/ReportLine";
 import SearchableLedger from "@/components/SearchableLedger";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 function nameToSlug(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -216,11 +217,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const display = alias?.alias ?? country.name;
   const short = SHORT_NAME[country.iso3] ?? country.name;
   const title = alias
-    ? `Do I Need a Visa for ${display}? ${short} Entry Requirements 2026`
-    : `Do I Need a Visa for ${country.name}? Entry Requirements 2026`;
+    ? `Do I Need a Visa for ${display}? ${short} Entry Requirements ${SEO_YEAR}`
+    : `Do I Need a Visa for ${country.name}? Entry Requirements ${SEO_YEAR}`;
   const description = alias
-    ? `${display} visa requirements 2026: ${display} follows ${possessive(country.name)} visa policy. ${accessSummary[0].toUpperCase()}${accessSummary.slice(1)}. Check if your passport needs a visa, from official sources.`
-    : `${country.name} visa requirements 2026: ${accessSummary}. Check if your passport needs a visa, tourist visa rules, and entry conditions from official sources.`;
+    ? `${display} visa requirements ${SEO_YEAR}: ${display} follows ${possessive(country.name)} visa policy. ${accessSummary[0].toUpperCase()}${accessSummary.slice(1)}. Check if your passport needs a visa, from official sources.`
+    : `${country.name} visa requirements ${SEO_YEAR}: ${accessSummary}. Check if your passport needs a visa, tourist visa rules, and entry conditions from official sources.`;
 
   return {
     // absolute opts out of the root layout's "%s | Earth Visa" template -
@@ -317,7 +318,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
             ? `If your country is not listed, you will likely need to apply for ${withArticle(country.name)} tourist visa in advance at an embassy or consulate.`
             : "Every nationality we track qualifies for one of these streamlined routes."
         }`
-      : `All visitors must arrange ${withArticle(country.name)} visa in advance through an embassy or consulate - no nationality qualifies for visa-free, on-arrival, or online-authorisation entry in 2026.`;
+      : `All visitors must arrange ${withArticle(country.name)} visa in advance through an embassy or consulate - no nationality qualifies for visa-free, on-arrival, or online-authorisation entry in ${SEO_YEAR}.`;
 
   // FAQ #3: the lead, document list, and closing line are shared between the
   // visible bullet rendering and the prose JSON-LD answer so they never drift.
@@ -345,8 +346,8 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
       q: `Which countries can visit ${country.name} without a visa?`,
       a:
         vfCount > 0
-          ? `${plural(vfCount, "country", "countries")} can visit ${country.name} without a visa in 2026${topVfNames ? `, including: ${topVfNames}` : ""}. Use Earth Visa to check whether your specific passport grants visa-free access to ${country.name}.`
-          : `No country's citizens can visit ${country.name} entirely visa-free in 2026 - every nationality needs a visa or travel authorisation. Use Earth Visa to check what your specific passport needs to enter ${country.name}.`,
+          ? `${plural(vfCount, "country", "countries")} can visit ${country.name} without a visa in ${SEO_YEAR}${topVfNames ? `, including: ${topVfNames}` : ""}. Use Earth Visa to check whether your specific passport grants visa-free access to ${country.name}.`
+          : `No country's citizens can visit ${country.name} entirely visa-free in ${SEO_YEAR} - every nationality needs a visa or travel authorisation. Use Earth Visa to check what your specific passport needs to enter ${country.name}.`,
     },
     {
       q: `How do I apply for ${withArticle(country.name)} tourist visa?`,
@@ -373,7 +374,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
       a:
         vfCount > 0
           ? `The maximum visa-free stay duration in ${country.name} varies by nationality. Common allowances are 30, 60, or 90 days. See the visa-free country list above for specific stay durations per nationality.`
-          : `${country.name} does not offer visa-free entry to any nationality in 2026, so your permitted stay is set by the visa or travel authorisation you obtain.`,
+          : `${country.name} does not offer visa-free entry to any nationality in ${SEO_YEAR}, so your permitted stay is set by the visa or travel authorisation you obtain.`,
     },
   ];
 
@@ -420,11 +421,11 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
       },
       ...(policyTracked ? [{
         "@type": "Dataset",
-        name: `${country.name} Visa Requirements by Nationality 2026`,
+        name: `${country.name} Visa Requirements by Nationality ${SEO_YEAR}`,
         description: `Official-source visa policy data for ${country.name} showing which nationalities can visit visa-free, on arrival, or require a visa`,
         url: `https://earthvisa.in/destination/${slug}`,
         creator: { "@type": "Organization", name: "Earth Visa" },
-        temporalCoverage: "2026",
+        temporalCoverage: `${SEO_YEAR}`,
         variableMeasured: "Visa-free nationalities admitted",
         measurementTechnique: "Official government visa policy publications",
       }] : []),
@@ -451,7 +452,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
             <div>
               <h1 className="text-display text-ink">
                 <span className="mr-2.5 align-baseline text-[0.9em] leading-none sm:mr-3" aria-hidden="true">{flag}</span>
-                {display} Visa Requirements 2026
+                {display} Visa Requirements {SEO_YEAR}
                 <span className="mt-1 block font-display text-xl font-normal italic leading-snug tracking-normal text-ink-soft sm:text-2xl">
                   {alias ? <>Entry Rules Under {country.name} Visa Policy</> : <>Entry Rules &amp; Visa-Free Access by Passport</>}
                 </span>
@@ -699,7 +700,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
               <section className="mt-14">
                 <p className="eyebrow">Fees</p>
                 <h2 className="text-section mt-2 text-ink">
-                  {display} Visa Fees ({df.updated ? `updated ${fmtUpdated(df.updated)}` : "2026"})
+                  {display} Visa Fees ({df.updated ? `updated ${fmtUpdated(df.updated)}` : `${SEO_YEAR}`})
                 </h2>
                 {/* No lead paragraph: each row carries its own "official
                     source" chip and source-domain link. */}

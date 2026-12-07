@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { dataset, flagFor, nameFor, nameToSlug } from "@/lib/dataset";
+import { SEO_YEAR } from "@/lib/seo-year";
 const TOTAL_PASSPORTS = dataset.allCountries.length;
 import { corridorsForDestination, DEMONYM, TOP_NATIONALITIES } from "@/lib/corridors";
 import { SCHENGEN_MEMBERS, SCHENGEN_REPRESENTATIVE, schengenCounts, schengenSet, schengenStatus } from "@/lib/schengen";
@@ -26,8 +27,8 @@ const counts = schengenCounts();
 const vfToFrance = visaFreeToRepresentative();
 const memberCount = SCHENGEN_MEMBERS.length;
 
-const TITLE = `Schengen Visa 2026: Requirements, Countries List, Fee & 90/180 Rule`;
-const DESCRIPTION = `Schengen visa guide 2026: one short-stay visa covers all ${memberCount} Schengen countries. Citizens of ${counts.exempt} of ${TOTAL_PASSPORTS} nationalities do not need one; ${counts.required} do. Fee, documents, 90/180 rule and the full Schengen countries list, from official sources.`;
+const TITLE = `Schengen Visa ${SEO_YEAR}: Requirements, Countries List, Fee & 90/180 Rule`;
+const DESCRIPTION = `Schengen visa guide ${SEO_YEAR}: one short-stay visa covers all ${memberCount} Schengen countries. Citizens of ${counts.exempt} of ${TOTAL_PASSPORTS} nationalities do not need one; ${counts.required} do. Fee, documents, 90/180 rule and the full Schengen countries list, from official sources.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -176,7 +177,7 @@ export default function SchengenGuidePage() {
             <div className="mt-6">
               <h1 className="text-display text-ink">
                 <span className="mr-2.5 align-baseline text-[0.9em] leading-none sm:mr-3" aria-hidden="true">🇪🇺</span>
-                Schengen Visa 2026
+                Schengen Visa {SEO_YEAR}
                 <span className="block text-xl font-normal italic text-ink-soft sm:text-3xl">
                   Requirements, Countries List, Fees &amp; the 90/180 Rule
                 </span>
@@ -242,7 +243,7 @@ export default function SchengenGuidePage() {
           {/* Schengen countries list */}
           <section id="countries" className="mt-12 scroll-mt-24">
             <h2 className="text-section text-ink">
-              Schengen Countries List 2026 ({memberCount})
+              Schengen Countries List {SEO_YEAR} ({memberCount})
             </h2>
             <p className="text-body mt-2 max-w-3xl text-ink-soft">
               One short-stay visa is valid in all of them. Tap a country for its entry requirements by passport.
@@ -274,7 +275,7 @@ export default function SchengenGuidePage() {
           {/* Who needs one - data-derived */}
           <section id="who-needs" className="mt-12 scroll-mt-24">
             <h2 className="text-section text-ink">
-              Who Needs a Schengen Visa in 2026?
+              Who Needs a Schengen Visa in {SEO_YEAR}?
             </h2>
             <p className="text-body mt-2 max-w-3xl text-ink-soft">
               The EU keeps one harmonised exemption list, so a single member&apos;s policy answers the question for
@@ -427,7 +428,7 @@ export default function SchengenGuidePage() {
 
           {/* Fee */}
           <section id="fee" className="mt-12 max-w-3xl scroll-mt-24">
-            <h2 className="text-section text-ink">Schengen Visa Fee 2026</h2>
+            <h2 className="text-section text-ink">Schengen Visa Fee {SEO_YEAR}</h2>
             <p className="text-body mt-3 text-ink-soft">
               Set EU-wide - the same whichever member state you apply to.
             </p>

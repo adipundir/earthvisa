@@ -16,6 +16,7 @@ import { parseDocBlocks } from "@/lib/docBlocks";
 import ReportIssue from "@/components/ReportIssue";
 import VisaTypeFilter from "@/components/VisaTypeFilter";
 import { residualSentences } from "@/lib/residual-notes";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 // Corridor pages show OFFICIAL prices only, in the fee's own currency (USD for
 // the USA, JPY for Japan, an INR reciprocal rate for India->Japan) - no "~$"
@@ -121,9 +122,9 @@ function statusPhrase(s: Status): string {
 function corridorTitle(nIso3: string, dIso3: string, dName: string, nd: string, s: Status): string {
   const aliasLead = CORRIDOR_TITLE_ALIAS[dIso3];
   const short = SHORT_NAME[dIso3] ?? dName;
-  if (aliasLead) return `${aliasLead} Visa for ${nd} Citizens 2026 - ${short} ${statusPhrase(s)}`;
-  if (dIso3 === "SAU" && UMRAH_NATIONALITIES.has(nIso3)) return `Saudi Arabia Visa for ${nd} Citizens 2026 - Tourist & Umrah`;
-  return `${short} Visa for ${nd} Citizens 2026: ${statusPhrase(s)}`;
+  if (aliasLead) return `${aliasLead} Visa for ${nd} Citizens ${SEO_YEAR} - ${short} ${statusPhrase(s)}`;
+  if (dIso3 === "SAU" && UMRAH_NATIONALITIES.has(nIso3)) return `Saudi Arabia Visa for ${nd} Citizens ${SEO_YEAR} - Tourist & Umrah`;
+  return `${short} Visa for ${nd} Citizens ${SEO_YEAR}: ${statusPhrase(s)}`;
 }
 
 // "a" vs "an": vowel-letter demonyms with a consonant sound ("yoo-") take "a".
@@ -407,7 +408,7 @@ function answerSentence(nat: string, dest: string, s: Status): string {
   switch (s.kind) {
     case "own": return `${nat} citizens do not need a visa for ${dest} - it is their own country.`;
     case "fom": return `${nat} citizens have freedom of movement in ${dest} - they can live, work and travel there with no visa.`;
-    case "visa_free": return `No - ${nat} passport holders do not need a visa for ${dest}. Entry is visa-free${s.maxStayDays ? ` for up to ${s.maxStayDays} days` : ""} as of 2026.`;
+    case "visa_free": return `No - ${nat} passport holders do not need a visa for ${dest}. Entry is visa-free${s.maxStayDays ? ` for up to ${s.maxStayDays} days` : ""} as of ${SEO_YEAR}.`;
     case "visa_on_arrival": return `${nat} passport holders can get a visa on arrival for ${dest}${s.maxStayDays ? ` (up to ${s.maxStayDays} days)` : ""}, so no visa is needed before travelling.`;
     case "eta": return `${nat} passport holders need an approved eTA (electronic travel authorisation) before travelling to ${dest} - a quick online pre-screening completed before departure, not a full visa.`;
     case "e_visa": return `${nat} passport holders can apply online for a ${dest} e-Visa before travel. Unlike an eTA, this is an actual visa - just issued digitally - so no embassy visit is needed for eligible short-term visits. Eligibility and covered purposes vary, so check the conditions below.`;

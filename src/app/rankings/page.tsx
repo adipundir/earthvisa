@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { dataset, flagFor, nameFor, nameToSlug } from "@/lib/dataset";
+import { SEO_YEAR } from "@/lib/seo-year";
 const TOTAL_PASSPORTS = dataset.allCountries.length;
 import { fmtDate } from "@/lib/format";
 import RankingsTable, { type RankingRow } from "@/components/RankingsTable";
@@ -69,8 +70,8 @@ const popular = POPULAR_ISO3.map((iso3) => rows.find((r) => r.iso3 === iso3)).fi
   (r): r is RankingRow => r != null,
 );
 
-const TITLE = "Passport Ranking 2026: The Most Powerful Passports in the World | Earth Visa";
-const DESCRIPTION = `Passport index 2026: all ${TOTAL_PASSPORTS} passports ranked by visa-free access. The strongest passport (${top1.name}) scores ${top1.score} destinations without needing a visa in advance. Full sortable ranking from official government sources.`;
+const TITLE = `Passport Ranking ${SEO_YEAR}: The Most Powerful Passports in the World | Earth Visa`;
+const DESCRIPTION = `Passport index ${SEO_YEAR}: all ${TOTAL_PASSPORTS} passports ranked by visa-free access. The strongest passport (${top1.name}) scores ${top1.score} destinations without needing a visa in advance. Full sortable ranking from official government sources.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -92,15 +93,15 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is a passport index?",
-    a: `A passport index ranks the world's passports by how much visa-free travel each allows: the destinations its holders can enter without arranging a visa first - visa-free, visa on arrival, or a lightweight eTA. The Earth Visa passport index 2026 ranks all ${TOTAL_PASSPORTS} passports this way across ${destCount} destinations; e-visa access is shown separately and does not add to the score.`,
+    a: `A passport index ranks the world's passports by how much visa-free travel each allows: the destinations its holders can enter without arranging a visa first - visa-free, visa on arrival, or a lightweight eTA. The Earth Visa passport index ${SEO_YEAR} ranks all ${TOTAL_PASSPORTS} passports this way across ${destCount} destinations; e-visa access is shown separately and does not add to the score.`,
   },
   {
     q: "Which is the strongest visa in the world?",
-    a: `"Strongest visa" usually means the strongest passport - a visa is only a permit to enter one country. By that measure the ${top1.name} passport${tiedWithTop.length > 0 ? ` (tied with ${listNames(tiedWithTop)})` : ""} is strongest in 2026, with ${top1.score} destinations that require no visa in advance.`,
+    a: `"Strongest visa" usually means the strongest passport - a visa is only a permit to enter one country. By that measure the ${top1.name} passport${tiedWithTop.length > 0 ? ` (tied with ${listNames(tiedWithTop)})` : ""} is strongest in ${SEO_YEAR}, with ${top1.score} destinations that require no visa in advance.`,
   },
   {
-    q: "Which passport is the strongest in the world in 2026?",
-    a: `The ${top1.name} passport ranks #1 in our 2026 passport index, scoring ${top1.score}: ${top1.visaFree} destinations completely visa-free, ${top1.visaOnArrival} with a visa on arrival, and ${top1.eta} with a lightweight eTA. Its holders can also apply online for an e-visa to ${top1.eVisa} more destinations. ${
+    q: `Which passport is the strongest in the world in ${SEO_YEAR}?`,
+    a: `The ${top1.name} passport ranks #1 in our ${SEO_YEAR} passport index, scoring ${top1.score}: ${top1.visaFree} destinations completely visa-free, ${top1.visaOnArrival} with a visa on arrival, and ${top1.eta} with a lightweight eTA. Its holders can also apply online for an e-visa to ${top1.eVisa} more destinations. ${
       tiedWithTop.length > 0
         ? `It shares the top spot with ${listNames(tiedWithTop)}, whose passport${tiedWithTop.length > 1 ? "s" : ""} also score${tiedWithTop.length > 1 ? "" : "s"} ${top1.score}.`
         : `It is closely followed by ${listNames(runnersUp)}, ${runnersUp.length > 1 ? "each " : ""}with a score of ${rows[1].score} destinations.`
@@ -111,8 +112,8 @@ const FAQS = [
     a: `Score = visa-free + visa on arrival + eTA: the destinations you can reach without applying for a visa in advance. An e-visa is a real visa application, just submitted online, so it is listed separately and never counted. Every access grant comes from official government publications - foreign ministry visa policy pages, immigration portals, published bilateral agreements - rather than third-party aggregators. Passports with equal scores are listed in sequence, so adjacent ranks can share a score.`,
   },
   {
-    q: "What is the weakest passport in the world in 2026?",
-    a: `The ${bottom10[9].name} passport ranks last (#${bottom10[9].rank} of ${rows.length}) in our 2026 index, with a score of ${bottom10[9].score} destinations, of which ${bottom10[9].visaFree} are visa-free. The bottom of the ranking also includes ${bottom10.slice(0, 4).map((r) => r.name).join(", ")} - passports whose holders need an embassy visa for most international trips.`,
+    q: `What is the weakest passport in the world in ${SEO_YEAR}?`,
+    a: `The ${bottom10[9].name} passport ranks last (#${bottom10[9].rank} of ${rows.length}) in our ${SEO_YEAR} index, with a score of ${bottom10[9].score} destinations, of which ${bottom10[9].visaFree} are visa-free. The bottom of the ranking also includes ${bottom10.slice(0, 4).map((r) => r.name).join(", ")} - passports whose holders need an embassy visa for most international trips.`,
   },
   {
     q: "Why do passport rankings differ between indexes?",
@@ -162,7 +163,7 @@ export default function RankingsPage() {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Earth Visa", item: "https://earthvisa.in" },
-          { "@type": "ListItem", position: 2, name: "Passport Ranking 2026", item: "https://earthvisa.in/rankings" },
+          { "@type": "ListItem", position: 2, name: `Passport Ranking ${SEO_YEAR}`, item: "https://earthvisa.in/rankings" },
         ],
       },
       {
@@ -175,7 +176,7 @@ export default function RankingsPage() {
       },
       {
         "@type": "ItemList",
-        name: "Most Powerful Passports in the World 2026",
+        name: `Most Powerful Passports in the World ${SEO_YEAR}`,
         itemListOrder: "https://schema.org/ItemListOrderAscending",
         numberOfItems: top10.length,
         itemListElement: top10.map((r) => ({
@@ -187,11 +188,11 @@ export default function RankingsPage() {
       },
       {
         "@type": "Dataset",
-        name: "Global Passport Ranking 2026",
+        name: `Global Passport Ranking ${SEO_YEAR}`,
         description: `All ${rows.length} passports ranked by visa-free, visa-on-arrival, eTA and e-visa access across ${destCount} destinations`,
         url: "https://earthvisa.in/rankings",
         creator: { "@type": "Organization", name: "Earth Visa" },
-        temporalCoverage: "2026",
+        temporalCoverage: `${SEO_YEAR}`,
         variableMeasured: "Total destinations accessible without a pre-arranged embassy visa",
         measurementTechnique: "Official government visa policy publications",
       },
@@ -217,7 +218,7 @@ export default function RankingsPage() {
 
             <div className="mt-8">
               <h1 className="max-w-3xl text-[clamp(34px,5vw,56px)] font-extrabold leading-[1.04] tracking-[-0.02em] text-ink">
-                Passport Ranking 2026
+                Passport Ranking {SEO_YEAR}
                 <span className="mt-3 block text-[18px] font-semibold leading-snug tracking-normal text-ink-2 sm:text-[21px]">
                   The Most Powerful Passports in the World
                 </span>
@@ -253,7 +254,7 @@ export default function RankingsPage() {
           {/* Intro - target queries answered up front */}
           <section className="mt-10 max-w-3xl">
             <p className="text-[15px] leading-relaxed text-ink-2">
-              The <strong className="font-semibold text-ink">most powerful passport in 2026</strong> is the{" "}
+              The <strong className="font-semibold text-ink">most powerful passport in {SEO_YEAR}</strong> is the{" "}
               <Link href={`/passport/${top1.slug}`} className="font-semibold text-accent underline-offset-2 transition hover:underline">
                 {top1.name} passport
               </Link>
@@ -274,7 +275,7 @@ export default function RankingsPage() {
           {/* Top 10 - the "most powerful passport" answer */}
           <section className="mt-12">
             <h2 className="text-[20px] font-bold tracking-tight text-ink">
-              Top 10 Most Powerful Passports in 2026
+              Top 10 Most Powerful Passports in {SEO_YEAR}
             </h2>
             <LedgerList list={top10} />
           </section>
@@ -282,7 +283,7 @@ export default function RankingsPage() {
           {/* Full sortable table */}
           <section className="mt-14">
             <h2 className="text-[20px] font-bold tracking-tight text-ink">
-              Full Passport Index 2026: All {rows.length} Passports Ranked
+              Full Passport Index {SEO_YEAR}: All {rows.length} Passports Ranked
             </h2>
             <div className="mt-5">
               <RankingsTable rows={rows} />
@@ -292,7 +293,7 @@ export default function RankingsPage() {
           {/* Bottom 10 - "weakest passport" query */}
           <section className="mt-14">
             <h2 className="text-[20px] font-bold tracking-tight text-ink">
-              The 10 Weakest Passports in the World 2026
+              The 10 Weakest Passports in the World {SEO_YEAR}
             </h2>
             <p className="mt-2 max-w-3xl text-[14.5px] leading-relaxed text-ink-2">
               Holders need an embassy visa for most international trips - though visa-on-arrival and e-visa destinations
@@ -337,7 +338,7 @@ export default function RankingsPage() {
           {/* FAQ */}
           <section className="mt-14">
             <h2 className="text-[20px] font-bold tracking-tight text-ink">
-              Passport Ranking 2026 FAQ
+              Passport Ranking {SEO_YEAR} FAQ
             </h2>
             <div className="mt-3 max-w-3xl divide-y divide-hair border-y border-hair">
               {FAQS.map(({ q, a }) => (

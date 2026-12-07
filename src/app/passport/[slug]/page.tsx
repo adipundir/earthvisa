@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { dataset, flagFor, nameFor } from "@/lib/dataset";
+import { SEO_YEAR } from "@/lib/seo-year";
 const TOTAL_PASSPORTS = dataset.allCountries.length;
 import { compute } from "@/lib/compute";
 import { corridorsForNationality, isUsefulCorridor, DEMONYM, TOP_DESTINATIONS } from "@/lib/corridors";
@@ -176,8 +177,8 @@ const rankOf = new Map(
 // never competes with its own listicle for the same query.
 function passportTitle(name: string, rank: number | undefined, vfCount: number): string {
   return rank
-    ? `${name} Passport Rank 2026: #${rank}/${TOTAL_PASSPORTS} - ${vfCount} Visa-Free`
-    : `${name} Passport 2026 - ${vfCount} Visa-Free Countries`;
+    ? `${name} Passport Rank ${SEO_YEAR}: #${rank}/${TOTAL_PASSPORTS} - ${vfCount} Visa-Free`
+    : `${name} Passport ${SEO_YEAR} - ${vfCount} Visa-Free Countries`;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -198,7 +199,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { adj } = nationalityPhrases(country.iso3, country.name);
   // Rank-first description: the "visa free countries for X" promise belongs to
   // the /list pages, so the hub pitches its rank + access breakdown instead.
-  const description = `${rank ? `The ${adj} passport ranks #${rank} of ${TOTAL_PASSPORTS} in 2026` : `${adj} passport 2026`}: ${vfCount} destinations visa-free, ${voaCount} visa on arrival, ${etaCount} with an eTA, and ${eVisaCount} via e-visa. Full access breakdown from official government sources.`;
+  const description = `${rank ? `The ${adj} passport ranks #${rank} of ${TOTAL_PASSPORTS} in ${SEO_YEAR}` : `${adj} passport ${SEO_YEAR}`}: ${vfCount} destinations visa-free, ${voaCount} visa on arrival, ${etaCount} with an eTA, and ${eVisaCount} via e-visa. Full access breakdown from official government sources.`;
 
   return {
     // absolute opts out of the root layout's "%s | Earth Visa" template - these
@@ -444,8 +445,8 @@ export default async function PassportPage({ params }: { params: Promise<{ slug:
         "mainEntity": [
           {
             "@type": "Question",
-            "name": `What is the ${demonym} passport ranking in 2026?`,
-            "acceptedAnswer": { "@type": "Answer", "text": rank ? `The ${demonym} passport ranks approximately ${ordinal(rank)} out of ${TOTAL_PASSPORTS} passports in 2026, based on the number of accessible destinations (${total} countries reachable visa-free, on arrival, or with an eTA/e-visa).` : `The ${demonym} passport provides access to ${total} destinations in 2026.` }
+            "name": `What is the ${demonym} passport ranking in ${SEO_YEAR}?`,
+            "acceptedAnswer": { "@type": "Answer", "text": rank ? `The ${demonym} passport ranks approximately ${ordinal(rank)} out of ${TOTAL_PASSPORTS} passports in ${SEO_YEAR}, based on the number of accessible destinations (${total} countries reachable visa-free, on arrival, or with an eTA/e-visa).` : `The ${demonym} passport provides access to ${total} destinations in ${SEO_YEAR}.` }
           },
           {
             "@type": "Question",
@@ -461,11 +462,11 @@ export default async function PassportPage({ params }: { params: Promise<{ slug:
       },
       {
         "@type": "Dataset",
-        "name": `${country.name} Passport Visa-Free Access Data 2026`,
+        "name": `${country.name} Passport Visa-Free Access Data ${SEO_YEAR}`,
         "description": `Official-source visa-free access data for ${demonym} passport holders covering ${total} destinations`,
         "url": `https://earthvisa.in/passport/${slug}`,
         "creator": { "@type": "Organization", "name": "Earth Visa" },
-        "temporalCoverage": "2026",
+        "temporalCoverage": `${SEO_YEAR}`,
         "variableMeasured": "Accessible destination count (visa-free, visa on arrival, eTA, e-visa)",
         "measurementTechnique": "Official government visa policy publications",
       },
@@ -498,7 +499,7 @@ export default async function PassportPage({ params }: { params: Promise<{ slug:
                 <p className="mt-2 text-[13px] font-medium text-ink-2">
                   Ranked #{rank} of {TOTAL_PASSPORTS} ·{" "}
                   <Link href="/rankings" className="relative underline decoration-line underline-offset-4 transition after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] hover:text-ink">
-                    Full 2026 passport index
+                    Full {SEO_YEAR} passport index
                   </Link>
                 </p>
               )}
@@ -810,8 +811,8 @@ export default async function PassportPage({ params }: { params: Promise<{ slug:
             <div className="card-doc mt-5 divide-y divide-line px-5">
               {[
                 {
-                  q: `What is the ${demonym} passport ranking in 2026?`,
-                  a: rank ? `The ${demonym} passport ranks #${rank} out of ${TOTAL_PASSPORTS} passports globally in 2026, based on the number of accessible destinations (${total} countries).` : `The ${demonym} passport provides access to ${total} countries in 2026.`,
+                  q: `What is the ${demonym} passport ranking in ${SEO_YEAR}?`,
+                  a: rank ? `The ${demonym} passport ranks #${rank} out of ${TOTAL_PASSPORTS} passports globally in ${SEO_YEAR}, based on the number of accessible destinations (${total} countries).` : `The ${demonym} passport provides access to ${total} countries in ${SEO_YEAR}.`,
                 },
                 {
                   q: `Do ${demonym} passport holders need a visa to travel to Europe?`,

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { dataset, flagFor, nameFor, nameToSlug } from "@/lib/dataset";
+import { SEO_YEAR } from "@/lib/seo-year";
 const TOTAL_PASSPORTS = dataset.allCountries.length;
 import { DEMONYM, TOP_NATIONALITIES } from "@/lib/corridors";
 import { SCHENGEN_MEMBERS, schengenCounts, schengenStatus, type SchengenStatus } from "@/lib/schengen";
@@ -16,7 +17,7 @@ const FEATURED_NATIONALITIES = [
   "BRA", "MEX", "UKR", "TUR", "RUS", "ARE", "IDN", "VNM", "EGY", "KEN",
 ];
 
-const TITLE = "Do I Need a Visa for Europe? Schengen & Europe Entry Rules 2026";
+const TITLE = `Do I Need a Visa for Europe? Schengen & Europe Entry Rules ${SEO_YEAR}`;
 const DESCRIPTION = `Europe is not one visa zone: ${memberCount} countries share the Schengen short-stay policy, while the UK and Ireland run their own. Citizens of ${counts.exempt} of ${TOTAL_PASSPORTS} nationalities enter Schengen visa-free; ${counts.required} need a visa. Check your passport, from official sources.`;
 
 export const metadata: Metadata = {
@@ -157,7 +158,7 @@ export default function EuropePage() {
                 <span className="mr-2.5 align-baseline text-[0.9em] leading-none sm:mr-3" aria-hidden="true">🇪🇺</span>
                 Do I Need a Visa for Europe?
                 <span className="block text-xl font-normal italic text-ink-soft sm:text-3xl">
-                  Entry Rules by Nationality 2026
+                  Entry Rules by Nationality {SEO_YEAR}
                 </span>
               </h1>
               <p className="mono mt-2 text-[11px] font-medium uppercase tracking-[0.15em] text-stamp">

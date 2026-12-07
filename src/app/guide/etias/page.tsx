@@ -3,6 +3,7 @@ import Link from "next/link";
 import { dataset, flagFor, nameFor, nameToSlug } from "@/lib/dataset";
 import { isUsefulCorridor, DEMONYM } from "@/lib/corridors";
 import CorridorLinks from "@/components/CorridorLinks";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 // ---------------------------------------------------------------------------
 // /guide/etias - "etias", "etias 2026", "etias for us citizens"
@@ -37,9 +38,9 @@ function accessTo(nat: string, dest: string) {
   return (dataset.passportAccess[nat] ?? []).find((e) => e.dest === dest) ?? null;
 }
 
-const title = "ETIAS 2026: What It Is, Who Needs It & How It Works (Not a Visa)";
+const title = `ETIAS ${SEO_YEAR}: What It Is, Who Needs It & How It Works (Not a Visa)`;
 const description =
-  "ETIAS explained for 2026: the EU travel authorisation for visa-exempt travellers - including US, UK, Canadian and Australian citizens. What ETIAS is (not a visa), who will need it, how it works, and where to check official launch status.";
+  `ETIAS explained for ${SEO_YEAR}: the EU travel authorisation for visa-exempt travellers - including US, UK, Canadian and Australian citizens. What ETIAS is (not a visa), who will need it, how it works, and where to check official launch status.`;
 
 export const metadata: Metadata = {
   title,
@@ -106,7 +107,7 @@ export default function EtiasGuidePage() {
       a: "No. ETIAS is an online pre-screening for travellers who can already enter the Schengen area without a visa, similar in concept to the US ESTA. It does not change visa-free status.",
     },
     {
-      q: "Do US citizens need ETIAS in 2026?",
+      q: `Do US citizens need ETIAS in ${SEO_YEAR}?`,
       a: `US passport holders enter Schengen visa-free${usStay ? ` for up to ${usStay} days in any 180` : ""}. Once ETIAS is mandatory they will complete the online authorisation first - still no visa. The start date is not yet fixed.`,
     },
     {
@@ -167,7 +168,7 @@ export default function EtiasGuidePage() {
 
             <div className="mt-6">
               <h1 className="text-display text-ink">
-                ETIAS Explained 2026
+                ETIAS Explained {SEO_YEAR}
                 <span className="block text-2xl font-normal italic text-ink-soft sm:text-3xl">
                   The EU Travel Authorisation - and Why It Is Not a Visa
                 </span>

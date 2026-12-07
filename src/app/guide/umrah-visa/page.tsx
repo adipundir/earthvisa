@@ -3,6 +3,7 @@ import Link from "next/link";
 import { dataset, flagFor, nameFor, nameToSlug } from "@/lib/dataset";
 import { isUsefulCorridor, DEMONYM } from "@/lib/corridors";
 import CorridorLinks from "@/components/CorridorLinks";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 // ---------------------------------------------------------------------------
 // /guide/umrah-visa - "umrah visa", "umrah visa for indian", "nusuk"
@@ -40,9 +41,9 @@ const LEVEL_LABEL: Record<string, string> = {
   e_visa: "e-Visa",
 };
 
-const title = "Umrah Visa 2026: Nusuk, Tourist Visa Rules & Requirements by Nationality";
+const title = `Umrah Visa ${SEO_YEAR}: Nusuk, Tourist Visa Rules & Requirements by Nationality`;
 const description =
-  "Umrah visa guide 2026: perform Umrah on a Saudi tourist visa or a dedicated Umrah visa via the official Nusuk platform. Rules for Indian, Pakistani, Bangladeshi, Indonesian, Egyptian and Nigerian travellers, plus visa-on-arrival routes for US/UK/Schengen visa holders.";
+  `Umrah visa guide ${SEO_YEAR}: perform Umrah on a Saudi tourist visa or a dedicated Umrah visa via the official Nusuk platform. Rules for Indian, Pakistani, Bangladeshi, Indonesian, Egyptian and Nigerian travellers, plus visa-on-arrival routes for US/UK/Schengen visa holders.`;
 
 export const metadata: Metadata = {
   title,
@@ -194,7 +195,7 @@ export default function UmrahVisaGuidePage() {
             <div className="mt-6">
               <h1 className="text-display text-ink">
                 <span className="mr-2.5 align-baseline text-[0.9em] leading-none sm:mr-3" aria-hidden="true">{flagFor("SAU")}</span>
-                Umrah Visa 2026
+                Umrah Visa {SEO_YEAR}
                 <span className="block text-xl font-normal italic text-ink-soft sm:text-3xl">
                   Nusuk, Tourist Visa Rules &amp; Routes by Nationality
                 </span>

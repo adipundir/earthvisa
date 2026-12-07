@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { dataset, flagFor, nameToSlug } from "@/lib/dataset";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 // ---------------------------------------------------------------------------
 // /guide/transit-visa
@@ -61,7 +62,7 @@ const lastUpdated = dataset.meta.lastUpdated;
 // SEO
 // ---------------------------------------------------------------------------
 
-const TITLE = "Transit Visa Guide 2026: Do You Need One for a Layover?";
+const TITLE = `Transit Visa Guide ${SEO_YEAR}: Do You Need One for a Layover?`;
 const DESCRIPTION = `What a transit visa is, direct/airside vs indirect/landside transit, and why the answer depends on both your passport and the transit country. ${destinationCount} destinations in our dataset publish a dedicated transit visa product - fees, stay limits, online and on-arrival options - from official sources.`;
 
 export const metadata: Metadata = {
@@ -209,7 +210,7 @@ export default function TransitVisaGuidePage() {
             <div className="mt-6">
               <h1 className="text-display text-ink">
                 <span className="mr-2.5 align-baseline text-[0.9em] leading-none sm:mr-3" aria-hidden="true">✈️</span>
-                Transit Visa Guide 2026
+                Transit Visa Guide {SEO_YEAR}
                 <span className="block text-xl font-normal italic text-ink-soft sm:text-3xl">
                   Do You Need One Just to Change Planes?
                 </span>

@@ -14,6 +14,7 @@ import {
 import ProgramsNav from "@/components/ProgramsNav";
 import type { CbiProgram } from "@/lib/types";
 import ReportLine from "@/components/ReportLine";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 // ---------------------------------------------------------------------------
 // Data (all derived from dataset.cbi - nothing invented)
@@ -104,8 +105,8 @@ const suspendedCaveat = suspendedPrograms.length
 // SEO
 // ---------------------------------------------------------------------------
 
-const title = `Citizenship by Investment 2026: ${programs.length} Countries Compared by Cost & Passport Power`;
-const description = `Full citizenship by investment countries list for 2026: all ${programs.length} CBI programs with minimum investment, processing time, and how many visa-free countries each passport unlocks. Published minimums from ${fmtMoney(cheapestEnacted.min, "USD")}. Compiled from official publications.`;
+const title = `Citizenship by Investment ${SEO_YEAR}: ${programs.length} Countries Compared by Cost & Passport Power`;
+const description = `Full citizenship by investment countries list for ${SEO_YEAR}: all ${programs.length} CBI programs with minimum investment, processing time, and how many visa-free countries each passport unlocks. Published minimums from ${fmtMoney(cheapestEnacted.min, "USD")}. Compiled from official publications.`;
 
 export const metadata: Metadata = {
   title,
@@ -127,14 +128,14 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "What is citizenship by investment?",
-    a: `Citizenship by investment (CBI) is a legal route to a second passport: a country grants full citizenship in exchange for a qualifying investment, typically a non-refundable donation to a national fund, an approved real estate purchase, or a business investment. Earth Visa tracks ${programs.length} such programs in 2026, compiled from official government publications.`,
+    a: `Citizenship by investment (CBI) is a legal route to a second passport: a country grants full citizenship in exchange for a qualifying investment, typically a non-refundable donation to a national fund, an approved real estate purchase, or a business investment. Earth Visa tracks ${programs.length} such programs in ${SEO_YEAR}, compiled from official government publications.`,
   },
   {
-    q: "What is the cheapest citizenship by investment in 2026?",
+    q: `What is the cheapest citizenship by investment in ${SEO_YEAR}?`,
     a: `The lowest USD-denominated published minimums in our data are ${fmtMoney(cheapest[0].min, "USD")} (${cheapest[0].p.name}), ${fmtMoney(cheapest[1].min, "USD")} (${cheapest[1].p.name}) and ${fmtMoney(cheapest[2].min, "USD")} (${cheapest[2].p.name}).${announcedCaveat} Fees for due diligence, processing and dependants come on top of the headline minimum.`,
   },
   {
-    q: "How many countries offer citizenship by investment in 2026?",
+    q: `How many countries offer citizenship by investment in ${SEO_YEAR}?`,
     a: `Our dataset (last refreshed ${lastUpdated}) tracks ${programs.length} countries with an operating, announced, or legally-authorized citizenship by investment route: ${programs.map((p) => p.name).join(", ")}.${suspendedCaveat}`,
   },
   {
@@ -335,7 +336,7 @@ export default function CitizenshipByInvestmentPage() {
 
 
             <h1 className="text-display mt-6 text-ink">
-              Citizenship by Investment 2026
+              Citizenship by Investment {SEO_YEAR}
               <span className="block text-2xl font-normal italic text-ink-soft sm:text-3xl">
                 {`All ${programs.length} Programs Compared by Cost & Passport Power`}
               </span>
@@ -386,7 +387,7 @@ export default function CitizenshipByInvestmentPage() {
           {/* One table: the cheapest ranking, every route, and what each passport is worth */}
           <section className="mt-12">
             <h2 className="text-section text-ink">
-              Citizenship by Investment Countries List 2026: All {programs.length} Programs, Cheapest First
+              Citizenship by Investment Countries List {SEO_YEAR}: All {programs.length} Programs, Cheapest First
             </h2>
             <p className="text-body mt-2 max-w-3xl text-ink-soft">
               Ranked by lowest published USD minimum, which excludes processing, due diligence and dependant fees.

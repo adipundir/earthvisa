@@ -1,6 +1,7 @@
 import { dataset } from "@/lib/dataset";
 import { compute } from "@/lib/compute";
 import { countryOgImage, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 export const alt = "Earth Visa passport visa-free access card";
 export const size = OG_SIZE;
@@ -38,7 +39,7 @@ export default async function Image({
   return countryOgImage({
     iso2: country.iso2,
     name: `${country.name} Passport`,
-    subtitle: "Visa-free countries & travel freedom 2026",
+    subtitle: `Visa-free countries & travel freedom ${SEO_YEAR}`,
     stats: [
       { label: "Visa-free", value: vfCount },
       { label: "On arrival", value: voaCount },

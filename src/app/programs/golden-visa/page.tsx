@@ -13,6 +13,7 @@ import {
 import ProgramsNav from "@/components/ProgramsNav";
 import type { RbiProgram } from "@/lib/types";
 import ReportLine from "@/components/ReportLine";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 // ---------------------------------------------------------------------------
 // Data (all derived from dataset.rbi - nothing invented)
@@ -78,8 +79,8 @@ const esp = programs.find((p) => p.iso3 === "ESP" && /golden/i.test(p.program_na
 // SEO
 // ---------------------------------------------------------------------------
 
-const title = `Golden Visa Countries 2026: ${countryCount} Countries with Residency by Investment`;
-const description = `Golden visa programs in 2026 across ${countryCount} countries: minimum investment, path to permanent residency and citizenship, and what each passport is worth. Includes ${europeOpenCountries.length} European countries and dataset-flagged closed programs (Spain, Ireland, UK). Official sources.`;
+const title = `Golden Visa Countries ${SEO_YEAR}: ${countryCount} Countries with Residency by Investment`;
+const description = `Golden visa programs in ${SEO_YEAR} across ${countryCount} countries: minimum investment, path to permanent residency and citizenship, and what each passport is worth. Includes ${europeOpenCountries.length} European countries and dataset-flagged closed programs (Spain, Ireland, UK). Official sources.`;
 
 export const metadata: Metadata = {
   title,
@@ -104,14 +105,14 @@ const faqs = [
     a: `A golden visa is a residence permit granted in exchange for a qualifying investment - typically real estate, fund units, government bonds, a bank deposit, or a business investment. Unlike citizenship by investment, which grants a passport directly, a golden visa grants residency first: it is usually cheaper to enter and often keeps the investment recoverable, but citizenship arrives only after years of residence, if at all. Our dataset tracks ${programs.length} investment-linked residence routes across ${countryCount} countries, compiled from official government publications.`,
   },
   {
-    q: "Which countries offer golden visa programs in 2026?",
+    q: `Which countries offer golden visa programs in ${SEO_YEAR}?`,
     a: `Our dataset tracks ${openPrograms.length} open investment-linked residence routes across ${countryCount} countries. Programs literally named "golden visa" or "golden residency" exist in ${namedGolden
       .filter((p) => !isClosedProgram(p))
       .map((p) => p.name)
       .join(", ")}. Spain's golden visa is recorded as abolished, and Ireland's and the UK's investor routes as closed, per official sources.`,
   },
   {
-    q: "Which European countries have golden visas in 2026?",
+    q: `Which European countries have golden visas in ${SEO_YEAR}?`,
     a: `${europeOpenCountries.length} European countries carry an open investment-linked residence route in our dataset: ${europeOpenCountries.join(", ")}.`,
   },
   ...(euGoldenOpen.length > 0
@@ -275,7 +276,7 @@ export default function GoldenVisaPage() {
 
 
             <h1 className="text-display mt-6 text-ink">
-              Golden Visa Countries 2026
+              Golden Visa Countries {SEO_YEAR}
               <span className="block text-2xl font-normal italic text-ink-soft sm:text-3xl">
                 Residency by Investment in {countryCount} Countries, by Region
               </span>

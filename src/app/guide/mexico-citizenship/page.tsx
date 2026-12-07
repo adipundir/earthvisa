@@ -3,6 +3,7 @@ import Link from "next/link";
 import { dataset, flagFor } from "@/lib/dataset";
 import { fmtMoney } from "@/lib/compute";
 import ReportLine from "@/components/ReportLine";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 // ---------------------------------------------------------------------------
 // /guide/mexico-citizenship - "mexico citizenship", "how to get mexican
@@ -33,9 +34,9 @@ const COSTOS_URL = "https://portales.sre.gob.mx/tramites-dgaj/nacionalidad/costo
 const RENTISTA_URL = "https://consulmex.sre.gob.mx/reinounido/index.php/es/contenido/96-rentista-visitor-carnet-visa";
 const NATURALIZACION_URL = "https://www.gob.mx/sre/acciones-y-programas/naturalizacion-de-extranjeros";
 
-const title = "Mexico Citizenship 2026: The Real Naturalization Timeline";
+const title = `Mexico Citizenship ${SEO_YEAR}: The Real Naturalization Timeline`;
 const description =
-  "How to get Mexican citizenship in 2026: the 5-year standard path, the 2-year and 1-year fast tracks, the mandatory exam, the real fee, and how to actually start the residency clock. Sourced from Mexico's Ley de Nacionalidad and official SRE publications, including a corrected residency-visa income threshold this site had wrong.";
+  `How to get Mexican citizenship in ${SEO_YEAR}: the 5-year standard path, the 2-year and 1-year fast tracks, the mandatory exam, the real fee, and how to actually start the residency clock. Sourced from Mexico's Ley de Nacionalidad and official SRE publications, including a corrected residency-visa income threshold this site had wrong.`;
 
 export const metadata: Metadata = {
   title,

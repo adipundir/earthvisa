@@ -13,6 +13,7 @@ import {
 import ProgramsNav from "@/components/ProgramsNav";
 import ReportLine from "@/components/ReportLine";
 import type { CbiProgram, RbiProgram } from "@/lib/types";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 // ---------------------------------------------------------------------------
 // Data (all derived from dataset.cbi / dataset.rbi / dataset.fastTrack)
@@ -84,8 +85,8 @@ const caribbeanWorth = cbiWorth.filter((x) => ["KNA", "ATG", "DMA", "GRD", "LCA"
 // SEO
 // ---------------------------------------------------------------------------
 
-const title = "Easiest Country to Get Citizenship 2026: Fastest Legal Routes Ranked by Data";
-const description = `Easiest countries to get citizenship in 2026, from the data: ${dataset.cbi.length} citizenship by investment programs (months, not years), countries with published ${fastestPathYears}-year residence-to-citizenship paths, and fast-track naturalisation routes. Official sources only.`;
+const title = `Easiest Country to Get Citizenship ${SEO_YEAR}: Fastest Legal Routes Ranked by Data`;
+const description = `Easiest countries to get citizenship in ${SEO_YEAR}, from the data: ${dataset.cbi.length} citizenship by investment programs (months, not years), countries with published ${fastestPathYears}-year residence-to-citizenship paths, and fast-track naturalisation routes. Official sources only.`;
 
 export const metadata: Metadata = {
   title,
@@ -241,7 +242,7 @@ export default function EasiestCitizenshipPage() {
 
 
             <h1 className="text-display mt-6 text-ink">
-              Easiest Country to Get Citizenship 2026
+              Easiest Country to Get Citizenship {SEO_YEAR}
               <span className="block text-2xl font-normal italic text-ink-soft sm:text-3xl">
                 The Fastest Legal Routes, Ranked from the Data
               </span>

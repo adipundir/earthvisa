@@ -6,6 +6,7 @@ import { fmtMoney } from "@/lib/compute";
 import { passportWorth, REGION_ORDER } from "@/lib/programs";
 import ProgramsNav from "@/components/ProgramsNav";
 import ReportLine from "@/components/ReportLine";
+import { SEO_YEAR } from "@/lib/seo-year";
 
 // ---------------------------------------------------------------------------
 // Data (derived entirely from dataset.destinationVisaTypes - nothing invented)
@@ -68,8 +69,8 @@ const workingHolidayCount = Object.values(dataset.destinationVisaTypes).reduce(
 // SEO
 // ---------------------------------------------------------------------------
 
-const title = `Work Visa Countries 2026: ${countryCount} Countries with Work Permits & Employment Visas`;
-const description = `Work visa and employment permit routes in 2026 across ${countryCount} countries: ${totalPrograms} programs with entry type, stay length, processing time and fees, sourced directly from official government pages and grouped by region.`;
+const title = `Work Visa Countries ${SEO_YEAR}: ${countryCount} Countries with Work Permits & Employment Visas`;
+const description = `Work visa and employment permit routes in ${SEO_YEAR} across ${countryCount} countries: ${totalPrograms} programs with entry type, stay length, processing time and fees, sourced directly from official government pages and grouped by region.`;
 
 export const metadata: Metadata = {
   title,
@@ -157,7 +158,7 @@ const jsonLd = {
     },
     {
       "@type": "ItemList",
-      name: "Work Visa Countries 2026",
+      name: `Work Visa Countries ${SEO_YEAR}`,
       numberOfItems: entries.length,
       itemListElement: entries.map((e, i) => ({
         "@type": "ListItem",
@@ -337,7 +338,7 @@ export default function WorkVisaPage() {
             </nav>
 
             <h1 className="text-display text-ink">
-              Work Visa Countries 2026
+              Work Visa Countries {SEO_YEAR}
               <span className="block text-2xl font-normal italic text-ink-soft sm:text-3xl">
                 Work Permits &amp; Employment Visas in {countryCount} Countries, by Region
               </span>
