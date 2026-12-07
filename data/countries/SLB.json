@@ -129,17 +129,17 @@
     {
       "category": "tourist",
       "name": "Visitor Visa - Tourist",
-      "purpose": "Allows multiple entries for tourism, sightseeing, and leisure activities. Not for business or paid work.",
+      "purpose": "Allows entry for tourism, sightseeing, and leisure activities. Not for business or paid work.",
       "max_stay_days": 90,
-      "validity_days": 365,
-      "entries": "multiple",
+      "validity_days": 90,
+      "entries": "single",
       "fee_usd": 100,
       "processing_days_min": null,
       "processing_days_max": null,
       "online": true,
       "on_arrival": false,
       "official_url": "https://immigration.gov.sb/visitor-visa-tourist/",
-      "notes": "Apply online via the e-Visa portal before travel and present the visa grant letter on entry (concessional on-arrival issue repealed under the 2026 visa regime). Visa fee USD 50 + online lodgement fee USD 50 = USD 100. Stay up to 3 months, valid for 1 year. Extension possible (USD 100, at the SI Immigration counter); tourist eligibility is 180 days in a calendar year per the Immigration Division delivery policy. No work permitted."
+      "notes": "Apply online via the e-Visa portal before travel and present the visa grant letter on entry (concessional on-arrival issue repealed under the 2026 visa regime). Visa fee USD 50 + online lodgement fee USD 50 = USD 100. Stay up to 3 months, single entry, valid for a period of 3 months. Extension possible (USD 100, at the SI Immigration counter); tourist eligibility is 180 days in a calendar year per the Immigration Division delivery policy. No work permitted."
     },
     {
       "category": "tourist",
@@ -160,31 +160,31 @@
       "category": "tourist",
       "name": "Visitor Visa - Visiting Relatives",
       "purpose": "Allows MSG passport holders to visit relatives resident in Solomon Islands for extended stays.",
-      "max_stay_days": 365,
+      "max_stay_days": 90,
       "validity_days": 90,
-      "entries": "multiple",
-      "fee_usd": null,
+      "entries": "single",
+      "fee_usd": 100,
       "processing_days_min": null,
       "processing_days_max": null,
       "online": false,
       "on_arrival": false,
-      "official_url": "https://immigration.gov.sb/visas/",
-      "notes": "Eligibility restricted to MSG (Melanesian Spearhead Group) passport holders - citizens of Fiji, Papua New Guinea, and Vanuatu. Extendable up to 1 year."
+      "official_url": "https://immigration.gov.sb/visitor-visa-visiting-relatives/",
+      "notes": "Eligibility restricted to MSG (Melanesian Spearhead Group) passport holders - citizens of Fiji, Papua New Guinea, and Vanuatu. Visa fee USD 50 + online lodgement fee USD 50 = USD 100. Stay up to 3 months, single entry, valid for a period of 3 months; extension USD 100, paid in Solomon Islands. Extendable up to 1 year."
     },
     {
       "category": "tourist",
       "name": "Visitor Visa - Yacht Person (Master & Crew)",
       "purpose": "Covers masters and crew of private yachts entering Solomon Islands waters for tourism or transit purposes.",
-      "max_stay_days": 180,
-      "validity_days": 60,
+      "max_stay_days": 90,
+      "validity_days": 90,
       "entries": "single",
-      "fee_usd": null,
+      "fee_usd": 250,
       "processing_days_min": null,
       "processing_days_max": null,
       "online": false,
       "on_arrival": false,
-      "official_url": "https://immigration.gov.sb/visas/",
-      "notes": "60-day initial grant, non-extendable. Maximum aggregate stay of 180 days. Separate from the standard tourist visa."
+      "official_url": "https://immigration.gov.sb/visitor-visa-yacht-person/",
+      "notes": "Visa fee USD 200 + online lodgement fee USD 50 = USD 250. Stay up to 3 months, single entry, valid for a period of 3 months; each entry needs a separate visa application. Extension can be permitted depending on the reasons. Separate from the standard tourist visa."
     },
     {
       "category": "other",
@@ -670,16 +670,16 @@
       "category": "transit",
       "name": "Transit Visa - Commercial Maritime",
       "purpose": "Issued to crew and passengers of commercial maritime vessels transiting Solomon Islands ports.",
-      "max_stay_days": 14,
-      "validity_days": 7,
+      "max_stay_days": 7,
+      "validity_days": 14,
       "entries": "single",
-      "fee_usd": null,
+      "fee_usd": 100,
       "processing_days_min": null,
       "processing_days_max": null,
       "online": false,
       "on_arrival": true,
-      "official_url": "https://immigration.gov.sb/visas/",
-      "notes": "7-day single entry granted on arrival. Maximum 14-day stay permitted. Extension possible only if a substantive visa application is lodged."
+      "official_url": "https://immigration.gov.sb/transiting-visa-commercial-vessel/",
+      "notes": "For vessel crew. Visa fee USD 50 + online fee USD 50. Permitted stay 7 days, visa valid for a period of 14 days, single entry. Not extendable unless applying for a new visa."
     },
     {
       "category": "other",
@@ -777,7 +777,11 @@
       "UPDATE (2026-11-23): New visa regime officially implemented 6 September 2026 - concessional on-arrival visitor visas repealed; tourists not covered by an exemption must obtain the Tourist Visa (USD 100, up to 3 months, multiple entry, 1-year validity) via the online e-Visa portal before travel. Moved the 'all nationalities not on the prior-approval list' entry from visa_free to e_visa and updated the Tourist visa_types entry. Source: https://immigration.gov.sb/visitor-visa-tourist/ and https://solomons.gov.sb/solomon-islands-launches-new-electronic-visa-system-and-border-management-reforms/",
       "UPDATE (2026-11-23): MSG visa (Fiji, Papua New Guinea, Vanuatu) is now applied for via the e-Visa portal (visa fee free, USD 50 lodgement fee, up to 3 months, multiple entry, 1-year validity); moved from visa_free (60 days on arrival) to e_visa with 90 days and updated the MSG visa_types entry. Source: https://immigration.gov.sb/visitor-visa-melanesian-spearhead-group-msg/",
       "UPDATE (2026-11-23): Mutual Visa category now limited to the PRC and EU member countries; India, UAE and Indonesia ordinary passport holders no longer eligible for the fee-exempt mutual e-visa (subclasses now officials/diplomats only). Removed IND/ARE/IDN from visa_policy.e_visa and restricted their conditional_access entries to diplomatic/official passports. Source: https://immigration.gov.sb/visas/",
-      "UPDATE (2026-12-07): Added conditional_access (special_status) entry: temporary 30-day Visa on Arrival for Solomon Islanders holding foreign passports, effective 17 November 2026 to 31 January 2027 (no pre-travel visa application needed). Source: https://immigration.gov.sb/travel-arrangement-for-solomon-islanders-with-foreign-passport/"
+      "UPDATE (2026-12-07): Added conditional_access (special_status) entry: temporary 30-day Visa on Arrival for Solomon Islanders holding foreign passports, effective 17 November 2026 to 31 January 2027 (no pre-travel visa application needed). Source: https://immigration.gov.sb/travel-arrangement-for-solomon-islanders-with-foreign-passport/",
+      "CORRECTION (2026-12-07): validity_days and entries of Visitor Visa - Tourist were 365 and multiple, are 90 and single (official page: 'Stay up to 3 months - valid for a period of 3 months. Single entry'). Source: https://immigration.gov.sb/visitor-visa-tourist/",
+      "CORRECTION (2026-12-07): max_stay_days, entries and fee_usd of Visitor Visa - Visiting Relatives were 365, multiple and null, are 90, single and 100 (official page: visa fee USD 50 + online lodgement fee USD 50 = USD 100; 'Stay up to 3 months valid for period of 3 months. Single entry'). Source: https://immigration.gov.sb/visitor-visa-visiting-relatives/",
+      "CORRECTION (2026-12-07): max_stay_days, validity_days and fee_usd of Visitor Visa - Yacht Person (Master & Crew) were 180, 60 and null, are 90, 90 and 250 (official page: visa fee USD 200 + online lodgement fee USD 50 = USD 250; 'Stay up to 3 months - valid for a period of 3 months. Single entry'; extension can be permitted). Source: https://immigration.gov.sb/visitor-visa-yacht-person/",
+      "CORRECTION (2026-12-07): max_stay_days, validity_days and fee_usd of Transit Visa - Commercial Maritime were 14, 7 and null, are 7, 14 and 100 (official page: 'Visa fee: $50 USD, Online fee: $50 USD, Permitted stay: 7 days, Valid for period: 14 days, Entry option: Single'). Source: https://immigration.gov.sb/transiting-visa-commercial-vessel/"
     ],
     "gaps": [
       "The official immigration.gov.sb site does not publish a complete enumerated list of visa-free nationalities; the prior-approval country list (from the UN Mission page) was used to infer which nationalities fall under the general Tourist e-Visa entry (formerly on-arrival permits).",

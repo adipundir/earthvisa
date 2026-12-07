@@ -562,14 +562,14 @@
       "purpose": "Short-term tourism, visiting friends or family, cultural events, and other non-work purposes within the Schengen Area. Valid for stays up to 90 days in any 180-day period across the entire Schengen Area.",
       "max_stay_days": 90,
       "validity_days": null,
-      "entries": "multiple",
-      "fee_usd": null,
+      "entries": null,
+      "fee_usd": 97,
       "processing_days_min": 15,
-      "processing_days_max": 30,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.minv.sk/?ziadost-o-udelenie-schengenskeho-viza",
-      "notes": "Applied for at Slovak diplomatic missions or consulates abroad. Processing within 15 calendar days from receipt of application. Emergency issuance at border crossing possible for humanitarian cases only (up to 15 days). Applicant must provide valid travel document, photo, proof of purpose, financial means, return transport, health insurance, and accommodation confirmation not older than 90 days. Fee set by EU Regulation (EUR 80 for adults, EUR 40 for children 6-12 years). Slovakia as Schengen member state applies the common Schengen visa. Single or multiple entry at consular discretion."
+      "notes": "Applied for at Slovak diplomatic missions or consulates abroad. Processing within 15 calendar days from receipt of application. Emergency issuance at border crossing possible for humanitarian cases only (up to 15 days). Applicant must provide valid travel document, photo, proof of purpose, financial means, return transport, health insurance, and accommodation confirmation not older than 90 days. Fee set by EU Regulation (EUR 90 for adults, EUR 45 for children 6-12 years). Slovakia as Schengen member state applies the common Schengen visa. Single or multiple entry at consular discretion. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "transit",
@@ -592,14 +592,14 @@
       "purpose": "Short-term business activities such as meetings, negotiations, conferences, and trade fairs in Slovakia or the Schengen Area, not constituting employment.",
       "max_stay_days": 90,
       "validity_days": null,
-      "entries": "multiple",
-      "fee_usd": null,
+      "entries": null,
+      "fee_usd": 97,
       "processing_days_min": 15,
-      "processing_days_max": 30,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.minv.sk/?ziadost-o-udelenie-schengenskeho-viza",
-      "notes": "Same Type C Schengen visa; purpose declared as business. Applicant must provide employment letter or invitation from Slovak company. Does not authorise paid work. For longer-term business activity or self-employment, see Temporary Residence for Business (Type D / residence permit)."
+      "notes": "Same Type C Schengen visa; purpose declared as business. Applicant must provide employment letter or invitation from Slovak company. Does not authorise paid work. For longer-term business activity or self-employment, see Temporary Residence for Business (Type D / residence permit). Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "other",
@@ -1021,7 +1021,11 @@
       "CONFIRMED (2026-06-27): ETIAS - still expected Q4 2026, not yet operational as of June 2026. Fee EUR 20 confirmed. EES became fully operational April 2026; ETIAS follows in Q4 2026.",
       "CONFIRMED (2026-06-27): All other Annex II countries (Andorra, Antigua and Barbuda, Argentina, Albania, Australia, Bahamas, Barbados, Bosnia and Herzegovina, Brazil, Brunei, Canada, Chile, Colombia, Costa Rica, Dominica, Micronesia, Grenada, Georgia, Guatemala, Holy See, Honduras, Hong Kong SAR, Israel, Japan, Kiribati, Kosovo, Macao SAR, Marshall Islands, Mauritius, Mexico, Moldova, Monaco, Montenegro, Nauru, New Zealand, Nicaragua, North Macedonia, Palau, Panama, Paraguay, Peru, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Samoa, San Marino, Serbia, Seychelles, Singapore, Solomon Islands, South Korea, Taiwan, Timor-Leste, Tonga, Trinidad and Tobago, Tuvalu, UAE, UK, Ukraine, Uruguay, Venezuela) are correctly listed and match EU Regulation 2018/1806 Annex II consolidated 03.02.2025.",
       "CONFIRMED (2026-06-29): Re-validation pass. Regulation (EU) 2025/2441 (published OJ 10 Dec 2025) amends only the visa suspension mechanism (Article 8) - it does NOT modify Annex II's country list. No new countries have been added to Annex II since the 03.02.2025 consolidation. Vanuatu's removal (Annex I, via Regulation 2025/11) remains the last substantive list change. ETIAS Q4 2026 operational date confirmed by official travel-europe.europa.eu. CORRECTION (2026-06-29): ETIAS fee note updated to specify age exemptions: EUR 20 applies to ages 18-70; under 18 and over 70 are exempt from the fee. The Slovak MFA visa page (mzv.sk) continues to return HTTP 403 for automated fetching; no changes retrievable from that source. All visa_free, conditional_access, cbi, rbi, and fast_track data confirmed consistent with last validation. No risky changes to visa_free list entries were made this pass.",
-      "UPDATE (2026-11-23): ETIAS did not launch in Q4 2026 as previously recorded; it is not operational and launch is now planned for 2027 (no fixed date as of November 2026). Updated AUS/CAN/NZL/GBR/USA visa_free notes, eta entry notes and visa_policy.notes; visa-exempt nationals remain in visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027"
+      "UPDATE (2026-11-23): ETIAS did not launch in Q4 2026 as previously recorded; it is not operational and launch is now planned for 2027 (no fixed date as of November 2026). Updated AUS/CAN/NZL/GBR/USA visa_free notes, eta entry notes and visa_policy.notes; visa-exempt nationals remain in visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
+      "CORRECTION (2026-12-07): entries of Schengen Short-Stay Visa (Type C); Schengen Short-Stay Visa (Type C) - Business was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): processing_days_min/max of Schengen Short-Stay Visa (Type C); Schengen Short-Stay Visa (Type C) - Business was 15-30, is 15-45 (decision within 15 calendar days, extendable up to 45; Visa Code Art. 23). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): fee_usd of Schengen Short-Stay Visa (Type C); Schengen Short-Stay Visa (Type C) - Business was null, is 97 (adult fee EUR 90, Visa Code Art. 16(1); USD amount from data/visa-fees/SVK.json). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): notes of the Schengen type C entries: notes stated the fee as EUR 80/EUR 40; it is EUR 90 adults / EUR 45 children 6-12 since 11 June 2024 (Visa Code Art. 16 as amended by Delegated Reg. (EU) 2024/1415). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "The Slovak MFA website (mzv.sk) returned HTTP 403 Forbidden for direct scraping; visa policy data was sourced from the authoritative EU Regulation 2018/1806 (EUR-Lex consolidated version as of 03.02.2025) which is the primary legal instrument governing Schengen visa exemptions and applies uniformly to Slovakia.",

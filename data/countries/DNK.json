@@ -625,7 +625,12 @@
       "2026-06-29 CORRECTED: Student Residence Permit fee updated from null to DKK 3,060 (~USD 450). Previously listed as 'not confirmed'; now confirmed from the official SIRI fee overview page (nyidanmark.dk/en-GB/Words-and-concepts/Faelles/Fees/Fee---overview-of-fee-rates, verified 2026-06-29). Notes in visa_types student entry updated accordingly.",
       "2026-06-29 CONFIRMED: Vanuatu not in visa_policy.visa_free - correct. EU Regulation 2025/11 (adopted 19 December 2024) moved Vanuatu from Schengen Annex II (visa-free) to Annex I (visa-required), effective 3 February 2025. Reason: Vanuatu investor citizenship programs posed security concerns. Record correctly has Vanuatu absent from visa_policy.visa_free.",
       "2026-06-29 CONFIRMED: Start-up Denmark minimum funds DKK 153,240 still labeled '2025 level' on official page (page last updated July 2025); no updated 2026 figure published on the page. Gap preserved.",
-      "CORRECTION (2026-11-23): ETIAS launch was stated as expected in the last quarter of 2026; ETIAS is not operational and launch is now planned for 2027 (no fixed date as of November 2026). Updated visa_policy.notes, gaps and visa-free short stay visa_types notes. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027"
+      "CORRECTION (2026-11-23): ETIAS launch was stated as expected in the last quarter of 2026; ETIAS is not operational and launch is now planned for 2027 (no fixed date as of November 2026). Updated visa_policy.notes, gaps and visa-free short stay visa_types notes. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
+      "CORRECTION (2026-12-07): validity_days of Schengen Short-Stay Visa (Type C) - Tourism/Visit; Schengen Short-Stay Visa (Type C) - Business was 180, is null (Schengen C validity is set per application: issued for the trip, multiple-entry visas 1-5 years under the cascade; Visa Code Art. 24). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): entries of Schengen Short-Stay Visa (Type C) - Tourism/Visit; Schengen Short-Stay Visa (Type C) - Business was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): processing_days_min/max of Schengen Short-Stay Visa (Type C) - Tourism/Visit; Schengen Short-Stay Visa (Type C) - Business was 15-30, is 15-45 (decision within 15 calendar days, extendable up to 45; Visa Code Art. 23). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): fee_usd of Schengen Short-Stay Visa (Type C) - Tourism/Visit; Schengen Short-Stay Visa (Type C) - Business was 90, is 98 (adult fee EUR 90, Visa Code Art. 16(1); USD amount from data/visa-fees/DNK.json). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): notes of the Schengen type C entries: notes stated the fee as EUR 80 (~USD 90); the adult fee is EUR 90 since 11 June 2024 (Visa Code Art. 16(1) as amended by Delegated Reg. (EU) 2024/1415). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "ETIAS (European Travel Information and Authorisation System) not yet operational; launch now planned for 2027 (no fixed date as of November 2026). When operational, visa-free travelers will need ETIAS travel authorization (EUR 20 fee, valid 3 years). Record will need updating when ETIAS launches.",
@@ -645,30 +650,30 @@
       "name": "Schengen Short-Stay Visa (Type C) - Tourism/Visit",
       "purpose": "Allows foreign nationals from visa-required countries to visit Denmark (and the wider Schengen Area) for tourism, visiting family or friends, or other private purposes.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
-      "fee_usd": 90,
+      "validity_days": null,
+      "entries": null,
+      "fee_usd": 98,
       "processing_days_min": 15,
-      "processing_days_max": 30,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Short-stay-visa",
-      "notes": "Standard Schengen Type C visa valid for the entire Schengen zone. Maximum stay 90 days in any 180-day period. Fee is the standard EU Schengen fee (EUR 80, ~USD 90). Applications are submitted at the Danish embassy or consulate (or VFS/BLS application centre) in the applicant's country of residence. Entry and exit days both count toward the 90-day limit. Applicant must show financial means of approximately DKK 350/day (private accommodation) or DKK 500/day (hotel)."
+      "notes": "Standard Schengen Type C visa valid for the entire Schengen zone. Maximum stay 90 days in any 180-day period. Fee is the standard EU Schengen fee (EUR 90, ~USD 98). Applications are submitted at the Danish embassy or consulate (or VFS/BLS application centre) in the applicant's country of residence. Entry and exit days both count toward the 90-day limit. Applicant must show financial means of approximately DKK 350/day (private accommodation) or DKK 500/day (hotel). Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "business",
       "name": "Schengen Short-Stay Visa (Type C) - Business",
       "purpose": "Allows foreign nationals from visa-required countries to visit Denmark for business meetings, negotiations, conferences, or other commercial activities for up to 90 days.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
-      "fee_usd": 90,
+      "validity_days": null,
+      "entries": null,
+      "fee_usd": 98,
       "processing_days_min": 15,
-      "processing_days_max": 30,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Short-stay-visa",
-      "notes": "Same Schengen Type C visa as for tourism but with business purpose stated in application. Does not permit paid employment in Denmark. Maximum 90 days in any 180-day Schengen period. Standard EU Schengen fee (EUR 80, ~USD 90). Applied for at the Danish embassy or consulate or authorised VFS/BLS centre in the applicant's country of residence."
+      "notes": "Same Schengen Type C visa as for tourism but with business purpose stated in application. Does not permit paid employment in Denmark. Maximum 90 days in any 180-day Schengen period. Standard EU Schengen fee (EUR 90, ~USD 98). Applied for at the Danish embassy or consulate or authorised VFS/BLS centre in the applicant's country of residence. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "transit",

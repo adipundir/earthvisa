@@ -453,7 +453,8 @@
    "2026-06-29 VALIDATION - CORRECTED: China VFTF conditional_access entry conditions text updated to explicitly name 'Hong Kong SAR Documents of Identity' and 'Macau SAR Travel Permits' as the specific PRC travel document types eligible for VFTF (in addition to PRC Travel Documents). Live ICA VFTF page (2026-06-29) explicitly lists these three document types. Prior text referenced 'PRC Travel Documents or other PRC travel documents' which was accurate but insufficiently specific.",
    "2026-06-29 VALIDATION - VERIFIED UNCHANGED: No new visa exemption arrangements announced for Singapore in 2025-2026. No countries added to or removed from the visa-required list. Web search and ICA newsroom search found no relevant new media releases.",
    "2026-06-29 VALIDATION - VERIFIED UNCHANGED: VFTF for CIS, Georgia, Turkmenistan, Ukraine nationalities requires only a valid onward air ticket (no third-country credential). VFTF for India and selected PRC nationals requires valid credential from Australia/Canada/Germany/Japan/New Zealand/Switzerland/UK/USA. Confirmed on live ICA VFTF page.",
-   "UPDATE (2026-11-23): VFTF for holders of PRC Travel Documents, Hong Kong SAR Documents of Identity and Macau SAR Travel Permits no longer requires a valid visa/long-term pass from Australia/Canada/Germany/Japan/New Zealand/Switzerland/UK/USA; the ICA VFTF page (last updated 28 Oct 2026) marks that requirement 'Applicable to Indian nationals only' (the July 2026 version applied it to both India and PRC document holders). Onward air, ferry or cruise ticket within 96 hours still required. Source: https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/entry-requirements/visa-free-transit-facility"
+   "UPDATE (2026-11-23): VFTF for holders of PRC Travel Documents, Hong Kong SAR Documents of Identity and Macau SAR Travel Permits no longer requires a valid visa/long-term pass from Australia/Canada/Germany/Japan/New Zealand/Switzerland/UK/USA; the ICA VFTF page (last updated 28 Oct 2026) marks that requirement 'Applicable to Indian nationals only' (the July 2026 version applied it to both India and PRC document holders). Onward air, ferry or cruise ticket within 96 hours still required. Source: https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/entry-requirements/visa-free-transit-facility",
+   "CORRECTION (2026-12-07): processing_days_min/max of Social Visit Visa was 3/14, is null/3 ('Your visa application will be processed within three working days (excluding the day of submission)'; working days). Source: https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines/visa-guideline-detail/india"
   ]
  },
  "sources_checked": [
@@ -527,12 +528,12 @@
    "validity_days": 60,
    "entries": "single",
    "fee_usd": 22,
-   "processing_days_min": 3,
-   "processing_days_max": 14,
+   "processing_days_min": null,
+   "processing_days_max": 3,
    "online": true,
    "on_arrival": false,
    "official_url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements",
-   "notes": "Required only for visa-required nationalities; most nationalities are visa-exempt and receive a 30- or 90-day Visit Pass on arrival. The same entry visa covers both social and business visits. Single-journey visa fee is S$30 (about US$22), non-refundable, payable online by Visa/Mastercard. Apply online via the ICA e-Service or through a local contact/authorised visa agent/Singapore Overseas Mission. (Prior official_url returned a 404; updated to the live ICA 'Check if You Need an Entry Visa' page.)"
+   "notes": "Required only for visa-required nationalities; most nationalities are visa-exempt and receive a 30- or 90-day Visit Pass on arrival. The same entry visa covers both social and business visits. Single-journey visa fee is S$30 (about US$22), non-refundable, payable online by Visa/Mastercard. Apply online via the ICA e-Service or through a local contact/authorised visa agent/Singapore Overseas Mission. Processing: 'within three working days (excluding the day of submission)' (ICA). (Prior official_url returned a 404; updated to the live ICA 'Check if You Need an Entry Visa' page.)"
   },
   {
    "category": "work",

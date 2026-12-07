@@ -728,30 +728,30 @@
       "name": "Schengen Short-Stay Visa (Type C) - Tourist/Visit",
       "purpose": "Short-term visits for tourism, recreation, or private purposes to Finland and the Schengen Area for up to 90 days in any 180-day period.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 99,
       "processing_days_min": 15,
-      "processing_days_max": 60,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://um.fi/visa-to-visit-finland",
-      "notes": "CORRECTED (2026-07): Standard Schengen visa fee is EUR 90 for adults, not EUR 80 - confirmed on the official Finnish MFA fee schedule at um.fi/service-fees. The EU-wide fee increase from EUR 80 to EUR 90 took effect 11 June 2024 following the periodic Visa Code fee review (Regulation EC 810/2009), based on EU inflation and civil-servant salary trends; the prior EUR 80 figure in this record was stale. Reduced fee of EUR 45 applies to children aged 6-11. Fee is waived (EUR 0) for children under 6, family members of EU/EEA citizens exercising free-movement rights, and school pupils/students/postgraduate students/accompanying teachers travelling for study or educational training. Multiple, double, or single entry possible depending on travel history. Applications must be submitted in person at a Finnish diplomatic mission or authorized visa centre. Processing normally 15 calendar days, extendable up to 30 days in individual cases and up to 60 days in exceptional cases (Visa Code Art. 23). Single-entry visa validity fixed; multiple-entry visas can be valid up to 5 years. No e-visa or visa-on-arrival for Finland."
+      "notes": "CORRECTED (2026-07): Standard Schengen visa fee is EUR 90 for adults, not EUR 80 - confirmed on the official Finnish MFA fee schedule at um.fi/service-fees. The EU-wide fee increase from EUR 80 to EUR 90 took effect 11 June 2024 following the periodic Visa Code fee review (Regulation EC 810/2009), based on EU inflation and civil-servant salary trends; the prior EUR 80 figure in this record was stale. Reduced fee of EUR 45 applies to children aged 6-11. Fee is waived (EUR 0) for children under 6, family members of EU/EEA citizens exercising free-movement rights, and school pupils/students/postgraduate students/accompanying teachers travelling for study or educational training. Multiple, double, or single entry possible depending on travel history. Applications must be submitted in person at a Finnish diplomatic mission or authorized visa centre. Processing normally 15 calendar days, extendable up to 45 days in individual cases (Visa Code Art. 23). Single-entry visa validity fixed; multiple-entry visas can be valid up to 5 years. No e-visa or visa-on-arrival for Finland. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "business",
       "name": "Schengen Short-Stay Visa (Type C) - Business",
       "purpose": "Short-term business activities in Finland including meetings, conferences, and negotiations for up to 90 days in any 180-day period. Does not permit employment.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 99,
       "processing_days_min": 15,
-      "processing_days_max": 60,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://um.fi/visa-to-visit-finland",
-      "notes": "CORRECTED (2026-07): Same Schengen Type C visa as tourist; purpose declared as business on application. Fee is EUR 90 for adults (confirmed at um.fi/service-fees), not EUR 80 - the EU-wide increase from EUR 80 to EUR 90 took effect 11 June 2024 per the periodic Visa Code fee review; the prior EUR 80 figure in this record was stale. Cannot be used for paid employment in Finland. Applications must be submitted in person at a Finnish diplomatic mission or authorized visa centre."
+      "notes": "CORRECTED (2026-07): Same Schengen Type C visa as tourist; purpose declared as business on application. Fee is EUR 90 for adults (confirmed at um.fi/service-fees), not EUR 80 - the EU-wide increase from EUR 80 to EUR 90 took effect 11 June 2024 per the periodic Visa Code fee review; the prior EUR 80 figure in this record was stale. Cannot be used for paid employment in Finland. Applications must be submitted in person at a Finnish diplomatic mission or authorized visa centre. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "transit",
@@ -1105,7 +1105,11 @@
       "CONFIRMED (2026-06-29): No e-visa or visa-on-arrival for Finland re-confirmed via um.fi ('All visa applications must be submitted in person').",
       "CONFIRMED (2026-06-29): ETIAS Q4 2026 re-confirmed via travel-europe.europa.eu; fee EUR 7 for adults under 18 and over 70 exempt; EUR 7/20 fee structure confirmed unchanged.",
       "UPDATE (2026-11-23): ETIAS did not launch in Q4 2026 as previously recorded; launch now planned for 2027 (no fixed date as of November 2026). ETIAS still not operational; visa-exempt nationals remain in visa_free; eta entry notes updated. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
-      "UPDATE (2026-11-23): Government resolution of 12 November 2026, applied from 16 November 2026: Russian citizens may work under a Schengen visa only in tasks essential to Finland's national interests (e.g. security of supply); Russian athletes and sports professionals, including neutral-status athletes, are refused visas/entry. visa_policy.notes Russia sentence updated. Source: https://um.fi/current-affairs/-/asset_publisher/gc654PySnjTX/content/venalaisurheilijoiden-maahantuloa-rajoitetaan/35732"
+      "UPDATE (2026-11-23): Government resolution of 12 November 2026, applied from 16 November 2026: Russian citizens may work under a Schengen visa only in tasks essential to Finland's national interests (e.g. security of supply); Russian athletes and sports professionals, including neutral-status athletes, are refused visas/entry. visa_policy.notes Russia sentence updated. Source: https://um.fi/current-affairs/-/asset_publisher/gc654PySnjTX/content/venalaisurheilijoiden-maahantuloa-rajoitetaan/35732",
+      "CORRECTION (2026-12-07): validity_days of Schengen Short-Stay Visa (Type C) - Tourist/Visit; Schengen Short-Stay Visa (Type C) - Business was 180, is null (Schengen C validity is set per application: issued for the trip, multiple-entry visas 1-5 years under the cascade; Visa Code Art. 24). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): entries of Schengen Short-Stay Visa (Type C) - Tourist/Visit; Schengen Short-Stay Visa (Type C) - Business was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): processing_days_min/max of Schengen Short-Stay Visa (Type C) - Tourist/Visit; Schengen Short-Stay Visa (Type C) - Business was 15-60, is 15-45 (decision within 15 calendar days, extendable up to 45; Visa Code Art. 23). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): notes of the Schengen type C entries: notes cited the pre-2020 Visa Code (extension to 30/60 days); Art. 23(2) as amended by Reg. (EU) 2019/1155 allows up to 45 days. Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "Individual country-by-country visa requirement confirmations from um.fi were not fully accessible (403 error); Annex II list sourced from EU Regulation 2018/1806 via EUR-Lex, which is the authoritative basis for Finland's visa-free policy",

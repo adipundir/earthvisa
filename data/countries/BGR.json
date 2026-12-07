@@ -902,7 +902,13 @@
       "ADDED ec.europa.eu to official_domains to support Georgia suspension source citation.",
       "2026-06-27: VALIDATION RUN - No changes to visa_policy.visa_free list. Regulation (EU) 2018/1806 Annex II confirmed against consolidated text dated 30 December 2025 (CELEX:02018R1806-20251230): all current visa_free entries remain accurate. Vanuatu correctly absent (removed by Regulation (EU) 2025/11). Regulation (EU) 2025/2441 (December 2025) amended only the suspension mechanism (new Articles 8a-8f), not Annex I or Annex II country lists - no nationality changes needed. UPDATED visa_policy.notes: added EES operational date (10 April 2026) and clarified ETIAS expected Q4 2026; updated reference from consolidated 3 Feb 2025 to 30 Dec 2025. No cbi/rbi/fast_track changes needed - program details confirmed as current. Sources reached: 6 official pages.",
       "2026-06-29: VALIDATION RUN - No changes made. Re-verified against Bulgarian MFA (mfa.bg/en/services-travel/consular-services/travel-bulgaria/visa-bulgaria), EC Home Affairs visa policy page, and web search for 2025-2026 Annex I/II amendments. Findings: (1) No new countries added to or removed from Annex II between the 30 December 2025 consolidation and 29 June 2026. (2) Vanuatu correctly absent (Regulation (EU) 2025/11, effective 4 February 2025 confirmed). (3) Georgia ordinary passport holders confirmed visa-free; only diplomatic/service/official passport suspension (6 March 2026 - 6 March 2027) correctly recorded in conditional_access. (4) Kuwait/Qatar Annex II proposal (COM(2022)189) confirmed still pending - conditional on bilateral visa waiver agreements and ETIAS operational date; both conditions remain unmet as of June 2026. Kuwait and Qatar correctly remain in conditional_access (diplomatic/service only), not visa_free. (5) RBI program investment threshold EUR 512,000 confirmed unchanged. (6) Digital nomad visa EUR 31,000 minimum annual income confirmed (50x minimum monthly salary at program launch). (7) Nicaragua ordinary passport holders: search confirms they remain in Annex II despite reciprocity issues; entry correctly retained in visa_free with caveat note. No nationality-level corrections required. Sources reached: 5 official/semi-official pages.",
-      "UPDATE (2026-11-23): ETIAS did not launch in Q4 2026 as previously expected; launch now planned for 2027 (no fixed date as of November 2026). Updated visa_policy.notes and the ETIAS gap; Annex II nationals remain in visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027"
+      "UPDATE (2026-11-23): ETIAS did not launch in Q4 2026 as previously expected; launch now planned for 2027 (no fixed date as of November 2026). Updated visa_policy.notes and the ETIAS gap; Annex II nationals remain in visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
+      "CORRECTION (2026-12-07): validity_days of Visa C - Schengen Short-Stay Visa (Tourist/Visit) was 1825, is null (Schengen C validity is set per application: issued for the trip, multiple-entry visas 1-5 years under the cascade; Visa Code Art. 24). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): entries of Visa C - Schengen Short-Stay Visa (Tourist/Visit); Visa C - Schengen Short-Stay Visa (Business) was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): processing_days_min/max of Visa C - Schengen Short-Stay Visa (Tourist/Visit) was 15-60, is 15-45 (decision within 15 calendar days, extendable up to 45; Visa Code Art. 23). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): validity_days of Visa C - Schengen Short-Stay Visa (Business) was 365, is null (Schengen C validity is set per application: issued for the trip, multiple-entry visas 1-5 years under the cascade; Visa Code Art. 24). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): processing_days_min/max of Visa C - Schengen Short-Stay Visa (Business) was 15-30, is 15-45 (decision within 15 calendar days, extendable up to 45; Visa Code Art. 23). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): notes of the Schengen type C entries: notes said processing may extend to 30 or 60 days; the Visa Code allows extension up to 45 days (Art. 23(2)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "The official MFA website (mfa.bg) does not enumerate individual Annex I (visa-required) countries - the site only references Regulation (EU) 2018/1806 without listing them explicitly. The visa-free list was compiled from the EU regulation reference cited on the official MFA page combined with known Annex II contents.",
@@ -957,30 +963,30 @@
       "name": "Visa C - Schengen Short-Stay Visa (Tourist/Visit)",
       "purpose": "Permits short-term stays in Bulgaria and the Schengen Area for tourism, family visits, business meetings, cultural events, or transit. Valid for up to 90 days in any 180-day period across all Schengen member states.",
       "max_stay_days": 90,
-      "validity_days": 1825,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 97,
       "processing_days_min": 15,
-      "processing_days_max": 60,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.mfa.bg/en/services-travel/consular-services/travel-bulgaria/visa-bulgaria",
-      "notes": "As of 31 March 2024, Bulgaria issues uniform Schengen visas valid throughout the entire Schengen Area. Fee is EUR 90 (approx. USD 97) following the Schengen visa fee increase effective 11 June 2024 (raised from EUR 80, per European Commission notice); reduced to EUR 45 for children aged 6-12; free for children under 6. Maximum validity is 5 years for multi-entry visas with demonstrated travel history; single and double entry options also available. Applications must be submitted in person at Bulgarian diplomatic missions or authorized Visa Application Centers (VFS Global). Applications accepted no earlier than 6 months before intended travel. Standard processing is 15 calendar days; may extend to 30 days or exceptionally 60 days. The 90-day stay limit is calculated across all Schengen states."
+      "notes": "As of 31 March 2024, Bulgaria issues uniform Schengen visas valid throughout the entire Schengen Area. Fee is EUR 90 (approx. USD 97) following the Schengen visa fee increase effective 11 June 2024 (raised from EUR 80, per European Commission notice); reduced to EUR 45 for children aged 6-12; free for children under 6. Maximum validity is 5 years for multi-entry visas with demonstrated travel history; single and double entry options also available. Applications must be submitted in person at Bulgarian diplomatic missions or authorized Visa Application Centers (VFS Global). Applications accepted no earlier than 6 months before intended travel. Standard processing is 15 calendar days; may be extended up to 45 days in individual cases. The 90-day stay limit is calculated across all Schengen states. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "business",
       "name": "Visa C - Schengen Short-Stay Visa (Business)",
       "purpose": "Permits short-term entry for business purposes including negotiations, contract signings, conferences, and commercial visits. Issued as a Type C uniform Schengen visa.",
       "max_stay_days": 90,
-      "validity_days": 365,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 97,
       "processing_days_min": 15,
-      "processing_days_max": 30,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.mfa.bg/en/services-travel/consular-services/travel-bulgaria/visa-bulgaria",
-      "notes": "Same legal basis and fee as the tourist Type C visa: EUR 90 (approx. USD 97) since the 11 June 2024 Schengen visa fee increase (Schengen Visa Code, Regulation (EC) 810/2009 as amended). Applicant must provide an invitation letter from a Bulgarian company or proof of business purpose. Issued as a uniform Schengen visa valid for all Schengen states."
+      "notes": "Same legal basis and fee as the tourist Type C visa: EUR 90 (approx. USD 97) since the 11 June 2024 Schengen visa fee increase (Schengen Visa Code, Regulation (EC) 810/2009 as amended). Applicant must provide an invitation letter from a Bulgarian company or proof of business purpose. Issued as a uniform Schengen visa valid for all Schengen states. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "work",

@@ -730,7 +730,11 @@
       "CORRECTION (2026-06-29): ETIAS application fee updated to EUR 20 in the eta entry notes. Official EC ETIAS page confirms the fee was increased to EUR 20 (from originally proposed EUR 7) to account for inflation since 2018 and additional operational costs for new technical features. ETIAS remains scheduled for Q4 2026 and is not yet operational. Source: https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/european-travel-information-authorisation-system_en",
       "VERIFIED (2026-06-29): Diplomatic passport exemption list (Italian-language page at conslondra.esteri.it) confirmed 44 countries unchanged. Service passport list confirmed 30 countries unchanged. EU Schengen visa policy page confirms Vanuatu suspension and Georgia diplomatic passport suspension both still referenced. No new country additions or removals to Annex II detected beyond Vanuatu permanent removal.",
       "NOTE (2026-06-29): esteri.it main entry/visa page URL https://www.esteri.it/en/servizi-consolari-e-visti/ingressosoggiornoinitalia/ returned 404 again on re-check. This URL has been dead since at least June 2026 validation runs. URL needs to be re-discovered on next cycle.",
-      "UPDATE (2026-11-23): ETIAS launch no longer expected in Q4 2026; ETIAS is not operational and launch is now planned for 2027 (no fixed date as of November 2026). Updated eta entry notes, visa_policy.notes and gaps; visa-exempt Annex II nationals remain visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027"
+      "UPDATE (2026-11-23): ETIAS launch no longer expected in Q4 2026; ETIAS is not operational and launch is now planned for 2027 (no fixed date as of November 2026). Updated eta entry notes, visa_policy.notes and gaps; visa-exempt Annex II nationals remain visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
+      "CORRECTION (2026-12-07): validity_days of Schengen Visa (Type C) - Tourism; Schengen Visa (Type C) - Business; Schengen Visa (Type C) - Cultural / Sporting Events was 180, is null (Schengen C validity is set per application: issued for the trip, multiple-entry visas 1-5 years under the cascade; Visa Code Art. 24). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): entries of Schengen Visa (Type C) - Tourism; Schengen Visa (Type C) - Business was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): fee_usd of Schengen Visa (Type C) - Tourism; Schengen Visa (Type C) - Business was null, is 106 (adult fee EUR 90, Visa Code Art. 16(1); USD amount from data/visa-fees/ITA.json). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): entries of Schengen Visa (Type C) - Cultural / Sporting Events was single, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "Complete verbatim text of EU Regulation 2018/1806 Annex II as currently consolidated (including all amendments through 2026) could not be extracted directly from EUR-Lex - the visa-free list was reconstructed from multiple official EU sources.",
@@ -893,32 +897,32 @@
       "name": "Schengen Visa (Type C) - Tourism",
       "purpose": "Short-stay tourism, leisure, and sightseeing in Italy and the Schengen Area. Covers individual tourists and group tourists (ADS groups).",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
-      "fee_usd": null,
+      "validity_days": null,
+      "entries": null,
+      "fee_usd": 106,
       "fee_eur": 90,
       "processing_days_min": 15,
       "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://ambwashingtondc.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/tipologie-di-visto/",
-      "notes": "Schengen Type C visa valid for max 90 days within any 180-day period across all Schengen states. Fee EUR 90 (EUR 45 for children aged 6-11; free for children under 6). Single or multiple entry. Apply at Italian consulate of primary destination country. Standard processing 15 calendar days, extendable up to 45 days in exceptional cases. Biometric data (fingerprints) collected at visa application center. Some nationalities with EU Visa Facilitation Agreements pay EUR 35."
+      "notes": "Schengen Type C visa valid for max 90 days within any 180-day period across all Schengen states. Fee EUR 90 (EUR 45 for children aged 6-11; free for children under 6). Single or multiple entry. Apply at Italian consulate of primary destination country. Standard processing 15 calendar days, extendable up to 45 days in exceptional cases. Biometric data (fingerprints) collected at visa application center. Some nationalities with EU Visa Facilitation Agreements pay EUR 35. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "business",
       "name": "Schengen Visa (Type C) - Business",
       "purpose": "Short-term business activities in Italy including meetings, negotiations, trade fairs, conferences, and commercial visits. Does not permit employment.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
-      "fee_usd": null,
+      "validity_days": null,
+      "entries": null,
+      "fee_usd": 106,
       "fee_eur": 90,
       "processing_days_min": 15,
       "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://ambpechino.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/",
-      "notes": "Same Schengen Type C framework as tourist visa. Business/commercial purposes require proof of business invitation or trade fair registration. No work authorization included. Multiple-entry often issued for frequent business travelers."
+      "notes": "Same Schengen Type C framework as tourist visa. Business/commercial purposes require proof of business invitation or trade fair registration. No work authorization included. Multiple-entry often issued for frequent business travelers. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "transit",
@@ -1181,8 +1185,8 @@
       "name": "Schengen Visa (Type C) - Cultural / Sporting Events",
       "purpose": "Covers non-EU nationals participating in or attending cultural events, film festivals, music performances, sporting competitions, or similar organized events in Italy.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "single",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": null,
       "fee_eur": 90,
       "processing_days_min": 15,
@@ -1190,7 +1194,7 @@
       "online": false,
       "on_arrival": false,
       "official_url": "https://ambpechino.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/",
-      "notes": "Type C Schengen visa, fee EUR 90. Requires invitation letter or registration confirmation from the organizing institution. Athletes competing in official international competitions may benefit from expedited processing under sports federation agreements. Journalists and crew attending covered events also apply under this category in practice."
+      "notes": "Type C Schengen visa, fee EUR 90. Requires invitation letter or registration confirmation from the organizing institution. Athletes competing in official international competitions may benefit from expedited processing under sports federation agreements. Journalists and crew attending covered events also apply under this category in practice. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "working_holiday",

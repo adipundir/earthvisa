@@ -784,14 +784,14 @@
       "purpose": "For tourism, visiting family or friends, business trips, and other short stays in Iceland and the Schengen Area. Covers any lawful purpose up to 90 days.",
       "max_stay_days": 90,
       "validity_days": null,
-      "entries": "multiple",
+      "entries": null,
       "fee_usd": 97,
-      "processing_days_min": 14,
-      "processing_days_max": 14,
+      "processing_days_min": 15,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://island.is/en/get-a-visa",
-      "notes": "Fee is EUR 90 (approximately USD 97); EUR 45 for children aged 6-12; free for children under 6. Iceland is a Schengen member - a Schengen C visa issued by any Schengen state is valid for Iceland. Visa-exempt nationals do not need this visa. As of May 13 2026 visa stamp issuance was transferred from the Directorate of Immigration to the Ministry of Foreign Affairs. Applications directed to the appropriate Icelandic embassy or consulate. Processing approximately two weeks when documents are complete."
+      "notes": "Fee is EUR 90 (approximately USD 97); EUR 45 for children aged 6-12; free for children under 6. Iceland is a Schengen member - a Schengen C visa issued by any Schengen state is valid for Iceland. Visa-exempt nationals do not need this visa. As of May 13 2026 visa stamp issuance was transferred from the Directorate of Immigration to the Ministry of Foreign Affairs. Applications directed to the appropriate Icelandic embassy or consulate. Processing approximately two weeks when documents are complete. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "tourist",
@@ -1130,7 +1130,9 @@
       "2026-06-27 VERIFIED: Bilateral extended-stay agreements confirmed via island.is/en/entry-requirements-to-iceland/bilateral-agreements-on-extended-stay - all 11 countries (AUS, BRA, CAN, CHL, ISR, JPN, MYS, MEX, NZL, KOR, URY) confirmed.",
       "2026-06-29 ADDITION: Kosovo (XKX) added to visa_free list. Kosovo was transferred from Annex I to Annex II by Regulation (EU) 2023/850, with the visa-free regime effective 1 January 2024. Applies to all associated Schengen states including Iceland. Biometric passport required. Confirmed via EEAS official FAQ page (eeas.europa.eu/delegations/kosovo/faqs-visa-free-travel-eu-schengen-area_en). This entry was missing from prior record despite being in effect since January 2024.",
       "UPDATE (2026-11-23): ETIAS launch timing corrected in all Schengen Annex II visa_free entries - ETIAS is not operational and launch is now planned for 2027 with no fixed date (previously 'expected Q4 2026'). Visa-exempt nationals remain visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
-      "UPDATE (2026-11-23): Long-Term Visa for Remote Workers (180-day digital nomad visa) removed from fast_track and visa_types - its legal basis (Art. 20 of Foreign Nationals Act No. 80/2016) was repealed by Visa Act No. 37/2026 (in force 12 May 2026); the new short-term residence permit (stays of more than 90 and up to 180 days) covers only close-family visits and artists/scientists/athletes. Source: https://adverts.stjornartidindi.is/A_nr_37_2026.pdf ; https://island.is/en/short-term-residence-permit"
+      "UPDATE (2026-11-23): Long-Term Visa for Remote Workers (180-day digital nomad visa) removed from fast_track and visa_types - its legal basis (Art. 20 of Foreign Nationals Act No. 80/2016) was repealed by Visa Act No. 37/2026 (in force 12 May 2026); the new short-term residence permit (stays of more than 90 and up to 180 days) covers only close-family visits and artists/scientists/athletes. Source: https://adverts.stjornartidindi.is/A_nr_37_2026.pdf ; https://island.is/en/short-term-residence-permit",
+      "CORRECTION (2026-12-07): entries of Schengen Short-Stay Visa (Type C) was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): processing_days_min/max of Schengen Short-Stay Visa (Type C) was 14-14, is 15-45 (decision within 15 calendar days, extendable up to 45; Visa Code Art. 23). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "Iceland's official visa-checker at island.is/en/do-you-need-a-visa uses an interactive tool and does not publish a static country-by-country list; no official Iceland-specific static list of all visa-exempt nationalities was accessible.",

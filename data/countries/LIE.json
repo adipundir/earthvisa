@@ -9,15 +9,15 @@
       "name": "Schengen Short-Stay Visa (Category C)",
       "purpose": "Allows entry for tourism, visiting family or friends, business meetings, cultural or sports events, and short-term studies. Valid across all Schengen member states including Liechtenstein.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 98,
       "processing_days_min": 15,
-      "processing_days_max": 60,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.sem.admin.ch/sem/en/home/themen/einreise/faq.html",
-      "notes": "Liechtenstein does not issue its own visas. Schengen C visas are issued by Swiss representations abroad on behalf of Liechtenstein. Fee is EUR 90 (approx. USD 98) for adults, EUR 45 for children aged 6-12. Processing is generally within 15 days; may extend to 30-60 days in exceptional cases. Maximum stay is 90 days in any 180-day period. Requires valid travel document, EUR 30,000 minimum medical insurance, and proof of sufficient financial means (min. CHF 100/day). Apply via swiss-visa.ch."
+      "notes": "Liechtenstein does not issue its own visas. Schengen C visas are issued by Swiss representations abroad on behalf of Liechtenstein. Fee is EUR 90 (approx. USD 98) for adults, EUR 45 for children aged 6-12. Processing is generally within 15 days; may be extended up to 45 days in individual cases. Maximum stay is 90 days in any 180-day period. Requires valid travel document, EUR 30,000 minimum medical insurance, and proof of sufficient financial means (min. CHF 100/day). Apply via swiss-visa.ch. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "transit",
@@ -39,15 +39,15 @@
       "name": "Schengen Short-Stay Visa (Category C) - Business",
       "purpose": "Permits short-term business activities such as attending meetings, conferences, trade fairs, and negotiations in Liechtenstein and across the Schengen area, for up to 90 days in any 180-day period.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 98,
       "processing_days_min": 15,
-      "processing_days_max": 60,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.sem.admin.ch/sem/en/home/themen/einreise/faq.html",
-      "notes": "Business is a permitted purpose under the standard Schengen C Visa. Gainful employment or income-generating work in Liechtenstein is not permitted under this category. Issued by Swiss representations abroad. Fee EUR 90 (approx. USD 98) for adults."
+      "notes": "Business is a permitted purpose under the standard Schengen C Visa. Gainful employment or income-generating work in Liechtenstein is not permitted under this category. Issued by Swiss representations abroad. Fee EUR 90 (approx. USD 98) for adults. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "work",
@@ -1717,7 +1717,11 @@
       "VERIFIED UNCHANGED: RBI B permit lottery (EEA only) for employment (56 permits/year) and non-employment (16 permits/year) confirmed as still operational per llv.li search results.",
       "Re-validation performed 2026-06-27 against live official sources. Sources visited: liechtensteinusa.org (loaded - confirms identical Swiss/Schengen rules); sem.admin.ch bilateral agreements page (loaded - confirmed all 50+ diplomatic passport bilateral agreement entries are current, Chile May 2025 most recent); sem.admin.ch Annex CH-1 List 1 version 3 April 2026 (PDF - binary only, version date confirmed via index page); sem.admin.ch/G page (loaded - confirms Georgia ordinary biometric passport remains visa-free under V18 condition); sem.admin.ch visa requirements page (loaded - confirms Georgia diplomatic/service/official visa required from 3 April 2026; ordinary biometric still exempt); llv.li ETIAS page (HTTP 403 again); ETIAS timeline search results confirmed Q4 2026 launch with ~6-month transitional period (mandatory ~April 2027). NO changes made to visa_policy lists - all entries re-confirmed as correct against live official sources. Georgia ordinary passport entry and note about diplomatic/service/official suspension from 3 April 2026 confirmed accurate. Vanuatu correctly absent (EU Council removed Vanuatu from Schengen visa-exempt list December 2024 - confirmed via search results). ETIAS gap note updated to reflect April 2027 mandatory enforcement estimate.",
       "Re-validation performed 2026-06-29 against live official sources. Sources visited: liechtensteinusa.org (loaded - confirms identical Swiss/Schengen rules apply, no changes); sem.admin.ch bilateral diplomatic agreements page (loaded - confirmed 49 bilateral agreements, Chile May 2025 and Turkmenistan March 2025 remain the most recent, no new agreements since last validation); sem.admin.ch Annex CH-1 List 1 index page (loaded - confirms version still 3 April 2026, no new version issued); sem.admin.ch letter pages G, E, K, M, S, T, V (all loaded - confirmed individual country entries: Georgia ordinary biometric visa-free V18 confirmed; El Salvador visa-free V1; Kiribati visa-free V1; Marshall Islands, Mauritius, Mexico, Micronesia, Moldova, Montenegro, Malaysia, Macao SAR all visa-free; Samoa, Serbia, Seychelles, Singapore, Solomon Islands, South Korea all visa-free; Timor-Leste, Tonga, Trinidad and Tobago, Tuvalu all visa-free V1; Taiwan visa-free V14; Vatican City visa-free; Venezuela visa-free V1; Vanuatu visa required - correctly absent); ETIAS search confirmed Q4 2026 launch, ~April 2027 mandatory enforcement unchanged. NO changes made to visa_policy, conditional_access, cbi, rbi, or fast_track sections - all entries verified correct against live official sources.",
-      "UPDATE (2026-11-23): ETIAS launch timing changed from 'Q4 2026' to: ETIAS not operational, launch now planned for 2027 (no fixed date as of November 2026); visa-exempt nationals remain visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027"
+      "UPDATE (2026-11-23): ETIAS launch timing changed from 'Q4 2026' to: ETIAS not operational, launch now planned for 2027 (no fixed date as of November 2026); visa-exempt nationals remain visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
+      "CORRECTION (2026-12-07): validity_days of Schengen Short-Stay Visa (Category C); Schengen Short-Stay Visa (Category C) - Business was 180, is null (Schengen C validity is set per application: issued for the trip, multiple-entry visas 1-5 years under the cascade; Visa Code Art. 24). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): entries of Schengen Short-Stay Visa (Category C); Schengen Short-Stay Visa (Category C) - Business was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): processing_days_min/max of Schengen Short-Stay Visa (Category C); Schengen Short-Stay Visa (Category C) - Business was 15-60, is 15-45 (decision within 15 calendar days, extendable up to 45; Visa Code Art. 23). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): notes of the Schengen type C entries: notes said processing may extend to 30-60 days; the Visa Code allows extension up to 45 days (Art. 23(2)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "Exact financial sufficiency thresholds for the non-gainful employment residence permit draw are not published verbatim in any accessible official English-language page (llv.li returns HTTP 403 on direct page fetch).",

@@ -694,7 +694,11 @@
       "2026-06-27: ipc.gov.cz visa-free-stays page re-fetched and confirmed consistent with existing conditional_access entries.",
       "2026-06-27: Digital Nomad Program re-confirmed active at mpo.gov.cz, same 13 eligible nationalities (AUS, BRA, IND, ISR, JPN, CAN, KOR, MEX, NZL, SGP, GBR, USA, TWN). Key and Research Staff Programme June 1 2026 modification for Ukrainian citizens confirmed via mpo.gov.cz.",
       "2026-06-29: Full re-verification run. Re-fetched mzv.gov.cz visa-exempt list (last updated Feb 9, 2026): all 66 states + Kosovo + Hong Kong SAR + Macao SAR confirmed unchanged - no countries added or removed. IPC visa-free-stays page re-confirmed; conditional_access entries (EU residence permit, research, study) verified unchanged. RBI minimum investment CZK 75 million confirmed unchanged at ipc.gov.cz. Digital Nomad Program still active at mpo.gov.cz with same 13 eligible nationalities. ETIAS timeline remains last quarter of 2026 per mzv.gov.cz/washington. No data changes required; record remains accurate.",
-      "UPDATE (2026-11-23): ETIAS launch is no longer expected in the last quarter of 2026; it is not operational and is now planned for 2027 (no fixed date as of November 2026; expected no earlier than around mid-2027 with a six-month transitional period). Visa-exempt nationals remain in visa_free. Source: https://mzv.gov.cz/sydney/en/visa_consular_information/consular_information/etias_european_travel_information_and.html"
+      "UPDATE (2026-11-23): ETIAS launch is no longer expected in the last quarter of 2026; it is not operational and is now planned for 2027 (no fixed date as of November 2026; expected no earlier than around mid-2027 with a six-month transitional period). Visa-exempt nationals remain in visa_free. Source: https://mzv.gov.cz/sydney/en/visa_consular_information/consular_information/etias_european_travel_information_and.html",
+      "CORRECTION (2026-12-07): validity_days of Schengen Short-Stay Visa (Type C) - Tourism; Schengen Short-Stay Visa (Type C) - Business; Schengen Short-Stay Visa (Type C) - Medical / Spa Treatment was 180, is null (Schengen C validity is set per application: issued for the trip, multiple-entry visas 1-5 years under the cascade; Visa Code Art. 24). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): entries of Schengen Short-Stay Visa (Type C) - Tourism; Schengen Short-Stay Visa (Type C) - Business was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): processing_days_min/max of Schengen Short-Stay Visa (Type C) - Tourism; Schengen Short-Stay Visa (Type C) - Business; Schengen Short-Stay Visa (Type C) - Medical / Spa Treatment was 15-30, is 15-45 (decision within 15 calendar days, extendable up to 45; Visa Code Art. 23). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): entries of Schengen Short-Stay Visa (Type C) - Medical / Spa Treatment was single, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "Startup Visa details could not be retrieved from czechstartups.gov.cz; program may exist but details not verified from official source.",
@@ -714,30 +718,30 @@
       "name": "Schengen Short-Stay Visa (Type C) - Tourism",
       "purpose": "Allows third-country nationals to visit Czechia and the Schengen Area for tourism, recreational travel, and sightseeing for up to 90 days within any 180-day period.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 98,
       "processing_days_min": 15,
-      "processing_days_max": 30,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/short_stay_visa/index.html",
-      "notes": "Standard Schengen visa fee is €90 (approx. USD 98) following the EU-wide increase on 11 June 2024 (previously €80); reduced fee of €35 applies to nationals of countries with an EU visa-facilitation agreement (e.g. Armenia, Azerbaijan, Belarus). Children aged 6-11 pay €45; under-6 free. Visa is a sticker affixed to the passport; no e-visa system. Single or multiple entries available depending on application. Valid for up to 90 days within any 180-day window across the entire Schengen Area."
+      "notes": "Standard Schengen visa fee is €90 (approx. USD 98) following the EU-wide increase on 11 June 2024 (previously €80); reduced fee of €35 applies to nationals of countries with an EU visa-facilitation agreement (e.g. Armenia, Azerbaijan, Belarus). Children aged 6-11 pay €45; under-6 free. Visa is a sticker affixed to the passport; no e-visa system. Single or multiple entries available depending on application. Valid for up to 90 days within any 180-day window across the entire Schengen Area. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "business",
       "name": "Schengen Short-Stay Visa (Type C) - Business",
       "purpose": "Permits third-country nationals to travel to Czechia and the Schengen Area for business meetings, conferences, trade fairs, and similar commercial activities for short stays up to 90 days.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 98,
       "processing_days_min": 15,
-      "processing_days_max": 30,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/short_stay_visa/index.html",
-      "notes": "Same fee structure as tourist Schengen visa (€90 standard since 11 June 2024, €35 reduced for visa-facilitation nationals). Does not authorise employment. Purpose-specific supporting documents required (e.g. invitation letter from Czech company). Multiple-entry visas may be issued for frequent business travellers."
+      "notes": "Same fee structure as tourist Schengen visa (€90 standard since 11 June 2024, €35 reduced for visa-facilitation nationals). Does not authorise employment. Purpose-specific supporting documents required (e.g. invitation letter from Czech company). Multiple-entry visas may be issued for frequent business travellers. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "transit",
@@ -909,15 +913,15 @@
       "name": "Schengen Short-Stay Visa (Type C) - Medical / Spa Treatment",
       "purpose": "Allows third-country nationals to visit Czechia for medical treatment, hospital stays, rehabilitation, or spa/wellness treatment for short stays up to 90 days.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "single",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 98,
       "processing_days_min": 15,
-      "processing_days_max": 30,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/short_stay_visa/index.html",
-      "notes": "Sub-category of the Type C Schengen visa. Requires medical documentation (e.g. appointment confirmation from Czech medical facility). Fee: €90 standard (~USD 98) since the 11 June 2024 increase (previously €80); students and researchers may qualify for fee exemption. For longer medical stays, the Long-Stay Visa for health purposes (Type D) applies."
+      "notes": "Sub-category of the Type C Schengen visa. Requires medical documentation (e.g. appointment confirmation from Czech medical facility). Fee: €90 standard (~USD 98) since the 11 June 2024 increase (previously €80); students and researchers may qualify for fee exemption. For longer medical stays, the Long-Stay Visa for health purposes (Type D) applies. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "working_holiday",

@@ -788,7 +788,7 @@
    "validity_days": 90,
    "entries": "single",
    "fee_usd": 30,
-   "processing_days_min": 1,
+   "processing_days_min": null,
    "processing_days_max": 3,
    "online": true,
    "on_arrival": true,
@@ -1047,7 +1047,8 @@
    "FIXED: Removed duplicate China entry in conditional_access (was listed twice - once for mainland and once for 'Hong Kong SAR'). Now consolidated into one entry for CHN diplomatic/service, with pilot handled separately.",
    "RETAINED: All other conditional_access entries (diplomatic/service passport exemptions for Azerbaijan, Bangladesh, Belarus, Brazil, Chile, Colombia, Cuba, Dominica, Ecuador, Georgia, Hungary, India, Iran, Japan, South Korea, Mongolia, Morocco, Nepal, Peru, Romania, Russia, Serbia, Sri Lanka, Timor-Leste, Turkey, Uruguay) - verified against 2023 Osaka PDF; no changes detected.",
    "CORRECTED: India (IND) ordinary passport - airline aggregator claim of 'visa-free' is FALSE. Added explicit India entry to visa_on_arrival (Tourist VOA USD 30, 30 days, single entry; e-Visa also available via evisa.gov.kh). India is NOT on Cambodia's visa-exemption list (only 9 ASEAN nations exempt). Confirmed from Cambodia's official e-Visa portal evisa.gov.kh/information/visa_type/4 (last updated Jan 01, 2025) successfully scraped on 2026-06-14.",
-   "UPDATE (2026-11-23): Temporary visa-free pilot for ordinary PRC (mainland China), Hong Kong SAR and Macao SAR passport holders (14 days, multiple entry) expired on 15 October 2026 as scheduled; no official extension announced (Ministry of Tourism extension-to-year-end proposal not approved as of November 2026). conditional_access temporary_visa_free_pilot entry removed. Source: https://www.akp.gov.kh/post/detail/359142"
+   "UPDATE (2026-11-23): Temporary visa-free pilot for ordinary PRC (mainland China), Hong Kong SAR and Macao SAR passport holders (14 days, multiple entry) expired on 15 October 2026 as scheduled; no official extension announced (Ministry of Tourism extension-to-year-end proposal not approved as of November 2026). conditional_access temporary_visa_free_pilot entry removed. Source: https://www.akp.gov.kh/post/detail/359142",
+   "CORRECTION (2026-12-07): processing_days_min of Tourist Visa (Class T) was 1, is null (official page states only 'Processing: 3 business days'). Source: https://www.evisa.gov.kh/information/tourist_visa/4"
   ],
   "gaps": [
    "The MFAIC main website (mfaic.gov.kh) returned 'URL rejected' errors during all access attempts; the updated March 2025 visa exemption list (mfaic.gov.kh/Page/2025-03-26...) could not be directly verified.",

@@ -17,6 +17,14 @@ const trim = (s, n = 900) => {
   const at = cut.lastIndexOf(". ");
   return at > n * 0.4 ? cut.slice(0, at + 1) : cut.slice(0, n - 1).trimEnd() + "…";
 };
+// Mandatory per-applicant add-ons, kept only when complete: a name, a numeric
+// amount and a currency. A partial entry would be charged as zero or NaN.
+const addons = (list) =>
+  Array.isArray(list)
+    ? list
+        .filter((a) => a && typeof a.name === "string" && typeof a.amount === "number" && typeof a.currency === "string")
+        .map((a) => ({ name: a.name, amount: a.amount, currency: a.currency, per: a.per ?? "applicant" }))
+    : [];
 
 const out = {};
 let files = 0, fees = 0, vfsCount = 0;
@@ -51,6 +59,10 @@ for (const f of readdirSync(SRC).filter((f) => f.endsWith(".json")).sort()) {
         ...(x.amount_usd_source_url ? { amount_usd_source_url: x.amount_usd_source_url } : {}),
         // when present, this fee row only applies to (and only renders for) these nationalities
         ...(Array.isArray(x.applies_nationalities) && x.applies_nationalities.length ? { applies_nationalities: x.applies_nationalities } : {}),
+        // Costs the official portal adds to every application on top of this
+        // fee (Georgia's DuVerify check). The filing catalog charges them with
+        // the government fee; dropping them here under-quoted every applicant.
+        ...(addons(x.mandatory_addons).length ? { mandatory_addons: addons(x.mandatory_addons) } : {}),
       })),
     variations: (d.reciprocity_variations ?? [])
       .filter((v) => v && Array.isArray(v.nationalities))
@@ -61,6 +73,7 @@ for (const f of readdirSync(SRC).filter((f) => f.endsWith(".json")).sort()) {
         currency: v.currency ?? null,
         note: trim(v.note),
         ...(v.source_url ? { source_url: v.source_url } : {}),
+        ...(addons(v.mandatory_addons).length ? { mandatory_addons: addons(v.mandatory_addons) } : {}),
         // itemized per-category schedule (entries/duration tiers) in the variation's currency
         ...(Array.isArray(v.items) && v.items.length
           ? { items: v.items.filter((it) => it && typeof it.amount === "number" && it.label).map((it) => ({ label: String(it.label), amount: it.amount })) }

@@ -37,18 +37,48 @@
   "visa_types": [
     {
       "category": "tourist",
-      "name": "Tourist eVisa (Electronic Travel Authorization)",
+      "name": "Tourist eVisa (Electronic Travel Authorization) - 1 to 15 days",
       "purpose": "Short-stay tourism visits to Madagascar. Covers leisure, sightseeing, and non-business activities.",
-      "max_stay_days": 60,
+      "max_stay_days": 15,
       "validity_days": null,
       "entries": "single",
       "fee_usd": 35,
-      "processing_days_min": 1,
+      "processing_days_min": null,
       "processing_days_max": 3,
       "online": true,
       "on_arrival": false,
       "official_url": "https://evisamada-mg.com/en/home",
       "notes": "Available to all nationalities except Burundi and Palestine. Four fee tiers based on stay duration (eVisa only - effective 16 February 2026): 1-15 days = US$35/€30 (tripled from US$10/€10); 16-30 days = US$41/€35; 31-60 days = US$47/€40; 61-90 days = US$59/€50. The fee increase applies exclusively to the eVisa system; VoA fees at airports/consulates were not confirmed as changed (may retain pre-increase 15-day rate of US$10/€10). Apply 1 week to 6 months before departure; ETA issued within 72 hours. Diplomats and employees of certain international organizations are exempt from fees."
+    },
+    {
+      "category": "tourist",
+      "name": "Tourist eVisa (Electronic Travel Authorization) - 16 to 30 days",
+      "purpose": "Short-stay tourism visits to Madagascar. Covers leisure, sightseeing, and non-business activities.",
+      "max_stay_days": 30,
+      "validity_days": null,
+      "entries": "single",
+      "fee_usd": 41,
+      "processing_days_min": null,
+      "processing_days_max": 3,
+      "online": true,
+      "on_arrival": false,
+      "official_url": "https://evisamada-mg.com/en/home",
+      "notes": "16-30 day tier of the single-entry tourist eVisa: US$41 / EUR 35 per the official portal's price feed. ETA issued within 72 hours of validated online enrolment. Same price on arrival."
+    },
+    {
+      "category": "tourist",
+      "name": "Tourist eVisa (Electronic Travel Authorization) - 31 to 60 days",
+      "purpose": "Short-stay tourism visits to Madagascar. Covers leisure, sightseeing, and non-business activities.",
+      "max_stay_days": 60,
+      "validity_days": null,
+      "entries": "single",
+      "fee_usd": 47,
+      "processing_days_min": null,
+      "processing_days_max": 3,
+      "online": true,
+      "on_arrival": false,
+      "official_url": "https://evisamada-mg.com/en/home",
+      "notes": "31-60 day tier of the single-entry tourist eVisa (the eVisa maximum is 60 days): US$47 / EUR 40 per the official portal's price feed. ETA issued within 72 hours of validated online enrolment. Same price on arrival."
     },
     {
       "category": "tourist",
@@ -309,7 +339,9 @@
       "VERIFIED (2026-06-29): Feb 16, 2026 eVisa fee increase (15-day tier tripled to €30/US$35) re-confirmed by multiple sources including VisasNews and visamundi.co citing official eVisa portal announcement. Confirmed scope is eVisa-only; VoA fees at consulates/airports still not confirmed as changed. Wikipedia fee table still showing old rates ($10 for 15 days) - Wikipedia not yet updated; current record correctly reflects post-Feb-2026 eVisa fees.",
       "VERIFIED (2026-06-29): Indonesia-Madagascar MoU - additional web searches (kemlu.go.id, Wikipedia visa requirements for Indonesian citizens) found no official confirmation of in-force agreement. Madagascar not listed in Indonesia's confirmed diplomatic/service passport exemption agreements. Remains in gaps.",
       "VERIFIED (2026-06-29): Morocco conditional_access - diplomatie.ma certificate error prevents direct page fetch again. Agreement signing still only confirmed via search result snippets. Remains in gaps pending direct page access.",
-      "VERIFIED (2026-06-29): ambamad-paris.diplomatie.gov.mg and diplomatie.gov.mg both returned ECONNREFUSED - official Madagascar Embassy Paris and MFA main visa pages not accessible in this session. No new information extractable from these sources; no changes made based on inaccessibility."
+      "VERIFIED (2026-06-29): ambamad-paris.diplomatie.gov.mg and diplomatie.gov.mg both returned ECONNREFUSED - official Madagascar Embassy Paris and MFA main visa pages not accessible in this session. No new information extractable from these sources; no changes made based on inaccessibility.",
+      "CORRECTION (2026-12-07): Tourist eVisa was one type with max_stay_days 60 at fee_usd 35 (the 15-day price); split into its official price tiers: 1-15 days US$35/EUR 30 (max_stay_days 60 -> 15, renamed '- 1 to 15 days'), new '- 16 to 30 days' US$41/EUR 35 and '- 31 to 60 days' US$47/EUR 40. Official feed: {\"USD\":{\"PU15\":35,\"PU30\":41,\"PU60\":47,\"PU90\":59},\"EUR\":{\"PU15\":30,\"PU30\":35,\"PU60\":40,\"PU90\":50}}; portal: 'L'eVisa touriste est un visa a entree unique avec une duree maximale de 60 jours'. evisamada.gov.mg redirects to this portal. Source: https://evisamada-mg.com/fr/info/visa-prices",
+      "CORRECTION (2026-12-07): processing_days_min of the Tourist eVisa was 1, is null (portal: authorisation issued 'au plus tard 72h apres la validation de votre enrolement en ligne'; max 3 kept). Source: https://evisamada-mg.com/fr/home"
     ],
     "gaps": [
       "Burundi and Palestine exclusion: confirmed by multiple third-party sources citing Madagascar embassy policy but no official Madagascar government page (*.gov.mg) was found explicitly listing these exclusions; the eVisa portal states 'all nationalities are eligible.' Re-verified June 2026 - exclusions still only confirmed via third-party/Wikipedia sources citing embassy-level policy. Recommend verification against official MFA or immigration department page once accessible.",

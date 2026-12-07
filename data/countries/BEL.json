@@ -1133,7 +1133,11 @@
       "ADDED EES note (2026-06-29): EU Entry/Exit System became fully operational 10 April 2026. EES records biometric data of all non-EU/EEA nationals at Schengen borders and is separate from ETIAS. Added to eta entry notes and visa_policy notes.",
       "CONFIRMED (2026-06-29): No new countries added to or removed from Annex II of Regulation 2018/1806 in 2025-2026 beyond Vanuatu (removed January 2025 via Regulation 2025/11). Regulation 2025/2441 (November 2025) only strengthened the suspension mechanism, not the country list. All visa_free entries remain accurate.",
       "CONFIRMED (2026-06-29): Belgium embassy Australia page (last updated June 24, 2026) confirms no new changes to the visa-free list for 2025-2026. The ETIAS fee of EUR 20 and Q4 2026 launch date remain as previously recorded.",
-      "UPDATE (2026-11-23): ETIAS did not launch in Q4 2026 as previously recorded; launch now planned for 2027 (no fixed date as of November 2026). Visa-exempt nationals remain in visa_free; updated eta entry notes, visa_policy notes and the ETIAS gap note. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027"
+      "UPDATE (2026-11-23): ETIAS did not launch in Q4 2026 as previously recorded; launch now planned for 2027 (no fixed date as of November 2026). Visa-exempt nationals remain in visa_free; updated eta entry notes, visa_policy notes and the ETIAS gap note. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
+      "CORRECTION (2026-12-07): validity_days of Schengen Short-Stay Visa (Type C) - Tourism; Schengen Short-Stay Visa (Type C) - Business was 1825, is null (Schengen C validity is set per application: issued for the trip, multiple-entry visas 1-5 years under the cascade; Visa Code Art. 24). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): entries of Schengen Short-Stay Visa (Type C) - Tourism; Schengen Short-Stay Visa (Type C) - Business was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): processing_days_min/max of Schengen Short-Stay Visa (Type C) - Tourism; Schengen Short-Stay Visa (Type C) - Business was null-null, is 15-45 (decision within 15 calendar days, extendable up to 45; Visa Code Art. 23). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): fee_usd of Schengen Short-Stay Visa (Type C) - Tourism; Schengen Short-Stay Visa (Type C) - Business was null, is 97 (adult fee EUR 90, Visa Code Art. 16(1); USD amount from data/visa-fees/BEL.json). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "Belgium's official IBZ website does not publish a standalone enumerated list of visa-free and visa-required nationalities; the authoritative reference is EU Regulation 2018/1806 on EUR-Lex.",
@@ -1154,30 +1158,30 @@
       "name": "Schengen Short-Stay Visa (Type C) - Tourism",
       "purpose": "Allows foreign nationals to visit Belgium and other Schengen states for tourism, recreation, or visiting friends and family for up to 90 days within any 180-day period.",
       "max_stay_days": 90,
-      "validity_days": 1825,
-      "entries": "multiple",
-      "fee_usd": null,
-      "processing_days_min": null,
-      "processing_days_max": null,
+      "validity_days": null,
+      "entries": null,
+      "fee_usd": 97,
+      "processing_days_min": 15,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://dofi.ibz.be/en/themes/third-country-nationals/short-stay",
-      "notes": "Standard Schengen C visa. Fee is EUR 90 for adults (12+), EUR 45 for children 6-12, free for children under 6. Single, double, or multiple-entry options available. Multiple-entry visas issued for 1, 2, or 5 years based on prior visa history. Valid across all 29 Schengen states. Medical travel insurance (minimum EUR 30,000 coverage) required. Must apply to country of primary destination."
+      "notes": "Standard Schengen C visa. Fee is EUR 90 for adults (12+), EUR 45 for children 6-12, free for children under 6. Single, double, or multiple-entry options available. Multiple-entry visas issued for 1, 2, or 5 years based on prior visa history. Valid across all 29 Schengen states. Medical travel insurance (minimum EUR 30,000 coverage) required. Must apply to country of primary destination. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "business",
       "name": "Schengen Short-Stay Visa (Type C) - Business",
       "purpose": "Permits foreign nationals to enter Belgium and the Schengen area for business meetings, conferences, trade fairs, or other professional activities not amounting to employment, for up to 90 days in any 180-day period.",
       "max_stay_days": 90,
-      "validity_days": 1825,
-      "entries": "multiple",
-      "fee_usd": null,
-      "processing_days_min": null,
-      "processing_days_max": null,
+      "validity_days": null,
+      "entries": null,
+      "fee_usd": 97,
+      "processing_days_min": 15,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://dofi.ibz.be/en/themes/third-country-nationals/short-stay",
-      "notes": "Same Type C Schengen visa framework as tourism. Fee EUR 90 (adults 12+). Paid work during the stay is not permitted under this category. Declaration of arrival required within 3 working days."
+      "notes": "Same Type C Schengen visa framework as tourism. Fee EUR 90 (adults 12+). Paid work during the stay is not permitted under this category. Declaration of arrival required within 3 working days. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "medical",

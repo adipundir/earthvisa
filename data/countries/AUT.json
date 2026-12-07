@@ -1181,7 +1181,8 @@
       "UPDATE (2026-11-23): ETIAS launch no longer targeted for Q4 2026; launch now planned for 2027 (no fixed date as of November 2026). ETIAS still not operational; visa-exempt nationals remain in visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
       "CORRECTION (2026-11-23): Added missing conditional_access entries: Jamaica and Philippines diplomatic + service passports visa-free 90/180 days (national exemption in force 11 April 2026, Council doc 8142/26); Kazakhstan biometric diplomatic passports visa-free 90/180 days (agreement in force 1 May 2026, BGBl. III Nr. 60/2026). Source: https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
       "CORRECTION (2026-11-23): Uzbekistan diplomatic-passport agreement enters into force 1 December 2026 (biometric diplomatic passports only); conditions text updated. Source: https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
-      "UPDATE (2026-12-07): Austria-Uzbekistan visa exemption agreement for biometric diplomatic passports in force since 1 December 2026 and now published as BGBl. III Nr. 153/2026 (BMI table, Stand 2 December 2026); 'not yet published in BGBl' removed from conditions. Source: https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx"
+      "UPDATE (2026-12-07): Austria-Uzbekistan visa exemption agreement for biometric diplomatic passports in force since 1 December 2026 and now published as BGBl. III Nr. 153/2026 (BMI table, Stand 2 December 2026); 'not yet published in BGBl' removed from conditions. Source: https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
+      "CORRECTION (2026-12-07): entries of Schengen Short-Stay Visa (Visa C); Schengen Short-Stay Visa (Visa C) - Business was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "ETIAS exact launch date not confirmed; launch now planned for 2027 with no fixed date as of November 2026. EES became operational 10 April 2026.",
@@ -1203,14 +1204,14 @@
       "purpose": "Tourism, visiting family/friends, or short business trips without employment. Permits travel throughout the Schengen Area.",
       "max_stay_days": 90,
       "validity_days": null,
-      "entries": "multiple",
+      "entries": null,
       "fee_usd": 99,
       "processing_days_min": 15,
       "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.bmeia.gv.at/en/travel-stay/entrance-and-residence-in-austria/visa",
-      "notes": "Fee is €90 (~USD 99); €45 for ages 6-12. Maximum 90 days within any 180-day period. Requires valid passport, travel insurance (min. €30,000), proof of financial means, and return commitment. Apply at Austrian embassy/consulate in country of residence. Processing typically 15 calendar days; up to 45 days if additional checks needed."
+      "notes": "Fee is €90 (~USD 99); €45 for ages 6-12. Maximum 90 days within any 180-day period. Requires valid passport, travel insurance (min. €30,000), proof of financial means, and return commitment. Apply at Austrian embassy/consulate in country of residence. Processing typically 15 calendar days; up to 45 days if additional checks needed. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "transit",
@@ -1233,14 +1234,14 @@
       "purpose": "Attending business meetings, conferences, or negotiations in Austria without taking up employment.",
       "max_stay_days": 90,
       "validity_days": null,
-      "entries": "multiple",
+      "entries": null,
       "fee_usd": 99,
       "processing_days_min": 15,
       "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.bmeia.gv.at/en/travel-stay/entrance-and-residence-in-austria/visa",
-      "notes": "Same Visa C category as tourist visa but with business purpose stated in application. Fee €90. No separate category for business short-stay; purpose is declared on application form."
+      "notes": "Same Visa C category as tourist visa but with business purpose stated in application. Fee €90. No separate category for business short-stay; purpose is declared on application form. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "other",

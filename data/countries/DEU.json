@@ -13,30 +13,30 @@
       "name": "Schengen Visa (Type C) - Tourist/Visitor",
       "purpose": "Short-stay visits to Germany and the Schengen Area for tourism, visiting family or friends, or cultural purposes. Valid for the entire Schengen zone.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 97,
       "processing_days_min": 15,
-      "processing_days_max": 30,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.auswaertiges-amt.de/en/visa-service/215870-215870",
-      "notes": "Standard fee €90 (approx. USD 97 at 2026 rates). Children ages 6-12 pay €45; under 6 free. Reduced fee of €35 for nationals of Albania, Armenia, Azerbaijan, Belarus, Bosnia-Herzegovina, Georgia, Moldova, Montenegro, North Macedonia, Serbia, Ukraine. Schengen visa applications cannot be submitted online - in-person appointment required. Applications must be submitted at the German mission of the country of main destination. Stay limited to 90 days in any 180-day period across all Schengen states."
+      "notes": "Standard fee €90 (approx. USD 97 at 2026 rates). Children ages 6-12 pay €45; under 6 free. Reduced fee of €35 for nationals of Albania, Armenia, Azerbaijan, Belarus, Bosnia-Herzegovina, Georgia, Moldova, Montenegro, North Macedonia, Serbia, Ukraine. Schengen visa applications cannot be submitted online - in-person appointment required. Applications must be submitted at the German mission of the country of main destination. Stay limited to 90 days in any 180-day period across all Schengen states. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "business",
       "name": "Schengen Visa (Type C) - Business",
       "purpose": "Short-stay visits for business activities such as attending meetings, conferences, trade fairs, or negotiations. Does not permit taking up employment.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 97,
       "processing_days_min": 15,
-      "processing_days_max": 30,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.auswaertiges-amt.de/en/visa-service/215870-215870",
-      "notes": "Same fee structure as tourist Schengen visa (€90 standard). Business activities permitted but not employment. Applicants must demonstrate purpose of visit with invitation letters or conference documentation. Stay limited to 90 days in any 180-day period."
+      "notes": "Same fee structure as tourist Schengen visa (€90 standard). Business activities permitted but not employment. Applicants must demonstrate purpose of visit with invitation letters or conference documentation. Stay limited to 90 days in any 180-day period. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "transit",
@@ -208,15 +208,15 @@
       "name": "Schengen Visa (Type C) - Medical Treatment",
       "purpose": "Short-stay visa for non-EU nationals seeking medical treatment in Germany for up to 90 days.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "single",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 97,
       "processing_days_min": 15,
-      "processing_days_max": 30,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.auswaertiges-amt.de/en/visa-service/215870-215870",
-      "notes": "Standard Schengen visa fee €90. Applicants must provide documentation from a German medical institution confirming treatment and estimated duration, proof of financial coverage, and accompanying person documentation if applicable. For treatments requiring more than 90 days, a national visa (Category D) for medical reasons may be issued instead."
+      "notes": "Standard Schengen visa fee €90. Applicants must provide documentation from a German medical institution confirming treatment and estimated duration, proof of financial coverage, and accompanying person documentation if applicable. For treatments requiring more than 90 days, a national visa (Category D) for medical reasons may be issued instead. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "diplomatic",
@@ -1151,7 +1151,11 @@
       "CORRECTION (2026-06-29): Updated Hong Kong SAR notes to clarify that the official table handles Hong Kong under 'China (People's Republic)' with footnote 6 covering SAR passport holders. Footnote 6 explicitly states no gainful employment permitted. Updated Macao SAR notes similarly to reflect footnote 6 wording and the no-employment restriction. The prior notes for both omitted the employment restriction from footnote 6.",
       "VERIFIED (2026-06-29): Full re-verification of auswaertiges-amt.de/en/visa-service/231148-231148 completed. All other visa_free entries (Albania, Antigua and Barbuda, Argentina, Australia, Bahamas, Barbados, Bosnia and Herzegovina, Brunei, Canada, Chile, Colombia, Costa Rica, Dominica, Fiji, Georgia, Grenada, Guatemala, Israel, Japan, Kiribati, Korea, Kosovo, Malaysia, Marshall Islands, Mauritius, Mexico, Micronesia, Moldova, Montenegro, New Zealand, Nicaragua, North Macedonia, Palau, Panama, Paraguay, Peru, Saint Kitts, Saint Lucia, Saint Vincent, Samoa, Serbia, Seychelles, Singapore, Solomon Islands, Taiwan, Timor-Leste, Tonga, Trinidad and Tobago, Tuvalu, UAE, UK, USA, Uruguay, Venezuela) all confirmed present and correctly classified. visa_on_arrival, e_visa, eta remain empty - confirmed correct.",
       "UPDATE (2026-11-23): ETIAS launch no longer expected in Q4 2026; ETIAS is not operational and launch is now planned for 2027 (no fixed date as of November 2026). Updated visa_policy.notes and gaps; visa-exempt nationals remain visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
-      "CORRECTION (2026-11-23): Vatican City (VAT) notes wrongly stated footnote 4 applies (residence permit may be applied for after visa-free entry); the official table lists Vatican City as 'no (1)' only, so only the 90/180-day, no-employment rule applies. Source: https://www.auswaertiges-amt.de/en/visa-service/231148-231148"
+      "CORRECTION (2026-11-23): Vatican City (VAT) notes wrongly stated footnote 4 applies (residence permit may be applied for after visa-free entry); the official table lists Vatican City as 'no (1)' only, so only the 90/180-day, no-employment rule applies. Source: https://www.auswaertiges-amt.de/en/visa-service/231148-231148",
+      "CORRECTION (2026-12-07): validity_days of Schengen Visa (Type C) - Tourist/Visitor; Schengen Visa (Type C) - Business; Schengen Visa (Type C) - Medical Treatment was 180, is null (Schengen C validity is set per application: issued for the trip, multiple-entry visas 1-5 years under the cascade; Visa Code Art. 24). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): entries of Schengen Visa (Type C) - Tourist/Visitor; Schengen Visa (Type C) - Business was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): processing_days_min/max of Schengen Visa (Type C) - Tourist/Visitor; Schengen Visa (Type C) - Business; Schengen Visa (Type C) - Medical Treatment was 15-30, is 15-45 (decision within 15 calendar days, extendable up to 45; Visa Code Art. 23). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): entries of Schengen Visa (Type C) - Medical Treatment was single, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "Exact processing times for self-employment visa not stated on official pages.",

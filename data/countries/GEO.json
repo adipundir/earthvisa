@@ -2003,14 +2003,14 @@
    "purpose": "Short-stay tourism visits to Georgia for leisure and sightseeing. Applied for online through the official e-visa portal.",
    "max_stay_days": 30,
    "validity_days": 120,
-   "entries": "multiple",
+   "entries": null,
    "fee_usd": 20,
    "processing_days_min": 5,
    "processing_days_max": null,
    "online": true,
    "on_arrival": false,
    "official_url": "https://www.evisa.gov.ge/GeoVisa/en/VisaApp",
-   "notes": "Fee is USD 20 + 2% service fee (non-refundable). Processing is 'not less than 5 working days'. Stay duration and validity vary by nationality - standard configurations are 30 days stay within 120-day validity (multiple entry), or 90 days stay within 180-day validity (multiple entry). Applicants must check the online calculator for their specific entitlement. Requires: biometric photo, passport scan, accommodation proof, flight ticket, travel insurance, proof of financial means. Passport must be valid for at least 3 months beyond visa validity, with at least 2 blank pages, issued within 10 years. UPDATE (2026-07-17, re-verified on the live evisa.gov.ge application page): after paying the consular fee, applicants must complete a mandatory second step - 'DuVerify' identity/background verification via a link sent by email - within 24 hours, for an additional non-refundable fee of USD 15 per applicant. This step was not previously captured in this record."
+   "notes": "Fee is USD 20 + 2% service fee (non-refundable). Processing is 'not less than 5 working days'. Stay duration, validity and number of entries vary by nationality - standard configurations are 30 days stay within 120-day validity, or 90 days stay within 180-day validity; the portal's country check gives Indian passports 30 days within 120 days, single entry. Applicants must check the online calculator for their specific entitlement. Requires: biometric photo, passport scan, accommodation proof, flight ticket, travel insurance, proof of financial means. Passport must be valid for at least 3 months beyond visa validity, with at least 2 blank pages, issued within 10 years. UPDATE (2026-07-17, re-verified on the live evisa.gov.ge application page): after paying the consular fee, applicants must complete a mandatory second step - 'DuVerify' identity/background verification via a link sent by email - within 24 hours, for an additional non-refundable fee of USD 15 per applicant. This step was not previously captured in this record."
   },
   {
    "category": "tourist",
@@ -2019,7 +2019,7 @@
    "max_stay_days": 365,
    "validity_days": 365,
    "entries": "multiple",
-   "fee_usd": 20,
+   "fee_usd": 300,
    "processing_days_min": 5,
    "processing_days_max": null,
    "online": true,
@@ -2285,7 +2285,9 @@
    "UPDATE (2026-11-23): New D6 immigration visa (minors studying at authorised higher/vocational institutions or general-education schools, plus their parents/legal representatives and minor siblings; multiple entry, 1-year validity) added to visa_types; in force 1 September 2026 under Law No. 1803-Vმს-XIმპ of 25 June 2026. Source: https://matsne.gov.ge/ka/document/view/6910359",
    "UPDATE (2026-11-23): D3 study visa restricted to adults (plus international-programme students) from 1 September 2026; minors now use D6. Source: https://matsne.gov.ge/ka/document/view/6910359",
    "CORRECTION (2026-11-23): D1, D2, D3 and D4 immigration visas were recorded with 365-day validity/stay; Article 6(8) of the Law on the Legal Status of Aliens and Stateless Persons issues 1-year long-term visas only in the D5 (and, since 1 September 2026, D6) categories, so D1-D4 are 90-day visas. Source: https://matsne.gov.ge/ka/document/view/2278806",
-   "CORRECTION (2026-11-23): Transit visa stay was recorded as about 5 days; the current consolidated Law on the Legal Status of Aliens and Stateless Persons (Article 7(3)(e)) sets transit through Georgia at 10 days. Source: https://matsne.gov.ge/ka/document/view/2278806"
+   "CORRECTION (2026-11-23): Transit visa stay was recorded as about 5 days; the current consolidated Law on the Legal Status of Aliens and Stateless Persons (Article 7(3)(e)) sets transit through Georgia at 10 days. Source: https://matsne.gov.ge/ka/document/view/2278806",
+   "CORRECTION (2026-12-07): entries of e-Visa (Tourism - Short Stay) was multiple, is null (set per nationality by the portal; Indian passports get 120-day validity, 30-day stay, single entry). Source: https://www.evisa.gov.ge/GeoVisa/en/VisaApp",
+   "CORRECTION (2026-12-07): fee_usd of e-Visa (Tourism up to 1 Year) was 20, is 300 (portal: 'the fee for a C5 visa (tourism, up to one year) is 300 USD'). Source: https://www.evisa.gov.ge/GeoVisa/en/VisaApp"
   ],
   "gaps": [
    "Exact content of Ordinance No. 80 (24/02/2026) - what specific countries were added or changed in the visa-free list - could not be retrieved. The document portal returns amendment metadata but not the full amendment text. The base 94-country list is confirmed as of the consolidated version fetched.",

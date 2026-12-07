@@ -3455,13 +3455,13 @@
    "max_stay_days": 14,
    "validity_days": null,
    "entries": "single",
-   "fee_usd": null,
-   "processing_days_min": null,
-   "processing_days_max": null,
+   "fee_usd": 34,
+   "processing_days_min": 3,
+   "processing_days_max": 5,
    "online": true,
    "on_arrival": false,
    "official_url": "https://www.bahrain.bh/wps/portal/en/BNP/ServicesCatalogue/GSX-UI-PServiceDetails?psID=1871",
-   "notes": "Available to nationals of 211 countries listed on evisa.gov.bh. Can also be issued on arrival at the airport for eligible nationalities. Employment strictly prohibited on this visa. Visa can be renewed through NPRA."
+   "notes": "Available to nationals of 211 countries listed on evisa.gov.bh. Can also be issued on arrival at the airport for eligible nationalities. Employment strictly prohibited on this visa. Visa can be renewed through NPRA. Fee BD 13 (BD 4 application fee + BD 9 visa fee); process time 3-5 working days."
   },
   {
    "category": "tourist",
@@ -3745,7 +3745,9 @@
    "2026-06-27 CRITICAL DISCREPANCY NOTED: Official bahrain.bh Visa on Arrival page (fetched live, URL: https://www.bahrain.bh/wps/portal/en/BNP/HomeNationalPortal/ContentDetailsPage/!ut/p/z1/pVPL...) states 'Visitors from 69 countries can receive visas upon arrival at Bahrain International Airport.' This contradicts the 204-country count in the visa_on_arrival list (sourced from evisa.gov.bh/list-of-onarrival-visa-country.html, scraped 2026-06-13). The evisa.gov.bh VoA page cannot be re-scraped this run (HTTP 403). The 204-country VoA list is preserved unchanged per safety-first rule (do not delete data you cannot re-confirm). The '69 countries' figure may reflect a different classification or page staleness on bahrain.bh. Priority action: re-scrape evisa.gov.bh/list-of-onarrival-visa-country.html when Firecrawl is available to resolve this discrepancy.",
    "2026-06-29 re-verification: evisa.gov.bh pages return HTTP 403 again (Firecrawl offline). goldenresidency.gov.bh/eligibility-criteria/ fetched live - all Golden Residency thresholds unchanged: property BHD 130,000, professional BHD 2,000+/month 5y+, resident retiree BHD 2,000+/month 15y+, non-resident retiree BHD 4,000+/month.",
    "2026-06-29 re-verification: bahrain.bh Visas page (fetched live, URL ending fY27DoJA...) confirms VoA = 69 countries, eVisa = 209 countries. The GCC exempt list on this page names ONLY Kuwait, Oman, Saudi Arabia, and the United Arab Emirates - Qatar is NOT listed. This conflicts with the 2026-06-27 validation note. Because the 2026-06-27 bahrain.bh fetch explicitly named Qatar, and Qatar is a full GCC member with bilateral movement rights established by treaty, the Qatar visa-free entry record is PRESERVED but flagged as requiring future re-confirmation. Per safety rule: cannot disprove without an official statement that Qatar nationals DO need a visa.",
-   "2026-06-29 CONFIRMED VoA DISCREPANCY: Two separate bahrain.bh official pages fetched live on this run both state '69 countries' for VoA. The eVisa count on one page is 209 (not 211 as in our e_visa list). The visa_on_arrival list (204 entries) and e_visa list (211 entries) in this record are preserved from the 2026-06-13 evisa.gov.bh direct scrape, but their accuracy is NOW DOUBLE-FLAGGED as suspect: the official bahrain.bh government summary pages give 69 VoA / 209 e-visa, both lower than the evisa.gov.bh list counts. The most likely explanation: the evisa.gov.bh 'on-arrival' page lists all nationalities that can obtain any type of Bahrain visa electronically (not just at-airport VoA), while the actual at-airport VoA is restricted to 69 nationalities."
+   "2026-06-29 CONFIRMED VoA DISCREPANCY: Two separate bahrain.bh official pages fetched live on this run both state '69 countries' for VoA. The eVisa count on one page is 209 (not 211 as in our e_visa list). The visa_on_arrival list (204 entries) and e_visa list (211 entries) in this record are preserved from the 2026-06-13 evisa.gov.bh direct scrape, but their accuracy is NOW DOUBLE-FLAGGED as suspect: the official bahrain.bh government summary pages give 69 VoA / 209 e-visa, both lower than the evisa.gov.bh list counts. The most likely explanation: the evisa.gov.bh 'on-arrival' page lists all nationalities that can obtain any type of Bahrain visa electronically (not just at-airport VoA), while the actual at-airport VoA is restricted to 69 nationalities.",
+   "CORRECTION (2026-12-07): fee_usd of eVisa - 2-Week Single Entry Visit Visa was null, is 34 (BD 9 visa fee + BD 4 application fee = BD 13). Source: https://www.bahrain.bh/wps/portal/en/BNP/ServicesCatalogue/GSX-UI-PServiceDetails?psID=1871",
+   "CORRECTION (2026-12-07): processing_days of eVisa - 2-Week Single Entry Visit Visa was null-null, is 3-5 working days ('Process Time 3 - 5 Working Days'). Source: https://www.bahrain.bh/wps/portal/en/BNP/ServicesCatalogue/GSX-UI-PServiceDetails?psID=1871"
   ],
   "gaps": [
    "CRITICAL (double-confirmed 2026-06-29): VoA country count discrepancy - official bahrain.bh Visa on Arrival page says '69 countries' eligible for VoA; the evisa.gov.bh/list-of-onarrival-visa-country.html page (last scraped 2026-06-13) contained 204 entries. These two official Bahrain government sources are in direct conflict. The 204-entry list is preserved but its accuracy as a pure VoA list is unresolved. Must re-scrape evisa.gov.bh when available (currently returns HTTP 403). The evisa.gov.bh 'on-arrival' page may conflate VoA eligibility with general e-visa eligibility under a shared NPRA portal system.",

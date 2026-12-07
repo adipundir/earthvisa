@@ -1508,8 +1508,8 @@
       "max_stay_days": 90,
       "validity_days": null,
       "entries": "multiple",
-      "fee_usd": null,
-      "processing_days_min": 1,
+      "fee_usd": 28.52,
+      "processing_days_min": null,
       "processing_days_max": 1,
       "online": true,
       "on_arrival": false,
@@ -2036,7 +2036,9 @@
       "2026-06-29 RE-VERIFICATION: Re-fetched DIRCO UK, DHA exempt-countries page (dha.gov.za/index.php/immigration-services/exempt-countries, issued 9 December 2025), DIRCO Canberra, SATSA, and checked ETA portal. Key findings: (1) DHA official exempt-countries page (Dec 2025) explicitly lists Croatia, Estonia, Slovenia, Bulgaria, Hungary, Lithuania, Romania, Slovakia at 90 days for ordinary passports - confirms all nine East European additions. Source for these seven entries (Bulgaria, Croatia, Hungary, Lithuania, Romania, Slovakia, Slovenia) changed from SATSA (non-official) to DHA official page; source_official updated from false to true. Estonia and Latvia retain DIRCO Sweden official PDF source. (2) DIRCO Canberra and UK pages re-confirm Israel, Italy, Jamaica, Japan, Russian Federation as 90-day ordinary passport visa-free. (3) ETA portal under maintenance at time of fetch but system confirmed operational. (4) No new visa-free countries added since Dec 2025. (5) March 2026 DHA document confirmed as processing-delay concession only, not new exemptions. (6) DHA and DIRCO Canberra pages added to source_urls and sources_checked.",
       "UPDATE (2026-11-23): South Africa's Electronic Travel Authorisation was officially launched on 12 August 2026 and opened in phases (17 August - 25 September 2026) to short-stay applications from further visa-required nationalities; added eta entries (90 days) for Egypt, Uganda, DR Congo, Ukraine, Ethiopia, Nigeria, Bangladesh, Pakistan, Colombia, Serbia, Albania, Algeria, Belarus, Cameroon, Cuba, Georgia, Comoros, Iran, Cote d'Ivoire, Liberia, Morocco, Armenia, Mali, Oman, Senegal, Guinea, Niger, Philippines and Moldova. Source: https://dirco.gov.za/venezuela/2026/10/19/countries-currently-live-on-the-eta-platform/ and https://www.dha.gov.za/index.php/statements-speeches/2079-address-by-the-minister-of-home-affairs-dr-leon-schreiber-at-the-official-launch-of-south-africa-s-electronic-travel-authorisation",
       "CORRECTION (2026-11-23): visa_free max_stay_days for ordinary passports did not match the official list (entry notes already gave the ordinary period): Cyprus, Mozambique, Poland and Thailand 90 -> 30 days; Paraguay 120 -> 90 days (120 days applies only to diplomatic/official/service passports). Source: https://www.dha.gov.za/index.php/immigration-services/exempt-countries",
-      "CORRECTION (2026-11-23): Lesotho and Mauritius ordinary passports are visa-exempt for 90 days (not 30) per the DHA exemption list issued 9 December 2025, which supersedes the November 2024 DIRCO Paris PDF; source_url switched to the DHA page. Source: https://www.dha.gov.za/index.php/immigration-services/exempt-countries"
+      "CORRECTION (2026-11-23): Lesotho and Mauritius ordinary passports are visa-exempt for 90 days (not 30) per the DHA exemption list issued 9 December 2025, which supersedes the November 2024 DIRCO Paris PDF; source_url switched to the DHA page. Source: https://www.dha.gov.za/index.php/immigration-services/exempt-countries",
+      "CORRECTION (2026-12-07): fee_usd of Electronic Travel Authorisation (ETA) was null, is 28.52 (R500 'Electronic processing fee (applicable to the ETA)', gazette 55209 of 17 August 2026; same amount_usd as data/visa-fees/ZAF.json). Source: https://www.dha.gov.za/index.php/fees",
+      "CORRECTION (2026-12-07): processing_days_min of Electronic Travel Authorisation (ETA) was 1, is null (Minister at launch: 'the traveller will receive their ETA within 24 hours'; max 1 kept). Source: https://www.dha.gov.za/index.php/statements-speeches/2079-address-by-the-minister-of-home-affairs-dr-leon-schreiber-at-the-official-launch-of-south-africa-s-electronic-travel-authorisation"
     ],
     "gaps": [
       "Specific minimum investment amounts for the Business/Investor Permanent Residence category (Section 27(c)) not published on the official DHA website - Regulation 24(4) details not scraped",

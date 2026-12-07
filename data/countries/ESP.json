@@ -1550,14 +1550,14 @@
       "purpose": "Permits leisure travel within the Schengen area for tourism, family visits, medical treatment, or other non-gainful activities for up to 90 days in any 180-day period.",
       "max_stay_days": 90,
       "validity_days": null,
-      "entries": "multiple",
+      "entries": null,
       "fee_usd": 106,
       "processing_days_min": 15,
       "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.exteriores.gob.es/Consulados/washington/en/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx",
-      "notes": "Fee is $106 for most nationals age 12+; $53 for ages 6-11; free for under 5. Reduced rates apply for select Eastern European countries (e.g. $41 for Albania, Armenia, Belarus, Georgia, Moldova, Montenegro, North Macedonia, Serbia, Ukraine). BLS service charge of $20 additional. Financial proof required: €122/day (under 9 days) or €1,099 minimum. Travel insurance mandatory (min €30,000). Single or multiple entries available. Apply 15-180 days before travel."
+      "notes": "Fee is $106 for most nationals age 12+; $53 for ages 6-11; free for under 5. Reduced rates apply for select Eastern European countries (e.g. $41 for Albania, Armenia, Belarus, Georgia, Moldova, Montenegro, North Macedonia, Serbia, Ukraine). BLS service charge of $20 additional. Financial proof required: €122/day (under 9 days) or €1,099 minimum. Travel insurance mandatory (min €30,000). Single or multiple entries available. Apply 15-180 days before travel. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "business",
@@ -1565,14 +1565,14 @@
       "purpose": "For business travelers and self-employed individuals conducting business activities, attending conferences, or visiting trade fairs in Spain for up to 90 days in any 180-day period.",
       "max_stay_days": 90,
       "validity_days": null,
-      "entries": "multiple",
+      "entries": null,
       "fee_usd": 106,
       "processing_days_min": 15,
       "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://usa.blsspainvisa.com/washington/short-term-business.php",
-      "notes": "Same fee structure as tourist Schengen visa ($106 general; $53 ages 6-11; free under 6). BLS service fee $20 additional. Requires employer letter or Spanish company invitation, travel insurance, and proof of financial means. Apply at least 15 days before travel."
+      "notes": "Same fee structure as tourist Schengen visa ($106 general; $53 ages 6-11; free under 6). BLS service fee $20 additional. Requires employer letter or Spanish company invitation, travel insurance, and proof of financial means. Apply at least 15 days before travel. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "transit",
@@ -1896,7 +1896,8 @@
       "CONFIRMED (2026-06-29): EES fully operational April 10, 2026 across all 29 Schengen countries (confirmed via home-affairs.ec.europa.eu announcement). ETIAS still expected Q4 2026, mandatory enforcement 6 months after EES full implementation = approximately April 2027.",
       "CONFIRMED (2026-06-29): Georgia ordinary biometric passport holders remain in visa_free list per Annex II EU Regulation 2018/1806 (confirmed current; suspension only covers diplomatic/service/official passports).",
       "CONFIRMED (2026-06-29): No new countries added to EU Regulation 2018/1806 Annex II in 2025-2026 beyond Kosovo (effective 1 January 2024). Vanuatu removal (Regulation 2025/11, effective 14 January 2025) confirmed already absent from visa_free list.",
-      "UPDATE (2026-11-23): ETIAS launch timeline revised - no longer expected in Q4 2026; launch now planned for 2027 (no fixed date as of November 2026). ETIAS not operational; Annex II nationals remain visa_free. Updated eta entry notes, visa_policy.notes and gaps. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027"
+      "UPDATE (2026-11-23): ETIAS launch timeline revised - no longer expected in Q4 2026; launch now planned for 2027 (no fixed date as of November 2026). ETIAS not operational; Annex II nationals remain visa_free. Updated eta entry notes, visa_policy.notes and gaps. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
+      "CORRECTION (2026-12-07): entries of Schengen Short-Stay Tourist Visa (Type C); Schengen Short-Stay Business Visa (Type C) was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "Annex I of EU Regulation 2018/1806 (visa-required countries) was not fully enumerated in this record - official EUR-Lex consolidated text used as authoritative source for Annex II (visa-free); Annex I countries confirmed to include all non-Annex-II countries per the regulation structure.",

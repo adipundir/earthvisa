@@ -1152,13 +1152,13 @@
       "max_stay_days": 30,
       "validity_days": 180,
       "entries": "multiple",
-      "fee_usd": null,
-      "processing_days_min": 1,
-      "processing_days_max": 3,
+      "fee_usd": 77,
+      "processing_days_min": 3,
+      "processing_days_max": 7,
       "online": true,
       "on_arrival": false,
       "official_url": "https://diplomatie.ma/en/launch-electronic-visa-evisa",
-      "notes": "Launched 10 July 2022 via the official acces-maroc.ma portal. Valid for 30 days, extendable up to 6 months, with multiple entries. Processing time 24-72 Moroccan working hours. Category A nationalities (nationality-based): Thailand, Israel, India (effective 10 Jan 2023), Jordan (effective 10 Jan 2023), Guatemala (effective 10 Jan 2023), and others including Benin, Brunei, Cambodia, Laos, Vietnam per secondary sources. Eligible nationals apply online without visiting an embassy."
+      "notes": "Launched 10 July 2022 via the official acces-maroc.ma portal. Valid for 30 days, extendable up to 6 months, with multiple entries. Official price feed: Standard 770 MAD, 3-7 working days; Express 1,100 MAD, 1-3 working days; stay 30 days, validity 180 days. Category A nationalities (nationality-based): Thailand, Israel, India (effective 10 Jan 2023), Jordan (effective 10 Jan 2023), Guatemala (effective 10 Jan 2023), and others including Benin, Brunei, Cambodia, Laos, Vietnam per secondary sources. Eligible nationals apply online without visiting an embassy."
     },
     {
       "category": "other",
@@ -1167,13 +1167,13 @@
       "max_stay_days": 30,
       "validity_days": 180,
       "entries": "multiple",
-      "fee_usd": null,
-      "processing_days_min": 1,
-      "processing_days_max": 3,
+      "fee_usd": 77,
+      "processing_days_min": 3,
+      "processing_days_max": 7,
       "online": true,
       "on_arrival": false,
       "official_url": "https://diplomatie.ma/en/launch-electronic-visa-evisa",
-      "notes": "Credential-based eVisa eligibility: (1) valid residence permit of an EU member state, US, UK, Canada, Japan, Norway, Switzerland, New Zealand, Australia, Israel, or UAE - valid minimum 180 days from application date; OR (2) valid non-electronic multiple-entry visa of the US, Australia, Canada, UK, Ireland, New Zealand, or Schengen area - valid minimum 90 days from application date. Apply via www.acces-maroc.ma. Visa valid 30 days, extendable up to 6 months with multiple entries. Processing 24-72 Moroccan working hours."
+      "notes": "Credential-based eVisa eligibility: (1) valid residence permit of an EU member state, US, UK, Canada, Japan, Norway, Switzerland, New Zealand, Australia, Israel, or UAE - valid minimum 180 days from application date; OR (2) valid non-electronic multiple-entry visa of the US, Australia, Canada, UK, Ireland, New Zealand, or Schengen area - valid minimum 90 days from application date. Apply via www.acces-maroc.ma. Visa valid 30 days, extendable up to 6 months with multiple entries. Official price feed: Standard 770 MAD, 3-7 working days; Express 1,100 MAD, 1-3 working days."
     },
     {
       "category": "other",
@@ -1327,7 +1327,8 @@
       "[2026-06-29] ADDED Albania (ALB) to visa_free: Morocco unilaterally lifted visa requirements for Albanian ordinary passport holders effective 1 March 2025, announced via joint declaration signed by FM Bourita and Albanian FM Hasani on 1 March 2025 in Rabat. Confirmed from diplomatie.ma search results (joint declaration URL on diplomatie.ma domain) and multiple corroborating secondary sources. Entry was missing from prior record. Wikipedia and multiple secondary sources (MoroccoWorldNews, VisaGuide, TravelAndTourWorld) all confirm effective date of 1 March 2025 for ordinary passports. Not reciprocal - Moroccan nationals still require a visa for Albania.",
       "[2026-06-29] CONFIRMED no new ordinary passport visa-free agreements in 2026 beyond those already recorded: search of diplomatie.ma, secondary news sources, and Wikipedia finds no new ordinary-passport visa exemption agreements in force in 2026 other than Albania (March 2025). The only 2026 multilateral agreement found is Morocco-Comoros for diplomatic/service passports only (already recorded in conditional_access).",
       "[2026-06-29] CONFIRMED consulat.ma and diplomatie.ma official pages continue to return WAF/SSL errors blocking direct re-fetch. Albania entry sourced from diplomatie.ma joint declaration URL (confirmed domain via search) and multiple independent secondary sources. All other existing entries retained per preservation-beats-guessing rule.",
-      "CORRECTION (2026-11-23): Albania (ALB) visa exemption effective date was wrong - the 1 March 2025 joint declaration only announced the decision; the exemption for short stays entered into force on 15 August 2026 (Moroccan Embassy in Rome notification to the Albanian MFA). Classification visa_free unchanged. Source: https://punetejashtme.gov.al/en/newsroom/maroku-heq-regjimin-e-vizave-per-shtetasit-shqiptare-per-qendrime-afatshkurtra/"
+      "CORRECTION (2026-11-23): Albania (ALB) visa exemption effective date was wrong - the 1 March 2025 joint declaration only announced the decision; the exemption for short stays entered into force on 15 August 2026 (Moroccan Embassy in Rome notification to the Albanian MFA). Classification visa_free unchanged. Source: https://punetejashtme.gov.al/en/newsroom/maroku-heq-regjimin-e-vizave-per-shtetasit-shqiptare-per-qendrime-afatshkurtra/",
+      "CORRECTION (2026-12-07): fee_usd of eVisa Category A and Category B was null, is 77 (Standard 770 MAD, as in data/visa-fees/MAR.json); processing_days_min/max was 1/3 (the Express tier), is 3/7 working days (Standard tier). Official price feed: [{\"libelle\":\"Standard\",\"prix\":770.0,\"dureeMin\":3.0,\"dureeMax\":7.0,\"sejour\":30,\"validite\":180},{\"libelle\":\"Express\",\"prix\":1100.0,\"dureeMin\":1.0,\"dureeMax\":3.0}]. Source: https://api.acces-maroc.ma/api/api/referentiel/prixEvisa"
     ],
     "gaps": [
       "Maximum stay duration not specified for the majority of visa-free countries on the official consulat.ma list; only 7 countries have explicit limits stated (Dominican Republic 60 days, Hong Kong 30 days, Hungary 90 days, Malaysia 90 days, Maldives 30 days, Kazakhstan 30 days/180-day period, Azerbaijan 90 days). Albania stay duration not confirmed from official source - no maximum stated in the joint declaration or secondary reporting.",

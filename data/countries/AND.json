@@ -81,7 +81,7 @@
    "name": "Règim turístic (Tourist Regime)",
    "purpose": "Short-stay tourism and leisure visits to Andorra without engaging in any lucrative activity.",
    "max_stay_days": 90,
-   "validity_days": 365,
+   "validity_days": null,
    "entries": "multiple",
    "fee_usd": null,
    "processing_days_min": null,
@@ -89,7 +89,7 @@
    "online": false,
    "on_arrival": false,
    "official_url": "https://portaljuridicandorra.ad/L2012009_12",
-   "notes": "Andorra does not issue its own tourist visa. EU/EEA nationals enter with national ID card or passport, no visa needed. Third-country nationals who require a Schengen visa must hold a double/multiple-entry Schengen visa; Andorra itself imposes no additional tourist visa. Maximum stay is 90 days within any 365-day period (Art. 15, Qualified Immigration Law). Work is strictly prohibited during tourist stay."
+   "notes": "Andorra does not issue its own tourist visa. EU/EEA nationals enter with national ID card or passport, no visa needed. Third-country nationals who require a Schengen visa must hold a double/multiple-entry Schengen visa; Andorra itself imposes no additional tourist visa. Maximum stay is 90 days within any 365-day period (Art. 15, Qualified Immigration Law). Work is strictly prohibited during tourist stay. There is no Andorran visa to be valid: the usable window is that of the Schengen visa used to enter via France or Spain."
   },
   {
    "category": "work",
@@ -336,7 +336,7 @@
    "name": "Autorització de residència per a participants en el programa d'emprenedoria (Entrepreneur Program Residency Authorization)",
    "purpose": "Residency authorization for entrepreneurs participating in the government's official entrepreneurship and innovation program.",
    "max_stay_days": null,
-   "validity_days": 730,
+   "validity_days": 365,
    "entries": "multiple",
    "fee_usd": null,
    "processing_days_min": null,
@@ -517,7 +517,9 @@
    "CONFIRMED UNCHANGED: India diplomatic/official passport agreement (90 days, signed 15 March 2024, in force 15 June 2024) - verified against mea.gov.in.",
    "CONFIRMED UNCHANGED: No CBI program exists for Andorra.",
    "CONFIRMED UNCHANGED: Passive residency minimum investment €1,000,000 per Llei 2/2026.",
-   "CONFIRMED UNCHANGED: No e-visa or visa-on-arrival system for Andorra."
+   "CONFIRMED UNCHANGED: No e-visa or visa-on-arrival system for Andorra.",
+   "CORRECTION (2026-12-07): validity_days of Règim turístic (Tourist Regime) was 365, is null (365 days is the reference period of the 90-day stay rule, not a visa validity; Andorra issues no tourist visa and entry depends on a double/multiple-entry Schengen visa). Source: https://portaljuridicandorra.ad/L2012009_12",
+   "CORRECTION (2026-12-07): validity_days of Autorització de residència per a participants en el programa d'emprenedoria was 730, is 365 ('L'autorització inicial de residència s'atorga per un període inicial d'un any, renovable per períodes successius de la mateixa durada'). Source: https://www.govern.ad/ca/tematiques/immigracio/residencia/residencia-per-a-participants-en-programes-per-a-emprenedors"
   ],
   "gaps": [
    "Visa policy: Andorra's official sources (govern.ad, portaljuridicandorra.ad) do not publish a specific country-by-country visa-free list; the law categorises entry by document type (EU/EEA ID card, passport for others, Schengen visa for those requiring it).",

@@ -971,7 +971,9 @@
       "CONFIRMED - ETIAS not yet operational as of June 2026: Confirmed planned Q4 2026 launch from multiple official/authoritative sources.",
       "UPDATE 2026-06-29 - EES fully operational: The EU Entry/Exit System (EES) became fully operational on 10 April 2026 (source: European Commission, home-affairs.ec.europa.eu/news/entryexit-system-ees-fully-operational-2026-04-10_en). Estonia was the first Schengen state to begin EES operations on 12 October 2025. The visa_policy notes field has been updated to reflect this. EES does not change who is visa-free; it changes how entry/exit is recorded (digital biometric records replace passport stamps for non-EU nationals).",
       "UPDATE 2026-06-29 - Visa-free list re-confirmed: Re-fetched vm.ee official page. The ordinary-passport visa-free country list (last updated 18.12.2024 on vm.ee) is confirmed unchanged. No countries added or removed since prior validation. All 62 entries in visa_free[] confirmed correct.",
-      "UPDATE (2026-11-23): ETIAS launch no longer planned for Q4 2026; ETIAS is not operational and launch is now planned for 2027 (no fixed date as of November 2026). Visa-exempt nationals remain in visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027"
+      "UPDATE (2026-11-23): ETIAS launch no longer planned for Q4 2026; ETIAS is not operational and launch is now planned for 2027 (no fixed date as of November 2026). Visa-exempt nationals remain in visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
+      "CORRECTION (2026-12-07): validity_days of Schengen Short-Stay Visa (C Visa) - Tourism; Schengen Short-Stay Visa (C Visa) - Business was 180, is null (Schengen C validity is set per application: issued for the trip, multiple-entry visas 1-5 years under the cascade; Visa Code Art. 24). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): entries of Schengen Short-Stay Visa (C Visa) - Tourism; Schengen Short-Stay Visa (C Visa) - Business was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "ETIAS (European Travel Information and Authorisation System): NOT yet operational; launch now planned for 2027 (no fixed date as of November 2026). When launched, visa-exempt third-country nationals visiting Estonia will need ETIAS pre-travel authorisation (EUR 20 fee). EU committed to give at least 6 months' advance notice.",
@@ -993,30 +995,30 @@
       "name": "Schengen Short-Stay Visa (C Visa) - Tourism",
       "purpose": "Permits tourism, leisure, and family visits to Estonia and the wider Schengen Area for up to 90 days within any 180-day period.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 97,
       "processing_days_min": 15,
       "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://vm.ee/en/consular-visa-and-travel-information/visa-information/application-schengen-visa",
-      "notes": "Standard adult fee EUR 90 (approx USD 97). Children 6-11 pay EUR 45; under 6 are free. Facilitation agreement countries pay EUR 35 - EUR 67.50. Multiple-entry variants valid up to 5 years. Application must be submitted 15 days before travel and no earlier than 6 months ahead. Financial means required: EUR 70/day. Processing standard 15 days; complex cases up to 45 days."
+      "notes": "Standard adult fee EUR 90 (approx USD 97). Children 6-11 pay EUR 45; under 6 are free. Facilitation agreement countries pay EUR 35 - EUR 67.50. Multiple-entry variants valid up to 5 years. Application must be submitted 15 days before travel and no earlier than 6 months ahead. Financial means required: EUR 70/day. Processing standard 15 days; complex cases up to 45 days. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "business",
       "name": "Schengen Short-Stay Visa (C Visa) - Business",
       "purpose": "Permits business-related activities such as meetings, conferences, and negotiations in Estonia and the Schengen Area for up to 90 days within any 180-day period.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 97,
       "processing_days_min": 15,
       "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://vm.ee/en/consular-visa-and-travel-information/visa-information/application-schengen-visa",
-      "notes": "Same fee and processing as tourist C visa. Researchers, pupils, and students may be exempt from the fee. Multi-entry variants available for frequent business travellers."
+      "notes": "Same fee and processing as tourist C visa. Researchers, pupils, and students may be exempt from the fee. Multi-entry variants available for frequent business travellers. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "transit",

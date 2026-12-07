@@ -1094,7 +1094,11 @@
       "2026-06-29 VERIFIED: Venezuela (VEN) confirmed in Annex II as ordinary-passport visa-free per search results from etias.com and visalogy.com. Consistent with December 2025 consolidation. No change needed.",
       "2026-06-29 NOTE: Georgia (GEO) ordinary passport holders remain visa-free in Annex II. However, the EU Commission suspended visa-free travel for Georgian holders of diplomatic, service, and official passports from 6 March 2026 to 6 March 2027 (first use of reinforced visa suspension mechanism under Regulation 2025/2441). Source: https://ec.europa.eu/commission/presscorner/detail/en/ip_26_564 and https://home-affairs.ec.europa.eu/commission-implementing-regulation-temporary-suspension-visa-exemption-georgian-nationals-holding_en. The ordinary-passport visa_free entry for Georgia is NOT affected. The conditional_access section does not list Georgia for diplomatic passports (since there was previously no bilateral diplomatic exemption listed for Georgia under Annexe B), so no conditional_access entry requires deletion. The suspension means Georgian diplomatic/official passport holders currently require a full Schengen visa.",
       "2026-06-29 CORRECTION: ETIAS eta note updated to clarify that a 6-month transitional period applies after the Q4 2026 launch, meaning mandatory ETIAS enforcement is expected no earlier than approximately Q2 2027. Source: https://schengentraveler.com/etias-launch-date/ and https://home-affairs.ec.europa.eu/news/main-differences-between-ees-and-etias-what-travellers-need-know-2026-04-28_en",
-      "UPDATE (2026-11-23): ETIAS launch no longer expected in Q4 2026; ETIAS is not operational and launch is now planned for 2027 (no fixed date as of November 2026). Updated forthcoming_systems ETIAS expected_launch/notes, visa_policy.notes and gaps; visa-exempt Annex II nationals remain visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027"
+      "UPDATE (2026-11-23): ETIAS launch no longer expected in Q4 2026; ETIAS is not operational and launch is now planned for 2027 (no fixed date as of November 2026). Updated forthcoming_systems ETIAS expected_launch/notes, visa_policy.notes and gaps; visa-exempt Annex II nationals remain visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
+      "CORRECTION (2026-12-07): validity_days of Schengen Short-Stay Visa (Type C) - Tourism / Private Visit; Short-Stay Visa (Type C) - Medical Treatment (Soins Medicaux) was 180, is null (Schengen C validity is set per application: issued for the trip, multiple-entry visas 1-5 years under the cascade; Visa Code Art. 24). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): entries of Schengen Short-Stay Visa (Type C) - Tourism / Private Visit; Schengen Short-Stay Visa (Type C) - Business; Short-Stay Visa (Type C) - Medical Treatment (Soins Medicaux) was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): fee_usd of Schengen Short-Stay Visa (Type C) - Tourism / Private Visit; Schengen Short-Stay Visa (Type C) - Business was null, is 97 (adult fee EUR 90, Visa Code Art. 16(1); USD amount from data/visa-fees/FRA.json). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): validity_days of Schengen Short-Stay Visa (Type C) - Business was 365, is null (Schengen C validity is set per application: issued for the trip, multiple-entry visas 1-5 years under the cascade; Visa Code Art. 24). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "Nauru: No EU-Nauru visa waiver agreement found in EUR-Lex summary as of June 2026. Nauru is in Annex II but with an agreement-contingent footnote. Practical visa-free status is legally ambiguous; listed with a conditional note.",
@@ -1114,15 +1118,15 @@
       "name": "Schengen Short-Stay Visa (Type C) - Tourism / Private Visit",
       "purpose": "Allows foreign nationals not exempt from Schengen visa requirements to visit France and the Schengen Area for tourism, private visits, or family stays for up to 90 days in any 180-day period.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
-      "fee_usd": null,
+      "validity_days": null,
+      "entries": null,
+      "fee_usd": 97,
       "processing_days_min": 15,
       "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16162",
-      "notes": "Fee is EUR 90 for adults, EUR 45 for children aged 6-11, free for children under 6 (Schengen-wide visa fee raised from EUR 80/EUR 40 effective 11 June 2024 per EU Commission Delegated Regulation 2024/1415; confirmed still current). Applied for at the French consulate or VFS/TLS Contact centre in applicant's country of residence. Allows travel to all Schengen states. An attestation d'accueil (host certificate, cost EUR 30) is required for private/family visits. Processing begins no earlier than 3 months before departure. Single-entry variants also exist."
+      "notes": "Fee is EUR 90 for adults, EUR 45 for children aged 6-11, free for children under 6 (Schengen-wide visa fee raised from EUR 80/EUR 40 effective 11 June 2024 per EU Commission Delegated Regulation 2024/1415; confirmed still current). Applied for at the French consulate or VFS/TLS Contact centre in applicant's country of residence. Allows travel to all Schengen states. An attestation d'accueil (host certificate, cost EUR 30) is required for private/family visits. Processing begins no earlier than 3 months before departure. Single-entry variants also exist. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "transit",
@@ -1144,15 +1148,15 @@
       "name": "Schengen Short-Stay Visa (Type C) - Business",
       "purpose": "Permits foreign nationals requiring a Schengen visa to travel to France for business meetings, conferences, trade fairs, or commercial activities for up to 90 days.",
       "max_stay_days": 90,
-      "validity_days": 365,
-      "entries": "multiple",
-      "fee_usd": null,
+      "validity_days": null,
+      "entries": null,
+      "fee_usd": 97,
       "processing_days_min": 15,
       "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16162",
-      "notes": "Same Type C Schengen visa as tourist; purpose is distinguished by supporting documentation (e.g. invitation letter from French company, registration at trade fair). Fee EUR 90 (raised from EUR 80 effective 11 June 2024 per EU Commission Delegated Regulation 2024/1415; confirmed still current). Multiple-entry visas for frequent business travellers may be issued for up to 5 years. Applicants must not carry out paid work in France under this visa."
+      "notes": "Same Type C Schengen visa as tourist; purpose is distinguished by supporting documentation (e.g. invitation letter from French company, registration at trade fair). Fee EUR 90 (raised from EUR 80 effective 11 June 2024 per EU Commission Delegated Regulation 2024/1415; confirmed still current). Multiple-entry visas for frequent business travellers may be issued for up to 5 years. Applicants must not carry out paid work in France under this visa. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "student",
@@ -1414,15 +1418,15 @@
       "name": "Short-Stay Visa (Type C) - Medical Treatment (Soins Medicaux)",
       "purpose": "Enables foreign nationals subject to visa requirements to travel to France to consult a doctor or specialised clinic, receive hospital treatment, or undergo aftercare.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": null,
       "processing_days_min": 15,
       "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://france-visas.gouv.fr/en/sejour-pour-soins-medicaux",
-      "notes": "Short-stay Schengen visa (Type C) issued for medical-care reasons; it does not exclude a private or tourism stay. Standard short-stay fee EUR 90 (raised from EUR 80 effective 11 June 2024 per EU Commission Delegated Regulation 2024/1415; confirmed still current). In addition to the general short-stay documentation, applicants must provide medical certificates, the agreement of the host hospital/clinic in France, proof of accommodation and proof of sufficient funds; supporting documents are examined under strict medical confidentiality. Medical care received is NOT covered by the French health insurance system. Urgent cases may be expedited and extensions are possible where medical necessity requires. For longer treatment, a long-stay visa may apply."
+      "notes": "Short-stay Schengen visa (Type C) issued for medical-care reasons; it does not exclude a private or tourism stay. Standard short-stay fee EUR 90 (raised from EUR 80 effective 11 June 2024 per EU Commission Delegated Regulation 2024/1415; confirmed still current). In addition to the general short-stay documentation, applicants must provide medical certificates, the agreement of the host hospital/clinic in France, proof of accommodation and proof of sufficient funds; supporting documents are examined under strict medical confidentiality. Medical care received is NOT covered by the French health insurance system. Urgent cases may be expedited and extensions are possible where medical necessity requires. For longer treatment, a long-stay visa may apply. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     }
   ],
   "outbound_official": {

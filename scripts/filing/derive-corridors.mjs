@@ -145,6 +145,7 @@ function govtFee({ fees, rates, dest, level, type, nationality }) {
         from: "variation",
         note: String(variation.note ?? "").slice(0, 300),
         sourceUrl: variation.source_url ?? null,
+        addons: variation.mandatory_addons ?? [],
       };
     }
   }
@@ -174,6 +175,10 @@ function govtFee({ fees, rates, dest, level, type, nationality }) {
       note: row.name,
       sourceUrl: row.source_url ?? null,
       rowName: row.name,
+      // Costs the official portal adds on top of the visa fee for every
+      // applicant (Georgia's DuVerify identity check, for example). We pay them
+      // when we file, so the quoted government fee must include them.
+      addons: row.mandatory_addons ?? [],
     };
   }
   if (type.fee_usd != null) {
@@ -230,7 +235,12 @@ export function deriveCorridors({ dataset, fees, fx, config, vfsFor }) {
     }
 
     const fee = govtFee({ fees, rates: fx.rates, dest, level: edge.level, type, nationality: residence });
-    const govtFeeMinor = fee.closedReason ? null : toInrMinor(fee.amount, fee.currency, fx.rates);
+    const baseMinor = fee.closedReason ? null : toInrMinor(fee.amount, fee.currency, fx.rates);
+    const addonMinors = (fee.addons ?? []).map((a) => toInrMinor(a.amount, a.currency, fx.rates));
+    const govtFeeMinor =
+      baseMinor == null || addonMinors.some((m) => m == null)
+        ? null
+        : addonMinors.reduce((sum, m) => sum + m, baseMinor);
     const serviceFeeMinor = config.serviceFeeMinorByChannel?.[channel] ?? null;
 
     const maxStay = type.max_stay_days ?? edge.maxStayDays ?? null;
@@ -303,6 +313,7 @@ export function deriveCorridors({ dataset, fees, fx, config, vfsFor }) {
               from: fee.from,
               note: fee.note,
               sourceUrl: fee.sourceUrl,
+              addons: fee.addons?.length ? fee.addons : undefined,
               fxDate: fx.date,
               fxRate: fee.currency === "INR" ? 1 : (fx.rates[fee.currency] ? fx.rates.INR / fx.rates[fee.currency] : null),
             },

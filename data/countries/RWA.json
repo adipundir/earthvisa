@@ -421,7 +421,7 @@
    "name": "Reciprocity Visa (V12)",
    "purpose": "Long-stay multiple-entry visa issued based on bilateral reciprocal arrangements between Rwanda and the applicant's home country.",
    "max_stay_days": null,
-   "validity_days": 3650,
+   "validity_days": null,
    "entries": "multiple",
    "fee_usd": 160,
    "processing_days_min": null,
@@ -429,7 +429,7 @@
    "online": true,
    "on_arrival": false,
    "official_url": "https://www.migration.gov.rw/visa/visitors-visa",
-   "notes": "Valid up to 10 years, renewable. Granted on the basis of reciprocal bilateral agreements. Conditions depend on the specific bilateral arrangement."
+   "notes": "Valid up to 10 years, renewable. Granted on the basis of reciprocal bilateral agreements. Conditions depend on the specific bilateral arrangement. Validity is set per grant (official schedule: 'Up to 10 years')."
   },
   {
    "category": "work",
@@ -1362,7 +1362,8 @@
    "NOTED (2026-06-27): Rwanda-Mozambique ordinary passport visa exemption agreement signed 20 Oct 2022 (per minaffet.gov.rw announcement). Entry into force unconfirmed; migration.gov.rw does NOT list Mozambique in the 90-day free-entry list. Kept in gaps; not promoted to visa_policy until confirmed operative on official page.",
    "NOTED (2026-06-27): Rwanda-Russia visa waiver re-confirmed as covering diplomatic and service passports only per minaffet.gov.rw. No entry into force date published. Retained in conditional_access with uncertainty note unchanged.",
    "NOTED (2026-06-27): No new bilateral ordinary-passport visa agreements found on minaffet.gov.rw or migration.gov.rw since last run. No nationality-level changes to visa_policy lists warranted.",
-   "VERIFIED (2026-06-29): Re-fetched migration.gov.rw/visa-on-arrival, migration.gov.rw/our-services/visa-issued-under-special-arrangement, rwandainkenya.gov.rw/services/service-details-1/visa-8, and minaffet.gov.rw/updates. All core inbound lists confirmed unchanged: 19-country 90-day free-visa-on-arrival list unchanged (Mozambique confirmed absent from ordinary-passport list on both migration.gov.rw and rwandainkenya.gov.rw - appears only in diplomatic/service/official passport list, consistent with record), EAC 6-month visitor's pass unchanged, AU/Commonwealth/La Francophonie 30-day free VoA unchanged, 29-country diplomatic/service/official passport exemption list unchanged. Rwanda-Russia visa waiver confirmed covering diplomatic and service passports only (signed 9 Nov 2024 Sochi; no entry-into-force date published). No new ordinary-passport bilateral visa agreements found on minaffet.gov.rw for 2025-2026. No nationality-level changes to any visa_policy list warranted. Record confirmed accurate as of 2026-06-29."
+   "VERIFIED (2026-06-29): Re-fetched migration.gov.rw/visa-on-arrival, migration.gov.rw/our-services/visa-issued-under-special-arrangement, rwandainkenya.gov.rw/services/service-details-1/visa-8, and minaffet.gov.rw/updates. All core inbound lists confirmed unchanged: 19-country 90-day free-visa-on-arrival list unchanged (Mozambique confirmed absent from ordinary-passport list on both migration.gov.rw and rwandainkenya.gov.rw - appears only in diplomatic/service/official passport list, consistent with record), EAC 6-month visitor's pass unchanged, AU/Commonwealth/La Francophonie 30-day free VoA unchanged, 29-country diplomatic/service/official passport exemption list unchanged. Rwanda-Russia visa waiver confirmed covering diplomatic and service passports only (signed 9 Nov 2024 Sochi; no entry-into-force date published). No new ordinary-passport bilateral visa agreements found on minaffet.gov.rw for 2025-2026. No nationality-level changes to any visa_policy list warranted. Record confirmed accurate as of 2026-06-29.",
+   "CORRECTION (2026-12-07): validity_days of Reciprocity Visa (V12) was 3650, is null (official schedule gives 'Duration: Up to 10 years', i.e. a maximum, not a fixed validity). Source: https://www.china.embassy.gov.rw/index.php?id=67"
   ],
   "gaps": [
    "The March 2020 official visa regime communique PDF was partially cut off; the complete enumerated list of AU/Commonwealth/La Francophonie countries granted 30-day free visa on arrival is not fully legible from the official PDF.",

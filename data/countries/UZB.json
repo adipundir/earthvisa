@@ -133,11 +133,11 @@
       "entries": "single",
       "fee_usd": 20,
       "processing_days_min": 3,
-      "processing_days_max": 5,
+      "processing_days_max": 3,
       "online": true,
       "on_arrival": false,
       "official_url": "https://e-visa.gov.uz/",
-      "notes": "Available for 76+ eligible countries via e-visa.gov.uz. E-visa is valid for 90 days from date of issue; single entry for up to 30 days stay. Available for tourist, business, and other purposes under one application type."
+      "notes": "Available for 76+ eligible countries via e-visa.gov.uz. E-visa is valid for 90 days from date of issue; single entry for up to 30 days stay. Available for tourist, business, and other purposes under one application type. Processing time 3 working days (portal)."
     },
     {
       "category": "tourist",
@@ -148,11 +148,11 @@
       "entries": "multiple",
       "fee_usd": 35,
       "processing_days_min": 3,
-      "processing_days_max": 5,
+      "processing_days_max": 3,
       "online": true,
       "on_arrival": false,
       "official_url": "https://e-visa.gov.uz/",
-      "notes": "Double-entry e-visa for 30-day stays per entry. Valid for 90 days from issuance."
+      "notes": "Double-entry e-visa for 30-day stays per entry. Valid for 90 days from issuance. Processing time 3 working days (portal)."
     },
     {
       "category": "tourist",
@@ -163,11 +163,11 @@
       "entries": "multiple",
       "fee_usd": 50,
       "processing_days_min": 3,
-      "processing_days_max": 5,
+      "processing_days_max": 3,
       "online": true,
       "on_arrival": false,
       "official_url": "https://e-visa.gov.uz/",
-      "notes": "Multiple-entry e-visa; each stay up to 30 days. Valid for 90 days from issuance."
+      "notes": "Multiple-entry e-visa; each stay up to 30 days. Valid for 90 days from issuance. Processing time 3 working days (portal)."
     },
     {
       "category": "business",
@@ -2381,7 +2381,8 @@
       "2026-06-29 RE-VERIFICATION: Re-fetched official MFA page (gov.uz/en/mfa/activity_page/o-zbekiston-respublikasi-vizasi). Key findings: (1) Mauritius IS listed as 30-day visa-free on the official MFA page. The 2026-06-27 removal was incorrect. Mauritius ADDED BACK to visa_policy.visa_free at 30 days with source_official:true. (2) China, Bahrain, Kuwait, Oman, Qatar continue to appear in the '10 days' group on the MFA activity page - but the specific bilateral agreement page (gov.uz/en/mfa/news/view/53659) confirmed China is 30 days effective June 1, 2025. Bahrain/Kuwait/Oman remain at 10 days in the record (source_official:true from MFA page). The October 2025 Cabinet resolution for Qatar/Saudi Arabia/Jordan 30-day entries remains at source_official:false. (3) UAE confirmed as 30-day visa-free from March 2019 (dubai.mfa.uz). (4) USA confirmed as 30-day visa-free from January 1, 2026 (gov.uz/en/eco/news/view/99182). (5) Kuwait conditional_access note corrected to reflect that the official MFA page shows 10 days for ordinary passports, not 30 days. Sources reached this run: gov.uz MFA activity page, gov.uz/en/mfa/news/view/53659, gov.uz/en/eco/news/view/99182, dubai.mfa.uz, uz.kursiv.media, web searches.",
       "UPDATE (2026-11-23): Added conditional_access entry - Indian citizens holding a valid multiple-entry business/tourist visa of Australia, USA, UK, Canada, South Korea, a Schengen state, New Zealand or Japan, with an onward/return air ticket, are visa-free for up to 30 days, effective 1 September 2026 (Presidential Decree UP-180 of 29 August 2026). Source: https://lex.uz/ru/docs/8450765",
       "UPDATE (2026-11-23): Oman entry notes record the Uzbekistan-Oman mutual visa exemption agreement for ordinary passports signed 17 November 2026 (not yet in force; enters into force 30 days after final notification of completed domestic procedures); Oman classification unchanged. Source: https://www.fm.gov.om/en/65274/",
-      "CORRECTION (2026-12-07): Bahrain, Kuwait and Oman visa_free max_stay_days corrected from 10 to 30 - the official MFA visa page (updated 6 November 2026, English and Russian versions) lists them under 'Up to 30 days' and states 'For citizens of Bahrain, Qatar, Kuwait and Oman, a 30-day visa-free regime applies provided they hold an air ticket to their own or a third country.'; visa_policy.notes and the Kuwait diplomatic conditional_access text updated to match, and the notes no longer describe Saudi Arabia as visa-free (the same page lists it only in Annex 1, e-visa countries, matching its e_visa entry). Source: https://gov.uz/en/mfa/pages/o-zbekiston-respublikasi-vizasi"
+      "CORRECTION (2026-12-07): Bahrain, Kuwait and Oman visa_free max_stay_days corrected from 10 to 30 - the official MFA visa page (updated 6 November 2026, English and Russian versions) lists them under 'Up to 30 days' and states 'For citizens of Bahrain, Qatar, Kuwait and Oman, a 30-day visa-free regime applies provided they hold an air ticket to their own or a third country.'; visa_policy.notes and the Kuwait diplomatic conditional_access text updated to match, and the notes no longer describe Saudi Arabia as visa-free (the same page lists it only in Annex 1, e-visa countries, matching its e_visa entry). Source: https://gov.uz/en/mfa/pages/o-zbekiston-respublikasi-vizasi",
+      "CORRECTION (2026-12-07): processing_days_max of Electronic Visa - Single/Double/Multiple Entry was 5, is 3 (application form: 'Visa for 30 days. processing time 3 WORKING DAYS, not include weekends and holidays'). Source: https://e-visa.gov.uz/application"
     ],
     "gaps": [
       "The complete official enumeration of all e-visa eligible countries (full Appendix 1 referenced in gov.uz decree) could not be directly accessed as e-visa.gov.uz renders dynamically; the list has reportedly expanded to 76+ countries as of 2025.",

@@ -10,14 +10,14 @@
    "purpose": "Allows foreign nationals requiring a visa to enter Romania for short-term purposes including tourism, visiting family or friends, and business meetings. Romania is a full Schengen member since 1 January 2025.",
    "max_stay_days": 90,
    "validity_days": null,
-   "entries": "multiple",
-   "fee_usd": null,
-   "processing_days_min": 7,
+   "entries": null,
+   "fee_usd": 97,
+   "processing_days_min": 15,
    "processing_days_max": 45,
    "online": true,
    "on_arrival": false,
    "official_url": "https://igi.mai.gov.ro/en/coming-travelling-to-romania/",
-   "notes": "Maximum 90 days within any 180-day period (Schengen rule). Both single and multiple entry options available. IGI approves invitations within 45 days (extendable 15 days); organized tourist groups (20+ people) processed within 30 days. Financial requirement: €50/day but not less than €500 total. Extension fee €30 (personal reasons) or free (humanitarian/force majeure). Visa application via eVisa portal at evisa.mae.ro; in-person finalisation at Romanian diplomatic mission required. Holders of valid Schengen visas/permits may enter without a separate Romanian visa."
+   "notes": "Maximum 90 days within any 180-day period (Schengen rule). Both single and multiple entry options available. IGI approves invitations within 45 days (extendable 15 days); organized tourist groups (20+ people) processed within 30 days. Financial requirement: €50/day but not less than €500 total. Extension fee €30 (personal reasons) or free (humanitarian/force majeure). Visa application via eVisa portal at evisa.mae.ro; in-person finalisation at Romanian diplomatic mission required. Holders of valid Schengen visas/permits may enter without a separate Romanian visa. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
   },
   {
    "category": "business",
@@ -293,7 +293,7 @@
    "category": "digital_nomad",
    "name": "Long-Stay Visa for Digital Nomads",
    "purpose": "Allows non-EU/EEA nationals who work remotely via information and communication technology for a company registered outside Romania (as an employee, or as owner/manager of a foreign company) to live in Romania while continuing that remote work.",
-   "max_stay_days": 365,
+   "max_stay_days": 90,
    "validity_days": 90,
    "entries": "multiple",
    "fee_usd": 130,
@@ -308,7 +308,7 @@
    "category": "working_holiday",
    "name": "Long-Stay Visa for Holiday and Work (Category D/VM)",
    "purpose": "Allows young nationals of countries that have a bilateral working-holiday agreement with Romania to spend an extended holiday in Romania while taking up incidental employment to help fund their stay.",
-   "max_stay_days": 365,
+   "max_stay_days": 90,
    "validity_days": 90,
    "entries": "multiple",
    "fee_usd": null,
@@ -317,7 +317,7 @@
    "online": true,
    "on_arrival": false,
    "official_url": "https://www.mae.ro/en/node/2054",
-   "notes": "Granted only under the conditions of the bilateral holiday-and-work treaties Romania has concluded with third countries. Romania operates a working-holiday programme with the Republic of Korea: South Korean nationals aged 18-30 may obtain a one-year Romanian working-holiday visa. Fee is the standard long-stay consular fee (paid in the state where the application is made). Visa granted for 90 days; residence permit issued for up to one year. Eligibility, quotas and age limits depend on the specific bilateral agreement."
+   "notes": "Granted only under the conditions of the bilateral holiday-and-work treaties Romania concludes with third countries; the MFA eVisa portal states: 'No such bilateral treaty is currently concluded.' Fee is the standard long-stay consular fee (paid in the state where the application is made). Visa granted for 90 days; residence permit issued for up to one year. Eligibility, quotas and age limits depend on the specific bilateral agreement."
   }
  ],
  "visa_policy": {
@@ -1150,7 +1150,12 @@
    "NOTE (June 2026 re-validation): EU Entry/Exit System (EES) fully operational since 10 April 2026. ETIAS expected last quarter 2026 but not yet in force. Neither EES nor ETIAS changes existing nationality-based visa classifications.",
    "CONFIRMED (June 2026 re-validation): Vanuatu (VUT) confirmed permanently removed from Annex II per Regulation (EU) 2025/11 (effective 3 February 2025), transferred to Annex I (visa required). This was already corrected in the previous validation run.",
    "CONFIRMED (June 2026 re-validation): IGI.mai.gov.ro entry pages confirm: EU/EEA/Swiss visa-free, UK nationals 90/180 day visa-free, Schengen credential holders may enter without separate Romanian visa. No new nationality categories added or removed.",
-   "UPDATE (2026-11-23): ETIAS did not launch in the last quarter of 2026 as previously expected; it is not operational and launch is now planned for 2027 (no fixed date as of November 2026). Visa-exempt nationals remain in visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027"
+   "UPDATE (2026-11-23): ETIAS did not launch in the last quarter of 2026 as previously expected; it is not operational and launch is now planned for 2027 (no fixed date as of November 2026). Visa-exempt nationals remain in visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
+   "CORRECTION (2026-12-07): entries of Short-Stay Visa (Type C) - Tourism/Visit/Business was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+   "CORRECTION (2026-12-07): processing_days_min/max of Short-Stay Visa (Type C) - Tourism/Visit/Business was 7-45, is 15-45 (decision within 15 calendar days, extendable up to 45; Visa Code Art. 23). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+   "CORRECTION (2026-12-07): fee_usd of Short-Stay Visa (Type C) - Tourism/Visit/Business was null, is 97 (adult fee EUR 90, Visa Code Art. 16(1); USD amount from data/visa-fees/ROU.json). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+   "CORRECTION (2026-12-07): max_stay_days of Long-Stay Visa for Digital Nomads and Long-Stay Visa for Holiday and Work (Category D/VM) was 365, is 90 (the D visa itself is granted for 90 days; the longer stay is the IGI residence permit). Source: https://eviza.mae.ro/TypeOfVisa ('The long-stay visa is granted to third-state nationals, upon request, for periods of 90 days, with one or multiple entries.')",
+   "CORRECTION (2026-12-07): notes of Long-Stay Visa for Holiday and Work (Category D/VM) claimed an operating programme with the Republic of Korea; the MFA states no holiday-and-work treaty is currently concluded. Source: https://eviza.mae.ro/TypeOfVisa"
   ],
   "gaps": [
    "The mae.ro central website was returning HTTP 503 during June 2026 and June 2027 re-validation; the official Romanian Ministry of Foreign Affairs visa exemption PDFs (Annex 2, Annex 3) remained unavailable from the central domain. Consulate subdomain pages (toronto.mae.ro - also 503 in prior research) could not be accessed.",

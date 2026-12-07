@@ -446,15 +446,30 @@
       "name": "E-Visa (Electronic Visa, symbol EV)",
       "purpose": "Tourism, business, and other short-term visits for nationals of all countries",
       "max_stay_days": 90,
-      "validity_days": 90,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": "single",
       "fee_usd": 25,
       "processing_days_min": 3,
       "processing_days_max": 5,
       "online": true,
       "on_arrival": false,
       "official_url": "https://evisa.xuatnhapcanh.gov.vn/",
-      "notes": "Symbol EV (Article 8, Law 47/2014/QH13). Available to nationals of all countries and territories. Single-entry USD 25 or multiple-entry USD 50 (Circular 25/2021/TT-BTC). Up to 90 days stay and 90-day validity - extended from the original 30 days by Law 23/2023/QH15 (effective 15 Aug 2023). Applied online at the official Vietnam Immigration Department portal; accepted at all international airports, land borders, and seaports."
+      "notes": "Symbol EV (Article 8, Law 47/2014/QH13). Available to nationals of all countries and territories. This is the single-entry e-visa (USD 25); the multiple-entry e-visa (USD 50) is listed separately (Circular 28/2026/TT-BTC). Validity is the period requested, up to 90 days: 'Viet Nam e-Visa is valid for a maximum of 90 days, for single or multiple entries' (evisa.gov.vn). Applied online at the official Vietnam Immigration Department portal; accepted at all international airports, land borders, and seaports."
+    },
+    {
+      "category": "tourist",
+      "name": "E-Visa (Electronic Visa, symbol EV) - Multiple Entry",
+      "purpose": "Tourism, business, and other short-term visits for nationals of all countries, with multiple entries",
+      "max_stay_days": 90,
+      "validity_days": null,
+      "entries": "multiple",
+      "fee_usd": 50,
+      "processing_days_min": null,
+      "processing_days_max": null,
+      "online": true,
+      "on_arrival": false,
+      "official_url": "https://evisa.gov.vn/",
+      "notes": "Multiple-entry e-visa, USD 50 (Circular 28/2026/TT-BTC). Validity is the period requested, up to 90 days: 'Viet Nam e-Visa is valid for a maximum of 90 days, for single or multiple entries' (evisa.gov.vn)."
     },
     {
       "category": "tourist",
@@ -858,7 +873,8 @@
       "[2026-06-29] CONFIRMED: Myanmar (MMR) ordinary passport bilateral agreement at 30 days retained. The MOFA exemption list confirms Myanmar in the bilateral ordinary passport group. The secondary source citing 14 days (noted in gaps) has not been confirmed from an official source; 30 days retained per MOFA page.",
       "UPDATE (2026-11-23): Indonesia (IDN) ordinary-passport visa-free stay cut from 30 to 14 days (tourism and family visits only) under the ASEAN Framework Agreement on Visa Exemption, effective July 15, 2026; entry marked source_official false because only the Indonesian MFA advisory and press citing the Indonesian Embassy in Hanoi confirm it (Vietnam's MOFA list not yet updated). Source: https://safetravel.kemlu.go.id/appeal/1/3604cf0d-b4aa-4136-ab85-6a3e8a8b5dbe",
       "CORRECTION (2026-11-23): Timor-Leste (TLS) removed from visa_free - Vietnam's MOFA exemption list marks Timor-Leste for Diplomatic and Official/Service passports only (Ordinary column blank); the ordinary-passport visa exemption agreement was only signed on June 9, 2026 and is not yet in force, so Timorese ordinary passport holders need a visa (e-visa). Source: https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html",
-      "UPDATE (2026-11-23): Added conditional_access entry for Resolution 325/NQ-CP pilot visa exemption for Chinese ordinary-passport package-tour groups to Khanh Hoa via Cam Ranh airport, effective October 12, 2026 to December 31, 2027. Source: https://baochinhphu.vn/thi-diem-mien-thi-thuc-cho-cong-dan-trung-quoc-di-du-lich-theo-doan-den-khanh-hoa-102261012185353656.htm"
+      "UPDATE (2026-11-23): Added conditional_access entry for Resolution 325/NQ-CP pilot visa exemption for Chinese ordinary-passport package-tour groups to Khanh Hoa via Cam Ranh airport, effective October 12, 2026 to December 31, 2027. Source: https://baochinhphu.vn/thi-diem-mien-thi-thuc-cho-cong-dan-trung-quoc-di-du-lich-theo-doan-den-khanh-hoa-102261012185353656.htm",
+      "CORRECTION (2026-12-07): entries of E-Visa (Electronic Visa, symbol EV) was multiple, is single (its USD 25 fee is the single-entry fee; multiple-entry USD 50 added as its own type 'E-Visa (Electronic Visa, symbol EV) - Multiple Entry'); validity_days was 90, is null (validity is up to 90 days as requested, not fixed). Source: https://evisa.gov.vn/ ('E-visa fee: 25 USD for a single-entry visa / 50 USD for a multiple-entry visa'; 'valid for a maximum of 90 days')"
     ],
     "gaps": [
       "Full list of countries with diplomatic/official/service passport exemptions: individual stay durations for all countries in the full diplomatic agreement list not independently verified against individual bilateral treaties.",

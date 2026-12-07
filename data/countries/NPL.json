@@ -86,8 +86,8 @@
    "category": "tourist",
    "name": "Tourist Visa",
    "purpose": "Short-term leisure, recreation, and sightseeing visits to Nepal. Employment is strictly prohibited.",
-   "max_stay_days": 90,
-   "validity_days": 90,
+   "max_stay_days": 15,
+   "validity_days": 15,
    "entries": "multiple",
    "fee_usd": 30,
    "processing_days_min": 2,
@@ -96,6 +96,36 @@
    "on_arrival": true,
    "official_url": "https://ca.nepalembassy.gov.np/pages/visa-4/",
    "notes": "Available in three durations: 15 days (USD 30), 30 days (USD 50), 90 days (USD 125), all multiple-entry. Maximum cumulative stay per calendar year is 150 days. Obtainable on arrival at Tribhuvan International Airport and 11 border immigration offices, or via online pre-arrival application at nepaliport.immigration.gov.np. Gratis (free) for SAARC nationals (first 30 days of first visit annually, excl. Afghanistan), Chinese nationals (any duration), NRN card holders, and children under 10 (except US citizens). Nationals of 13 restricted countries must apply at a Nepal embassy/consulate in advance. Diplomatic/official passport holders issued a 30-day tourist/diplomatic visa."
+  },
+  {
+   "category": "tourist",
+   "name": "Tourist Visa (30 days)",
+   "purpose": "Short-term leisure, recreation, and sightseeing visits to Nepal. Employment is strictly prohibited.",
+   "max_stay_days": 30,
+   "validity_days": 30,
+   "entries": "multiple",
+   "fee_usd": 50,
+   "processing_days_min": null,
+   "processing_days_max": null,
+   "online": true,
+   "on_arrival": true,
+   "official_url": "https://immigration.gov.np/visa-information",
+   "notes": "30-day multiple-entry tourist visa, USD 50, on arrival or via the online tourist visa (ETA Visa)."
+  },
+  {
+   "category": "tourist",
+   "name": "Tourist Visa (90 days)",
+   "purpose": "Short-term leisure, recreation, and sightseeing visits to Nepal. Employment is strictly prohibited.",
+   "max_stay_days": 90,
+   "validity_days": 90,
+   "entries": "multiple",
+   "fee_usd": 125,
+   "processing_days_min": null,
+   "processing_days_max": null,
+   "online": true,
+   "on_arrival": true,
+   "official_url": "https://immigration.gov.np/visa-information",
+   "notes": "90-day multiple-entry tourist visa, USD 125, on arrival or via the online tourist visa (ETA Visa)."
   },
   {
    "category": "transit",
@@ -585,7 +615,8 @@
    "VERIFIED UNCHANGED: Visa-free for India (Article 7, 1950 Treaty), SAARC gratis visa (30 days, first visit, Afghanistan excluded), VoA fees (US$30/15d, US$50/30d, US$125/90d), diplomatic/official passport exemptions for 14 countries (Thailand 90d, Russia 90d, China 30d, Brazil 90d, Myanmar 90d, Vietnam 90d, Cambodia 30d, Mongolia 90d, Jordan 90d, Israel 90d, Georgia 90d, Qatar 90d, Oman 90d, Indonesia 30d), Residential Visa (USD 100,000 minimum investment), CBI (no program), Digital Nomad visa (not yet launched).",
    "2026-06-27 VALIDATION: Re-verified against ntb.gov.np tourist visa page, cn.nepalembassy.gov.np (Embassy Beijing), fr.nepalembassy.gov.np (Embassy Paris), moha.gov.np (Ministry of Home Affairs), and web search of official sources. Key findings: (1) VoA entry points notes updated to explicitly name Pokhara International Airport and Gautam Buddha International Airport (Bhairahawa/Lumbini) as confirmed by NTB official page - these airports now accept VoA in addition to TIA Kathmandu. (2) Iran's addition to restricted list on 13 March 2026 re-confirmed via NTB official page. moha.gov.np still lists only 12 countries (not yet updated to include Iran) but NTB.gov.np official source confirms 13+refugees. (3) China ordinary passport gratis VoA re-confirmed (free, no fee) via cn.nepalembassy.gov.np; max_stay_days 90 re-confirmed. (4) Chinese diplomatic/official passport 30-day exemption re-confirmed by cn.nepalembassy.gov.np (fr.nepalembassy.gov.np Paris page shows generic '90 days' for all countries but specific bilateral source for China takes precedence). (5) All other policy elements verified unchanged. No structural access-level changes required.",
    "2026-06-29 VALIDATION: Re-verified against ntb.gov.np/plan-your-trip/before-you-come/tourist-visa (successfully fetched), cn.nepalembassy.gov.np/pages/visa/ (successfully fetched), fr.nepalembassy.gov.np/pages/visa-related-service-1/ (successfully fetched), moha.gov.np restricted-country post (successfully fetched), and web search via official domains. Key findings: (1) NTB official tourist visa page re-confirms 13 restricted countries + refugees: Nigeria, Ghana, Zimbabwe, Swaziland, Cameroon, Somalia, Liberia, Ethiopia, Iraq, Palestine, Afghanistan, Iran, Syria - Iran confirmed present. (2) moha.gov.np still lists only 12 countries (no Iran) as of 2026-06-29 - page remains stale; NTB.gov.np is the authoritative live source. (3) fr.nepalembassy.gov.np Paris page now presents '90 days' uniformly for ALL 14 bilateral-agreement countries - this appears to be a generalized/simplified statement. China-specific source (cn.nepalembassy.gov.np) explicitly states 'up to one month' for diplomatic/official passports, confirming China=30 days. Cambodia and Indonesia 30-day entries preserved pending immigration.gov.np re-confirmation (SSL errors persist). (4) Afghan nationals noted on NTB page as eligible for 'free visa upon Department of Immigration recommendation' - this is an embassy-application route consistent with Afghanistan being on the VoA restricted list; no change to visa_policy required. (5) NRN, SAARC gratis, India visa-free, VoA fees, Residential Visa investment threshold all unchanged. No access-level changes required this validation pass.",
-   "UPDATE (2026-11-23): e_visa entry updated - Nepal's Department of Immigration now issues a fully online tourist visa ('ETA Visa', USD 30/50/125 for 15/30/90 days, emailed before travel) via nepaliport-new.immigration.gov.np, fully rolled out from 17 August 2026; previously recorded as only an online pre-registration form for visa on arrival. Visa on arrival unchanged. Source: https://immigration.gov.np/eta-visa-nepal"
+   "UPDATE (2026-11-23): e_visa entry updated - Nepal's Department of Immigration now issues a fully online tourist visa ('ETA Visa', USD 30/50/125 for 15/30/90 days, emailed before travel) via nepaliport-new.immigration.gov.np, fully rolled out from 17 August 2026; previously recorded as only an online pre-registration form for visa on arrival. Visa on arrival unchanged. Source: https://immigration.gov.np/eta-visa-nepal",
+   "CORRECTION (2026-12-07): max_stay_days/validity_days of Tourist Visa was 90/90 (the USD 125 tier) while its fee_usd was 30 (the 15-day tier); now 15/15 to match its USD 30 fee, and the 30-day (USD 50) and 90-day (USD 125) tiers are added as their own types ('On-Arrival Visa Fees: 15 Days $30 USD, 30 Days $50 USD, 90 Days ...'). Source: https://immigration.gov.np/visa-information"
   ],
   "gaps": [
    "Full list of diplomatic/official/service passport bilateral visa-exemption countries could not be retrieved directly from immigration.gov.np/en/page/visa-exemption due to persistent SSL certificate errors; the list of 14 countries was cross-confirmed via official Nepal embassy websites (Paris, Beijing, Moscow, Bangkok) and authoritative search engine extracts from immigration.gov.np.",

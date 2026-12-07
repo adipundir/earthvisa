@@ -1015,7 +1015,10 @@
       "VERIFIED 2026-06-29: ETIAS launch confirmed Q4 2026. Fee is EUR 20 (not EUR 7 as originally legislated - fee raised per Commission announcement). Source: https://travel-europe.europa.eu/en/etias. Notes updated to clarify EUR 20 fee and under-18/over-70 exemption.",
       "VERIFIED 2026-06-29: Regulation (EU) 2025/2441 amended the visa suspension mechanism (broader grounds, stronger Commission role) but did NOT change Annex I or Annex II country lists. No new country additions or removals to Schengen visa-free list after February 2025 confirmed. Source: eur-lex.europa.eu search.",
       "VERIFIED 2026-06-29: No new country added to Schengen Annex II after Kosovo (Reg 2023/850, effective Jan 2024) and before this validation run. No Dominican Republic, no new Pacific island additions, no other changes found.",
-      "UPDATE (2026-11-23): ETIAS did not launch in Q4 2026; launch now planned for 2027 (no fixed date as of November 2026). visa_policy.notes and UK entry notes updated; visa-exempt nationals remain in visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027"
+      "UPDATE (2026-11-23): ETIAS did not launch in Q4 2026; launch now planned for 2027 (no fixed date as of November 2026). visa_policy.notes and UK entry notes updated; visa-exempt nationals remain in visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
+      "CORRECTION (2026-12-07): entries of Short-Stay Schengen Visa (Type C) was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): processing_days_min/max of Short-Stay Schengen Visa (Type C) was null-null, is 15-45 (decision within 15 calendar days, extendable up to 45; Visa Code Art. 23). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): fee_usd of Short-Stay Schengen Visa (Type C) was null, is 97 (adult fee EUR 90, Visa Code Art. 16(1); USD amount from data/visa-fees/HRV.json). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "Croatia's Ministry of Foreign Affairs visa requirements tool (mvep.gov.hr) uses a dropdown-based interactive interface; the full per-country visa status matrix could not be extracted in bulk - only spot-checks performed.",
@@ -1052,14 +1055,14 @@
       "purpose": "Allows foreign nationals to enter and stay in Croatia (and the broader Schengen Area) for purposes including tourism, business visits, family visits, or cultural/sporting events for up to 90 days in any 180-day period.",
       "max_stay_days": 90,
       "validity_days": null,
-      "entries": "multiple",
-      "fee_usd": null,
-      "processing_days_min": null,
-      "processing_days_max": null,
+      "entries": null,
+      "fee_usd": 97,
+      "processing_days_min": 15,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://mvep.gov.hr/services-for-citizens/consular-information-22802/visas-22807/visa-requirements-overview-22879/22879",
-      "notes": "Schengen uniform Type C visa valid across all Schengen member states. Issued by Croatian diplomatic missions for nationals of Schengen Annex I countries. May be single or multiple entry. Visa fee set by EU Schengen Visa Code (currently EUR 90 for adults, EUR 45 for children 6-12). Short-stay extensions possible at police stations for force majeure/serious personal reasons (EUR 30 fee). Cannot exceed 90 days in any 180-day period."
+      "notes": "Schengen uniform Type C visa valid across all Schengen member states. Issued by Croatian diplomatic missions for nationals of Schengen Annex I countries. May be single or multiple entry. Visa fee set by EU Schengen Visa Code (currently EUR 90 for adults, EUR 45 for children 6-12). Short-stay extensions possible at police stations for force majeure/serious personal reasons (EUR 30 fee). Cannot exceed 90 days in any 180-day period. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "other",

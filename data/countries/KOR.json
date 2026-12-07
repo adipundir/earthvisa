@@ -2088,7 +2088,9 @@
    "VERIFIED (2026-06-29): visitkorea.or.kr page shows 23 K-ETA exempt countries (older list not yet updated to include Switzerland, Liechtenstein, and Estonia). The authoritative sources are the country-specific MOFA embassy notices (Switzerland: 25 countries, Estonia: additionally confirmed) and the ee.mofa.go.kr Estonia notice.",
    "UPDATE (2026-11-23): IISRE F-2-8 tourism/resort facility real estate investment immigration program extended; the IFEZ page now states 'Program duration : Valid until December 31, 2027' (previously stated valid until April 30, 2026). Source: https://www.ifez.go.kr/world/content/view.do?sn=561",
    "CORRECTION (2026-11-23): Antigua and Barbuda (ATG), Botswana (BWA), Dominica (DMA), Ecuador (ECU) and El Salvador (SLV) were missing from the eta list; the official K-ETA eligible countries page lists each with 'Allowed Period of Stay : 90 Days'. Added as K-ETA required, 90 days. Source: https://www.k-eta.go.kr/portal/guide/viewetaalification.do",
-   "UPDATE (2026-12-07): Temporary K-ETA exemption for the countries/regions currently exempt extended by one year to December 31, 2027 (KST) - Ministry of Justice notice of 23 November 2026 (extension period 1 January 2027 to 31 December 2027; applicable to countries/regions currently exempt from K-ETA). Exempt entries updated from Dec 31, 2026 to Dec 31, 2027. Source: https://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=332884&locale=en"
+   "UPDATE (2026-12-07): Temporary K-ETA exemption for the countries/regions currently exempt extended by one year to December 31, 2027 (KST) - Ministry of Justice notice of 23 November 2026 (extension period 1 January 2027 to 31 December 2027; applicable to countries/regions currently exempt from K-ETA). Exempt entries updated from Dec 31, 2026 to Dec 31, 2027. Source: https://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=332884&locale=en",
+   "CORRECTION (2026-12-07): validity_days of Short-Term Visit Visa (C-3) was 365, is 90 (single-entry C-3 is 'valid for 3 months (you must enter Korea within 3 months of visa issuance)'). Source: https://overseas.mofa.go.kr/ca-en/brd/m_5238/view.do?seq=727672",
+   "CORRECTION (2026-12-07): D-9 International Trade / Business Management Visa: validity_days was 730, is null (730 was a period of stay, not visa validity); max_stay_days was null, is 365; entries was multiple, is single ('【D-9】 무역경영 : 체류기간 1년이하, 단수'). Source: https://overseas.mofa.go.kr/jp-yokohama-ko/brd/m_909/view.do?seq=1344076"
   ],
   "gaps": [
    "Complete enumerated list of e-visa eligible nationalities not extractable from visa.go.kr; requires interactive Visa Navigator tool; general availability confirmed officially.",
@@ -2198,7 +2200,7 @@
    "name": "Short-Term Visit Visa (C-3)",
    "purpose": "Tourism, visiting family, short business, medical treatment, transit",
    "max_stay_days": 90,
-   "validity_days": 365,
+   "validity_days": 90,
    "entries": "single",
    "fee_usd": 40,
    "processing_days_min": 3,
@@ -2377,16 +2379,16 @@
    "category": "business",
    "name": "D-9 International Trade / Business Management Visa",
    "purpose": "Running an international-trade business, plant/equipment installation, or management activities in Korea",
-   "max_stay_days": null,
-   "validity_days": 730,
-   "entries": "multiple",
+   "max_stay_days": 365,
+   "validity_days": null,
+   "entries": "single",
    "fee_usd": 60,
    "processing_days_min": 14,
    "processing_days_max": 30,
    "online": false,
    "on_arrival": false,
    "official_url": "https://www.visa.go.kr",
-   "notes": "For sole traders/managers engaged in import-export, industrial-equipment installation and operation, or supervising business operations, who do not qualify under D-8. Period of stay up to 2 years, renewable."
+   "notes": "For sole traders/managers engaged in import-export, industrial-equipment installation and operation, or supervising business operations, who do not qualify under D-8. Issued as a single-entry visa with a period of stay of up to 1 year ('체류기간 1년이하, 단수', Korean Consulate General in Yokohama); extendable in Korea."
   },
   {
    "category": "student",

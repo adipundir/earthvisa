@@ -772,7 +772,7 @@
    "max_stay_days": 90,
    "validity_days": 60,
    "entries": "single",
-   "fee_usd": 48,
+   "fee_usd": 49,
    "processing_days_min": null,
    "processing_days_max": null,
    "online": true,
@@ -967,7 +967,8 @@
    "CORRECTED 2026-07-16: added the Algeria/91-nationality online-issuance suspension (Decree No. 244/GMAI/2025, eff. 1 Jan 2026, per ease.gov.cv) as an exception bullet on the shared visa-required note - the general online-system claim for the other ~140 visa-required nationalities was independently reconfirmed and left unchanged. Source: ease.gov.cv, portalconsular.mnec.gov.cv, embcv-usa.gov.cv.",
    "UPDATE (2026-11-23): official gov.cv visa-exempt list now has 67 entries (was 59): added Canada (30 days), China (30), South Korea (90), United States (30), Macau (90), Morocco (30), Timor-Leste (30) and Ukraine (180); Brazil cut from 90 to 30 days, Russia from 90 to 60 days, Sao Tome and Principe from 180 to 60 days. Page changed in mid-2026 (the 29 Jun 2026 re-verification still showed the old 59-entry list); exact effective date not published. Source: https://www.gov.cv/paises-isentos-de-visto-para-cabo-verde",
    "UPDATE (2026-11-23): Decree-Law n.º 49/2026 (BO n.º 116, I Serie, 3 Nov 2026; in force 4 Nov 2026) raised the Airport Security Fee (TSA) from CVE 3,400 to CVE 4,400 for international flights and from CVE 150 to CVE 200 for domestic flights, and allows the 91 prior-visa nationalities to apply for a visa through a digital platform after a security/migration-risk assessment (visa on arrival still prohibited). No such platform launched as of November 2026; gov.cv still directs these nationals to embassies/consular posts, so their classification is unchanged. Source: https://boe.incv.cv/Bulletins/View?id=114435",
-   "CORRECTION (2026-11-23): visa_required and advance_visa_notes lists still carried Cameroon, India, Rwanda, Taiwan and Turkey, which the corrective dispatch of 23 Jan 2026 removed from the prior-visa list; removed them so both lists match the official 91-country list, and replaced the VisasNews source with the official gov.cv page. Puerto Rico and Tokelau (also on the official list) are non-sovereign territories whose residents hold US/NZ passports and are not added. Source: https://www.gov.cv/en/paises-com-visto-obrigatorio-para-cabo-verde"
+   "CORRECTION (2026-11-23): visa_required and advance_visa_notes lists still carried Cameroon, India, Rwanda, Taiwan and Turkey, which the corrective dispatch of 23 Jan 2026 removed from the prior-visa list; removed them so both lists match the official 91-country list, and replaced the VisasNews source with the official gov.cv page. Puerto Rico and Tokelau (also on the official list) are non-sovereign territories whose residents hold US/NZ passports and are not added. Source: https://www.gov.cv/en/paises-com-visto-obrigatorio-para-cabo-verde",
+   "CORRECTION (2026-12-07): fee_usd of Visto de Turismo (Tourist Visa) was 48, is 49 (official fee 'The cost of the visa for Cabo Verde is 4,898 CVE'; USD value aligned with amount_usd 49 for that fee in data/visa-fees/CPV.json). Source: https://www.gov.cv/en/pedir-visto"
   ],
   "gaps": [
    "The official gov.cv visa-exempt list (67 entries since mid-2026) does not include Japan, Australia, New Zealand or Israel - these are not confirmed on any official Cabo Verde government page despite some third-party sources claiming visa-free access.",

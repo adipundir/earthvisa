@@ -534,30 +534,30 @@
       "name": "Schengen Short-Stay Visa (Type C) - Tourist/Visit",
       "purpose": "Authorizes entry into the Schengen Area, including Greece, for tourism, visiting family or friends, or other short-stay purposes not exceeding 90 days in any 180-day period.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 99,
       "processing_days_min": 15,
       "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy/applying-schengen-visa_en",
-      "notes": "Standard fee €90 (approx $99 USD). Children aged 6-12 pay €45. Children under 6 are free. Multiple-entry visas may be valid up to 5 years for repeat applicants with good track record. Applied for at the Greek consulate of the applicant's country of residence. Governed by EU Visa Code (Regulation (EC) 810/2009). Applications must be submitted at least 15 days before travel."
+      "notes": "Standard fee €90 (approx $99 USD). Children aged 6-12 pay €45. Children under 6 are free. Multiple-entry visas may be valid up to 5 years for repeat applicants with good track record. Applied for at the Greek consulate of the applicant's country of residence. Governed by EU Visa Code (Regulation (EC) 810/2009). Applications must be submitted at least 15 days before travel. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "business",
       "name": "Schengen Short-Stay Visa (Type C) - Business",
       "purpose": "Permits entry for business meetings, conferences, trade fairs, negotiations, or other commercial activities for up to 90 days in any 180-day period.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 99,
       "processing_days_min": 15,
       "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy/applying-schengen-visa_en",
-      "notes": "Same Type C Schengen visa as tourist; purpose is distinguished by supporting documents (invitation letters from Greek companies, trade fair registrations, etc.). Fee €90. Governed by EU Visa Code (Regulation (EC) 810/2009)."
+      "notes": "Same Type C Schengen visa as tourist; purpose is distinguished by supporting documents (invitation letters from Greek companies, trade fair registrations, etc.). Fee €90. Governed by EU Visa Code (Regulation (EC) 810/2009). Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "transit",
@@ -804,15 +804,15 @@
       "name": "Schengen Short-Stay Visa (Type C) - Medical Treatment",
       "purpose": "Permits entry to Greece to receive planned medical treatment or hospitalization at a Greek healthcare facility for up to 90 days in any 180-day period.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 99,
       "processing_days_min": 15,
       "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy/applying-schengen-visa_en",
-      "notes": "Same Type C Schengen visa as tourist/business; the medical purpose is evidenced by supporting documents (e.g., a confirmed appointment or admission letter from the Greek medical institution and proof of sufficient funds to cover treatment). Standard fee €90 (approx $99 USD); children aged 6-12 pay €45. Governed by the EU Visa Code (Regulation (EC) 810/2009). For treatment expected to exceed 90 days, a national (Type D) visa route applies instead."
+      "notes": "Same Type C Schengen visa as tourist/business; the medical purpose is evidenced by supporting documents (e.g., a confirmed appointment or admission letter from the Greek medical institution and proof of sufficient funds to cover treatment). Standard fee €90 (approx $99 USD); children aged 6-12 pay €45. Governed by the EU Visa Code (Regulation (EC) 810/2009). For treatment expected to exceed 90 days, a national (Type D) visa route applies instead. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     }
   ],
   "conditional_access": [
@@ -1333,7 +1333,9 @@
       "CONFIRMED all other visa_free entries: checked against EU Regulation 2018/1806 Annex II consolidated to 20250203. No additional removals or additions found. Kosovo remains in Annex II since April 2023. Vanuatu removed January 2025. All other Annex II entries in the record remain valid.",
       "CORRECTED ETIAS timeline notes (2026-06-29): EU official sources (home-affairs.ec.europa.eu April 2026 article; travel-europe.europa.eu) confirm that after ETIAS launches Q4 2026, there is a transitional period of AT LEAST 6 months (during which travelers without ETIAS won't be denied entry and carriers need not verify), followed by a further grace period of AT LEAST 6 months. ETIAS carrier boarding checks are not expected to be mandatory until at least Q4 2027, not 'April 2027' as previously stated. UK and USA visa_free notes and the policy-level notes field updated accordingly. No change to any nationality access level; this is a clarification of the ETIAS timeline only.",
       "CONFIRMED all visa_free entries as of 2026-06-29: MFA page still returning HTTP 403; no direct re-scrape possible. EU Regulation 2018/1806 Annex II confirmed unchanged since 20250203 consolidation per web search; no new countries added or removed in 2025-2026 beyond Vanuatu (already excluded). Georgia diplomatic/service suspension (March 6, 2026 - March 6, 2027) confirmed; already correctly reflected as visa_required in conditional_access. No new bilateral waiver agreements found for 2025-2026.",
-      "UPDATE (2026-11-23): ETIAS did not launch in Q4 2026 as previously recorded; it is not operational and launch is now planned for 2027 (no fixed date as of November 2026). UK/USA visa_free notes, visa_policy notes and the ETIAS gap updated; no change to any access level (visa-exempt nationals remain visa_free). Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027"
+      "UPDATE (2026-11-23): ETIAS did not launch in Q4 2026 as previously recorded; it is not operational and launch is now planned for 2027 (no fixed date as of November 2026). UK/USA visa_free notes, visa_policy notes and the ETIAS gap updated; no change to any access level (visa-exempt nationals remain visa_free). Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
+      "CORRECTION (2026-12-07): validity_days of Schengen Short-Stay Visa (Type C) - Tourist/Visit; Schengen Short-Stay Visa (Type C) - Business; Schengen Short-Stay Visa (Type C) - Medical Treatment was 180, is null (Schengen C validity is set per application: issued for the trip, multiple-entry visas 1-5 years under the cascade; Visa Code Art. 24). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): entries of Schengen Short-Stay Visa (Type C) - Tourist/Visit; Schengen Short-Stay Visa (Type C) - Business; Schengen Short-Stay Visa (Type C) - Medical Treatment was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "MFA main visa page (mfa.gr/en/services/visas-for-foreigners-traveling-to-greece/countries-requiring-or-not-requiring-a-visa/) returned HTTP 403 during both 2026-06-27 and 2026-06-29 validation runs; the full country table could not be re-scraped. Existing nationality entries preserved unchanged per safety rules. The MFA table should be re-scraped on the next run when accessible.",

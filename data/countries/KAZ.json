@@ -1946,15 +1946,15 @@
       "name": "Business Immigrant Visa (C5)",
       "purpose": "For business immigrants establishing or conducting business activity in Kazakhstan, issued on the basis of a request from local executive bodies (akimats) of the capital, cities of republican significance, or regions.",
       "max_stay_days": 90,
-      "validity_days": 730,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": "single",
       "fee_usd": null,
       "processing_days_min": null,
       "processing_days_max": null,
       "online": false,
       "on_arrival": false,
       "official_url": "https://egov.kz/cms/en/articles/for_foreigners/visa_classification",
-      "notes": "Category C5 in Kazakhstan's official visa classification. Single-entry stay up to 90 days; multiple-entry validity up to 2 years (up to 3 years for ethnic Kazakhs). Distinct from the short-stay business visitor visa (B1/B3) - C5 is for immigrants setting up a business."
+      "notes": "Category C5 in Kazakhstan's official visa classification. The visa issued by a Kazakh mission is single-entry, valid up to 90 calendar days, with stay for the whole validity; inside Kazakhstan it can be extended (and made multiple-entry) for up to 2 years. Source: Visa issuance rules, joint order No. 11-1-2/555 / No. 1100, annex (https://adilet.zan.kz/rus/docs/V1600014531). Distinct from the short-stay business visitor visa (B1/B3) - C5 is for immigrants setting up a business."
     },
     {
       "category": "work",
@@ -2413,7 +2413,8 @@
       "CORRECTED 2026-07-04: Added Qatar (QAT) to visa_free (30 days) - previously visa_required (absent from all arrays). Confirmed inbound visa-free 30-day bilateral agreement via Kazakhstan state news agency Qazinform (qazinform.com), Kazakhstan legislative-act aggregator (new.wpk.kz/kaz_entry_eng), Wikipedia, and the reciprocal outbound egov.kz listing already in this file. The egov.kz for_foreigners inbound table still does not enumerate Qatar (stale/incomplete on that page); resolved the long-standing Qatar gap.",
       "CORRECTED 2026-07-04: Removed Pakistan (PAK) from e_visa -> visa_required for ordinary passport holders. Pakistan is on Kazakhstan's e-visa exclusion list (Afghanistan, Cape Verde, DR Congo, Equatorial Guinea, Iraq, Jordan, Libya, Pakistan, Palestine, Solomon Islands, Somalia, South Sudan, Sudan, Syria, Taiwan, Timor-Leste, Yemen) per egov.kz rk_visa_obtaining, new.wpk.kz, and Wikipedia; ordinary passport holders must obtain a consular visa. Diplomatic/service passports remain visa-free 30 days (conditional_access, unchanged). The prior e_visa entry was a residual over-inclusion from the original broad 109-country crawl.",
       "UPDATE (2026-11-23): Replaced 'No ETA system' in visa_policy.notes - Government amended Decree No. 148 to introduce the QazETA electronic travel authorisation for the 85 visa-free nationalities, phased in from 1 November 2026, voluntary until 30 June 2027 and mandatory from 1 July 2027; visa_free entries unchanged until enforcement. Source: https://www.gov.kz/org/mfa-helsinki/press/news/details/1319051?lang=en",
-      "UPDATE (2026-12-07): Albania entry notes record that the Kazakhstan-Albania mutual visa exemption agreement of 22 September 2022 ceases to be in force on 17 January 2027 after Albania's denunciation (notified 18 November 2026); Albania classification unchanged until then. Source: https://qazinform.com/news/albania-sets-date-for-ending-visa-free-travel-for-kazakh-citizens-5ef19b (state news agency citing the Kazakh MFA statement of 1 December 2026; no gov.kz page for the statement was reached; also reported by The Astana Times and Kazakhstan Today)"
+      "UPDATE (2026-12-07): Albania entry notes record that the Kazakhstan-Albania mutual visa exemption agreement of 22 September 2022 ceases to be in force on 17 January 2027 after Albania's denunciation (notified 18 November 2026); Albania classification unchanged until then. Source: https://qazinform.com/news/albania-sets-date-for-ending-visa-free-travel-for-kazakh-citizens-5ef19b (state news agency citing the Kazakh MFA statement of 1 December 2026; no gov.kz page for the statement was reached; also reported by The Astana Times and Kazakhstan Today)",
+      "CORRECTION (2026-12-07): validity_days of Business Immigrant Visa (C5) was 730, is null; entries was multiple, is single (visa rules annex: C5 'однократная', 'до 90 календарных дней'; extension of C5 'на срок до 2 (двух) лет' is an in-country extension, not the issued visa). Source: https://adilet.zan.kz/rus/docs/V1600014531"
     ],
     "gaps": [
       "E-visa max_stay_days not published as a specific number on egov.kz visa-obtaining page; duration is determined by the invitation/category at time of issuance",

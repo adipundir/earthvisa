@@ -830,13 +830,13 @@
    "max_stay_days": 30,
    "validity_days": 90,
    "entries": "single",
-   "fee_usd": 35,
+   "fee_usd": 31,
    "processing_days_min": 0,
    "processing_days_max": 0,
    "online": true,
    "on_arrival": true,
    "official_url": "https://evisa.imigrasi.go.id/front/info/evoa",
-   "notes": "Available to nationals of ~97 eligible countries. IDR 500,000 (approx. USD 35). Single-entry, 30-day stay, extendable once for 30 more days at an immigration office. Can be paid on arrival at designated airports/seaports or online in advance as e-VOA. Index B1 (arrival visa); the legacy 'B211A' label actually referred to the old single-entry visit visa, now index C1."
+   "notes": "Available to nationals of ~97 eligible countries. IDR 500,000 (approx. USD 31). Single-entry, 30-day stay, extendable once for 30 more days at an immigration office. Can be paid on arrival at designated airports/seaports or online in advance as e-VOA. Index B1 (arrival visa); the legacy 'B211A' label actually referred to the old single-entry visit visa, now index C1."
   },
   {
    "category": "tourist",
@@ -1593,7 +1593,8 @@
    "CONFIRMED: Yemen is NOT VoA-eligible - Yemeni ordinary passport holders require a visa and are not on the VoA list.",
    "CONFIRMED: Guatemala is already in the record as VoA - consistent with SE IMI-0133.GR.01.01 Tahun 2023 which added Panama, Guatemala, and Macau simultaneously.",
    "UPDATE (2026-11-23): Kazakhstan (KAZ), Macau SAR and Belarus (BLR) added to Bebas Visa Kunjungan (visa-free, 30 days) via Peraturan Menteri Imigrasi dan Pemasyarakatan No. 10 Tahun 2026 (promulgated 9 July 2026); official BVK list now shows 19 entries. KAZ and BLR moved from visa_on_arrival to visa_free (BVK nationals are not duplicated in VoA in this record); Macau added to visa_free. Source: https://www.imigrasi.go.id/wna/daftar-negara-voa-bvk-calling-visa/daftar-negara-bebas-visa-kunjungan",
-   "CORRECTION (2026-11-23): rbi Second Home Visa (E33) carried the superseded 2022 terms (IDR 2,000,000,000 bank funds, fee IDR 3,000,000, 36-month passport validity). Official E33 page states the immigration guarantee is US$130,000 in a state-owned bank account or a US$1,000,000 apartment purchase, PNBP Rp13,000,000 for up to 5 years, passport valid 6 months; min_amount/currency set to 130000 USD and official_url pointed to the E33 page. Source: https://www.imigrasi.go.id/wna/daftar-visa-indonesia/E33"
+   "CORRECTION (2026-11-23): rbi Second Home Visa (E33) carried the superseded 2022 terms (IDR 2,000,000,000 bank funds, fee IDR 3,000,000, 36-month passport validity). Official E33 page states the immigration guarantee is US$130,000 in a state-owned bank account or a US$1,000,000 apartment purchase, PNBP Rp13,000,000 for up to 5 years, passport valid 6 months; min_amount/currency set to 130000 USD and official_url pointed to the E33 page. Source: https://www.imigrasi.go.id/wna/daftar-visa-indonesia/E33",
+   "CORRECTION (2026-12-07): fee_usd of Visa on Arrival (e-VOA, Index B1) was 35, is 31, to agree with data/visa-fees/IDN.json (IDR 500,000 = USD 31; 'Visa B1 cost IDR 500,000 (for 30 days)'). Source: https://www.imigrasi.go.id/wna/daftar-visa-indonesia/B1?lang=en-US"
   ],
   "gaps": [
    "The complete official calling visa country list (Negara Calling Visa) was not retrieved or verified.",

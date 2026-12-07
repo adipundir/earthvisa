@@ -971,7 +971,7 @@
    "validity_days": 90,
    "entries": "single",
    "fee_usd": 30,
-   "processing_days_min": 3,
+   "processing_days_min": null,
    "processing_days_max": 3,
    "online": true,
    "on_arrival": false,
@@ -1688,7 +1688,8 @@
    "PREVIOUSLY NOTED (prior run): UPDATED visa_policy.source_urls to include the Kenya High Commission (London) PDF copy of Legal Notice No. 93 as an additional official source.",
    "No changes to conditional_access, cbi, rbi, or fast_track sections - all verified against official sources as accurate.",
    "CORRECTED 2026-07-10: the blanket eTA entry was labelled \"All nationalities not listed as eTA-exempt\", which the dataset builder treats as an unresolvable negation and skips - only 40 enumerated nationalities received eTA edges and every other passport (incl. India, China) fell through to visa-required: a false harder-access error. Relabelled to a plain \"All nationalities\" catch-all; visa-free (exempt) entries outrank it during resolution, so exempt countries are unaffected.",
-   "UPDATE (2026-11-23): Mandatory Kenya Inbound Travel Health Insurance for non-Kenyan visitors (incl. eTA-exempt non-EAC nationals) in force since 5 October 2026 under Gazette Notice No. 11492; noted in visa_policy.notes. eTA exemption list on evisa.go.ke/general-information re-checked and unchanged. Source: https://insurance.ecitizen.go.ke/dashboard/travel"
+   "UPDATE (2026-11-23): Mandatory Kenya Inbound Travel Health Insurance for non-Kenyan visitors (incl. eTA-exempt non-EAC nationals) in force since 5 October 2026 under Gazette Notice No. 11492; noted in visa_policy.notes. eTA exemption list on evisa.go.ke/general-information re-checked and unchanged. Source: https://insurance.ecitizen.go.ke/dashboard/travel",
+   "CORRECTION (2026-12-07): processing_days_min of Electronic Travel Authorisation (eTA) was 3, is null (official FAQ: 'Applications are generally processed within three (3) business days/72 hours'; max 3 kept, business days). Source: https://etakenya.go.ke/faqs"
   ],
   "gaps": [
    "Seychelles dual-listing ambiguity: EIG Law analysis of the Seventeenth Schedule PDF shows Seychelles appearing in both the 90-day and the 60-day African bloc in the legal notice text. The official evisa.go.ke website displays Seychelles in the 60-day category only. The raw gazette PDF text cannot be directly parsed. Classified conservatively at 60 days per the official government display. Recommend re-checking once a readable version of the gazette is available.",

@@ -619,7 +619,8 @@
       "CONFIRMED: All reciprocal tab entries (Belize, Dominica, Grenada, Marshall Islands, Micronesia, Antigua, UAE, Bahamas, Barbados, Malaysia, Philippines, Saint Vincent, Sri Lanka, and pre-existing entries) match official MFA page scraped with Firecrawl.",
       "CONFIRMED: cbi has_program=false - no CBI program found.",
       "CONFIRMED: rbi programs unchanged - DEI page confirms same three residence card types and fees.",
-      "2026-06-27 RE-VALIDATION: Re-fetched evisa.bj, dei.gouv.bj/services/, dei.gouv.bj/obtenir_evisa/, evisa.bj cost article, evisa.bj exempted-countries article, and performed web searches. diplomatie.gouv.bj MFA pages (visas, visas/african_country, visas/exemption_reciproque_de_visa) are fully JavaScript-rendered and returned only header text - individual bilateral agreement entries could not be re-confirmed from those pages this session. No new ordinary-passport visa-free agreements confirmed from official sources. Wikipedia (third-party) claims 'all AU member states' visa-free and China ordinary 30 days - NOT confirmed from official Benin government source; per safety rules these claims are NOT added. UAE confirmed diplomatic/service only. China confirmed diplomatic/service only. E-visa fee schedule unchanged (EUR pricing confirmed). UPDATED: evisa.bj article URLs - both slugs changed; old /costs-of-entry-visas-to-benin/ (ending ...30aae) and /travel-without-visa-to-benin-exempted-countries/ now return 404 or redirect; new slugs are /les-couts-des-visas-dentree-au-benin/ (ending ...33aae) and /voyager-sans-visa-pays-exemptes/ - updated in source_urls and sources_checked."
+      "2026-06-27 RE-VALIDATION: Re-fetched evisa.bj, dei.gouv.bj/services/, dei.gouv.bj/obtenir_evisa/, evisa.bj cost article, evisa.bj exempted-countries article, and performed web searches. diplomatie.gouv.bj MFA pages (visas, visas/african_country, visas/exemption_reciproque_de_visa) are fully JavaScript-rendered and returned only header text - individual bilateral agreement entries could not be re-confirmed from those pages this session. No new ordinary-passport visa-free agreements confirmed from official sources. Wikipedia (third-party) claims 'all AU member states' visa-free and China ordinary 30 days - NOT confirmed from official Benin government source; per safety rules these claims are NOT added. UAE confirmed diplomatic/service only. China confirmed diplomatic/service only. E-visa fee schedule unchanged (EUR pricing confirmed). UPDATED: evisa.bj article URLs - both slugs changed; old /costs-of-entry-visas-to-benin/ (ending ...30aae) and /travel-without-visa-to-benin-exempted-countries/ now return 404 or redirect; new slugs are /les-couts-des-visas-dentree-au-benin/ (ending ...33aae) and /voyager-sans-visa-pays-exemptes/ - updated in source_urls and sources_checked.",
+      "CORRECTION (2026-12-07): validity_days of Visa d'Affaires (Business Visa) was 730, is null (official page lists only 3-month, 6-month and 1-year tiers: 'Trois (03) mois = 90 euros ... Six (06) mois = 120 euros ... Une (01) année = 180 euros'; no 2-year validity). Source: https://service-public.bj/public/services/service/PS00407"
     ],
     "gaps": [
       "ECOWAS free movement maximum stay duration not stated verbatim on the official page - exemption implied by DEI services text excluding ECOWAS nationals from e-visa requirement.",
@@ -689,7 +690,7 @@
       "name": "Visa d'Affaires (Business Visa)",
       "purpose": "Visa for economic, commercial, or industrial activities in Benin.",
       "max_stay_days": 90,
-      "validity_days": 730,
+      "validity_days": null,
       "entries": "multiple",
       "fee_usd": null,
       "processing_days_min": 3,
@@ -697,7 +698,7 @@
       "online": false,
       "on_arrival": false,
       "official_url": "https://service-public.bj/public/services/service/PS00407",
-      "notes": "Up to 90 days of stay per entry within a 2-year validity period; renewable. Fees in EUR: 1 month (€70 / 45,916 FCFA), 3 months (€90 / 59,036 FCFA), 6 months (€120 / 78,715 FCFA), 1 year (€180 / 118,072 FCFA); bi-national rates 3 months €20, 6 months €45, 1 year €75. DEI-issued visa (service PS00407 'Visa résident'); apply and pay online at service-public.bj, then complete enrolment in person at DEI Cotonou. Estimated processing 3-7 days. Legal basis: Loi N° 2025-15 of 2 July 2025 and Décret N° 2026-049 of 4 March 2026."
+      "notes": "Up to 90 days of stay per entry; the visa is issued for a chosen duration tier (official PS00407 page lists 3 months €90 / 59,036 FCFA, 6 months €120 / 78,715 FCFA, 1 year €180 / 118,072 FCFA; no 2-year tier). Earlier-listed 1 month (€70 / 45,916 FCFA) and bi-national rates (3 months €20, 6 months €45, 1 year €75) are no longer shown on that page. DEI-issued visa (service PS00407 'Visa résident'); apply and pay online at service-public.bj, then complete enrolment in person at DEI Cotonou. Estimated processing 3-7 days. Legal basis: Loi N° 2025-15 of 2 July 2025 and Décret N° 2026-049 of 4 March 2026."
     },
     {
       "category": "work",

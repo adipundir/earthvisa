@@ -729,7 +729,9 @@
       "No change to conditional_access entries: Schengen visa/RP credential-based access, Chinese diplomatic passport waiver, Brazilian diplomatic/service/official passport waiver, Mongolian diplomatic/service bilateral waiver, Indian diplomatic passport exemption - all remain as prior record.",
       "RE-VALIDATION (2026-06-27): Full re-check against EUR-Lex consolidated Regulation 2018/1806 as of 03.02.2025 (CELEX:02018R1806-20250203) and gov.si entry page. No new changes to visa_free list required. Vanuatu removal (Reg. 2025/11, eff. 3 Feb 2025) re-confirmed. Kosovo visa-free status re-confirmed (Annex II with footnote noting 1 Jan 2024 effective date). Nicaragua remains in Annex II (visa-free for Schengen); note: Nicaragua imposing visa requirements on certain EU nationals for travel TO Nicaragua (outbound, February 2026) does not affect inbound policy for Nicaragua nationals entering Slovenia. ETIAS confirmed still not launched; official timeline now Q4 2026. EES operational since October 2025 confirmed. All 61 states plus special categories in Annex II cross-checked against current record - no additions or removals detected. Source: eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R1806-20250203.",
       "RE-VALIDATION (2026-06-29): Re-verification against official EU and Slovenia government sources. (1) EES STATUS CORRECTION: The notes previously stated 'EES began operations on 12 October 2025'. Corrected to reflect that EES had a gradual rollout from 12 October 2025 and became FULLY OPERATIONAL across all Schengen countries on 10 April 2026. Source: home-affairs.ec.europa.eu (April 2026 EC announcement). (2) GEORGIA DIPLOMATIC PASSPORT SUSPENSION ADDED to notes: The EU suspended visa-free travel for Georgian diplomatic, service, and official passport holders effective 6 March 2026 until 6 March 2027 (Council decision, January 2025). Georgia's ordinary biometric passport holders remain on Annex II visa-free list - NO change to visa_free entry for GEO. The suspension only affects diplomatic/service/official passports, which are at the conditional_access tier. (3) ETIAS: Re-confirmed scheduled for Q4 2026, EUR 20 fee, 3-year validity. No launch date yet announced. (4) Annex II visa-free list: Re-confirmed 61 countries as of June 2026. No new countries added or removed since the Feb 2025 consolidation (Reg. 2025/11 removed Vanuatu). No other Annex II changes detected. Sources: home-affairs.ec.europa.eu/news/main-differences-between-ees-and-etias-what-travellers-need-know-2026-04-28_en; consilium.europa.eu/en/press/press-releases/2025/01/27/georgia-council-suspends-visa-free-travel-for-diplomats-and-officials/.",
-      "UPDATE (2026-11-23): ETIAS launch timing changed from 'Q4 2026' to 'launch now planned for 2027 (no fixed date as of November 2026)'; ETIAS not operational, visa-exempt nationals remain in visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027"
+      "UPDATE (2026-11-23): ETIAS launch timing changed from 'Q4 2026' to 'launch now planned for 2027 (no fixed date as of November 2026)'; ETIAS not operational, visa-exempt nationals remain in visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
+      "CORRECTION (2026-12-07): validity_days of Schengen Short-Stay Visa (Type C); Schengen Short-Stay Visa (Type C) - Business was 180, is null (Schengen C validity is set per application: issued for the trip, multiple-entry visas 1-5 years under the cascade; Visa Code Art. 24). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): entries of Schengen Short-Stay Visa (Type C); Schengen Short-Stay Visa (Type C) - Business was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "ETIAS exact launch date not yet officially announced; launch now planned for 2027 (no fixed date as of November 2026).",
@@ -753,15 +755,15 @@
       "name": "Schengen Short-Stay Visa (Type C)",
       "purpose": "Allows third-country nationals to enter and stay in Slovenia (and the Schengen Area) for tourism, family visits, business meetings, or other short-term purposes. Valid for up to 90 days in any 180-day period.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 98,
       "processing_days_min": 15,
       "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.gov.si/en/topics/entry-and-residence/",
-      "notes": "Fee is EUR 90 for adults, EUR 45 for children aged 6-12 (approx USD 98/49 at current rates). Applications must be submitted in person at a Slovenian diplomatic mission or consular post at least 15 days before intended travel. Required documents include valid passport, application form, photo, travel medical insurance (min EUR 30,000 coverage), proof of accommodation, and proof of financial means. Normal processing is 15 days; may be extended to 45 days if additional examination is needed. Single-entry variants also available. As a Schengen member, a Type C visa issued by Slovenia is valid across all Schengen states."
+      "notes": "Fee is EUR 90 for adults, EUR 45 for children aged 6-12 (approx USD 98/49 at current rates). Applications must be submitted in person at a Slovenian diplomatic mission or consular post at least 15 days before intended travel. Required documents include valid passport, application form, photo, travel medical insurance (min EUR 30,000 coverage), proof of accommodation, and proof of financial means. Normal processing is 15 days; may be extended to 45 days if additional examination is needed. Single-entry variants also available. As a Schengen member, a Type C visa issued by Slovenia is valid across all Schengen states. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "transit",
@@ -783,15 +785,15 @@
       "name": "Schengen Short-Stay Visa (Type C) - Business",
       "purpose": "Permits third-country nationals to travel to Slovenia for business meetings, conferences, trade fairs, contract negotiations, or other commercial activities not constituting employment.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 98,
       "processing_days_min": 15,
       "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.gov.si/en/topics/entry-and-residence/",
-      "notes": "No separate business visa category - business travel uses the standard Schengen Type C short-stay visa. An invitation letter from a Slovenian business entity may be required as supporting documentation. Fee EUR 90 adults, EUR 45 children 6-12. Must not involve remunerated employment in Slovenia."
+      "notes": "No separate business visa category - business travel uses the standard Schengen Type C short-stay visa. An invitation letter from a Slovenian business entity may be required as supporting documentation. Fee EUR 90 adults, EUR 45 children 6-12. Must not involve remunerated employment in Slovenia. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "work",

@@ -944,7 +944,12 @@
       "UNCHANGED: cbi, rbi programs, diplomatic passport conditional_access, MVV-waiver credential entries, EEA/CH free movement - all verified as still current.",
       "RE-VERIFICATION 2026-06-27: Re-fetched EU Regulation 2018/1806 consolidated versions (02/2025 and 12/2025), government.nl/ETIAS, ind.nl/working-holiday, home-affairs.ec.europa.eu/visa-policy. No changes to Annex II country list found for ordinary passport holders between February 2025 and June 2026. Regulation (EU) 2025/2441 (30 December 2025) introduced enhanced visa suspension mechanism (Articles 8a-8f) only - no Annex I/II country-list changes. Georgia suspension effective 6 March 2026 applies ONLY to diplomatic/service/official passports (already in conditional_access); Georgia ordinary biometric passport holders remain in visa_free list - no change required. ETIAS Q4 2026 timeline reconfirmed. Working holiday IND page reconfirmed: Japan 2026 quota exhausted from 7 April 2026; South Korea quota still open; Australia/Canada/New Zealand no fixed quota (all confirmed). Main notes field updated to reference the December 2025 consolidation and note Reg 2025/2441 and the Georgia suspension.",
       "RE-VERIFICATION 2026-06-29: Re-fetched government.nl/ETIAS (Q4 2026 timeline confirmed unchanged), ind.nl/working-holiday (confirmed 9 nationalities, quota status unchanged), ind.nl/required-amounts-income-requirements (HSM and Blue Card salary thresholds from 1 Jan 2026 confirmed), ind.nl/mvv-exemptions (last updated 13 May 2026, content unchanged), ind.nl/fees (au pair fee corrected to €423 - see CORRECTION 8). WebSearch and home-affairs.ec.europa.eu confirmed no new countries added to or removed from Annex II in 2026. No new visa waiver agreements entered into force between February 2025 and June 2026. Georgia ordinary passport holders remain visa-free. All conditional_access entries verified unchanged. CORRECTION 8: Au Pair Residence Permit fee corrected from €254 to €423 per live IND fees page (ind.nl/en/fees confirmed €423 for first application). This is a visa_types fee correction, not a visa_policy or access-level change.",
-      "UPDATE (2026-11-23): ETIAS launch no longer expected in Q4 2026; ETIAS is not operational and launch is now planned for 2027 (no fixed date as of November 2026). government.nl no longer gives a Q4 2026 date and states the EU will announce the start date several months before launch. Visa-exempt nationals remain in visa_free. Source: https://www.government.nl/themes/migration-and-travel/holidays-and-travels/etias ; https://www.gov.pl/web/singapore/introduction-of-etias-in-2027"
+      "UPDATE (2026-11-23): ETIAS launch no longer expected in Q4 2026; ETIAS is not operational and launch is now planned for 2027 (no fixed date as of November 2026). government.nl no longer gives a Q4 2026 date and states the EU will announce the start date several months before launch. Visa-exempt nationals remain in visa_free. Source: https://www.government.nl/themes/migration-and-travel/holidays-and-travels/etias ; https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
+      "CORRECTION (2026-12-07): validity_days of Schengen Short-Stay Visa (Type C); Schengen Short-Stay Visa (Type C) - Business was 180, is null (Schengen C validity is set per application: issued for the trip, multiple-entry visas 1-5 years under the cascade; Visa Code Art. 24). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): entries of Schengen Short-Stay Visa (Type C); Schengen Short-Stay Visa (Type C) - Business was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): processing_days_min/max of Schengen Short-Stay Visa (Type C); Schengen Short-Stay Visa (Type C) - Business was 15-30, is 15-45 (decision within 15 calendar days, extendable up to 45; Visa Code Art. 23). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): fee_usd of Schengen Short-Stay Visa (Type C); Schengen Short-Stay Visa (Type C) - Business was 90, is 97 (adult fee EUR 90, Visa Code Art. 16(1); USD amount from data/visa-fees/NLD.json). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): notes of the Schengen type C entries: notes stated the fee as EUR 80/EUR 40; it is EUR 90 adults / EUR 45 children 6-12 since 11 June 2024 (Visa Code Art. 16 as amended by Delegated Reg. (EU) 2024/1415). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "The consolidated EU Regulation 2018/1806 (CELEX:02018R1806-20250203 and 20251230) was accessed via WebFetch but some section-level footnotes (e.g., exact status of individual bilateral agreements for Dominica, Micronesia, Grenada, Kiribati, Marshall Islands, Nauru, Palau, Peru, Saint Lucia, Saint Vincent and the Grenadines, Timor-Leste, Tonga, Tuvalu, Antigua and Barbuda, UAE marked as 'from date of entry into force') could not be verified as having entered into force by June 2026. These remain as conditionally visa-free per Annex II text.",
@@ -962,15 +967,15 @@
       "name": "Schengen Short-Stay Visa (Type C)",
       "purpose": "Allows foreign nationals from visa-required countries to visit the Netherlands for tourism, family visits, or short business trips for up to 90 days in any 180-day period.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
-      "fee_usd": 90,
+      "validity_days": null,
+      "entries": null,
+      "fee_usd": 97,
       "processing_days_min": 15,
-      "processing_days_max": 30,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://ind.nl/en/fees",
-      "notes": "Fee is €80 for adults, €40 for children 6-12, free for children under 6. Applied for at the Dutch embassy or consulate. For nationals of countries in Annex I of EU Regulation 2018/1806. The Netherlands does not offer a national e-visa or visa-on-arrival for short stays. Extensions cost €30. Applications must be submitted at a Dutch embassy, consulate, or authorized visa application centre."
+      "notes": "Fee is €90 for adults, €45 for children 6-12, free for children under 6. Applied for at the Dutch embassy or consulate. For nationals of countries in Annex I of EU Regulation 2018/1806. The Netherlands does not offer a national e-visa or visa-on-arrival for short stays. Extensions cost €30. Applications must be submitted at a Dutch embassy, consulate, or authorized visa application centre. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "transit",
@@ -992,15 +997,15 @@
       "name": "Schengen Short-Stay Visa (Type C) - Business",
       "purpose": "Allows foreign nationals from visa-required countries to visit the Netherlands for business meetings, conferences, or short-term commercial activities for up to 90 days.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
-      "fee_usd": 90,
+      "validity_days": null,
+      "entries": null,
+      "fee_usd": 97,
       "processing_days_min": 15,
-      "processing_days_max": 30,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://ind.nl/en/fees",
-      "notes": "Same visa category as tourist (Type C Schengen visa). Purpose declared at application. Applied for at Dutch embassy or consulate. Visa-free nationals (Annex II of EU Regulation 2018/1806) do not need a visa for short business stays."
+      "notes": "Same visa category as tourist (Type C Schengen visa). Purpose declared at application. Applied for at Dutch embassy or consulate. Visa-free nationals (Annex II of EU Regulation 2018/1806) do not need a visa for short business stays. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "work",

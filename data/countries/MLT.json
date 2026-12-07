@@ -870,7 +870,9 @@
       "[2026-06-29] VERIFIED visa_free list: No changes to Schengen Annex II for ordinary passport holders since the last run (2026-06-27). Vanuatu remains in Annex I (visa required) per Regulation (EU) 2025/11. Georgia ordinary passport holders remain in Annex II (only diplomatic/service/official passport holders suspended). No new countries added to or removed from Annex II in 2025-2026 beyond Vanuatu (already accounted for). Kosovo, Serbia confirmed unchanged.",
       "[2026-06-29] VERIFIED Nomad Residence Permit minimum income: Confirmed €42,000/year for applications from 1 April 2024 onwards, per nomad.residencymalta.gov.mt/nomad-eligibility/ (live official page confirmed).",
       "[2026-06-29] VERIFIED ETIAS: Confirmed still Q4 2026 expected launch; not yet operational as of June 2026. No change to eta[] list (empty) or ETIAS notes.",
-      "UPDATE (2026-11-23): ETIAS did not launch in Q4 2026; launch now planned for 2027 (no fixed date as of November 2026). Updated visa_policy.notes and ETA gap; visa-exempt nationals remain in visa_free, eta[] stays empty. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027"
+      "UPDATE (2026-11-23): ETIAS did not launch in Q4 2026; launch now planned for 2027 (no fixed date as of November 2026). Updated visa_policy.notes and ETA gap; visa-exempt nationals remain in visa_free, eta[] stays empty. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
+      "CORRECTION (2026-12-07): entries of Schengen Short-Stay Visa (Type C); Schengen Short-Stay Visa (Type C) - Business Purpose was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): processing_days_min/max of Schengen Short-Stay Visa (Type C); Schengen Short-Stay Visa (Type C) - Business Purpose was null-null, is 15-45 (decision within 15 calendar days, extendable up to 45; Visa Code Art. 23). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "Visa-on-arrival: Malta has no visa-on-arrival facility; none to record.",
@@ -894,14 +896,14 @@
       "purpose": "Authorises third-country nationals to visit Malta (and other Schengen states) for tourism, leisure or family visits. Does not permit employment or academic study.",
       "max_stay_days": 90,
       "validity_days": null,
-      "entries": "multiple",
+      "entries": null,
       "fee_usd": 100,
-      "processing_days_min": null,
-      "processing_days_max": null,
+      "processing_days_min": 15,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://identita.gov.mt/central-visa-unit-services-short-stay-visits/",
-      "notes": "Valid for up to 90 days within any 180-day period. Covers travel throughout the entire Schengen Zone. Standard Schengen visa fee is €90 for adults (approx. USD 100), increased from €80 effective 11 June 2024; reduced or waived for certain categories (children 6-11: €45; children under 6: free). Single-entry or multiple-entry issued based on applicant's travel history and need. Applications submitted through External Service Provider (VFS) or at a Maltese diplomatic mission. Fee Ordinance L.N.287 of 2020 applies. Malta is a full Schengen member state."
+      "notes": "Valid for up to 90 days within any 180-day period. Covers travel throughout the entire Schengen Zone. Standard Schengen visa fee is €90 for adults (approx. USD 100), increased from €80 effective 11 June 2024; reduced or waived for certain categories (children 6-11: €45; children under 6: free). Single-entry or multiple-entry issued based on applicant's travel history and need. Applications submitted through External Service Provider (VFS) or at a Maltese diplomatic mission. Fee Ordinance L.N.287 of 2020 applies. Malta is a full Schengen member state. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "business",
@@ -909,14 +911,14 @@
       "purpose": "Allows third-country nationals to enter Malta for business meetings, conferences, negotiations or commercial activities for up to 90 days. Does not permit taking up employment.",
       "max_stay_days": 90,
       "validity_days": null,
-      "entries": "multiple",
+      "entries": null,
       "fee_usd": 100,
-      "processing_days_min": null,
-      "processing_days_max": null,
+      "processing_days_min": 15,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://identita.gov.mt/central-visa-unit-services-short-stay-visits/",
-      "notes": "Same Schengen Type C visa as the tourist visa; purpose declared at application as 'business'. Standard fee €90 for adults (~USD 100), increased from €80 effective 11 June 2024. Applications via VFS or Maltese diplomatic mission. Must demonstrate ties to home country and intention to leave within 90 days."
+      "notes": "Same Schengen Type C visa as the tourist visa; purpose declared at application as 'business'. Standard fee €90 for adults (~USD 100), increased from €80 effective 11 June 2024. Applications via VFS or Maltese diplomatic mission. Must demonstrate ties to home country and intention to leave within 90 days. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "student",

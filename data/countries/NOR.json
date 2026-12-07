@@ -1065,7 +1065,11 @@
       "CHANGED 2026-06-29: ETIAS eta entry notes updated - added grace period detail (at least 6 months after Q4 2026 launch before full enforcement, estimated April 2027). Source: https://travel-europe.europa.eu/en/etias",
       "CONFIRMED 2026-06-29: EES fully operational April 10, 2026 across all Schengen states. Source: https://home-affairs.ec.europa.eu/news/entryexit-system-ees-fully-operational-2026-04-10_en",
       "CONFIRMED 2026-06-29: Self-employed minimum NOK 341,373/year pre-tax - verified on official UDI page https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/self-employed-persons-with-a-company-in-norway/",
-      "UPDATE (2026-11-23): ETIAS did not launch in Q4 2026 as previously expected; launch now planned for 2027 (no fixed date as of November 2026). Visa-exempt nationals remain visa_free. Updated forthcoming_systems ETIAS entry, visa_policy.notes and gaps. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027"
+      "UPDATE (2026-11-23): ETIAS did not launch in Q4 2026 as previously expected; launch now planned for 2027 (no fixed date as of November 2026). Visa-exempt nationals remain visa_free. Updated forthcoming_systems ETIAS entry, visa_policy.notes and gaps. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
+      "CORRECTION (2026-12-07): validity_days of Schengen Short-Stay Visa (Type C) - Visitor Visa; Schengen Short-Stay Business Visa (Type C) was 180, is null (Schengen C validity is set per application: issued for the trip, multiple-entry visas 1-5 years under the cascade; Visa Code Art. 24). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): entries of Schengen Short-Stay Visa (Type C) - Visitor Visa; Schengen Short-Stay Business Visa (Type C) was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): processing_days_min/max of Schengen Short-Stay Visa (Type C) - Visitor Visa; Schengen Short-Stay Business Visa (Type C) was 15-30, is 15-45 (decision within 15 calendar days, extendable up to 45; Visa Code Art. 23). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): max_stay_days of Working Holiday Residence Permit (Young Adults) was 730, is 365 (permits are granted for up to one year at a time; the two-year total applies only to Australia and Canada). Source: https://www.udi.no/en/want-to-apply/work-immigration/exchange-programmes-culture-and-organisational-work/"
     ],
     "gaps": [
       "ETIAS exact launch date not confirmed by UDI directly; launch now planned for 2027 with no fixed date as of November 2026 (EU member state MFA sources, e.g. gov.pl and mzv.gov.cz). UDI has not published an ETIAS-specific page yet.",
@@ -1085,30 +1089,30 @@
       "name": "Schengen Short-Stay Visa (Type C) - Visitor Visa",
       "purpose": "Allows non-visa-exempt nationals to visit Norway for tourism, visiting family/friends, or other short stays. Norway is a Schengen member state, so this is a standard Schengen C visa.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 97,
       "processing_days_min": 15,
-      "processing_days_max": 30,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.udi.no/en/want-to-apply/visit-and-holiday/",
-      "notes": "Norway processes Schengen visas through Norwegian embassies and consulates abroad. Fee is the standard Schengen short-stay fee (€90 / approx. USD 97), raised from €80 to €90 on 11 June 2024; children aged 6-11 pay €45. Must apply at Norwegian embassy/consulate or VFS Global service centres. Applicants must have valid travel insurance for minimum €30,000 cover. Must show proof of accommodation, sufficient funds, and intent to leave before visa expiry. 90 days is within any 180-day period. Citizens of visa-exempt countries do not need this visa."
+      "notes": "Norway processes Schengen visas through Norwegian embassies and consulates abroad. Fee is the standard Schengen short-stay fee (€90 / approx. USD 97), raised from €80 to €90 on 11 June 2024; children aged 6-11 pay €45. Must apply at Norwegian embassy/consulate or VFS Global service centres. Applicants must have valid travel insurance for minimum €30,000 cover. Must show proof of accommodation, sufficient funds, and intent to leave before visa expiry. 90 days is within any 180-day period. Citizens of visa-exempt countries do not need this visa. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "business",
       "name": "Schengen Short-Stay Business Visa (Type C)",
       "purpose": "Permits business travellers from non-visa-exempt countries to attend meetings, conferences, negotiations, or business visits in Norway for up to 90 days.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 97,
       "processing_days_min": 15,
-      "processing_days_max": 30,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.udi.no/en/want-to-apply/visit-and-holiday/",
-      "notes": "Same Schengen C visa category as tourist; standard short-stay fee €90 / approx. USD 97 (raised from €80 on 11 June 2024). Applicant must provide an invitation letter from a Norwegian company, proof of business purpose, and sufficient financial means. Does not permit gainful employment in Norway."
+      "notes": "Same Schengen C visa category as tourist; standard short-stay fee €90 / approx. USD 97 (raised from €80 on 11 June 2024). Applicant must provide an invitation letter from a Norwegian company, proof of business purpose, and sufficient financial means. Does not permit gainful employment in Norway. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "work",
@@ -1324,7 +1328,7 @@
       "category": "working_holiday",
       "name": "Working Holiday Residence Permit (Young Adults)",
       "purpose": "Lets young adults from partner countries take an extended holiday in Norway and work part-time to help fund their stay.",
-      "max_stay_days": 730,
+      "max_stay_days": 365,
       "validity_days": 365,
       "entries": "multiple",
       "fee_usd": null,
@@ -1333,7 +1337,7 @@
       "online": true,
       "on_arrival": false,
       "official_url": "https://www.udi.no/en/want-to-apply/work-immigration/exchange-programmes-culture-and-organisational-work/",
-      "notes": "Available to citizens of Argentina, Australia, Canada, Japan and New Zealand; Norway maintains separate per-nationality working-holiday pages under the Exchange Programmes section (Andorra also listed). Applicants must generally be aged 18 and not yet have turned 31 at the time of application (Canadians up to age 35). Granted for one year at a time, for a maximum of two years in total. Work is permitted but not for more than six months with the same employer. Must document at least NOK 15,488 per month (NOK 46,464 for the first three months) and take out medical/hospital insurance before entry."
+      "notes": "Available to citizens of Argentina, Australia, Canada, Japan and New Zealand; Norway maintains separate per-nationality working-holiday pages under the Exchange Programmes section (Andorra also listed). Applicants must generally be aged 18 and not yet have turned 31 at the time of application (Canadians up to age 35). Each permit is granted for up to one year; Australians and Canadians can hold working-holiday permits for a maximum of two years in total, while Argentina, Japan and New Zealand permits are limited to one year in total (UDI). Work is permitted but not for more than six months with the same employer. Must document at least NOK 15,488 per month (NOK 46,464 for the first three months) and take out medical/hospital insurance before entry."
     },
     {
       "category": "work",

@@ -1,7 +1,7 @@
 {
   "iso3": "GEO",
   "name": "Georgia",
-  "updated": "2026-11-23",
+  "updated": "2026-12-07",
   "confidence": "high",
   "fees": [
     {
@@ -14,7 +14,8 @@
       "applies": "eligible nationalities not covered by Georgia's visa-free regime",
       "official": true,
       "source_url": "https://www.evisa.gov.ge/GeoVisa/en/Home/FAQ",
-      "notes": "USD 20 state fee + 2% service fee, paid by Visa/MasterCard on the official evisa.gov.ge portal. Non-refundable even if refused. The application page also requires a mandatory second step, a 'DuVerify' application completed within 24 hours of the first, with an additional fee of USD 15 per applicant."
+      "notes": "USD 20 state fee + 2% service fee, paid by Visa/MasterCard on the official evisa.gov.ge portal. Non-refundable even if refused. The application page also requires a mandatory second step, a 'DuVerify' application completed within 24 hours of the first, with an additional fee of USD 15 per applicant. 2026-12-07: the application page (https://www.evisa.gov.ge/GeoVisa/en/VisaApp) states 'Complete DuVerify application(Additional fees of 15USD per applicant is applicable) within 24 hours'; recorded in mandatory_addons. Its country check for India returns Fee 20 USD, 120-day validity, 30-day stay, single entry.",
+      "mandatory_addons": [{"name": "DuVerify identity verification", "amount": 15, "currency": "USD", "per": "applicant"}]
     },
     {
       "kind": "e_visa",

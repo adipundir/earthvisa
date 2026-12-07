@@ -72,7 +72,7 @@
       "category": "business",
       "name": "Business Visa Class II (VNG2)",
       "purpose": "For foreign nationals settling in Timor-Leste to conduct business as members or administrators of a company registered locally, requiring stays exceeding 183 days per year.",
-      "max_stay_days": 183,
+      "max_stay_days": 180,
       "validity_days": 180,
       "entries": "multiple",
       "fee_usd": 150,
@@ -81,7 +81,7 @@
       "online": false,
       "on_arrival": false,
       "official_url": "https://www.migracao.gov.tl/html/sub0306.php",
-      "notes": "Initial duration 6 months. Extendable for 2-year periods at USD $150 per renewal. Multiple entries. Requires certified commercial registration copy, economic activity authorization, tax payment certificate, medical certificate, criminal record from country of origin/residence, and professional qualifications documentation."
+      "notes": "Initial duration 6 months, extendable to up to 2 years (US$150 for new and extension applications) on proof of business registration, operation and compliance. Multiple entries. Holder must spend at least 183 calendar days in the country in each 12-month period. Requires certified commercial registration copy, economic activity authorization, tax payment certificate, medical certificate, criminal record from country of origin/residence, and professional qualifications documentation."
     },
     {
       "category": "work",
@@ -486,7 +486,8 @@
       "EU agreement note updated: 'every six months' corrected to standard '180-day period' language consistent with official source.",
       "ADDED: visa_types array - 14 visa types extracted from migracao.gov.tl sub0301 - sub0308 pages.",
       "CORRECTION (2026-11-23): United States (USA) removed from visa_free - the Migration Service's official visa-exemption list (Schengen states; ASEAN: Indonesia, Malaysia, Singapore, Thailand) does not include the US; the older customs.gov.tl travel page was not the competent authority. US nationals use the USD $30 visa on arrival. Source: https://migracao.gov.tl/wp/visa-exemptions/",
-      "UPDATE (2026-11-23): Visa on arrival now available at all official air, land and sea border posts with a Migration Service presence (land-border advance Visa Application Authorization no longer described); extension once only for 30 days at US$40; online arrival declaration required. Source: https://migracao.gov.tl/wp/tourist-visa/"
+      "UPDATE (2026-11-23): Visa on arrival now available at all official air, land and sea border posts with a Migration Service presence (land-border advance Visa Application Authorization no longer described); extension once only for 30 days at US$40; online arrival declaration required. Source: https://migracao.gov.tl/wp/tourist-visa/",
+      "CORRECTION (2026-12-07): max_stay_days of Business Visa Class II (VNG2) was 183, is 180 (official: 'Stay period is initially 6 months, extendable to up to 2 years'; 183 days is the minimum annual presence requirement, not the stay). Source: https://migracao.gov.tl/wp/business-visa/"
     ],
     "gaps": [
       "Portugal visa-free duration not specified on official pages - recorded as null.",

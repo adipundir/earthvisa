@@ -1769,45 +1769,45 @@
    "name": "Single Entry Visa (Holiday)",
    "purpose": "For visitors travelling to Zimbabwe for leisure, tourism, or holiday purposes. Valid for a single entry.",
    "max_stay_days": 30,
-   "validity_days": 30,
+   "validity_days": 90,
    "entries": "single",
    "fee_usd": 30,
-   "processing_days_min": 5,
+   "processing_days_min": null,
    "processing_days_max": 7,
    "online": true,
    "on_arrival": true,
    "official_url": "https://www.zimimmigration.gov.zw/?page_id=6958",
-   "notes": "Available as e-visa (Category B and C countries) or visa on arrival (Category B countries only). Standard fee USD 30 (ordinary). Nationality-specific fees apply: UK/British nationals pay USD 55 online; Chinese nationals pay USD 60 online. Category A nationals do not require a visa. Fee schedule confirmed at zimimmigration.gov.zw/?page_id=6958; evisa.gov.zw/faq.html no longer publicly lists fees as of June 2026."
+   "notes": "Available as e-visa (Category B and C countries) or visa on arrival (Category B countries only). Standard fee USD 30 (ordinary). Nationality-specific fees apply: UK/British nationals pay USD 55 online; Chinese nationals pay USD 60 online. Category A nationals do not require a visa. Fee schedule confirmed at zimimmigration.gov.zw/?page_id=6958; evisa.gov.zw/faq.html no longer publicly lists fees as of June 2026. e-Visa valid three months from date of issue; processing averages seven working days (evisa.gov.zw/faq.html)."
   },
   {
    "category": "tourist",
    "name": "Double Entry Visa (Holiday)",
    "purpose": "For visitors wishing to make two entries into Zimbabwe within the validity period, e.g. for a trip that crosses into a neighbouring country and returns.",
    "max_stay_days": 45,
-   "validity_days": 90,
+   "validity_days": 180,
    "entries": "multiple",
    "fee_usd": 45,
-   "processing_days_min": 5,
+   "processing_days_min": null,
    "processing_days_max": 7,
    "online": true,
    "on_arrival": true,
    "official_url": "https://www.zimimmigration.gov.zw/?page_id=6958",
-   "notes": "Two entries permitted within 3-month validity. Available as e-visa online or visa on arrival for Category B countries. Standard fee USD 45. Nationality-specific fee: UK/British nationals pay USD 70 online. Fee schedule confirmed at zimimmigration.gov.zw/?page_id=6958; evisa.gov.zw/faq.html no longer publicly lists fees as of June 2026."
+   "notes": "Two entries permitted within six months from the date of issue (evisa.gov.zw/faq.html). Available as e-visa online or visa on arrival for Category B countries. Standard fee USD 45. Nationality-specific fee: UK/British nationals pay USD 70 online. Fee schedule confirmed at zimimmigration.gov.zw/?page_id=6958; evisa.gov.zw/faq.html no longer publicly lists fees as of June 2026. Processing averages seven working days."
   },
   {
    "category": "tourist",
    "name": "Multiple Entry Visa (Holiday)",
    "purpose": "For visitors requiring multiple entries into Zimbabwe over the validity period.",
    "max_stay_days": null,
-   "validity_days": null,
+   "validity_days": 180,
    "entries": "multiple",
    "fee_usd": 55,
-   "processing_days_min": 5,
+   "processing_days_min": null,
    "processing_days_max": 7,
    "online": true,
    "on_arrival": true,
    "official_url": "https://www.zimimmigration.gov.zw/?page_id=6958",
-   "notes": "Fee updated to USD 55 per zimimmigration.gov.zw/?page_id=6958 (re-verified June 2026). Previous record showed USD 160 - that figure was sourced from zimembassydc.org and evisa.gov.zw FAQ (when it still listed fees). evisa.gov.zw FAQ no longer publicly lists fees. validity_days set to null pending official re-confirmation; previous entries showed 6 months (evisa.gov.zw) or 12 months (zimembassydc.org); zimimmigration fees page does not state validity period."
+   "notes": "Fee updated to USD 55 per zimimmigration.gov.zw/?page_id=6958 (re-verified June 2026). Previous record showed USD 160 - that figure was sourced from zimembassydc.org and evisa.gov.zw FAQ (when it still listed fees). evisa.gov.zw FAQ no longer publicly lists fees. Any number of entries within six months from the date of issue (evisa.gov.zw/faq.html). Processing averages seven working days."
   },
   {
    "category": "other",
@@ -2092,7 +2092,9 @@
    "RE-VERIFIED 2026-06-29: zimimmigration.gov.zw/?p=7176 (Category A), ?p=7186 (Category B), ?p=7196 (Category C) re-fetched - lists consistent with previous validation. No new additions or removals detected.",
    "CORRECTED 2026-06-29: visa_types fee structure updated per zimimmigration.gov.zw/?page_id=6958. Key changes: (1) Single Entry Visa now notes nationality-specific fees - UK/British USD 55, Chinese USD 60, ordinary USD 30. (2) Double Entry Visa notes UK/British fee of USD 70. (3) Multiple Entry Visa fee changed from USD 160 to USD 55 per current official fee schedule; validity_days set to null as zimimmigration.gov.zw does not state validity on the fees page. (4) Emergency Visa (Online) USD 100 added as a new visa_type - confirmed on zimimmigration.gov.zw/?page_id=6958.",
    "NOTED 2026-06-29: evisa.gov.zw/faq.html no longer publicly lists visa fees; the page now states 'The actual cost of your visa will be stated in your approval response.' The current official fee schedule is at zimimmigration.gov.zw/?page_id=6958.",
-   "CONFIRMED UNCHANGED 2026-06-29: conditional_access entries (India diplomatic 90 days; China diplomatic+service 60 days) not re-fetched this run; no new conflicting information found. Retained as-is per previous validation."
+   "CONFIRMED UNCHANGED 2026-06-29: conditional_access entries (India diplomatic 90 days; China diplomatic+service 60 days) not re-fetched this run; no new conflicting information found. Retained as-is per previous validation.",
+   "CORRECTION (2026-12-07): validity_days of Single Entry Visa (Holiday) was 30, is 90; of Double Entry Visa (Holiday) was 90, is 180; of Multiple Entry Visa (Holiday) was null, is 180 ('The e-Visa is valid for three (3) months for a single entry ... six (6) months for a double entry and six (6) months for a multiple entry. Starting from the date of issue'). Source: https://www.evisa.gov.zw/faq.html",
+   "CORRECTION (2026-12-07): processing_days_min of Single, Double and Multiple Entry Visa (Holiday) was 5, is null (official FAQ: 'On average, the processing time for an e-Visa is seven (7) working days'; max 7 kept, working days). Source: https://www.evisa.gov.zw/faq.html"
   ],
   "gaps": [
    "Maximum stay days for Category A (visa-free) are not explicitly stated on any official Zimbabwe government source (evisa.gov.zw or zimimmigration.gov.zw).",

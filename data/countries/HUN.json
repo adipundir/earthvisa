@@ -1187,30 +1187,30 @@
       "name": "Schengen Short-Stay Visa (Type C)",
       "purpose": "Permits short-term tourism, family visits, or business activity in Hungary and the Schengen Area for nationals not eligible for visa-free entry.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 97,
       "processing_days_min": 15,
       "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://konzinfo.mfa.gov.hu/en/short-term-stay",
-      "notes": "Hungary is a Schengen member. Type C visas are issued by Hungarian consulates abroad. Allows up to 90 days in any 180-day period across the entire Schengen Area. Visa-free nationals do not need this visa. Fee: EUR 90 for adults (EUR 45 for children 6-12; under 6 free), per the official MFA consular page. Decision normally within 15 calendar days, extendable up to 45. Applied for at the Hungarian embassy/consulate in the applicant's country of residence."
+      "notes": "Hungary is a Schengen member. Type C visas are issued by Hungarian consulates abroad. Allows up to 90 days in any 180-day period across the entire Schengen Area. Visa-free nationals do not need this visa. Fee: EUR 90 for adults (EUR 45 for children 6-12; under 6 free), per the official MFA consular page. Decision normally within 15 calendar days, extendable up to 45. Applied for at the Hungarian embassy/consulate in the applicant's country of residence. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "business",
       "name": "Schengen Short-Stay Visa (Type C) - Business",
       "purpose": "Covers short-term business activities in Hungary such as meetings, negotiations, and conferences for nationals of countries not on the Schengen visa-free list.",
       "max_stay_days": 90,
-      "validity_days": 180,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 97,
       "processing_days_min": 15,
       "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://konzinfo.mfa.gov.hu/en/short-term-stay",
-      "notes": "Business is a permitted purpose under the Schengen short-stay visa. Fee: EUR 90 for adults, per the official MFA consular page; decision normally within 15 calendar days (extendable up to 45). For longer-term employment or self-employment a national long-stay (Type D) visa is required. Applied for at the Hungarian embassy/consulate."
+      "notes": "Business is a permitted purpose under the Schengen short-stay visa. Fee: EUR 90 for adults, per the official MFA consular page; decision normally within 15 calendar days (extendable up to 45). For longer-term employment or self-employment a national long-stay (Type D) visa is required. Applied for at the Hungarian embassy/consulate. Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "transit",
@@ -1697,7 +1697,9 @@
       "VERIFIED (2026-06-29): ETIAS Q4 2026 launch and 6-month transition period (~April 2027 mandatory) confirmed from multiple sources including travel-europe.europa.eu. Record is accurate.",
       "VERIFIED (2026-06-29): Diplomatic/service/official passport blanket suspension until 6 March 2027 confirmed still in effect per search results referencing konzuliszolgalat.kormany.hu.",
       "VERIFIED (2026-06-29): No new EU Regulation 2018/1806 Annex II amendments found for 2025-2026 beyond the Vanuatu removal already recorded. Armenia visa liberalisation action plan published November 2025 but no visa-free access granted yet.",
-      "UPDATE (2026-11-23): ETIAS launch no longer planned for Q4 2026; launch now planned for 2027 (no fixed date as of November 2026). ETIAS not operational; visa-exempt nationals remain visa-free. Updated eta entry notes, visa_policy notes and ETIAS source description. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027"
+      "UPDATE (2026-11-23): ETIAS launch no longer planned for Q4 2026; launch now planned for 2027 (no fixed date as of November 2026). ETIAS not operational; visa-exempt nationals remain visa-free. Updated eta entry notes, visa_policy notes and ETIAS source description. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
+      "CORRECTION (2026-12-07): validity_days of Schengen Short-Stay Visa (Type C); Schengen Short-Stay Visa (Type C) - Business was 180, is null (Schengen C validity is set per application: issued for the trip, multiple-entry visas 1-5 years under the cascade; Visa Code Art. 24). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): entries of Schengen Short-Stay Visa (Type C); Schengen Short-Stay Visa (Type C) - Business was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "Exact scope of which passport types are covered by the blanket diplomatic/service/official suspension (until 6 March 2027): the official search result states 'diplomatic, service and official passports' but some bilateral agreements in the record include 'special' passports - unclear whether 'special' passports are covered by the suspension.",

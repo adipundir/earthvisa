@@ -38,15 +38,15 @@
       "purpose": "Allows entry for tourism, family visits, business meetings, and other short-stay purposes in the Schengen Area for up to 90 days in any 180-day period.",
       "max_stay_days": 90,
       "validity_days": null,
-      "entries": "multiple",
-      "fee_usd": null,
+      "entries": null,
+      "fee_usd": 104,
       "fee_eur": 90,
-      "processing_days_min": null,
-      "processing_days_max": null,
+      "processing_days_min": 15,
+      "processing_days_max": 45,
       "online": false,
       "on_arrival": false,
       "official_url": "https://vistos.mne.gov.pt/en/short-stay-visas-schengen/general-information/type-of-visas",
-      "notes": "Standard Schengen short-stay visa fee is EUR 90 for adults; EUR 45 for children aged 6-12; free for children under 6. Reduced fee of EUR 35 applies to nationals of Albania, Armenia, Azerbaijan, Bosnia and Herzegovina, Belarus, Georgia, North Macedonia, Moldova, Montenegro, Serbia, and Ukraine under EU visa facilitation agreements. Reduced fee of EUR 67.75 applies to Cape Verde nationals. Visa does not guarantee entry - border control may still refuse. ETIAS authorisation will be required for visa-exempt nationals once operational; launch now planned for 2027 (no fixed date as of November 2026)."
+      "notes": "Standard Schengen short-stay visa fee is EUR 90 for adults; EUR 45 for children aged 6-12; free for children under 6. Reduced fee of EUR 35 applies to nationals of Albania, Armenia, Azerbaijan, Bosnia and Herzegovina, Belarus, Georgia, North Macedonia, Moldova, Montenegro, Serbia, and Ukraine under EU visa facilitation agreements. Reduced fee of EUR 67.75 applies to Cape Verde nationals. Visa does not guarantee entry - border control may still refuse. ETIAS authorisation will be required for visa-exempt nationals once operational; launch now planned for 2027 (no fixed date as of November 2026). Validity and number of entries are set per application (visa issued for the planned trip; multiple-entry visas of 1 to 5 years under the Visa Code cascade, incl. the 2024 cascade for Indian nationals); decision within 15 calendar days, extendable to 45 (Reg. (EC) 810/2009 Arts. 23-24)."
     },
     {
       "category": "transit",
@@ -1251,7 +1251,10 @@
       "CONFIRMED (2026-06-29): ETIAS fee EUR 20 confirmed from official EU source (home-affairs.ec.europa.eu/news/european-travel-authorisation-etias-will-cost-eur-20-2025-07-17_en). Launch remains Q4 2026; exact date not yet announced. EES confirmed fully operational since 10 April 2026 per home-affairs.ec.europa.eu/news/main-differences-between-ees-and-etias-what-travellers-need-know-2026-04-28_en.",
       "CONFIRMED (2026-06-29): No changes to cbi (no CBI program), conditional_access, or rbi/fast_track entries required. All remain current.",
       "UPDATE (2026-11-23): ETIAS is not operational; launch now planned for 2027 (no fixed date as of November 2026) - Q4 2026 statements in visa_types and visa_policy notes replaced. Visa-exempt nationals remain visa_free. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027",
-      "CORRECTION (2026-11-23): rbi path_to_citizenship_years for ARI Golden Visa and D7 changed from 5 to 10. Lei Orgânica n.º 1/2026 (published 18 May 2026, in force 19 May 2026) amended Article 6 of the Nationality Law (Law 37/81): naturalisation now requires at least 7 years' legal residence for nationals of Portuguese-speaking countries and EU citizens, or 10 years for nationals of other countries; applications pending when the law entered into force (19 May 2026) stay under the prior 5-year rule. Source: https://files.diariodarepublica.pt/1s/2026/05/09500/0000200020.pdf"
+      "CORRECTION (2026-11-23): rbi path_to_citizenship_years for ARI Golden Visa and D7 changed from 5 to 10. Lei Orgânica n.º 1/2026 (published 18 May 2026, in force 19 May 2026) amended Article 6 of the Nationality Law (Law 37/81): naturalisation now requires at least 7 years' legal residence for nationals of Portuguese-speaking countries and EU citizens, or 10 years for nationals of other countries; applications pending when the law entered into force (19 May 2026) stay under the prior 5-year rule. Source: https://files.diariodarepublica.pt/1s/2026/05/09500/0000200020.pdf",
+      "CORRECTION (2026-12-07): entries of Schengen Short-Stay Visa (Type C) - Tourism/Family/Business was multiple, is null (one, two or multiple entries are decided per application; Visa Code Art. 24(1)). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): processing_days_min/max of Schengen Short-Stay Visa (Type C) - Tourism/Family/Business was null-null, is 15-45 (decision within 15 calendar days, extendable up to 45; Visa Code Art. 23). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611",
+      "CORRECTION (2026-12-07): fee_usd of Schengen Short-Stay Visa (Type C) - Tourism/Family/Business was null, is 104 (adult fee EUR 90, Visa Code Art. 16(1); USD amount from data/visa-fees/PRT.json). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R0810-20240611"
     ],
     "gaps": [
       "AIMA website (aima.gov.pt) returned SSL certificate errors during re-validation, preventing direct extraction of current ARI investment amounts from the live official AIMA page. ARI investment routes cross-referenced from AIMA search snippet, EU legislative text via secondary sources, and Law 56/2023 analysis.",

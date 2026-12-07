@@ -874,7 +874,7 @@
       "name": "e-Visa / Visitor Visa (VIVIS)",
       "purpose": "Tourism, business meetings, transit",
       "max_stay_days": 90,
-      "validity_days": 3650,
+      "validity_days": null,
       "entries": "multiple",
       "fee_usd": 81,
       "processing_days_min": 2,
@@ -882,7 +882,7 @@
       "online": true,
       "on_arrival": false,
       "official_url": "https://www.gov.br/mre/pt-br/consulado-miami/information-about-visas-in-english/electronic-visitor-visa-e-visa",
-      "notes": "Available to nationals of USA, Canada, and Australia under permanent e-visa regime (effective April 10, 2025 for US/Canada/Australia; permanent from January 1, 2026). Multiple-entry, up to 90 days per visit within 10-year validity (5-year for Australia/Canada). Fee approximately BRL 257 / USD 80.90. Applied via VFS Global portal. This is the Visitor Visa (VIVIS), the visit visa for tourism, business and transit (note: VITEM II is a separate health-treatment visa, not the visitor visa). Argentina and Mexico remain visa-free as of June 2026 - not currently in e-visa regime."
+      "notes": "Available to nationals of USA, Canada, and Australia under permanent e-visa regime (effective April 10, 2025 for US/Canada/Australia; permanent from January 1, 2026). Multiple-entry, up to 90 days per visit. Validity is set by reciprocity per nationality, up to 10 years (MRE). Fee approximately BRL 257 / USD 80.90. Applied via VFS Global portal. This is the Visitor Visa (VIVIS), the visit visa for tourism, business and transit (note: VITEM II is a separate health-treatment visa, not the visitor visa). Argentina and Mexico remain visa-free as of June 2026 - not currently in e-visa regime."
     },
     {
       "category": "work",
@@ -2016,7 +2016,8 @@
       "CORRECTION (2026-11-23): China notes corrected - the exemption is 30 days NOT extendable (max 30 days per year), in force since 11 May 2026 and valid for now until 31 December 2026; it is not part of any 'Open Doors 2026' ordinance. Source: https://www.gov.br/mre/pt-br/consulado-toquio/noticias/novas-regras-de-vistos-para-cidadaos-as-chineses-as",
       "CORRECTION (2026-11-23): Taiwan removed from visa_free - QGRV code 14 means a visit visa (VIVIS) is issued (validity up to 5 years, stays up to 90 days), i.e. a visa is required; the entry's own notes said 'VIVIS issued'. Source: https://www.gov.br/mre/pt-br/assuntos/portal-consular/vistos/qgrv-simples-port-07out26.pdf",
       "CORRECTION (2026-11-23): Micronesia (FSM) added to visa_free, 90 days - listed at VIVIS code 4 (visa exemption up to 90 days) in the official QGRV but missing from the file. Source: https://www.gov.br/mre/pt-br/assuntos/portal-consular/vistos/qgrv-simples-port-07out26.pdf",
-      "UPDATE (2026-12-07): China reciprocal 30-day visa exemption, previously valid until 31 December 2026, extended to 31 December 2028 (MRE press note No. 366, 1 December 2026: 'o Brasil estenderá a isenção de vistos de curta duração a cidadãos chineses ... por período de até 30 dias, com igual validade'). Source: https://www.gov.br/mre/pt-br/canais_atendimento/imprensa/notas-a-imprensa/extensao-da-isencao-reciproca-de-vistos-entre-brasil-e-china"
+      "UPDATE (2026-12-07): China reciprocal 30-day visa exemption, previously valid until 31 December 2026, extended to 31 December 2028 (MRE press note No. 366, 1 December 2026: 'o Brasil estenderá a isenção de vistos de curta duração a cidadãos chineses ... por período de até 30 dias, com igual validade'). Source: https://www.gov.br/mre/pt-br/canais_atendimento/imprensa/notas-a-imprensa/extensao-da-isencao-reciproca-de-vistos-entre-brasil-e-china",
+      "CORRECTION (2026-12-07): validity_days of e-Visa / Visitor Visa (VIVIS) was 3650, is null (MRE: 'Based on the principle of reciprocity, visas are granted for a period of up to 10 years and for multiple entries'; consulate pages differ by nationality, e.g. Sydney states 5 years). Source: https://www.gov.br/mre/en/contact-us/press-area/press-releases/brazil-sets-new-date-for-resuming-visitor-visa-requirements-for-nationals-of-australia-canada-and-the-us"
     ],
     "gaps": [
       "Official gov.br QGRV pages (January 15, 2026 English version at qgrv-simples-ing-15jan26.pdf) returned CAPTCHA block - unable to directly read the 2026 updated official table.",

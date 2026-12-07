@@ -2,7 +2,7 @@
  "_readme": "GENERATED FILE - do not hand-edit. Central index of every official source URL per country, derived from data/countries/*.json (the single source of truth). Regenerate: node scripts/extract-update-sources.mjs. Use this to find which pages to re-check when updating a country's visa data.",
  "generated_from": "data/countries/*.json",
  "countries": 199,
- "total_source_urls": 5206,
+ "total_source_urls": 5211,
  "index": {
   "AFG": {
    "name": "Afghanistan",
@@ -14826,7 +14826,7 @@
     },
     {
      "url": "https://www.gov.uk/standard-visitor",
-     "description": "Standard Visitor Visa official page",
+     "description": "Long-term Standard Visitor Visa (10 years) official page",
      "official": true,
      "used_in": [
       "visa_types"
@@ -31191,7 +31191,7 @@
     "hkg.nepalconsulate.gov.np",
     "ca.nepalembassy.gov.np"
    ],
-   "source_count": 36,
+   "source_count": 37,
    "sources": [
     {
      "url": "https://ntb.gov.np/plan-your-trip/before-you-come/tourist-visa",
@@ -31426,6 +31426,14 @@
      "official": true,
      "used_in": [
       "sources_checked"
+     ]
+    },
+    {
+     "url": "https://immigration.gov.np/visa-information",
+     "description": "Tourist Visa (30 days) official page",
+     "official": true,
+     "used_in": [
+      "visa_types"
      ]
     },
     {
@@ -36882,7 +36890,7 @@
     "mfaet.gov.sb",
     "eur-lex.europa.eu"
    ],
-   "source_count": 24,
+   "source_count": 27,
    "sources": [
     {
      "url": "https://immigration.gov.sb/",
@@ -37074,11 +37082,35 @@
      ]
     },
     {
+     "url": "https://immigration.gov.sb/visitor-visa-visiting-relatives/",
+     "description": "Visitor Visa - Visiting Relatives official page",
+     "official": true,
+     "used_in": [
+      "visa_types"
+     ]
+    },
+    {
+     "url": "https://immigration.gov.sb/visitor-visa-yacht-person/",
+     "description": "Visitor Visa - Yacht Person (Master & Crew) official page",
+     "official": true,
+     "used_in": [
+      "visa_types"
+     ]
+    },
+    {
      "url": "https://immigration.gov.sb/visitor-visa-melanesian-spearhead-group-msg/",
      "description": "Citizens of MSG member states (Fiji, PNG, Vanuatu) must fill in the MSG form in the e-Visa portal before travel (passpor",
      "official": true,
      "used_in": [
       "visa_policy",
+      "visa_types"
+     ]
+    },
+    {
+     "url": "https://immigration.gov.sb/transiting-visa-commercial-vessel/",
+     "description": "Transit Visa - Commercial Maritime official page",
+     "official": true,
+     "used_in": [
       "visa_types"
      ]
     },
@@ -45196,7 +45228,7 @@
     "vietnam.gov.vn",
     "prearrival.immigration.gov.vn"
    ],
-   "source_count": 22,
+   "source_count": 23,
    "sources": [
     {
      "url": "https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html",
@@ -45365,6 +45397,14 @@
     {
      "url": "https://evisa.xuatnhapcanh.gov.vn/",
      "description": "Visa on Arrival (with Pre-Approved Letter) official page",
+     "official": true,
+     "used_in": [
+      "visa_types"
+     ]
+    },
+    {
+     "url": "https://evisa.gov.vn/",
+     "description": "E-Visa (Electronic Visa, symbol EV) - Multiple Entry official page",
      "official": true,
      "used_in": [
       "visa_types"

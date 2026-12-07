@@ -666,7 +666,10 @@
       "CORRECTED (2026-06-27): Notes field updated to reflect confirmed 60 (not 61) visa waiver jurisdictions, with reference to 12-month trial scheme for China/Pacific nationals from Australia.",
       "VERIFIED (2026-06-29): Australia visa-free NZeTA-exempt status re-confirmed from immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/ (page current March 2026): Australian citizens and permanent residents can live, work or study in NZ without a visa. Portugal permanent-resident-only and Taiwan permanent-resident-only conditions re-confirmed from official search of immigration.govt.nz. China/Pacific Islands scheme confirmed still in 12-month trial as of news centre page dated 25 June 2026: 92,169 NZeTA requests approved, 80,286 travellers arrived, no extension decision announced. Active Investor Plus Visa: NZD $5M Growth and NZD $10M Balanced thresholds confirmed unchanged (March 2, 2026 page). Business Investor Work Visa: NZD $1M standard (3-yr) and NZD $2M fast-track (12-month) confirmed; no age requirement or job-count requirement found on official page. Visa waiver countries page (immigration.govt.nz) could not be fetched directly due to network restrictions but all listed ETA entries confirmed consistent with official search results and partial list returned by immigration.govt.nz search. No new visa waiver additions or removals found. Record assessed as accurate.",
       "UPDATE (2026-11-23): Kuwait removed from eta - the Minister of Immigration temporarily suspended visa waiver travel on Kuwait passports from 23:59 Thursday 12 November 2026 (NZDT) until 23:59 Thursday 11 February 2027; existing NZeTAs cannot be used and a visa is required. Source: https://www.immigration.govt.nz/about-us/news-centre/visa-waiver-travel-changes-for-kuwait-nationals/",
-      "UPDATE (2026-11-23): China/Pacific Islands Forum NZeTA-from-Australia scheme no longer time-limited to the 12-month trial ending ~2 November 2026 - October 2026 update says eligible visitors can continue to use an NZeTA 'until further notice'. Source: https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/chinese-and-pacific-island-visitors-travelling-from-australia/"
+      "UPDATE (2026-11-23): China/Pacific Islands Forum NZeTA-from-Australia scheme no longer time-limited to the 12-month trial ending ~2 November 2026 - October 2026 update says eligible visitors can continue to use an NZeTA 'until further notice'. Source: https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/chinese-and-pacific-island-visitors-travelling-from-australia/",
+      "CORRECTION (2026-12-07): validity_days of Visitor Visa was 1095, is null (INZ decides validity and single vs multiple entry per application; no fixed 3-year product). Source: https://www.immigration.govt.nz/visas/visitor-visa/",
+      "CORRECTION (2026-12-07): entries of Visitor Visa was multiple, is null ('We will issue you either a multiple-entry or a single-entry visa, based on our assessment of your application'). Source: https://www.immigration.govt.nz/visas/visitor-visa/",
+      "CORRECTION (2026-12-07): processing_days_min/max of Visitor Visa were 7/14, are null (the official Visitor Visa page states no processing time; INZ shows times only per country in its tool). Source: https://www.immigration.govt.nz/visas/visitor-visa/"
     ],
     "gaps": [
       "The official NZeTA page does not provide a comprehensive enumerated list of all eligible visa waiver countries in machine-readable form - the full 60-country list was compiled from the visa waiver countries page.",
@@ -705,15 +708,15 @@
       "name": "Visitor Visa",
       "purpose": "Holiday/tourism, visiting family and friends, or study of up to 3 months",
       "max_stay_days": 270,
-      "validity_days": 1095,
-      "entries": "multiple",
+      "validity_days": null,
+      "entries": null,
       "fee_usd": 265,
-      "processing_days_min": 7,
-      "processing_days_max": 14,
+      "processing_days_min": null,
+      "processing_days_max": null,
       "online": true,
       "on_arrival": false,
       "official_url": "https://www.immigration.govt.nz/visas/visitor-visa/",
-      "notes": "Apply online via Immigration New Zealand. Stay up to 9 months in an 18-month period. Fee from NZD 441; processing 80% within 2 weeks. Since 27 January 2025 visitors may also work remotely for an overseas employer while in New Zealand on this visa."
+      "notes": "Apply online via Immigration New Zealand. Stay up to 9 months in an 18-month period. Fee from NZD 441; processing 80% within 2 weeks. Since 27 January 2025 visitors may also work remotely for an overseas employer while in New Zealand on this visa. Validity and single or multiple entry are set by INZ per application (multiple-entry: up to 6 months in each 12 months; single-entry: up to 9 months in 18 months)."
     },
     {
       "category": "business",
