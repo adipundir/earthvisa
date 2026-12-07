@@ -20,9 +20,20 @@
 //
 // Defaults: --email/--code from REVIEW_EMAIL/REVIEW_CODE, --ops-token from
 // OPS_API_TOKEN. The server must run PAYMENTS_PROVIDER=test for anything past
-// draft (unless the trip costs nothing). Refuses any host but localhost unless
-// --allow-remote: this script creates applications and moves them through
-// operator states, which is not something to do to a real server by accident.
+// draft, unless the trip costs nothing: a total-0 checkout comes back already
+// paid (payUrl null) and the pay step is skipped.
+//
+// --allow-remote. Refuses any host but localhost without it: this script
+// creates applications and moves them through operator states, which is not
+// something to do to a real server by accident. With it, the script still
+// refuses any state past draft on a corridor whose price is not 0, so it can
+// never charge (or try to fake a charge against) a real payment provider.
+// The App Review account in production is built like this:
+//   1. in /ops, set the HKG corridor's service fee to 0 (its government fee is 0),
+//   2. node scripts/dev/demo-trip.mjs --base https://earthvisa.in --allow-remote \
+//        --dest HKG --travellers 1 --state approved --ops-token <ops token>,
+//   3. in /ops, restore the HKG service fee straight away.
+// NEVER point it at production with a paid corridor, and never leave the fee at 0.
 //
 // Nothing here talks to the database. Every step is an API call, so a demo
 // trip is also an end-to-end check of the flow the app uses.
@@ -64,7 +75,8 @@ if (!STATES.includes(STATE)) die(`--state must be one of ${STATES.join(", ")}`);
 if (!Number.isInteger(TRAVELLERS) || TRAVELLERS < 1 || TRAVELLERS > 6) die("--travellers must be 1 to 6");
 if (!EMAIL || !CODE) die("need --email and --code (or REVIEW_EMAIL and REVIEW_CODE)");
 const host = new URL(BASE).hostname;
-if (!["localhost", "127.0.0.1", "::1", "[::1]"].includes(host) && !args.flags.has("allow-remote")) {
+const REMOTE = !["localhost", "127.0.0.1", "::1", "[::1]"].includes(host);
+if (REMOTE && !args.flags.has("allow-remote")) {
   die(`refusing to run against ${host}; pass --allow-remote if you really mean it`);
 }
 const NEEDS_OPS = ["submitted", "in_progress", "blocked", "approved", "refused"].includes(STATE);
@@ -328,6 +340,7 @@ async function payCheckout(token, applicationIds) {
     body: { applicationIds },
     headers: { "idempotency-key": randomUUID() },
   });
+  // Total 0: the server marks it paid on creation and there is no pay page.
   if (checkout.state === "paid") return checkout;
   if (!checkout.payUrl) throw new Error(`checkout ${checkout.id} has no payUrl (state ${checkout.state})`);
   // The pay page's own config carries the order id; we sign the success the
@@ -384,7 +397,11 @@ async function main() {
   if (!corridor) {
     die(`no open IND corridor for ${DEST}${args["visa-product"] ? ` / ${args["visa-product"]}` : ""}; open ones: ${corridors.map((c) => c.destinationIso3).join(" ")}`);
   }
-  log(`corridor: ${corridor.displayName} (${corridor.visaProductId}), Rs ${(corridor.govtFeeMinor + corridor.serviceFeeMinor) / 100} per traveller`);
+  const perTraveller = corridor.govtFeeMinor + corridor.serviceFeeMinor;
+  log(`corridor: ${corridor.displayName} (${corridor.visaProductId}), Rs ${perTraveller / 100} per traveller`);
+  if (REMOTE && STATE !== "draft" && perTraveller !== 0) {
+    die(`refusing to pay on remote ${host}: ${corridor.visaProductId} costs Rs ${perTraveller / 100}; only a total-0 corridor may be used remotely`);
+  }
 
   const apps = [];
   let groupId = null;
