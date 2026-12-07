@@ -39,18 +39,20 @@
 // field invents a requirement the consulate never stated. NOTE at the bottom
 // lists everything that could not be structured at all.
 //
-// PAYMENT IS DEFERRED. corridors carries govt_fee_minor and service_fee_minor as
-// separate integer minor-unit columns so the ledger has somewhere to point, and
-// this script writes neither a charge nor a checkout. The seam is a column, not
-// a code path. The government fee is left at ZERO because the source's fee table
-// did not survive the crawl - see NOTE 1 - and a zero that is quoted as a price
-// is worse than no corridor at all, which is why this script will not open the
-// corridor and warns loudly if it finds it already open.
+// PRICE. The government fee comes from the official GDRFA schedule recorded in
+// src/data/visa-fees.json (single-entry 60-day tourist visa, AED 300), converted
+// to INR with the repo FX snapshot and rounded UP to Rs 10 - the same rule as
+// scripts/seed-corridors.mjs, using the same function. The VFS prose this form
+// is derived from lost its fee table in the crawl (NOTE 1), so the fee is NOT
+// read from it. Earth Visa's service fee comes from
+// scripts/filing/launch-corridors.json for the "vfs" channel; while that is
+// null the corridor is not priced and stays closed whatever --open says.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { connect } from "./lib/db.mjs";
+import { toInrMinor } from "./filing/derive-corridors.mjs";
 
 const DRY_RUN = process.argv.includes("--verify") || process.argv.includes("--dry-run");
 // --emit prints the pair, so the iOS renderer's tests can hold a real corridor
@@ -400,7 +402,7 @@ const jsonSchema = {
     travel: {
       type: "object",
       additionalProperties: false,
-      required: ["purpose", "carrier_is_emirates", "entry_date", "exit_date"],
+      required: ["purpose", "carrier_is_emirates", "arrival_date", "departure_date"],
       properties: {
         purpose: {
           const: "tourism",
@@ -417,8 +419,8 @@ const jsonSchema = {
               "answer blocks rather than fails validation.",
           }),
         },
-        entry_date: { ...isoDate, _source: src("documents_required", "entry and exit from the UAE in yellow") },
-        exit_date: { ...isoDate, _source: src("documents_required", "entry and exit from the UAE in yellow") },
+        arrival_date: { ...isoDate, _source: src("documents_required", "entry and exit from the UAE in yellow") },
+        departure_date: { ...isoDate, _source: src("documents_required", "entry and exit from the UAE in yellow") },
       },
     },
 
@@ -841,7 +843,7 @@ const jsonSchema = {
       id: "passport_valid_6_months_at_travel",
       effect: "block",
       override: null,
-      assert: { op: "date_after", field: "applicant.passport_expiry_date", than: "travel.entry_date", plus: { months: 6 }, inclusive: true },
+      assert: { op: "date_after", field: "applicant.passport_expiry_date", than: "travel.arrival_date", plus: { months: 6 }, inclusive: true },
       message: "Your passport has to be valid for at least six months on the day you enter the UAE.",
       _source: src("documents_required", "(Valid for minimum period of 6 months at the time of travel)"),
     },
@@ -849,7 +851,7 @@ const jsonSchema = {
       id: "exit_after_entry",
       effect: "block",
       override: null,
-      assert: { op: "date_after", field: "travel.exit_date", than: "travel.entry_date" },
+      assert: { op: "date_after", field: "travel.departure_date", than: "travel.arrival_date" },
       message: "The date you leave has to be after the date you arrive.",
       _source: src("documents_required", "entry and exit from the UAE in yellow", "implied-by-rule"),
     },
@@ -857,7 +859,7 @@ const jsonSchema = {
       id: "stay_within_60_days",
       effect: "block",
       override: null,
-      assert: { op: "days_between_lte", from: "travel.entry_date", to: "travel.exit_date", days: 60 },
+      assert: { op: "days_between_lte", from: "travel.arrival_date", to: "travel.departure_date", days: 60 },
       message: "This visa allows a stay of 60 days.",
       _source: src("visa_fees", "Duration of stay: 60 days"),
     },
@@ -874,7 +876,7 @@ const jsonSchema = {
       effect: "block",
       override: "operator",
       when: WHEN.staysInHotel,
-      assert: { op: "array_first_equals", items: "stay.hotel_bookings", item_field: "check_in", than: "travel.entry_date" },
+      assert: { op: "array_first_equals", items: "stay.hotel_bookings", item_field: "check_in", than: "travel.arrival_date" },
       message: "Your first check-in has to be the day you arrive.",
       _source: src("documents_required", "(Check- in, Check- out dates on the hotel confirmation must match the dates on flight tickets)"),
     },
@@ -883,7 +885,7 @@ const jsonSchema = {
       effect: "block",
       override: "operator",
       when: WHEN.staysInHotel,
-      assert: { op: "array_last_equals", items: "stay.hotel_bookings", item_field: "check_out", than: "travel.exit_date" },
+      assert: { op: "array_last_equals", items: "stay.hotel_bookings", item_field: "check_out", than: "travel.departure_date" },
       message: "Your last check-out has to be the day you leave.",
       _source: src("documents_required", "(Check- in, Check- out dates on the hotel confirmation must match the dates on flight tickets)"),
     },
@@ -897,8 +899,8 @@ const jsonSchema = {
         items: "stay.hotel_bookings",
         item_from: "check_in",
         item_to: "check_out",
-        range_from: "travel.entry_date",
-        range_to: "travel.exit_date",
+        range_from: "travel.arrival_date",
+        range_to: "travel.departure_date",
       },
       message: "Your bookings have to cover every night between arrival and departure, with no gap.",
       _source: src("documents_required", "check-in, check-out dates highlighted in yellow for the entire stay"),
@@ -998,7 +1000,7 @@ const jsonSchema = {
       effect: "review", // never a refusal — see the ambiguity
       override: "operator",
       when: { op: "not", of: { op: "equals", field: "circumstances.travelling_with_parents", value: true } },
-      assert: { op: "date_before", field: "applicant.date_of_birth", than: "travel.entry_date", plus: { years: -21 } },
+      assert: { op: "date_before", field: "applicant.date_of_birth", than: "travel.arrival_date", plus: { years: -21 } },
       message: "Dubai immigration accepts applications from minors only when they travel with a parent.",
       _source: src(
         "eligibility",
@@ -1039,7 +1041,9 @@ const jsonSchema = {
 // rather than paraphrases. Nothing here sells anything.
 
 const uiSchema = {
-  version: 1,
+  // v2 (docs/app-api-v1.md section 8): every step carries a scope. "trip"
+  // steps are answered once per group and copied to every traveller.
+  version: 2,
   locale: "en-IN",
   schema_id: jsonSchema.$id,
   submit_label: "Send it to us to check",
@@ -1048,6 +1052,7 @@ const uiSchema = {
   steps: [
     {
       id: "passport",
+      scope: "traveller",
       title: "Your passport",
       subtitle: "Type these exactly as they are printed. A mismatch is the most common reason a file comes back.",
       blocks: [
@@ -1099,6 +1104,7 @@ const uiSchema = {
 
     {
       id: "contact",
+      scope: "traveller",
       title: "How we reach you",
       subtitle: "Only so we can tell you if something in your file needs fixing. The UAE asks for neither.",
       blocks: [
@@ -1114,6 +1120,7 @@ const uiSchema = {
 
     {
       id: "trip",
+      scope: "trip",
       title: "Your trip",
       blocks: [
         {
@@ -1133,8 +1140,8 @@ const uiSchema = {
               help: "Return or onward, and the ticket has to be confirmed — not held.",
               _source: src("documents_required", "Confirmed Return/Onward Emirates ticket"),
             },
-            { path: "travel.entry_date", label: "Date you arrive in the UAE", widget: "date" },
-            { path: "travel.exit_date", label: "Date you leave", widget: "date" },
+            { path: "travel.arrival_date", label: "Date you arrive in the UAE", widget: "date" },
+            { path: "travel.departure_date", label: "Date you leave", widget: "date" },
           ],
         },
         {
@@ -1148,6 +1155,7 @@ const uiSchema = {
 
     {
       id: "stay",
+      scope: "trip",
       title: "Where you will stay",
       blocks: [
         {
@@ -1215,6 +1223,7 @@ const uiSchema = {
 
     {
       id: "eligibility",
+      scope: "traveller",
       title: "How you qualify",
       subtitle: "Any one of the three is enough.",
       blocks: [
@@ -1339,6 +1348,7 @@ const uiSchema = {
 
     {
       id: "circumstances",
+      scope: "traveller",
       title: "Your circumstances",
       subtitle: "Four questions that change which documents you need. Skip any that do not apply.",
       blocks: [
@@ -1380,6 +1390,7 @@ const uiSchema = {
 
     {
       id: "documents",
+      scope: "traveller",
       title: "Your documents",
       subtitle: "Photograph or scan each one. They go straight to storage from your phone — they never sit on our servers.",
       blocks: [
@@ -1486,7 +1497,7 @@ const uiSchema = {
     {
       tone: "caution",
       text: "The visa fee is not refundable once it is paid, whatever the outcome.",
-      _source: src("visa_fees", "Visa fee once paid remains non-refundable under any circumstances"),
+      _source: src("visa_fees", "Visa fee once paid is not refundable under any circumstances"),
     },
     {
       tone: "caution",
@@ -1577,11 +1588,11 @@ Not structured, and why.
 
 1. The government fee. visa_fees renders as "[Table:Duration Of Stay : 60 Days]" -
    the crawl kept the table's caption and lost its cells, so no amount exists in
-   the source at all. corridors.govt_fee_minor is 0 because the column is NOT
-   NULL, which means it is UNKNOWN and not free; the corridor must stay closed
-   until someone reads the official schedule and enters it deliberately. The
-   cancellation charge (INR 3,465) and the extension fee (AED 850) DID survive and
-   are carried in json_schema["x-evCorridor"].
+   this source. The fee on the corridor row is taken instead from the official
+   GDRFA schedule in src/data/visa-fees.json (corridors.source records the row,
+   the currency amount and the FX rate). VFS's own service charges are on top of
+   that and are not in either source. The cancellation charge (INR 3,465) and the
+   extension fee (AED 850) DID survive and are carried in json_schema["x-evCorridor"].
 
 2. The application form's own fields. documents_required opens with "Visa
    Application form duly filled*" and application_form links a PDF that is not in
@@ -1638,18 +1649,70 @@ Not structured, and why.
 // visa_product_id is OURS. VFS names and the catalogue's names overlap on 0.8% of
 // pairs, so no spec may ever key on a name from either.
 
+// The fee row is matched by name, and a missing match is a hard failure rather
+// than a silent zero: a quoted price of Rs 0 is worse than no corridor.
+const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+const FX = readJson("../src/data/fx-rates.json");
+const FEE_ROW = readJson("../src/data/visa-fees.json").ARE?.fees?.find(
+  (f) => f.kind === "tourist_visa" && /single-entry/i.test(f.name) && /60 days/i.test(f.name) && f.amount != null,
+);
+if (!FEE_ROW) {
+  console.error("No 60-day single-entry tourist fee for ARE in src/data/visa-fees.json; refusing to seed a price.");
+  process.exit(1);
+}
+const GOVT_FEE_MINOR = toInrMinor(FEE_ROW.amount, FEE_ROW.currency, FX.rates);
+const SERVICE_FEE_MINOR = readJson("./filing/launch-corridors.json").serviceFeeMinorByChannel?.vfs ?? null;
+
+/** The checklist the price screen shows, read off this form's own documents
+ *  step: unconditional, non-optional slots are required; everything else is
+ *  listed as optional. One definition, so the two cannot disagree. */
+function corridorDocuments() {
+  const step = uiSchema.steps.find((st) => st.id === "documents");
+  return step.blocks
+    .filter((b) => b.kind === "fields")
+    .flatMap((b) => b.fields)
+    .filter((f) => f.widget === "document")
+    .map((f) => ({
+      kind: f.path.replace(/^documents\./, ""),
+      label: f.label,
+      required: !f.optional && !f.visibleWhen,
+      help: f.help ?? null,
+    }));
+}
+
 const CORRIDOR = {
   residence_iso3: "IND",
   destination_iso3: "ARE",
   visa_product_id: "are-tourist-60d-single",
   visa_type: vt.name, // the source's own name, kept for tracing back
-  display_name: "United Arab Emirates — 60-day tourist visa",
+  display_name: "United Arab Emirates tourist visa, 60 days, single entry",
   channel: "vfs", // VFS Global: appointment plus biometrics, so never automatable
-  govt_fee_minor: 0, // UNKNOWN, not free. See NOTE 1
-  service_fee_minor: 0, // not priced. PAYMENT IS DEFERRED
+  govt_fee_minor: GOVT_FEE_MINOR,
+  service_fee_minor: SERVICE_FEE_MINOR ?? 0,
   currency: "INR",
-  govt_fee_paid_by: "applicant", // we never hold the government fee
+  // Atlys model: Earth Visa collects the government fee and pays it.
+  govt_fee_paid_by: "earthvisa",
   processing_days_p50: null, // source's processing_time is null. See NOTE 13
+  max_stay_days: 60,
+  validity_days: 58,
+  entries: "single",
+  documents: corridorDocuments(),
+  source: {
+    govtFee: {
+      amount: FEE_ROW.amount,
+      currency: FEE_ROW.currency,
+      from: "fee_schedule",
+      note: FEE_ROW.name,
+      sourceUrl: FEE_ROW.source_url ?? null,
+      fxDate: FX.date,
+      fxRate: FX.rates.INR / FX.rates[FEE_ROW.currency],
+    },
+    form: { file: SOURCE_FILE, index: SOURCE_INDEX, digest: sourceDigest },
+  },
+  closed_reason:
+    SERVICE_FEE_MINOR == null
+      ? "Not priced: no Earth Visa service fee is set for visa centre filing"
+      : "Closed until opened with --open",
 };
 
 // ── Output modes that need no database ───────────────────────────────────────
@@ -1697,17 +1760,23 @@ const checksum = createHash("sha256").update(JSON.stringify(jsonSchema) + JSON.s
 // Money and openness are set on INSERT and never touched by an update. A seed
 // script that can re-price a live corridor, or re-open one somebody closed, is a
 // seed script that can move money by being run twice.
+// Money is re-priced on a re-run only while the corridor is CLOSED: nobody can
+// be buying it, so correcting the price moves no one's money. An open
+// corridor's price is the ops console's to change. Openness is never touched by
+// an update; --open is the only way in.
 const [corridor] = await sql`
   INSERT INTO corridors
     (residence_iso3, destination_iso3, visa_product_id, visa_type, display_name,
      channel, govt_fee_minor, service_fee_minor, currency, govt_fee_paid_by,
-     processing_days_p50, is_open, closed_reason)
+     processing_days_p50, max_stay_days, validity_days, entries, documents, source,
+     is_open, closed_reason)
   VALUES
     (${CORRIDOR.residence_iso3}, ${CORRIDOR.destination_iso3}, ${CORRIDOR.visa_product_id},
      ${CORRIDOR.visa_type}, ${CORRIDOR.display_name}, ${CORRIDOR.channel},
      ${CORRIDOR.govt_fee_minor}, ${CORRIDOR.service_fee_minor}, ${CORRIDOR.currency},
-     ${CORRIDOR.govt_fee_paid_by}, ${CORRIDOR.processing_days_p50}, FALSE,
-     ${"Government fee unknown: the source's fee table did not survive the crawl. Payment is deferred and no fee has been entered from the official schedule."})
+     ${CORRIDOR.govt_fee_paid_by}, ${CORRIDOR.processing_days_p50}, ${CORRIDOR.max_stay_days},
+     ${CORRIDOR.validity_days}, ${CORRIDOR.entries}, ${JSON.stringify(CORRIDOR.documents)}::jsonb,
+     ${JSON.stringify(CORRIDOR.source)}::jsonb, FALSE, ${CORRIDOR.closed_reason})
   ON CONFLICT (residence_iso3, destination_iso3, visa_product_id) DO UPDATE SET
     visa_type    = EXCLUDED.visa_type,
     display_name = EXCLUDED.display_name,
@@ -1716,10 +1785,24 @@ const [corridor] = await sql`
     -- source states no processing time, and a number here is one an applicant
     -- plans a trip around. An invented 4 or 5 days is worse than "we don't know".
     processing_days_p50 = EXCLUDED.processing_days_p50,
+    max_stay_days = EXCLUDED.max_stay_days,
+    validity_days = EXCLUDED.validity_days,
+    entries      = EXCLUDED.entries,
+    documents    = EXCLUDED.documents,
+    source       = EXCLUDED.source,
+    govt_fee_paid_by = EXCLUDED.govt_fee_paid_by,
+    govt_fee_minor = CASE WHEN corridors.is_open THEN corridors.govt_fee_minor
+                          ELSE EXCLUDED.govt_fee_minor END,
+    service_fee_minor = CASE WHEN corridors.is_open THEN corridors.service_fee_minor
+                             ELSE EXCLUDED.service_fee_minor END,
+    closed_reason = CASE WHEN corridors.is_open THEN corridors.closed_reason
+                         ELSE EXCLUDED.closed_reason END,
     updated_at   = NOW()
-  RETURNING id, is_open, govt_fee_minor`;
+  RETURNING id, is_open, govt_fee_minor, service_fee_minor`;
 
-if (OPEN && !corridor.is_open) {
+if (OPEN && SERVICE_FEE_MINOR == null) {
+  console.error("refusing --open: no service fee is set for the vfs channel in scripts/filing/launch-corridors.json");
+} else if (OPEN && !corridor.is_open) {
   await sql`UPDATE corridors SET is_open = TRUE, closed_reason = NULL, updated_at = NOW() WHERE id = ${corridor.id}`;
   corridor.is_open = true;
 }
@@ -1756,14 +1839,7 @@ console.log(`corridor ${corridor.id}  ${CORRIDOR.residence_iso3} → ${CORRIDOR.
 console.log(`  ${quotesChecked} source quotes verified, digest ${sourceDigest.slice(0, 16)}…`);
 console.log(`  ${jsonSchema["x-evRules"].length} rules, ${jsonSchema.allOf.length} conditionals, ${uiSchema.steps.length} steps`);
 
-if (corridor.is_open && Number(corridor.govt_fee_minor) === 0) {
-  console.log("");
-  console.log("  WARNING: this corridor is OPEN with govt_fee_minor = 0.");
-  console.log("  createDraft() copies that into quoted_govt_fee_minor, so every application");
-  console.log("  quotes a government fee of zero - a figure the source never gave us.");
-  console.log("  Enter the fee from the official schedule, or close the corridor.");
-} else if (!corridor.is_open) {
-  console.log("  closed: the government fee is unknown. Re-run with --open once it is entered.");
-}
+console.log(`  govt fee Rs ${Number(corridor.govt_fee_minor) / 100} (${FEE_ROW.currency} ${FEE_ROW.amount}), service fee Rs ${Number(corridor.service_fee_minor) / 100}`);
+if (!corridor.is_open) console.log(`  closed: ${CORRIDOR.closed_reason}`);
 
 await close();

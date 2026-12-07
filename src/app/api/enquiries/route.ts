@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { noStore } from "@/lib/filing/http";
 import { AuthStoreUnavailableError, accountForToken, bearerToken } from "@/lib/auth/store";
 import {
   ENQUIRY_KINDS,
@@ -30,7 +31,7 @@ function isPlainObject(v: unknown): v is Record<string, unknown> {
 //
 // Summaries, newest first: subject, state and the last thing said. The thread
 // itself is behind /api/enquiries/:id.
-export async function GET(req: Request) {
+async function handleGET(req: Request) {
   const token = bearerToken(req);
   if (!token) return NextResponse.json({ error: "not signed in" }, { status: 401 });
 
@@ -63,7 +64,7 @@ export async function GET(req: Request) {
 // size. They are the person's words and the app's own questions, and an
 // operator reads them; a schema would only turn a typo into a 400 on a screen
 // whose purpose is to let someone ask a human for help.
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   const token = bearerToken(req);
   if (!token) return NextResponse.json({ error: "not signed in" }, { status: 401 });
 
@@ -164,9 +165,11 @@ export async function POST(req: Request) {
       applicationId,
     });
     if (!enquiry) {
+      // The only way to get no row: applicationId is not this account's.
+      // Same answer as for an id that does not exist at all.
       return NextResponse.json(
-        { error: "Could not open the enquiry.", code: "not_created" },
-        { status: 422 },
+        { error: "That application was not found.", code: "not_found" },
+        { status: 404 },
       );
     }
     return NextResponse.json(
@@ -182,4 +185,16 @@ export async function POST(req: Request) {
     }
     throw err;
   }
+}
+
+// Every response depends on the token, including 401 and 404, so all of them
+// are no-store (contract section 0).
+export async function GET(req: Request) {
+  return noStore(await handleGET(req));
+}
+
+// Every response depends on the token, including 401 and 404, so all of them
+// are no-store (contract section 0).
+export async function POST(req: Request) {
+  return noStore(await handlePOST(req));
 }

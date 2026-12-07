@@ -1,5 +1,5 @@
 import { isDatabaseConfigured, makeSql, type Sql } from "@/lib/db";
-import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, randomInt, timingSafeEqual } from "node:crypto";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Account store - Postgres, via the shared wire-protocol client in lib/db.
@@ -10,16 +10,19 @@ import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 // touches this file, and nothing here may ever become required to get an
 // answer.
 //
-// Two identifiers, for two different jobs:
+// Three identifiers, for different jobs:
 //   apple_sub  - Apple's stable subject claim. Survives an email change and is
 //                the join key for Sign in with Apple.
-//   phone      - E.164. The only identifier operations can actually reach a
-//                person on. Apple private relay addresses cannot be relied on.
+//   email      - when email_verified, the join key for email-code sign-in
+//                (one account per verified address) and the only address
+//                ever mailed. An unverified address is just a stored string.
+//   phone      - E.164. Kept for the phone sign-in that still exists.
 //
 // Security contract:
 //   - OTP codes are stored as a SHA-256 hash, never in plaintext, so a database
 //     read cannot be replayed into someone's account.
-//   - Codes are compared with timingSafeEqual.
+//   - Phone codes are compared with timingSafeEqual; email codes in SQL (see
+//     codeFailure for why that is equally safe).
 //   - Attempts are counted server-side and the row is consumed on success, so a
 //     code is strictly one-time even under concurrent verifies.
 //   - Session tokens are stored hashed for the same reason as codes.
@@ -53,6 +56,9 @@ export interface Account {
   id: string;
   phone: string | null;
   email: string | null;
+  /** True when the address was proved: an email code, or Apple's verified
+   *  claim. Only verified addresses sign anyone in or receive mail. */
+  emailVerified: boolean;
   displayName: string | null;
   createdAt: string;
 }
@@ -62,6 +68,7 @@ function rowToAccount(r: Row): Account {
     id: r.id,
     phone: r.phone ?? null,
     email: r.email ?? null,
+    emailVerified: r.email_verified === true,
     displayName: r.display_name ?? null,
     createdAt: new Date(r.created_at).toISOString(),
   };
@@ -185,6 +192,202 @@ export async function recordCodeRequest(phone: string, ip: string): Promise<{
 export const MAX_CODES_PER_PHONE_PER_HOUR = 5;
 export const MAX_CODES_PER_IP_PER_HOUR = 20;
 
+// ── Email codes ──────────────────────────────────────────────────────────────
+//
+// Same security contract as phone codes (hashed, 10 minutes, 5 attempts,
+// one live code per address), but every step is ONE statement, so concurrent
+// requests cannot interleave between a read and a write.
+
+export const MAX_EMAIL_CODES_PER_EMAIL_PER_HOUR = 5;
+export const MAX_EMAIL_CODES_PER_IP_PER_HOUR = 20;
+
+/** A uniformly random 6-digit code. */
+export function newEmailCode(): string {
+  return String(randomInt(0, 1_000_000)).padStart(6, "0");
+}
+
+export type StartEmailCodeResult = { ok: true } | { ok: false; retryAfter: number };
+
+/** Rate-limits, records the request and stores the code, atomically.
+ *
+ *  The limit check, the request row and the code row are one statement so two
+ *  concurrent starts cannot both slip under the limit by reading the same
+ *  count. A refused request writes nothing (see init-auth-db.mjs for why).
+ *  `emailLimit` is a parameter only so the App Review address can skip the
+ *  per-address cap while keeping the per-IP one. */
+export async function startEmailCode(
+  email: string,
+  ip: string,
+  code: string,
+  emailLimit = MAX_EMAIL_CODES_PER_EMAIL_PER_HOUR,
+): Promise<StartEmailCodeResult> {
+  const expiresAt = new Date(Date.now() + CODE_TTL_MINUTES * 60_000).toISOString();
+  return writeQuery(async (sql) => {
+    const rows = (await sql`
+      WITH counts AS (
+        SELECT
+          COUNT(*) FILTER (WHERE email = ${email}) AS e_count,
+          COUNT(*) FILTER (WHERE ip = ${ip})       AS i_count,
+          MIN(created_at) FILTER (WHERE email = ${email}) AS e_oldest,
+          MIN(created_at) FILTER (WHERE ip = ${ip})       AS i_oldest
+        FROM auth_email_code_requests
+        WHERE created_at > NOW() - INTERVAL '1 hour'
+      ), allowed AS (
+        SELECT 1 FROM counts
+        WHERE e_count < ${emailLimit}::int AND i_count < ${MAX_EMAIL_CODES_PER_IP_PER_HOUR}::int
+      ), req AS (
+        INSERT INTO auth_email_code_requests (email, ip)
+        SELECT ${email}, ${ip} FROM allowed
+        RETURNING id
+      ), code AS (
+        INSERT INTO auth_email_codes (email, code_hash, expires_at, attempts)
+        SELECT ${email}, ${sha256(code)}, ${expiresAt}::timestamptz, 0 FROM allowed
+        ON CONFLICT (email) DO UPDATE SET
+          code_hash = EXCLUDED.code_hash, expires_at = EXCLUDED.expires_at,
+          attempts = 0, created_at = NOW()
+        RETURNING email
+      )
+      SELECT
+        EXISTS (SELECT 1 FROM code) AS allowed,
+        GREATEST(1, CEIL(EXTRACT(EPOCH FROM (
+          CASE WHEN e_count >= ${emailLimit}::int THEN e_oldest ELSE i_oldest END
+          + INTERVAL '1 hour' - NOW()))))::int AS retry_after
+      FROM counts`) as Row[];
+    const r = rows[0];
+    return r?.allowed ? { ok: true } : { ok: false, retryAfter: Number(r?.retry_after ?? 3600) };
+  });
+}
+
+export type CodeFailure =
+  | { ok: false; reason: "expired" }
+  | { ok: false; reason: "incorrect"; attemptsRemaining: number };
+
+export type EmailVerifyResult = { ok: true; account: Account } | CodeFailure;
+
+/** Reads the code half of an email verification statement. Both statements
+ *  below share it: `hit` consumes the code when it matches; `miss` counts a
+ *  wrong guess. They are mutually exclusive by `code_hash`, and both re-check
+ *  `attempts < 5` under the row lock, so concurrent guesses can never exceed
+ *  five in total and a code is redeemed at most once.
+ *
+ *  The hash comparison happens in SQL rather than with timingSafeEqual. The
+ *  value compared is SHA-256 of a guess, which an attacker cannot steer
+ *  towards a chosen prefix of the stored hash, and guesses are capped at five,
+ *  so there is no timing signal worth having.
+ *
+ *  Returns null on a hit, so the caller decides what success means. */
+function codeFailure(r: Row | undefined): CodeFailure | null {
+  if (r?.hit) return null;
+  if (r?.miss_attempts != null) {
+    return {
+      ok: false,
+      reason: "incorrect",
+      attemptsRemaining: Math.max(0, MAX_ATTEMPTS - Number(r.miss_attempts)),
+    };
+  }
+  // No live code: never issued, already used, expired, or burned by five wrong
+  // guesses. All of them mean the same thing to the person: ask for a new one.
+  return { ok: false, reason: "expired" };
+}
+
+function isUniqueViolation(err: unknown): boolean {
+  return typeof err === "object" && err !== null && "code" in err && err.code === "23505";
+}
+
+/** Verifies and consumes a code, then finds or creates the account for that
+ *  verified address: all in one statement, so a consumed code always yields
+ *  an account. Creating on first verify is the whole sign-up. */
+export async function verifyEmailCode(
+  email: string,
+  code: string,
+): Promise<EmailVerifyResult> {
+  return writeQuery(async (sql) => {
+    const rows = (await sql`
+      WITH hit AS (
+        DELETE FROM auth_email_codes
+        WHERE email = ${email} AND code_hash = ${sha256(code)}
+          AND expires_at > NOW() AND attempts < ${MAX_ATTEMPTS}::int
+        RETURNING email
+      ), miss AS (
+        UPDATE auth_email_codes SET attempts = attempts + 1
+        WHERE email = ${email} AND code_hash <> ${sha256(code)}
+          AND expires_at > NOW() AND attempts < ${MAX_ATTEMPTS}::int
+        RETURNING attempts
+      ), acct AS (
+        INSERT INTO accounts (email, email_verified)
+        SELECT email, TRUE FROM hit
+        ON CONFLICT ((lower(email))) WHERE email_verified
+        DO UPDATE SET email_verified = TRUE
+        RETURNING *
+      )
+      SELECT
+        EXISTS (SELECT 1 FROM hit) AS hit,
+        (SELECT attempts FROM miss) AS miss_attempts,
+        (SELECT row_to_json(acct) FROM acct) AS account`) as Row[];
+    const r = rows[0];
+    return codeFailure(r) ?? { ok: true, account: rowToAccount(r.account) };
+  });
+}
+
+export type LinkEmailResult =
+  | EmailVerifyResult
+  | { ok: false; reason: "email_taken" }
+  | { ok: false; reason: "no_such_account" };
+
+/** Verifies a code and sets that address, verified, on an existing account.
+ *
+ *  The code is checked BEFORE whether the address is taken is revealed, so
+ *  this cannot be used to probe which addresses have accounts without reading
+ *  their mail. A correct code for a taken address is still consumed: the
+ *  conflict is permanent, so there is nothing a retry could achieve. */
+export async function linkEmailToAccount(
+  accountId: string,
+  email: string,
+  code: string,
+): Promise<LinkEmailResult> {
+  return writeQuery(async (sql) => {
+    let rows: Row[];
+    try {
+      rows = (await sql`
+        WITH hit AS (
+          DELETE FROM auth_email_codes
+          WHERE email = ${email} AND code_hash = ${sha256(code)}
+            AND expires_at > NOW() AND attempts < ${MAX_ATTEMPTS}::int
+          RETURNING email
+        ), miss AS (
+          UPDATE auth_email_codes SET attempts = attempts + 1
+          WHERE email = ${email} AND code_hash <> ${sha256(code)}
+            AND expires_at > NOW() AND attempts < ${MAX_ATTEMPTS}::int
+          RETURNING attempts
+        ), taken AS (
+          SELECT 1 FROM accounts
+          WHERE email_verified AND lower(email) = ${email} AND id <> ${accountId}::uuid
+        ), upd AS (
+          UPDATE accounts SET email = hit.email, email_verified = TRUE
+          FROM hit
+          WHERE accounts.id = ${accountId}::uuid AND NOT EXISTS (SELECT 1 FROM taken)
+          RETURNING accounts.*
+        )
+        SELECT
+          EXISTS (SELECT 1 FROM hit) AS hit,
+          (SELECT attempts FROM miss) AS miss_attempts,
+          EXISTS (SELECT 1 FROM taken) AS taken,
+          (SELECT row_to_json(upd) FROM upd) AS account`) as Row[];
+    } catch (err) {
+      // Two accounts linking the same address at the same instant both pass
+      // `taken`; the unique index refuses the second. Same answer as above.
+      if (isUniqueViolation(err)) return { ok: false, reason: "email_taken" };
+      throw err;
+    }
+    const r = rows[0];
+    const failure = codeFailure(r);
+    if (failure) return failure;
+    if (r.taken) return { ok: false, reason: "email_taken" };
+    if (!r.account) return { ok: false, reason: "no_such_account" };
+    return { ok: true, account: rowToAccount(r.account) };
+  });
+}
+
 // ── Accounts ─────────────────────────────────────────────────────────────────
 
 export async function upsertAccountByPhone(phone: string): Promise<Account> {
@@ -215,22 +418,81 @@ export async function upsertAccountByPhone(phone: string): Promise<Account> {
  *
  *  `email` and `displayName` are COALESCEd rather than assigned, because Apple
  *  returns them only on the very first authorization for an Apple ID and sends
- *  null every time after. Assigning would wipe the name on second sign-in. */
+ *  null every time after. Assigning would wipe the name on second sign-in.
+ *
+ *  `verifiedEmail` (lowercase) is set only when the address came from Apple's
+ *  signed token with email_verified. Then, and only then:
+ *    - a first Apple sign-in whose address already holds a verified email-code
+ *      account LINKS to that account instead of creating a second one. Both
+ *      sides proved ownership of the same mailbox, so they are one person, and
+ *      two accounts would split their applications across sign-in methods;
+ *    - a new account is marked email_verified, unless another account already
+ *      holds that verified address (the unique index would refuse it).
+ *  An address the client typed is stored but never verified.
+ *
+ *  One statement: the link UPDATE and the upsert never touch the same row (the
+ *  link requires that no row has this apple_sub yet; the upsert's conflict
+ *  target is exactly that row). */
 export async function upsertAccountByApple(
   appleSub: string,
   email: string | null,
   displayName: string | null,
+  verifiedEmail: string | null = null,
 ): Promise<Account> {
   return writeQuery(async (sql) => {
     const rows = (await sql`
-      INSERT INTO accounts (apple_sub, email, display_name)
-      VALUES (${appleSub}, ${email}, ${displayName})
-      ON CONFLICT (apple_sub) WHERE apple_sub IS NOT NULL
-      DO UPDATE SET
-        email = COALESCE(accounts.email, EXCLUDED.email),
-        display_name = COALESCE(accounts.display_name, EXCLUDED.display_name)
-      RETURNING *`) as Row[];
+      WITH linked AS (
+        UPDATE accounts
+        SET apple_sub = ${appleSub}, display_name = COALESCE(display_name, ${displayName})
+        WHERE ${verifiedEmail}::text IS NOT NULL
+          AND apple_sub IS NULL AND email_verified AND lower(email) = ${verifiedEmail}
+          AND NOT EXISTS (SELECT 1 FROM accounts WHERE apple_sub = ${appleSub})
+        RETURNING *
+      ), upserted AS (
+        INSERT INTO accounts (apple_sub, email, email_verified, display_name)
+        SELECT ${appleSub}, ${email},
+               ${verifiedEmail}::text IS NOT NULL AND NOT EXISTS (
+                 SELECT 1 FROM accounts
+                 WHERE email_verified AND lower(email) = ${verifiedEmail}
+                   AND apple_sub IS DISTINCT FROM ${appleSub}),
+               ${displayName}
+        WHERE NOT EXISTS (SELECT 1 FROM linked)
+        ON CONFLICT (apple_sub) WHERE apple_sub IS NOT NULL
+        DO UPDATE SET
+          email_verified = CASE
+            WHEN accounts.email IS NULL THEN EXCLUDED.email_verified
+            WHEN lower(accounts.email) = lower(EXCLUDED.email)
+              THEN accounts.email_verified OR EXCLUDED.email_verified
+            ELSE accounts.email_verified END,
+          email = COALESCE(accounts.email, EXCLUDED.email),
+          display_name = COALESCE(accounts.display_name, EXCLUDED.display_name)
+        RETURNING *
+      )
+      SELECT * FROM linked UNION ALL SELECT * FROM upserted`) as Row[];
     return rowToAccount(rows[0]);
+  });
+}
+
+/** Stores (replaces) the encrypted Apple refresh token. Replacing is right:
+ *  Apple issues a new one per authorization and the newest is the one that
+ *  is certainly still valid when the account is deleted. */
+export async function setAppleRefreshToken(accountId: string, encrypted: string): Promise<void> {
+  await writeQuery(
+    (sql) => sql`
+      UPDATE accounts SET apple_refresh_token_enc = ${encrypted} WHERE id = ${accountId}::uuid`,
+  );
+}
+
+/** Sets or clears the display name. Returns null when the account is gone. */
+export async function updateDisplayName(
+  accountId: string,
+  displayName: string | null,
+): Promise<Account | null> {
+  return writeQuery(async (sql) => {
+    const rows = (await sql`
+      UPDATE accounts SET display_name = ${displayName}
+      WHERE id = ${accountId}::uuid RETURNING *`) as Row[];
+    return rows.length ? rowToAccount(rows[0]) : null;
   });
 }
 
@@ -274,7 +536,7 @@ export async function linkPhoneToAccount(
       // The SELECT above is not a lock, so two concurrent links of the same
       // number can both pass it. Postgres still refuses the second one; treat
       // that identically rather than as an outage.
-      if ((err as { code?: string })?.code === "23505") {
+      if (isUniqueViolation(err)) {
         return { ok: false, reason: "phone_taken" } as const;
       }
       throw err;
@@ -311,9 +573,20 @@ export async function accountForToken(token: string): Promise<Account | null> {
   });
 }
 
-export async function revokeSession(token: string): Promise<void> {
+/** Revokes a session and, when the client names it, the push device it signed
+ *  out on.
+ *
+ *  One statement, and the device delete is scoped to the account the session
+ *  belonged to: a device token from the header alone is not proof of
+ *  ownership, so without a live session no device is touched. */
+export async function revokeSession(token: string, deviceToken: string | null = null): Promise<void> {
   await writeQuery(
-    (sql) => sql`DELETE FROM auth_sessions WHERE token_hash = ${sha256(token)}`,
+    (sql) => sql`
+      WITH s AS (
+        DELETE FROM auth_sessions WHERE token_hash = ${sha256(token)} RETURNING account_id
+      )
+      DELETE FROM devices
+      WHERE token = ${deviceToken} AND account_id IN (SELECT account_id FROM s)`,
   );
 }
 
@@ -326,23 +599,81 @@ export function bearerToken(req: Request): string | null {
 
 // ── Account deletion ─────────────────────────────────────────────────────────
 
+/** Notification topics whose pending outbox rows die with the account. Listed
+ *  rather than "every row with this accountId" because the outbox may also
+ *  carry work that must OUTLIVE the account (purging stored bytes), and
+ *  deleting that would leave the very files the person asked us to erase. */
+const NOTIFICATION_TOPICS: string[] = [
+  "application.ready",
+  "application.paid",
+  "application.transition",
+  "application.action_required",
+  "application.outcome_ready",
+  "enquiry.created",
+  "enquiry.message",
+  "enquiry.replied",
+];
+
+export interface DeletedAccount {
+  /** Encrypted Apple refresh token, to revoke at Apple after the row is gone. */
+  appleRefreshTokenEnc: string | null;
+  /** Stored objects queued in storage_deletions by the same statement. */
+  storageRefs: { bucket: string; key: string }[];
+}
+
 /** Permanently deletes an account and everything belonging to it.
  *
  *  App Store Guideline 5.1.1(v) requires that an app supporting account
  *  creation also offers account DELETION from inside the app, not via a support
  *  email or a web form. This is the endpoint behind that.
  *
- *  A real delete, not a soft one. Sessions, codes and applications cascade from
- *  the foreign key; the account row itself goes. Anything added later that
- *  references an account MUST declare ON DELETE CASCADE, or this silently stops
- *  being a full deletion and the guarantee becomes a lie.
+ *  A real delete, not a soft one, and ONE statement so it cannot half-happen:
+ *    - every stored document's object is queued in storage_deletions (the
+ *      rows that point at the bytes are about to cascade away, and after that
+ *      nothing would know the bytes exist);
+ *    - pending notification rows for the account are dropped, so nobody is
+ *      emailed about an application that no longer exists;
+ *    - devices go explicitly (they also cascade; explicit so the intent is
+ *      visible here, where the guarantee is made);
+ *    - the account row goes, and sessions, codes, applications and enquiries
+ *      cascade from it. Anything added later that references an account MUST
+ *      declare ON DELETE CASCADE, or this silently stops being a full deletion.
+ *  Every CTE sees the same snapshot, so the document SELECT reads the rows
+ *  before the account delete cascades them away.
  *
- *  Returns false when the account no longer exists, which is treated as success
- *  by the route: the caller asked for it to be gone and it is gone. */
-export async function deleteAccount(accountId: string): Promise<boolean> {
+ *  Returns null when the account no longer exists, which the route treats as
+ *  success: the caller asked for it to be gone and it is gone. */
+export async function deleteAccount(accountId: string): Promise<DeletedAccount | null> {
   return writeQuery(async (sql) => {
     const rows = (await sql`
-      DELETE FROM accounts WHERE id = ${accountId}::uuid RETURNING id`) as Row[];
-    return rows.length > 0;
+      WITH files AS (
+        INSERT INTO storage_deletions (bucket, object_key, reason)
+        SELECT d.s3_bucket, d.s3_key, 'account_deleted'
+        FROM documents d JOIN applications a ON a.id = d.application_id
+        WHERE a.account_id = ${accountId}::uuid
+        ON CONFLICT (bucket, object_key) DO NOTHING
+        RETURNING bucket, object_key
+      ), pending AS (
+        DELETE FROM outbox
+        WHERE published_at IS NULL
+          AND topic = ANY(${NOTIFICATION_TOPICS}::text[])
+          AND payload->>'accountId' = ${accountId}
+        RETURNING id
+      ), devs AS (
+        DELETE FROM devices WHERE account_id = ${accountId}::uuid RETURNING token
+      ), acct AS (
+        DELETE FROM accounts WHERE id = ${accountId}::uuid RETURNING apple_refresh_token_enc
+      )
+      SELECT
+        (SELECT apple_refresh_token_enc FROM acct) AS apple_refresh_token_enc,
+        EXISTS (SELECT 1 FROM acct) AS deleted,
+        (SELECT COALESCE(json_agg(json_build_object('bucket', bucket, 'key', object_key)), '[]'::json)
+           FROM files) AS files`) as Row[];
+    const r = rows[0];
+    if (!r?.deleted) return null;
+    return {
+      appleRefreshTokenEnc: r.apple_refresh_token_enc ?? null,
+      storageRefs: (r.files ?? []) as { bucket: string; key: string }[],
+    };
   });
 }

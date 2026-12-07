@@ -60,6 +60,17 @@ export function getCloudSqlConfig(env: Environment = process.env) {
   return { connectionName, user, database };
 }
 
+/** Resend REST transport for src/lib/email/send.ts. */
+export function getResendConfig(env: Environment = process.env) {
+  const apiKey = required(env, "RESEND_API_KEY");
+  const from = required(env, "EMAIL_FROM");
+  const fromEmail = mailbox(from);
+  if (!/^re_[A-Za-z0-9_]{8,}$/.test(apiKey)) {
+    throw new GcpConfigurationError("RESEND_API_KEY must be a Resend API key (re_...)");
+  }
+  return { apiKey, from, fromEmail };
+}
+
 export function getGmailConfig(env: Environment = process.env) {
   const from = required(env, "EMAIL_FROM");
   const delegatedUser = required(env, "GMAIL_DELEGATED_USER").toLowerCase();
@@ -123,8 +134,15 @@ const CAPABILITIES: {
   },
   {
     name: "email",
-    vars: ["EMAIL_FROM", "GMAIL_DELEGATED_USER", "GMAIL_SERVICE_ACCOUNT_EMAIL"],
-    read: getGmailConfig,
+    vars: ["EMAIL_FROM", "RESEND_API_KEY", "GMAIL_DELEGATED_USER", "GMAIL_SERVICE_ACCOUNT_EMAIL"],
+    // Resend (src/lib/email/send.ts) or the Gmail seat. Resend alone needs no
+    // Gmail variables; any Gmail variable present means Gmail must be whole.
+    read: (env) => {
+      if (env.RESEND_API_KEY?.trim()) getResendConfig(env);
+      if (!env.RESEND_API_KEY?.trim() || env.GMAIL_DELEGATED_USER?.trim() || env.GMAIL_SERVICE_ACCOUNT_EMAIL?.trim()) {
+        getGmailConfig(env);
+      }
+    },
   },
 ];
 

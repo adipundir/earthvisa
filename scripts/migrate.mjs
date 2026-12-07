@@ -28,7 +28,10 @@ const STEPS = [
   "./init-reports-db.mjs",
   "./init-subscribers-db.mjs",
   "./init-filing-db.mjs",
+  "./init-payments-db.mjs",
   "./init-enquiries-db.mjs",
+  "./init-notify-db.mjs",
+  "./init-ops-db.mjs",
 ];
 
 // Enforce the "keep it exhaustive" rule rather than merely asking for it. An

@@ -1,0 +1,20 @@
+{
+  "_comment": "Business config for scripts/seed-corridors.mjs. residence: who the catalog is for. open: destination ISO3 codes put on sale at launch (a corridor still stays closed if its government fee is unknown). serviceFeeMinorByChannel: Earth Visa's fee per traveller in paise; null = not priced, so the corridor stays closed. closed: destination -> reason, to hold a corridor back on purpose.",
+  "residence": "IND",
+  "currency": "INR",
+  "serviceFeeMinorByChannel": {
+    "eta": 49900,
+    "e_visa": 99900,
+    "embassy": null,
+    "vfs": null
+  },
+  "open": [
+    "VNM", "IDN", "LKA", "KEN", "GEO", "AZE", "UZB", "OMN", "KHM", "LAO",
+    "ETH", "MMR", "TZA", "UGA", "ZMB", "ZWE", "MDG", "TJK", "KGZ", "EGY",
+    "QAT", "HKG", "BHR"
+  ],
+  "closed": {
+    "UKR": "Not selling while travel advisories for Ukraine are in force",
+    "RUS": "Held back until payment and sanctions checks for Russia are reviewed"
+  }
+}

@@ -7,17 +7,24 @@ import {
   verifyPhoneCode,
 } from "@/lib/auth/store";
 import { normalisePhone } from "@/lib/auth/phone";
+import { isPhoneAuthAvailable } from "@/lib/auth/sms";
 
-// POST /api/auth/phone/link { phone, code } -> account
+// POST /api/auth/phone/link { phone, code } -> { account }
 //
 // Attaches a callable number to an account created through Apple. Required
 // before Earth Visa can file an application on someone's behalf: an Apple
 // private relay address forwards mail but is not something operations can ring
 // when a consulate raises a question about a submission.
-export async function POST(req: Request) {
+async function handle(req: Request): Promise<NextResponse> {
   const token = bearerToken(req);
-  if (!token) return NextResponse.json({ error: "not signed in" }, { status: 401 });
+  if (!token) return NextResponse.json({ error: "Please sign in again.", code: "unauthenticated" }, { status: 401 });
 
+  if (!isPhoneAuthAvailable()) {
+    return NextResponse.json(
+      { error: "Phone sign-in is unavailable. Please use another sign-in method.", code: "phone_unavailable" },
+      { status: 503 },
+    );
+  }
   let body: Record<string, unknown>;
   try {
     body = await req.json();
@@ -36,7 +43,7 @@ export async function POST(req: Request) {
 
   try {
     const account = await accountForToken(token);
-    if (!account) return NextResponse.json({ error: "session expired" }, { status: 401 });
+    if (!account) return NextResponse.json({ error: "Please sign in again.", code: "unauthenticated" }, { status: 401 });
 
     const result = await verifyPhoneCode(phone, code);
     if (!result.ok) {
@@ -51,14 +58,14 @@ export async function POST(req: Request) {
     }
 
     const linked = await linkPhoneToAccount(account.id, phone);
-    if (linked.ok) return NextResponse.json(linked.account);
+    if (linked.ok) return NextResponse.json({ account: linked.account });
     if (linked.reason === "no_such_account") {
       return NextResponse.json({ error: "account not found" }, { status: 404 });
     }
     if (linked.reason === "already_linked") {
       // Idempotent: this number is already on this account. Nothing to do, and
       // certainly not an error worth making the user retry.
-      return NextResponse.json(account);
+      return NextResponse.json({ account });
     }
     // 409, not 503. The number belongs to another account and no amount of
     // retrying will change that - and each retry costs the user a fresh OTP.
@@ -79,4 +86,11 @@ export async function POST(req: Request) {
     }
     throw err;
   }
+}
+
+// Every auth response is no-store (contract section 0), errors included.
+export async function POST(req: Request) {
+  const res = await handle(req);
+  res.headers.set("cache-control", "no-store");
+  return res;
 }

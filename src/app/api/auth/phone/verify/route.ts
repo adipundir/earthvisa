@@ -6,13 +6,20 @@ import {
   verifyPhoneCode,
 } from "@/lib/auth/store";
 import { normalisePhone } from "@/lib/auth/phone";
+import { isPhoneAuthAvailable } from "@/lib/auth/sms";
 
 // POST /api/auth/phone/verify { phone, code } -> { token, account }
 //
 // Verifying a code is what creates the account. There is no separate sign-up:
 // a number that has never been seen gets an account, a number that has gets its
 // existing one, and from the app's side both are just "signed in".
-export async function POST(req: Request) {
+async function handle(req: Request): Promise<NextResponse> {
+  if (!isPhoneAuthAvailable()) {
+    return NextResponse.json(
+      { error: "Phone sign-in is unavailable. Please use another sign-in method.", code: "phone_unavailable" },
+      { status: 503 },
+    );
+  }
   let body: Record<string, unknown>;
   try {
     body = await req.json();
@@ -77,4 +84,11 @@ export async function POST(req: Request) {
     }
     throw err;
   }
+}
+
+// Every auth response is no-store (contract section 0), errors included.
+export async function POST(req: Request) {
+  const res = await handle(req);
+  res.headers.set("cache-control", "no-store");
+  return res;
 }

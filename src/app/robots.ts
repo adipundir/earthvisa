@@ -34,8 +34,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // The /api routes are data endpoints, not indexable pages.
-        disallow: "/api/",
+        // The /api routes are data endpoints, not indexable pages. /ops is the
+        // operator console and /pay the per-checkout payment page: both are
+        // private, per-person surfaces with nothing for a search engine.
+        disallow: ["/api/", "/ops", "/pay"],
       },
       {
         // Backlink and SEO-tool crawlers walk all ~40,000 URLs on a schedule

@@ -9,10 +9,7 @@ import {
 } from "../src/lib/gcp-config";
 import { clientIp } from "../src/lib/client-ip";
 import { isPhoneAuthAvailable } from "../src/lib/auth/sms";
-import {
-  UploadRejectedError,
-  presignDocumentUpload,
-} from "../src/lib/filing/uploads";
+import { UploadRejectedError, signUpload } from "../src/lib/filing/storage";
 
 const originalEnv = { ...process.env };
 const mutableEnv = process.env as Record<string, string | undefined>;
@@ -90,11 +87,10 @@ test("phone auth is fail-closed in production", () => {
 
 test("upload validation rejects unsupported files before GCP access", async () => {
   await assert.rejects(
-    presignDocumentUpload({
-      applicationId: "00000000-0000-0000-0000-000000000000",
-      contentType: "image/heic",
-      byteSize: 2048,
-    }),
+    signUpload(
+      { bucket: "earthvisa-docs-quarantine", key: "applications/x/y.heic" },
+      { contentType: "image/heic", byteSize: 2048 },
+    ),
     UploadRejectedError,
   );
 });

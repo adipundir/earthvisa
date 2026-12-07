@@ -185,7 +185,9 @@ export interface CreateEnquiryInput {
  *  The system line ("Earth Visa has your enquiry...") is written as a message
  *  rather than rendered by the app, so the thread a person reads a year later
  *  still says what they were told at the time, and so changing the wording does
- *  not rewrite history. */
+ *  not rewrite history.
+ *
+ *  Null when `applicationId` is not one of this account's applications. */
 export async function createEnquiry(
   accountId: string,
   input: CreateEnquiryInput,
@@ -205,11 +207,18 @@ export async function createEnquiry(
       try {
         const rows = (await sql`
           WITH created AS (
+            -- The linked application must be the caller's own. Without this an
+            -- enquiry could point at someone else's application id, and the ops
+            -- console would show that stranger's file as the context of this
+            -- conversation. Not ours = no row = the route answers 404.
             INSERT INTO enquiries (account_id, reference_code, kind, subject, answers, application_id)
-            VALUES (${accountId}::uuid, ${referenceCode()}, ${input.kind},
-                    ${JSON.stringify(input.subject)}::jsonb,
-                    ${JSON.stringify(input.answers)}::jsonb,
-                    ${input.applicationId}::uuid)
+            SELECT ${accountId}::uuid, ${referenceCode()}::text, ${input.kind}::text,
+                   ${JSON.stringify(input.subject)}::jsonb,
+                   ${JSON.stringify(input.answers)}::jsonb,
+                   ${input.applicationId}::uuid
+            WHERE ${input.applicationId}::uuid IS NULL
+               OR EXISTS (SELECT 1 FROM applications
+                          WHERE id = ${input.applicationId}::uuid AND account_id = ${accountId}::uuid)
             RETURNING id, reference_code
           ),
           opening AS (
@@ -224,8 +233,8 @@ export async function createEnquiry(
           note AS (
             INSERT INTO outbox (topic, payload, dedupe_key)
             SELECT 'enquiry.created',
-                   jsonb_build_object('enquiryId', c.id, 'referenceCode', c.reference_code,
-                                      'kind', ${input.kind}),
+                   jsonb_build_object('accountId', ${accountId}::uuid, 'enquiryId', c.id,
+                                      'referenceCode', c.reference_code, 'kind', ${input.kind}::text),
                    'enquiry.created:' || c.id::text
             FROM created c
           )
@@ -331,7 +340,8 @@ export async function addMessage(
       note AS (
         INSERT INTO outbox (topic, payload)
         SELECT 'enquiry.message',
-               jsonb_build_object('enquiryId', m.id, 'referenceCode', m.reference_code)
+               jsonb_build_object('accountId', ${accountId}::uuid, 'enquiryId', m.id,
+                                  'referenceCode', m.reference_code)
         FROM moved m
       )
       SELECT id FROM moved`) as Row[];

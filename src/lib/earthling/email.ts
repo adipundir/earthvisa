@@ -1,19 +1,10 @@
-import { getGmailConfig } from "@/lib/gcp-config";
-import { sendWorkspaceEmail } from "@/lib/email/gmail";
+import { EmailUnavailableError, isEmailConfigured, sendEmail } from "@/lib/email/send";
+import { escapeHtml } from "@/lib/email/template";
 
 export type SendResult =
   | { ok: true; id: string }
   | { ok: false; error: string }
   | { ok: false; skipped: true };
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
 
 export async function sendClaimVerificationEmail(opts: {
   to: string;
@@ -22,17 +13,9 @@ export async function sendClaimVerificationEmail(opts: {
   percentile: number;
   verifyUrl: string;
 }): Promise<SendResult> {
-  try {
-    getGmailConfig();
-  } catch (error) {
-    if (process.env.NODE_ENV === "production") {
-      console.error(
-        "[earthling] Gmail sender configuration is invalid:",
-        error instanceof Error ? error.message : String(error),
-      );
-    }
-    return { ok: false, skipped: true };
-  }
+  // No transport: skipped, not failed. The claim route treats that as "set
+  // up without email" rather than an outage.
+  if (!isEmailConfigured()) return { ok: false, skipped: true };
 
   const { to, username, reach, percentile, verifyUrl } = opts;
   const safeUsername = escapeHtml(username);
@@ -63,7 +46,7 @@ export async function sendClaimVerificationEmail(opts: {
 </div>`;
 
   try {
-    const id = await sendWorkspaceEmail({
+    const { id } = await sendEmail({
       to,
       subject: `Confirm @${username} · citizen of Earth with ${reach} destinations`,
       text:
@@ -74,8 +57,9 @@ export async function sendClaimVerificationEmail(opts: {
     });
     return { ok: true, id };
   } catch (err) {
+    if (err instanceof EmailUnavailableError) return { ok: false, skipped: true };
     console.error(
-      "[earthling] Gmail API send failed:",
+      "[earthling] email send failed:",
       err instanceof Error ? `${err.name}: ${err.message.slice(0, 300)}` : err,
     );
     return { ok: false, error: "send_failed" };

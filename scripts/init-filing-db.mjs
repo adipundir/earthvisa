@@ -17,10 +17,10 @@
 //   2. Forms are DATA. 10,396 corridor x visa-type combinations make
 //      hand-built screens impossible, so a form_versions row carries a JSON
 //      Schema plus a UI schema and one generic renderer on iOS draws it.
-//   3. PAYMENT IS DEFERRED. Collecting the government fee bundled with a
-//      service fee likely puts us inside RBI's payment-aggregator perimeter.
-//      The money tables exist so the seam is in the right place; no capture,
-//      gateway call or checkout is built against them yet.
+//   3. PAYMENT is a separate slice (scripts/init-payments-db.mjs). This file
+//      owns the money tables' shape; capture, refunds and the ledger are
+//      written by src/lib/payments. Filing itself only ever INSERTS a pending
+//      refund (withdrawal of a paid, not yet filed application).
 import { connect } from "./lib/db.mjs";
 
 // .env.local loading and the DATABASE_URL check live in the shared helper.
@@ -115,6 +115,27 @@ await sql`
 await sql`
   CREATE INDEX IF NOT EXISTS corridors_open_by_residence
     ON corridors (residence_iso3, destination_iso3) WHERE is_open`;
+
+// App v1 catalog columns. All nullable: a government that does not publish a
+// processing time or a validity period gets null, and the app omits what is
+// null rather than inventing a number.
+//
+// documents is the checklist the corridor asks for, as
+// [{kind, label, required, help}]. It is data on the corridor (not only inside
+// the form) because the app shows it on the price screen, before a draft exists.
+//
+// source records where the government fee and the rest came from (dataset
+// version, original currency and amount, FX rate used), so a price can always
+// be traced back to the number it was converted from.
+await sql`ALTER TABLE corridors ADD COLUMN IF NOT EXISTS processing_days_min INT CHECK (processing_days_min >= 0)`;
+await sql`ALTER TABLE corridors ADD COLUMN IF NOT EXISTS processing_days_max INT CHECK (processing_days_max >= 0)`;
+await sql`ALTER TABLE corridors ADD COLUMN IF NOT EXISTS max_stay_days INT CHECK (max_stay_days > 0)`;
+await sql`ALTER TABLE corridors ADD COLUMN IF NOT EXISTS validity_days INT CHECK (validity_days > 0)`;
+await sql`
+  ALTER TABLE corridors ADD COLUMN IF NOT EXISTS entries TEXT
+    CHECK (entries IN ('single', 'multiple'))`;
+await sql`ALTER TABLE corridors ADD COLUMN IF NOT EXISTS documents JSONB NOT NULL DEFAULT '[]'::jsonb`;
+await sql`ALTER TABLE corridors ADD COLUMN IF NOT EXISTS source JSONB NOT NULL DEFAULT '{}'::jsonb`;
 
 // The form itself, as data. json_schema carries shape and validation; ui_schema
 // carries order, grouping and conditionals. Two documents rather than one
@@ -262,6 +283,18 @@ await sql`
     ON applications (retention_delete_after)
     WHERE retention_delete_after IS NOT NULL`;
 
+// Travellers on one trip share a group_id. Nullable so the column can be added
+// to a populated table; every draft created by the app sets it, and the
+// backfill below gives older rows a group of their own (a group of one is
+// exactly what they were).
+await sql`ALTER TABLE applications ADD COLUMN IF NOT EXISTS group_id UUID`;
+await sql`UPDATE applications SET group_id = id WHERE group_id IS NULL`;
+// "Add a traveller to this trip" looks the group up by (account, group): the
+// account first, because a group id is only meaningful inside one account.
+await sql`
+  CREATE INDEX IF NOT EXISTS applications_by_group
+    ON applications (account_id, group_id) WHERE group_id IS NOT NULL`;
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Applicants
 // ─────────────────────────────────────────────────────────────────────────────
@@ -379,6 +412,29 @@ await sql`CREATE INDEX IF NOT EXISTS documents_application ON documents (applica
 await sql`
   CREATE INDEX IF NOT EXISTS documents_awaiting_scan
     ON documents (created_at) WHERE scan_state = 'pending'`;
+
+// origin separates what the applicant uploaded from what an operator attached
+// (the visa, a refusal letter, a receipt). The two never mix in the app: the
+// checklist shows applicant documents, the outcome card shows operator ones,
+// and only applicant documents can be deleted by the applicant.
+//
+// status is the upload lifecycle, distinct from scan_state:
+//   awaiting_upload - row exists, URL signed, bytes not confirmed
+//   uploaded        - `complete` confirmed the object exists, has the declared
+//                     size and its magic bytes match the declared type
+//   rejected        - `complete` found a mismatch; the object was deleted
+// A row is never trusted to describe bytes until `complete` has looked.
+await sql`
+  ALTER TABLE documents ADD COLUMN IF NOT EXISTS origin TEXT NOT NULL DEFAULT 'applicant'
+    CHECK (origin IN ('applicant', 'operator'))`;
+await sql`ALTER TABLE documents ADD COLUMN IF NOT EXISTS filename TEXT`;
+await sql`
+  ALTER TABLE documents ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'awaiting_upload'
+    CHECK (status IN ('awaiting_upload', 'uploaded', 'rejected'))`;
+// Rows from before `complete` existed recorded success only as uploaded_at.
+await sql`
+  UPDATE documents SET status = 'uploaded'
+  WHERE status = 'awaiting_upload' AND uploaded_at IS NOT NULL`;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Money. Modelled, not built.
@@ -761,5 +817,5 @@ const [counts] = await sql`
 console.log("filing schema ready");
 console.log(`  cleaned ${expiredKeys.length} expired idempotency keys, ${sentOutbox.length} published outbox rows`);
 console.log(`  ${counts.corridors} corridors (${counts.open_corridors} open), ${counts.forms} form versions, ${counts.applications} applications`);
-console.log("  payment capture is deliberately not implemented; the tables exist so the seam does");
+console.log("  payments, refunds and the ledger are written by the payments slice");
 await close();

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { noStore } from "@/lib/filing/http";
 import { AuthStoreUnavailableError, accountForToken, bearerToken } from "@/lib/auth/store";
 import { EnquiryStoreUnavailableError, addMessage, isUuid } from "@/lib/enquiries";
 
@@ -11,7 +12,7 @@ const MAX_MESSAGE_CHARS = 4000;
 // The person's next message in the thread. Returns the whole enquiry as it now
 // stands, so the app redraws from one truth rather than appending locally and
 // hoping the server agrees.
-export async function POST(req: Request, ctx: { params: Promise<{ id: string }> }) {
+async function handlePOST(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const token = bearerToken(req);
   if (!token) return NextResponse.json({ error: "not signed in" }, { status: 401 });
 
@@ -62,4 +63,10 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
     }
     throw err;
   }
+}
+
+// Every response depends on the token, including 401 and 404, so all of them
+// are no-store (contract section 0).
+export async function POST(req: Request, ctx: { params: Promise<{ id: string }> }) {
+  return noStore(await handlePOST(req, ctx));
 }

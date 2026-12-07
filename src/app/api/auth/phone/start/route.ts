@@ -22,7 +22,7 @@ import { normalisePhone } from "@/lib/auth/phone";
 // Sends a one-time code. Deliberately does NOT reveal whether the number
 // already has an account: the same response comes back either way, so this
 // endpoint cannot be used to enumerate who has signed up.
-export async function POST(req: Request) {
+async function handle(req: Request): Promise<NextResponse> {
   let body: Record<string, unknown>;
   try {
     body = await req.json();
@@ -56,7 +56,7 @@ export async function POST(req: Request) {
     return NextResponse.json(
       {
         error: "Phone sign-in is temporarily unavailable. Please use Sign in with Apple.",
-        code: "phone_auth_unavailable",
+        code: "phone_unavailable",
       },
       { status: 503 },
     );
@@ -97,7 +97,7 @@ export async function POST(req: Request) {
     }
     if (err instanceof SmsUnavailableError) {
       return NextResponse.json(
-        { error: "Could not send the code right now. Please try again shortly." },
+        { error: "Could not send the code right now. Please try again shortly.", code: "phone_unavailable" },
         { status: 503 },
       );
     }
@@ -111,4 +111,11 @@ export async function POST(req: Request) {
   }
 
   return NextResponse.json({ ok: true });
+}
+
+// Every auth response is no-store (contract section 0), errors included.
+export async function POST(req: Request) {
+  const res = await handle(req);
+  res.headers.set("cache-control", "no-store");
+  return res;
 }

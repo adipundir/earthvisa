@@ -1,0 +1,123 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { after, describe, test } from "node:test";
+import { SKIP_REASON, TEST_DATABASE_URL, closeDb, completeAnswers, db } from "./helpers/filing";
+import { toInrMinor } from "../scripts/filing/derive-corridors.mjs";
+import { buildEvisaForm } from "../scripts/filing/evisa-form.mjs";
+import { validateAnswers } from "../src/lib/filing/validate";
+
+interface Derived {
+  destination_iso3: string;
+  visa_product_id: string;
+  is_open: boolean;
+  closed_reason: string | null;
+  govt_fee_minor: number;
+  service_fee_minor: number;
+  channel: string;
+  destination_name: string;
+  display_name: string;
+  max_stay_days: number | null;
+  documents: { kind: string; label: string; required: boolean; help: string | null }[];
+  source: { govtFee: { unknown?: boolean } };
+}
+
+const run = (args: string[], env: Record<string, string> = {}) =>
+  execFileSync("node", ["scripts/seed-corridors.mjs", ...args], {
+    encoding: "utf8",
+    env: { ...process.env, ...env },
+    maxBuffer: 64 * 1024 * 1024,
+  });
+
+const dryRun = (): Derived[] => JSON.parse(run(["--dry-run", "--json"])).corridors;
+
+test("toInrMinor converts through USD and rounds UP to Rs 10", () => {
+  const rates = { USD: 1, INR: 93.155299, AED: 3.6725 };
+  assert.equal(toInrMinor(25, "USD", rates), 233000); // 2328.88 -> 2330
+  assert.equal(toInrMinor(2700, "INR", rates), 270000); // exact stays exact
+  assert.equal(toInrMinor(2701, "INR", rates), 271000);
+  assert.equal(toInrMinor(0, "USD", rates), 0);
+  assert.equal(toInrMinor(10, "XYZ", rates), null);
+  assert.equal(toInrMinor(null, "USD", rates), null);
+});
+
+test("dry run: at least 10 open IND corridors with real government fees", () => {
+  const corridors = dryRun();
+  const open = corridors.filter((c) => c.is_open);
+  const priced = open.filter((c) => c.govt_fee_minor > 0);
+  assert.ok(priced.length >= 10, `only ${priced.length} open corridors with a non-zero government fee`);
+  for (const c of open) {
+    assert.equal(c.closed_reason, null);
+    assert.ok(c.service_fee_minor > 0, `${c.visa_product_id} has no service fee`);
+    assert.equal(c.service_fee_minor, c.channel === "eta" ? 49900 : 99900);
+    assert.ok(!c.source.govtFee.unknown);
+    assert.equal(c.govt_fee_minor % 1000, 0, "rounded to whole Rs 10");
+    assert.deepEqual(
+      c.documents.filter((d) => d.required).map((d) => d.kind),
+      ["passport_bio_page", "photograph"],
+    );
+    assert.doesNotMatch(c.display_name, /[\u2013\u2014]/, "no en or em dashes in copy");
+  }
+  // Product ids are the natural key: a duplicate would make two rows fight.
+  const ids = corridors.map((c) => `${c.destination_iso3}/${c.visa_product_id}`);
+  assert.equal(new Set(ids).size, ids.length);
+  // Unknown fee never opens, and never shows as a price.
+  for (const c of corridors.filter((x) => x.source.govtFee.unknown)) assert.equal(c.is_open, false);
+});
+
+test("the universal form validates a complete traveller and names what is missing", () => {
+  for (const c of dryRun().filter((x) => x.is_open)) {
+    const { jsonSchema, uiSchema } = buildEvisaForm(c);
+    const form = { jsonSchema: jsonSchema as Record<string, unknown> };
+    const docs = Object.fromEntries(
+      c.documents.filter((d) => d.required).map((d) => [d.kind, { document_id: crypto.randomUUID() }]),
+    );
+    assert.deepEqual(validateAnswers(form, { ...completeAnswers(), documents: docs }), [], c.visa_product_id);
+    const missing = validateAnswers(form, { ...completeAnswers(), documents: {} }).map((e) => e.path);
+    assert.deepEqual(missing.sort(), ["/documents/passport_bio_page", "/documents/photograph"]);
+
+    assert.equal(uiSchema.version, 2);
+    assert.equal(uiSchema.steps[0].scope, "trip");
+    // Every UI path exists in the schema, so the renderer never draws a field
+    // the validator does not know.
+    for (const step of uiSchema.steps) {
+      for (const block of step.blocks) {
+        if (block.kind !== "fields") continue;
+        for (const f of block.fields ?? []) {
+          const [section, key] = f.path.split(".");
+          const props = (jsonSchema.properties as Record<string, { properties: Record<string, unknown> }>)[section];
+          assert.ok(props?.properties[key], `${f.path} missing from schema`);
+        }
+      }
+    }
+  }
+  const bad = validateAnswers(
+    { jsonSchema: buildEvisaForm(dryRun()[0]).jsonSchema as Record<string, unknown> },
+    { ...completeAnswers(), applicant: { ...completeAnswers().applicant, sex: "Male" } },
+  );
+  assert.ok(bad.some((e) => e.path === "/applicant/sex" && e.rule === "enum"));
+});
+
+describe("seeding a database", { skip: SKIP_REASON }, () => {
+  after(closeDb);
+
+  test("writes, publishes, lists, and does not re-price an open corridor on re-run", async () => {
+    run([], { DATABASE_URL: TEST_DATABASE_URL });
+    const c = await db();
+    const { rows } = await c.query(
+      `SELECT c.visa_product_id, c.govt_fee_minor FROM corridors c
+       WHERE c.residence_iso3 = 'IND' AND c.is_open AND c.visa_product_id NOT LIKE 'test-%'
+         AND EXISTS (SELECT 1 FROM form_versions f WHERE f.corridor_id = c.id AND f.status = 'published')`,
+    );
+    assert.ok(rows.filter((r) => Number(r.govt_fee_minor) > 0).length >= 10);
+
+    const target = rows[0].visa_product_id;
+    await c.query("UPDATE corridors SET govt_fee_minor = 123400 WHERE visa_product_id = $1", [target]);
+    const second = run([], { DATABASE_URL: TEST_DATABASE_URL });
+    assert.match(second, /0 form versions published/);
+    const kept = await c.query("SELECT govt_fee_minor FROM corridors WHERE visa_product_id = $1", [target]);
+    assert.equal(Number(kept.rows[0].govt_fee_minor), 123400);
+    run(["--reprice"], { DATABASE_URL: TEST_DATABASE_URL });
+    const repriced = await c.query("SELECT govt_fee_minor FROM corridors WHERE visa_product_id = $1", [target]);
+    assert.notEqual(Number(repriced.rows[0].govt_fee_minor), 123400);
+  });
+});

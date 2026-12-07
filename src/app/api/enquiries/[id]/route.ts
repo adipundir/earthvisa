@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { noStore } from "@/lib/filing/http";
 import { AuthStoreUnavailableError, accountForToken, bearerToken } from "@/lib/auth/store";
 import { EnquiryStoreUnavailableError, getEnquiry, isUuid } from "@/lib/enquiries";
 
@@ -8,7 +9,7 @@ export const dynamic = "force-dynamic";
 //
 // The whole thread, oldest message first. Identical 404 for "no such enquiry"
 // and "not yours", so the endpoint cannot be used to learn which ids are real.
-export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }) {
+async function handleGET(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const token = bearerToken(req);
   if (!token) return NextResponse.json({ error: "not signed in" }, { status: 401 });
 
@@ -32,4 +33,10 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
     }
     throw err;
   }
+}
+
+// Every response depends on the token, including 401 and 404, so all of them
+// are no-store (contract section 0).
+export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }) {
+  return noStore(await handleGET(req, ctx));
 }
