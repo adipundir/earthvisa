@@ -63,6 +63,30 @@ const worker = {
     }
     return response;
   },
+
+  // Every minute (wrangler.toml [triggers]): drains the notification outbox,
+  // sends queued refunds and runs housekeeping on the origin. Here rather than
+  // Cloud Scheduler because the origin only trusts requests carrying the edge
+  // secret, which only this Worker holds, and Worker cron triggers are free.
+  async scheduled(_controller, env, ctx) {
+    ctx.waitUntil(runCron(env));
+  },
 };
+
+async function runCron(env) {
+  const res = await fetch(new URL("/api/cron/outbox", env.ORIGIN_URL), {
+    method: "POST",
+    headers: {
+      authorization: `Bearer ${env.CRON_SECRET}`,
+      "x-earthvisa-edge-auth": env.EDGE_SHARED_SECRET,
+      "x-forwarded-host": CANONICAL_HOST,
+      "x-forwarded-proto": "https",
+    },
+    redirect: "manual",
+  });
+  // A failed run is retried by the next minute's trigger; throwing marks this
+  // invocation failed in the Worker's metrics so a run of failures is visible.
+  if (!res.ok) throw new Error(`cron: origin answered ${res.status}`);
+}
 
 export default worker;

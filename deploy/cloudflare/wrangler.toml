@@ -1,5 +1,6 @@
 # Earth Visa edge Worker. Deploy from this directory:
 #   npx wrangler secret put EDGE_SHARED_SECRET   # once; the same value as Cloud Run's
+#   npx wrangler secret put CRON_SECRET          # once; the same value as Cloud Run's
 #   npx wrangler deploy                          # after every Cloud Run deploy
 # Setup and the zone settings it relies on: deploy/gcp/README.md, "Edge".
 name = "earthvisa-edge"
@@ -17,3 +18,7 @@ ORIGIN_URL = "https://earthvisa-22oaqosdqa-el.a.run.app"
 
 [cache]
 enabled = true
+
+# Drives /api/cron/outbox (notifications, refunds, housekeeping). See worker.mjs.
+[triggers]
+crons = ["* * * * *"]

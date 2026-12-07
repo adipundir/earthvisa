@@ -75,3 +75,60 @@ test("forwards form posts and keeps the origin's URL out of redirects", async ()
   assert.equal(moved.status, 307);
   assert.equal(moved.headers.get("location"), "https://earthvisa.in/elsewhere?x=1");
 });
+
+test("the minute cron reaches the origin through the edge secret and fails loudly", async () => {
+  const pending: Promise<unknown>[] = [];
+  const ctx = { waitUntil: (p: Promise<unknown>) => pending.push(p) };
+  const cron = "c".repeat(40);
+
+  await worker.scheduled({}, { ORIGIN_URL: originUrl, EDGE_SHARED_SECRET: SECRET, CRON_SECRET: cron }, ctx);
+  assert.equal(pending.length, 1);
+  await pending[0];
+
+  // A dead origin must reject the run so Cloudflare records the failure,
+  // rather than resolving and looking healthy.
+  const failing: Promise<unknown>[] = [];
+  await worker.scheduled(
+    {},
+    { ORIGIN_URL: "http://127.0.0.1:9", EDGE_SHARED_SECRET: SECRET, CRON_SECRET: cron },
+    { waitUntil: (p: Promise<unknown>) => failing.push(p) },
+  );
+  await assert.rejects(failing[0] as Promise<unknown>);
+});
+
+test("the cron request carries the cron secret and the edge secret", async () => {
+  let seen: { method?: string; url?: string; auth?: string; edge?: string } = {};
+  const probe = createServer((req, res) => {
+    seen = {
+      method: req.method,
+      url: req.url,
+      auth: req.headers.authorization,
+      edge: req.headers["x-earthvisa-edge-auth"] as string,
+    };
+    res.writeHead(200).end("{}");
+  });
+  const { promise, resolve } = Promise.withResolvers<void>();
+  probe.listen(0, "127.0.0.1", resolve);
+  await promise;
+  try {
+    const pending: Promise<unknown>[] = [];
+    await worker.scheduled(
+      {},
+      {
+        ORIGIN_URL: `http://127.0.0.1:${(probe.address() as AddressInfo).port}`,
+        EDGE_SHARED_SECRET: SECRET,
+        CRON_SECRET: "k".repeat(40),
+      },
+      { waitUntil: (p: Promise<unknown>) => pending.push(p) },
+    );
+    await Promise.all(pending);
+    assert.deepEqual(seen, {
+      method: "POST",
+      url: "/api/cron/outbox",
+      auth: `Bearer ${"k".repeat(40)}`,
+      edge: SECRET,
+    });
+  } finally {
+    probe.close();
+  }
+});

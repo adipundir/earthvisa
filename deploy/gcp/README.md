@@ -115,6 +115,62 @@ with `--ingress=internal-and-cloud-load-balancing`, set `GCP_TRUST_LOAD_BALANCER
 `EDGE_SHARED_SECRET`, and add custom request headers `X-Earthvisa-Client-IP: {client_ip_address}` and
 `X-Earthvisa-Client-Country: {client_region}`.
 
+## App backend (iOS 1.0)
+
+The same Cloud Run service serves the app's API (`docs/app-api-v1.md`), the pay page and the ops
+console (`/ops`). Everything below is one-time setup plus the env the deploy passes. Each group
+is all-or-nothing: partially configured, the server refuses to start and says which variable.
+
+| Capability | Secrets / env | Where it comes from |
+|---|---|---|
+| Database | `DATABASE_URL` | Neon (existing project) or any Postgres with a public CA cert |
+| Documents | `GCS_DOCS_QUARANTINE_BUCKET`, `GCS_DOCS_KMS_KEY` | bucket + key below |
+| Email (codes, updates) | `RESEND_API_KEY`, `EMAIL_FROM` | Resend; the domain's DKIM/SPF records already exist |
+| Payments | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Razorpay dashboard (live keys) |
+| Push | `APNS_KEY_P8`, `APNS_KEY_ID`, `APNS_TEAM_ID=66886UQDD3`, `APNS_BUNDLE_ID=in.earthvisa.app` | Apple Developer > Keys (APNs) |
+| Apple token revocation | `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`, `APPLE_TOKEN_ENC_KEY` | Apple Developer > Keys (Sign in with Apple); `openssl rand -base64 32` |
+| App Review login | `REVIEW_EMAIL`, `REVIEW_CODE` | any address on a domain you own + six digits |
+| Ops console | `OPS_EMAILS` (comma list), optional `OPS_API_TOKEN` | operator addresses |
+| Ops alerts | `OPS_NOTIFY_EMAIL` | where new paid applications and messages are announced |
+| Cron | `CRON_SECRET` (32+ chars) | `openssl rand -hex 32`; same value as the Worker's secret |
+
+```sh
+# Documents: private bucket in Mumbai, default CMEK key, no lifecycle, no public access.
+gcloud kms keyrings create earthvisa --location=asia-south1 --project=$P
+gcloud kms keys create documents --keyring=earthvisa --location=asia-south1 --purpose=encryption --project=$P
+gcloud storage buckets create gs://$P-documents --location=asia-south1 --uniform-bucket-level-access \
+  --public-access-prevention --default-encryption-key=projects/$P/locations/asia-south1/keyRings/earthvisa/cryptoKeys/documents \
+  --project=$P
+gcloud storage service-agent --project=$P --authorize-cmek=projects/$P/locations/asia-south1/keyRings/earthvisa/cryptoKeys/documents
+gcloud storage buckets add-iam-policy-binding gs://$P-documents --project=$P \
+  --member=serviceAccount:earthvisa-web@$P.iam.gserviceaccount.com --role=roles/storage.objectAdmin
+gcloud storage buckets add-iam-policy-binding gs://$P-documents --project=$P \
+  --member=serviceAccount:earthvisa-web@$P.iam.gserviceaccount.com --role=roles/storage.legacyBucketReader
+gcloud iam service-accounts add-iam-policy-binding earthvisa-web@$P.iam.gserviceaccount.com --project=$P \
+  --member=serviceAccount:earthvisa-web@$P.iam.gserviceaccount.com --role=roles/iam.serviceAccountTokenCreator
+
+# Schema and catalog, from a laptop, once per release that changes them.
+DATABASE_URL=... node scripts/migrate.mjs
+DATABASE_URL=... node scripts/seed-corridors.mjs            # prints open/closed corridors with prices
+
+# Each secret: gcloud secrets create <name> --data-file=-  (then grant earthvisa-web secretAccessor),
+# then add to the deploy in step 3 above, e.g.
+#   --set-secrets=EDGE_SHARED_SECRET=earthvisa-edge-secret:latest,DATABASE_URL=earthvisa-database-url:latest,...
+#   --set-env-vars=GCS_DOCS_QUARANTINE_BUCKET=$P-documents,GCS_DOCS_KMS_KEY=projects/$P/locations/asia-south1/keyRings/earthvisa/cryptoKeys/documents,EMAIL_FROM=Earth\ Visa\ <hello@earthvisa.in>,APNS_TEAM_ID=66886UQDD3,APNS_BUNDLE_ID=in.earthvisa.app,OPS_EMAILS=...,OPS_NOTIFY_EMAIL=...
+cd deploy/cloudflare && npx wrangler secret put CRON_SECRET      # same value as Cloud Run's
+```
+
+Then, once:
+- Razorpay > Webhooks: `https://earthvisa.in/api/webhooks/razorpay`, secret = `RAZORPAY_WEBHOOK_SECRET`,
+  events `payment.captured`, `payment.authorized`, `payment.failed`, `order.paid`, `refund.processed`,
+  `refund.failed`.
+- Check: `curl -s https://earthvisa.in/api/auth/methods` shows `email: true`;
+  `curl -s 'https://earthvisa.in/api/corridors?residence=IND'` lists the open corridors;
+  `curl -sI https://earthvisa.in/.well-known/apple-app-site-association` is 200 `application/json`;
+  sign in at `https://earthvisa.in/ops` with an `OPS_EMAILS` address.
+- Prices and which corridors are open are operator decisions: change them in `/ops` (Corridors),
+  not by re-running the seed (a re-run never re-prices or re-opens an open corridor).
+
 ## Migration record (2026-10-03)
 
 Deployment project: `asymmetric-song-510414-e2`; billing `012785-4A33D6-CB390A`; region `asia-south1` (Mumbai). Spinalfluid is explicitly excluded from this migration.
@@ -174,9 +230,11 @@ and valid or the server refuses to start.
   bucket. `GCS_DOCS_KMS_KEY` is the full CryptoKey resource name configured as
   that bucket's default KMS key. The runtime identity needs object creation,
   bucket metadata read, and `iam.serviceAccounts.signBlob`; the Cloud Storage
-  service agent needs encrypt/decrypt on the key. Configure a seven-day
-  lifecycle and CORS for `PUT`, `Content-Type`, `Content-Length`, and
-  `x-goog-encryption-kms-key-name` and `x-goog-if-generation-match`.
+  service agent needs encrypt/decrypt on the key. NO lifecycle rule: this
+  bucket is where application documents live until the account is deleted
+  (a seven-day rule would delete passports mid-application). The app uploads
+  with signed PUTs from a native client and the ops console uploads through the
+  server, so the bucket needs no CORS.
 - `EMAIL_FROM`, `GMAIL_DELEGATED_USER`, and `GMAIL_SERVICE_ACCOUNT_EMAIL`
   configure keyless Gmail API sending. The sender mailbox and delegated user
   must match. Enable Gmail API and IAM Service Account Credentials API, grant
@@ -195,6 +253,7 @@ to use client attestation and Identity Platform session state. The iOS client,
 server verification routes, replay handling, and account linking must migrate
 together before it can be enabled.
 
-The clean document bucket, malware scanner/promotion worker, outbox worker, and
-their event delivery remain separate release blockers. A signed quarantine
-upload is not evidence that a filing document is ready for use.
+There is no malware scanner: uploads are checked for size and file signature
+(PDF/JPEG/PNG magic bytes) on `complete`, `scanState` stays `pending`, and the
+ops console labels documents as unscanned. The outbox worker runs every minute
+from the Worker's cron trigger (`deploy/cloudflare/worker.mjs`).
