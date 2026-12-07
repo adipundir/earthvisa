@@ -20,8 +20,8 @@ const KIND = /^[a-z][a-z0-9_]{2,63}$/;
 //   { kind, requirementId?, contentType, byteSize }
 //   -> 201 { document, upload: { url, method, headers, contentLength, expiresAt } }
 //
-// Hands back a short-lived presigned PUT into the quarantine bucket. The bytes
-// go from the phone straight to S3 and never touch this server.
+// Hands back a short-lived signed PUT into the quarantine bucket. The bytes go
+// from the phone straight to Cloud Storage and never touch this server.
 //
 // THE URL IS NEVER RETURNED UNLESS THE GUARDED INSERT PRODUCED A ROW. Signing
 // happens first, but a signature is just local arithmetic over a key - it
@@ -39,9 +39,9 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
   if (!token) return NextResponse.json({ error: "not signed in" }, { status: 401 });
 
   const { id } = await ctx.params;
-  // Checked before it can reach an S3 key. The store would refuse a non-uuid
+  // Checked before it can reach an object key. The store would refuse a non-uuid
   // anyway, but this id becomes part of the object name, and a key is a literal
-  // string: "../../x" does not traverse in S3, it just produces an object
+  // string: "../../x" does not traverse in object storage, it just produces an object
   // outside the prefix the lifecycle rule and the scanner sweep expect.
   if (!isUuid(id)) {
     return NextResponse.json({ error: "not found", code: "not_found" }, { status: 404 });

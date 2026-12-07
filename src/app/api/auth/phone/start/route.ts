@@ -11,6 +11,7 @@ import {
   SmsUnavailableError,
   SmsUnsupportedRegionError,
   UNSUPPORTED_REGION_MESSAGE,
+  isPhoneAuthAvailable,
   isSupportedSmsDestination,
   sendVerificationCode,
 } from "@/lib/auth/sms";
@@ -49,6 +50,15 @@ export async function POST(req: Request) {
         code: "region_unsupported",
       },
       { status: 400 },
+    );
+  }
+  if (!isPhoneAuthAvailable()) {
+    return NextResponse.json(
+      {
+        error: "Phone sign-in is temporarily unavailable. Please use Sign in with Apple.",
+        code: "phone_auth_unavailable",
+      },
+      { status: 503 },
     );
   }
 

@@ -56,8 +56,8 @@ export const metadata: Metadata = {
   //
   // These are read while PRERENDERING, not per request - `metadata` is a
   // module-level export and almost every page here is static. So they must be
-  // supplied as docker build args (see Dockerfile and deploy/buildspec-web.yml),
-  // not as ECS task environment: a value injected at run time changes nothing,
+  // supplied as Docker build args (see Dockerfile),
+  // not as Cloud Run environment: a value injected at run time changes nothing,
   // because the pages that would carry the tag were already rendered.
   //
   // Google ownership is currently held by a DNS TXT record regardless, so an

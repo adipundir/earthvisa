@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://earthvisa.in/privacy" },
 };
 
-const UPDATED = "6 August 2026";
+const UPDATED = "11 October 2026";
 
 export default function PrivacyPage() {
   return (
@@ -80,7 +80,7 @@ export default function PrivacyPage() {
 
           <h3 className="pt-2 text-[16.5px] font-semibold text-ink">When you simply browse the website</h3>
           <p>
-            Our content delivery network, Amazon CloudFront, tells us the two-letter country your
+            Google Cloud&apos;s load balancer tells us the two-letter country your
             request came from so we can guess your passport. We do not store it. On some pages we use Microsoft
             Clarity, which records how people scroll and click and can capture a replay of a browsing
             session, so we can see where the site confuses people. You can opt out of Clarity at{" "}
@@ -122,10 +122,11 @@ export default function PrivacyPage() {
           <h2 className="text-[20px] font-bold text-ink">Who else processes your data</h2>
           <ul className="ml-5 list-disc space-y-1.5">
             <li>
-              Amazon Web Services, for hosting, the database that stores accounts, reports and
-              sign-ups, email such as profile confirmations, and delivery of SMS verification codes.
-              Our servers and database are in the Mumbai (ap-south-1) region.
+              Google Cloud, for hosting, the database that stores accounts, reports and sign-ups,
+              encrypted document uploads, and the network location estimate used for country
+              suggestions. Our servers and database are in Mumbai.
             </li>
+            <li>Google Workspace, for profile-confirmation email.</li>
             <li>Microsoft Clarity, for website behaviour analytics and session replay.</li>
             <li>Apple, if you use Sign in with Apple.</li>
           </ul>
