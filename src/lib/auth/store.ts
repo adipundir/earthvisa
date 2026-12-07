@@ -296,17 +296,29 @@ function isUniqueViolation(err: unknown): boolean {
 
 /** Verifies and consumes a code, then finds or creates the account for that
  *  verified address: all in one statement, so a consumed code always yields
- *  an account. Creating on first verify is the whole sign-up. */
+ *  an account. Creating on first verify is the whole sign-up.
+ *
+ *  `keep` leaves a correct code in place instead of consuming it. Only the App
+ *  Review address uses it: several reviewers (or test runners) sign into that
+ *  one account at once, and consuming the shared code made every sign-in after
+ *  the first fail until someone asked for a code again. Wrong codes still count
+ *  attempts and still burn it. The row lock in `matched` keeps the normal path
+ *  single-use: a concurrent verify waits, then finds the row gone. */
 export async function verifyEmailCode(
   email: string,
   code: string,
+  { keep = false }: { keep?: boolean } = {},
 ): Promise<EmailVerifyResult> {
   return writeQuery(async (sql) => {
     const rows = (await sql`
-      WITH hit AS (
-        DELETE FROM auth_email_codes
+      WITH matched AS (
+        SELECT email FROM auth_email_codes
         WHERE email = ${email} AND code_hash = ${sha256(code)}
           AND expires_at > NOW() AND attempts < ${MAX_ATTEMPTS}::int
+        FOR UPDATE
+      ), consumed AS (
+        DELETE FROM auth_email_codes
+        WHERE NOT ${keep}::boolean AND email IN (SELECT email FROM matched)
         RETURNING email
       ), miss AS (
         UPDATE auth_email_codes SET attempts = attempts + 1
@@ -315,13 +327,13 @@ export async function verifyEmailCode(
         RETURNING attempts
       ), acct AS (
         INSERT INTO accounts (email, email_verified)
-        SELECT email, TRUE FROM hit
+        SELECT email, TRUE FROM matched
         ON CONFLICT ((lower(email))) WHERE email_verified
         DO UPDATE SET email_verified = TRUE
         RETURNING *
       )
       SELECT
-        EXISTS (SELECT 1 FROM hit) AS hit,
+        EXISTS (SELECT 1 FROM matched) AS hit,
         (SELECT attempts FROM miss) AS miss_attempts,
         (SELECT row_to_json(acct) FROM acct) AS account`) as Row[];
     const r = rows[0];

@@ -220,15 +220,32 @@ describe("email sign-in", { skip }, () => {
     assert.equal(sent.length, 0);
     const wrong = await verify(post({ email, code: "135791" }));
     assert.equal(((await wrong.json()) as { code: string }).code, "code_incorrect");
-    const ok = await verify(post({ email, code: "246810" }));
-    assert.equal(ok.status, 200);
+    // Two reviewers on two devices: the shared code is not used up by the first.
+    const [ok, again] = await Promise.all([
+      verify(post({ email, code: "246810" })),
+      verify(post({ email, code: "246810" })),
+    ]);
+    assert.deepEqual([ok.status, again.status], [200, 200]);
     const body = (await ok.json()) as { account: { email: string; emailVerified: boolean } };
     assert.equal(body.account.email, email);
+    const ids = await Promise.all([ok, again].map(async (r, i) => (i === 0 ? body : await r.json()) as { account: { id?: string } }));
+    assert.equal(ids[0].account.id, ids[1].account.id);
 
-    // Any other address still gets a real, random code.
+    // Everyone else's code is still single-use.
+    const single = address("single");
+    await start(post({ email: single }));
+    const code = codeFor(single);
+    const [first, second] = await Promise.all([
+      verify(post({ email: single, code })),
+      verify(post({ email: single, code })),
+    ]);
+    assert.deepEqual([first.status, second.status].sort(), [200, 400]);
+
+    // Any other address still gets a real, random code (the "single" address
+    // above was the first; this is the second).
     const other = address("notreview");
     await start(post({ email: other }));
-    assert.equal(sent.length, 1);
+    assert.equal(sent.length, 2);
   });
 
   test("link: puts a verified address on the account; a taken address is 409 email_taken", async () => {

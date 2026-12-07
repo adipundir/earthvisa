@@ -1,3 +1,4 @@
+import { reviewLogin } from "@/lib/auth/config";
 import { codeFailureResponse, fail, json, normaliseEmail, readObject, unavailable } from "@/lib/auth/http";
 import { AuthStoreUnavailableError, createSession, verifyEmailCode } from "@/lib/auth/store";
 
@@ -16,7 +17,9 @@ export async function POST(req: Request) {
   const code = typeof body.code === "string" ? body.code.trim().slice(0, 32) : "";
 
   try {
-    const result = await verifyEmailCode(email, code);
+    // The App Review account is shared by every reviewer, so its code is not
+    // used up by the first sign-in (see verifyEmailCode).
+    const result = await verifyEmailCode(email, code, { keep: reviewLogin()?.email === email });
     if (!result.ok) return codeFailureResponse(result);
     const token = await createSession(result.account.id);
     return json({ token, account: result.account });
