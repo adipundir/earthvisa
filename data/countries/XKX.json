@@ -86,14 +86,6 @@
         "source_official": true
       },
       {
-        "nationality": "Belize",
-        "iso3": "BLZ",
-        "max_stay_days": 90,
-        "notes": "90 days within 6-month period",
-        "source_url": "https://arkivi.mfa-ks.net/en/sherbimet_konsullore/503/kush-ka-nevoj-pr-viza-t-kosovs/503.html",
-        "source_official": true
-      },
-      {
         "nationality": "Bosnia and Herzegovina",
         "iso3": "BIH",
         "max_stay_days": 90,
@@ -219,14 +211,6 @@
         "max_stay_days": 90,
         "notes": "90 days within 6-month period; confirmed as Kosovo visa-free but EU visa-required in EU Commission SWD(2025)429 (December 2025) Kosovo visa alignment monitoring report",
         "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52025SC0429",
-        "source_official": true
-      },
-      {
-        "nationality": "Fiji",
-        "iso3": "FJI",
-        "max_stay_days": 90,
-        "notes": "90 days within 6-month period",
-        "source_url": "https://arkivi.mfa-ks.net/en/sherbimet_konsullore/503/kush-ka-nevoj-pr-viza-t-kosovs/503.html",
         "source_official": true
       },
       {
@@ -875,7 +859,7 @@
       "https://embassies.net/kosovo-visa-exemption",
       "https://data.consilium.europa.eu/doc/document/ST-16326-2024-INIT/en/pdf"
     ],
-    "notes": "Kosovo's visa policy has been actively evolving since 2024. Kosovo abolished visas for Bosnia and Herzegovina effective January 1, 2025 (biometric ID card accepted under Western Balkans free-movement agreement). The UAE - Kosovo MoU entered into force February 22, 2024. Kosovo removed Botswana, Namibia, and South Africa from the visa-free list in August 2024 as part of EU alignment commitments (confirmed: these three do not appear in the EU Commission SWD(2025)429 17-country misalignment list). Russia ordinary passport holders require a visa; only Russian diplomatic/service passport holders have a 15-day conditional exemption. Taiwan is technically exempt but requires 2-week advance notification to a Kosovo diplomatic mission - recorded under conditional_access. The archived MFA site (arkivi.mfa-ks.net) is now outdated (still lists removed countries); the live site (mfa-ks.net) does not publish an English visa list. The EU Commission SWD(2025)429 (December 2025) is the most authoritative current source for Kosovo's inbound visa policy. As of December 2025, Kosovo grants visa-free access to 17 countries not on the EU's Annex II list: Bahrain, Belize, Eswatini, Fiji, Guyana, Jordan, Kuwait, Lesotho, Malawi, Maldives, Oman, Papua New Guinea, Qatar, Sao Tome and Principe, Saudi Arabia, Turkey, and Vanuatu. Kosovo has committed to removing at least one country per year from this list between 2025 and 2027."
+    "notes": "Kosovo's visa policy has been actively evolving since 2024. Kosovo abolished visas for Bosnia and Herzegovina effective January 1, 2025 (biometric ID card accepted under Western Balkans free-movement agreement). The UAE - Kosovo MoU entered into force February 22, 2024. Kosovo removed Botswana, Namibia, and South Africa from the visa-free list in August 2024 as part of EU alignment commitments (confirmed: these three do not appear in the EU Commission SWD(2025)429 17-country misalignment list). Russia ordinary passport holders require a visa; only Russian diplomatic/service passport holders have a 15-day conditional exemption. Taiwan is technically exempt but requires 2-week advance notification to a Kosovo diplomatic mission - recorded under conditional_access. The archived MFA site (arkivi.mfa-ks.net) is now outdated (still lists removed countries); the live site (mfa-ks.net) does not publish an English visa list. The EU Commission SWD(2025)429 (December 2025) is the most authoritative current source for Kosovo's inbound visa policy. SWD(2025)429 listed 17 countries not on the EU's Annex II list that Kosovo grants visa-free access; Kosovo has since imposed visas on Fiji (Government decision of 19 December 2025) and Belize (Government decision of 16 November 2026), leaving 15: Bahrain, Eswatini, Guyana, Jordan, Kuwait, Lesotho, Malawi, Maldives, Oman, Papua New Guinea, Qatar, Sao Tome and Principe, Saudi Arabia, Turkey, and Vanuatu. Kosovo has committed to removing at least one country per year from this list between 2025 and 2027."
   },
   "cbi": {
     "has_program": false,
@@ -1012,7 +996,9 @@
       "ADDED Taiwan conditional_access entry: Moved from visa_free into conditional_access with basis=special_status to correctly reflect the mandatory advance-notification condition.",
       "UPDATED conditional_access Russia/China/Egypt/Indonesia/Ukraine note to explicitly state that Russia and China ordinary passport holders require a visa.",
       "2026-06-27 validation: Re-fetched arkivi.mfa-ks.net pages 503, 504, 505; live mfa-ks.net consular page; EU Commission SWD(2025)429 (December 2025); EU Commission COM(2025)792; embassies.net Kosovo exemption page. The archived MFA pages 503/504 still list Botswana, Namibia, South Africa as exempt - these pages are outdated and predate the August 2024 removal. The EU Commission's December 2025 report is treated as the authoritative current source for Kosovo's visa policy alignment status. Kosovo's 17-country misalignment list per SWD(2025)429: Bahrain, Belize, Eswatini, Fiji, Guyana, Jordan, Kuwait, Lesotho, Malawi, Maldives, Oman, Papua New Guinea, Qatar, Sao Tome and Principe, Saudi Arabia, Turkey, Vanuatu.",
-      "2026-06-29 validation: Re-fetched arkivi.mfa-ks.net/503 (archived), arkivi.mfa-ks.net/505 (archived), Wikipedia visa policy of Kosovo (April 2026 version), embassies.net/kosovo-visa-exemption (2026), ambasadat.net/visas/ (2026), EU Council ST-16326-2024 (December 2024). REMOVED Mongolia (MNG), Morocco (MAR), Vietnam (VNM), Tunisia (TUN), Yemen (YEM), Zambia (ZMB), Zimbabwe (ZWE) from visa_free: multiple independent 2025-2026 sources (ambasadat.net/official Kosovo embassy portal, Wikipedia April 2026, VisaHQ, embassies.net, web search results) confirm these nationalities require a visa to enter Kosovo. They appeared in the prior archived MFA page (arkivi.mfa-ks.net/503) which is known to be outdated. UPDATED Thailand (THA) source_url to Wikipedia (non-official flag) as the archived MFA page is outdated but Wikipedia (April 2026) confirms Thailand as visa-free. NOTE: Botswana, Namibia, South Africa remain excluded per previous 2026-06-27 run - EU Council (December 2024) and SWD(2025)429 confirmed their visa-requirement reinstatement in August 2024, even though Wikipedia April 2026 and embassies.net still erroneously list them."
+      "2026-06-29 validation: Re-fetched arkivi.mfa-ks.net/503 (archived), arkivi.mfa-ks.net/505 (archived), Wikipedia visa policy of Kosovo (April 2026 version), embassies.net/kosovo-visa-exemption (2026), ambasadat.net/visas/ (2026), EU Council ST-16326-2024 (December 2024). REMOVED Mongolia (MNG), Morocco (MAR), Vietnam (VNM), Tunisia (TUN), Yemen (YEM), Zambia (ZMB), Zimbabwe (ZWE) from visa_free: multiple independent 2025-2026 sources (ambasadat.net/official Kosovo embassy portal, Wikipedia April 2026, VisaHQ, embassies.net, web search results) confirm these nationalities require a visa to enter Kosovo. They appeared in the prior archived MFA page (arkivi.mfa-ks.net/503) which is known to be outdated. UPDATED Thailand (THA) source_url to Wikipedia (non-official flag) as the archived MFA page is outdated but Wikipedia (April 2026) confirms Thailand as visa-free. NOTE: Botswana, Namibia, South Africa remain excluded per previous 2026-06-27 run - EU Council (December 2024) and SWD(2025)429 confirmed their visa-requirement reinstatement in August 2024, even though Wikipedia April 2026 and embassies.net still erroneously list them.",
+      "CORRECTION (2026-11-23): Removed Fiji (FJI) from visa_free. The Kosovo Government decided on 19 December 2025 (amending Annex 1 of Government Decision No. 15/158 of 29 November 2013) to impose a visa requirement on citizens of Fiji; the European Commission Kosovo 2026 Report confirms the government terminated the visa-free regime for Fiji and lists the remaining 16 EU-visa-required countries that are visa-free in Kosovo. Source: https://enlargement.ec.europa.eu/document/download/fbf2d883-1d14-4e09-8aba-c904ba0d5d9b_en?filename=kosovo-report-2026.pdf",
+      "UPDATE (2026-11-23): Removed Belize (BLZ) from visa_free. At its 11th meeting on 16 November 2026 the Kosovo Government amended Annex 1 of Decision No. 15/158 (29 November 2013) to impose a visa requirement on citizens of Belize (EU visa-policy alignment, 2026 Reform Agenda commitment). Decisions of this kind enter into force on publication in the Official Gazette (precedent: Decision No. 21/216 of 14 August 2024); the Gazette publication date of the Belize decision could not be confirmed. Source: https://kryeministri.rks-gov.net/news/mbledhja-e-njembedhjete-11-e-qeverise-se-kosoves/"
     ],
     "gaps": [
       "The live Kosovo MFA website (mfa-ks.net) does not publish a full English-language visa-free list; archived site (arkivi.mfa-ks.net) is outdated (still lists Botswana, Namibia, South Africa as exempt).",

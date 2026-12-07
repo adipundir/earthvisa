@@ -1,7 +1,7 @@
 {
  "iso3": "CHN",
  "name": "China",
- "updated": "2026-07-20",
+ "updated": "2026-11-23",
  "confidence": "high",
  "fees": [
   {
@@ -97,8 +97,8 @@
    "kind": "tourist_visa",
    "amount": 2900,
    "currency": "INR",
-   "note": "Official Chinese Embassy in India reduced schedule, valid until 31 Dec 2026. Fee depends on number of entries, not visa category (L tourist / M business alike). Express (+Rs 1,800) or urgent (+Rs 2,700) processing and the CVASC service fee are extra.",
-   "source_url": "https://in.china-embassy.gov.cn/eng/lsfw/qz/202601/t20260104_11797373.htm",
+   "note": "Official Chinese Embassy in India schedule (amounts unchanged in the 22 Oct 2026 fee notice; reduction announced in Jan 2026 runs until 31 Dec 2026). Fee depends on number of entries, not visa category (L tourist / M business alike). Express (+Rs 1,800) or urgent (+Rs 2,700) processing is extra. Since 26 Oct 2026 the Embassy (New Delhi) and Consulate General in Mumbai accept visa applications directly (fee paid by Demand Draft at collection), so no CVASC service fee applies in India.",
+   "source_url": "https://in.china-embassy.gov.cn/eng/lsfw/qz/202610/t20261021_12044639.htm",
    "items": [
     {
      "label": "Single entry",
@@ -149,10 +149,10 @@
  "vfs": {
   "used": true,
   "operator": "CVASC (Chinese Visa Application Service Center, official outsourced network; not VFS Global)",
-  "service_fee": "2107-3106",
-  "currency": "INR",
-  "note": "China routes most applications through its own CVASC centres. Service fee varies by country/centre; India (Delhi): INR 2,107 regular / INR 3,106 express incl. tax. Other countries publish local-currency service fees on their visaforchina.cn centre page.",
-  "source_url": "https://www.visaforchina.cn/DEL3_EN/qianzhengyewu/jichuzhishi/feiyongbiaozhunjishixian"
+  "service_fee": null,
+  "currency": null,
+  "note": "China routes most applications through its own CVASC centres; service fee varies by country/centre and is published in local currency on each visaforchina.cn centre page. Exception: in India, from 26 Oct 2026 the Chinese Embassy and Consulate General in Mumbai accept and process visa applications directly, so the former Delhi CVASC fee (INR 2,107 regular / INR 3,106 express) no longer applies.",
+  "source_url": "https://in.china-embassy.gov.cn/eng/lsfw/qz/202610/t20261022_12044936.htm"
  },
  "sources": [
   "https://us.china-embassy.gov.cn/eng/lsfw/zj/qz2021/202412/t20241227_11519914.htm",
@@ -164,6 +164,11 @@
   {
    "url": "https://in.china-embassy.gov.cn/eng/lsfw/qz/202601/t20260104_11797373.htm",
    "description": "Chinese Embassy in India: visa-fee reduction notice with full INR fee tables (Indian, other, and US/CAN-group passports), 4 Jan 2026",
+   "official": true
+  },
+  {
+   "url": "https://in.china-embassy.gov.cn/eng/lsfw/qz/202610/t20261021_12044639.htm",
+   "description": "Chinese Embassy in India: Notice on Schedule of Fees for Consular Service (2026.10.22), INR fee tables for direct embassy applications from 26 Oct 2026",
    "official": true
   }
  ],

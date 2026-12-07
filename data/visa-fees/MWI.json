@@ -1,20 +1,20 @@
 {
   "iso3": "MWI",
   "name": "Malawi",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "high",
   "fees": [
     {
       "kind": "e_visa",
       "name": "Single Entry Visa (e-Visa)",
-      "amount": 75,
+      "amount": 50,
       "currency": "USD",
-      "amount_usd": 75,
+      "amount_usd": 50,
       "validity": "3 months, single entry",
       "applies": "all visa-required nationalities",
       "official": true,
-      "source_url": "https://www.immigration.gov.mw/visa/visa-fees/",
-      "notes": "Applied online via evisa.gov.mw. Covers tourist/visit/business purposes (Malawi's 'Tourist Visa' category is issued for visits or business). Payment by Visa/Mastercard only; fee non-refundable if rejected. A non-refundable online payment convenience fee is charged in addition."
+      "source_url": "https://evisa.gov.mw/FAQ",
+      "notes": "Applied online via evisa.gov.mw. Covers tourist/visit/business purposes (Malawi's 'Tourist Visa' category is issued for visits or business). Payment by Visa/Mastercard only; fee non-refundable if rejected. A non-refundable online payment convenience fee is charged in addition. CORRECTION (2026-11-23): the official e-visa portal FAQ lists 'Single entry US$50' (was recorded as USD 75); the immigration.gov.mw/visa/visa-fees/ table still shows 75 and appears stale."
     },
     {
       "kind": "tourist_visa",
@@ -57,7 +57,7 @@
       "name": "Single Entry Visa (2026 fee)",
       "amount": 50,
       "currency": "USD",
-      "amount_usd": null,
+      "amount_usd": 50,
       "validity": null,
       "applies": null,
       "official": true,
@@ -74,7 +74,7 @@
       "applies": "nationals of Category Two countries at designated ports of entry",
       "official": true,
       "source_url": "https://www.evisa.gov.mw/",
-      "notes": "evisa.gov.mw states Category Two nationals may obtain a visa on arrival; the portal does not publish a distinct VOA fee (expected to match the standard single-entry USD 75 fee, but not verified on an official source, so amount left null). Category One nationals must obtain authorisation before departure. The government strongly encourages applying in advance via the e-visa portal."
+      "notes": "evisa.gov.mw states Category Two nationals may obtain a visa on arrival; the portal does not publish a distinct VOA fee (expected to match the standard single-entry USD 50 e-visa fee, but not verified on an official source, so amount left null). Category One nationals must obtain authorisation before departure. The government strongly encourages applying in advance via the e-visa portal."
     }
   ],
   "reciprocity_variations": [],

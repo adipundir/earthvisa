@@ -1,7 +1,7 @@
 {
   "iso3": "MRT",
   "name": "Mauritania",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -19,14 +19,16 @@
     {
       "kind": "e_visa",
       "name": "e-Visa (90 days)",
-      "amount": null,
+      "amount": 95,
       "currency": "EUR",
-      "amount_usd": null,
+      "amount_usd": 100,
+      "amount_usd_official": true,
+      "amount_usd_source_url": "https://www.diplomatie.gov.mr/fr/node/50",
       "validity": "90 days",
-      "applies": "all visa-required nationalities",
-      "official": false,
-      "source_url": "https://anrpts.gov.mr/visa/requestvisa",
-      "notes": "ANRPTS portal offers 30-day, 90-day and 360-day options. 90-day fee widely reported by unofficial sources as EUR 95 / USD 100 (EUR 70 / USD 75 for Arab/African nationals) but could not be verified on an official source (anrpts.gov.mr unreachable during research), so amount left null."
+      "applies": "visa-required nationalities outside the Arab world and Africa (\"Reste du Monde\")",
+      "official": true,
+      "source_url": "https://www.diplomatie.gov.mr/fr/node/50",
+      "notes": "Official Mauritanian MFA fee table (diplomatie.gov.mr): 90 jours - Reste du Monde EUR 95 / USD 100; Monde Arabe et Afrique EUR 70 / USD 75. Further tiers (Reste du Monde / Monde Arabe et Afrique): 3 months to 1 year EUR 190/USD 200 vs EUR 135/USD 145; 1-2 years EUR 270/USD 285 vs EUR 190/USD 200; 2-3 years EUR 405/USD 425 vs EUR 270/USD 285; 3+ years EUR 810/USD 845 vs EUR 540/USD 656. Applied for on the ANRPTS portal (anrpts.gov.mr); fee paid in cash on arrival."
     },
     {
       "kind": "visa_on_arrival",
@@ -61,7 +63,8 @@
     "https://anrpts.gov.mr/visa/requestvisa",
     "https://www.gov.uk/foreign-travel-advice/mauritania/entry-requirements",
     "https://www.aeroport-nouakchott.com/visa_on_arrival_mauritania.php",
-    "https://mauritaniaembassyus.org/visas/"
+    "https://mauritaniaembassyus.org/visas/",
+    "https://www.diplomatie.gov.mr/fr/node/50"
   ],
-  "free_visa_notes": "Not free for most travellers. Nationals of ECOWAS/several African and Arab states are visa-exempt; all others need the ANRPTS e-visa. Unofficial sources report a lower fee tier for Arab/African nationals (approx EUR 40 / USD 45 for 30 days) but this could not be confirmed on an official source."
+  "free_visa_notes": "Not free for most travellers. Nationals of ECOWAS/several African and Arab states are visa-exempt; all others need the ANRPTS e-visa. The official MFA fee table (diplomatie.gov.mr/fr/node/50) sets a lower tier for the Arab world and Africa (\"Monde Arabe et Afrique\"): EUR 40 / USD 45 for 30 days, EUR 70 / USD 75 for 90 days, versus EUR 55 / USD 60 and EUR 95 / USD 100 for the rest of the world."
 }

@@ -1,5 +1,5 @@
 {
-  "iso3": "TJK", "name": "Tajikistan", "updated": "2026-07-02",
+  "iso3": "TJK", "name": "Tajikistan", "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -8,11 +8,11 @@
       "amount": 30,
       "currency": "USD",
       "amount_usd": 30,
-      "validity": "up to 45 days, single entry",
+      "validity": "stay up to 60 days, single entry",
       "applies": "eligible nationalities",
-      "official": false,
+      "official": true,
       "source_url": "https://www.evisa.tj/",
-      "notes": "Amount consistently reported by third-party visa-guide sources (evisaguides.com, tajikistan-evisa.com, traveldoc.aero). Could not independently confirm the fee schedule text on evisa.tj because the official site loads its content via client-side JavaScript that could not be rendered by automated fetch. Treat as high-likelihood but unverified-official; re-check directly on evisa.tj before relying on it."
+      "notes": "Confirmed on the official e-Visa portal (MFA Main Consular Department) application form on 2026-11-23: Processing Fee 30USD for a Single e-visa without GBAO permit, length of stay 'Sixty Days' (same for all nationalities checked). The portal states the consular fee can be paid only in US Dollars."
     },
     {
       "kind": "e_visa",
@@ -20,11 +20,11 @@
       "amount": 50,
       "currency": "USD",
       "amount_usd": 50,
-      "validity": "up to 45 days per entry",
+      "validity": "stay up to 60 days, multiple entry",
       "applies": "eligible nationalities",
-      "official": false,
+      "official": true,
       "source_url": "https://www.evisa.tj/",
-      "notes": "Reported by third-party sources; same rendering limitation as single-entry e-visa above. Not independently confirmed on the official portal text."
+      "notes": "Confirmed on the official e-Visa portal application form on 2026-11-23: Processing Fee 50USD for a Multiple e-visa without GBAO permit, length of stay 'Sixty Days'."
     },
     {
       "kind": "e_visa",
@@ -34,9 +34,9 @@
       "amount_usd": 20,
       "validity": null,
       "applies": "travellers visiting GBAO/Pamir Highway region",
-      "official": false,
+      "official": true,
       "source_url": "https://www.evisa.tj/",
-      "notes": "Add-on permit fee on top of the e-visa fee, reported by third-party sources ($20-30 range cited); could not confirm exact current amount on the official portal directly."
+      "notes": "Add-on on top of the e-visa fee. Confirmed on the official e-Visa portal application form on 2026-11-23: selecting 'GBAO Permit: Yes' raises the Processing Fee to 50USD (Single) and 70USD (Multiple), versus 30USD/50USD without the permit, i.e. +20 USD."
     },
     {
       "kind": "tourist_visa",

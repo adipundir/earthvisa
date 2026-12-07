@@ -757,9 +757,9 @@
    {
     "system": "ETIAS (European Travel Information and Authorisation System)",
     "status": "forthcoming",
-    "expected_launch": "Q4 2026",
+    "expected_launch": "2027 (no fixed date as of November 2026)",
     "applies_to": "Approximately 59 nationalities currently visa-exempt for Schengen area",
-    "notes": "ETIAS (European Travel Information and Authorisation System) launching final quarter of 2026. Will apply to visa-exempt third-country nationals. Cost EUR 20 (confirmed July 2025), valid up to 3 years or until passport expiration, allows stays up to 90 days in any 180-day period. Mandatory enforcement begins approximately 6 months after launch (around April 2027), with full strict enforcement around October 2027. Switzerland participates in ETIAS as Schengen member. Application portal expected to open mid-to-late 2026 ahead of Q4 launch.",
+    "notes": "ETIAS (European Travel Information and Authorisation System) launch now planned for 2027 (no fixed date as of November 2026); not yet operational - travellers do not need to take any action at present, and the EU will announce the exact date several months before ETIAS comes into force. Will apply to visa-exempt third-country nationals. Cost EUR 20 (confirmed July 2025), valid up to 3 years or until passport expiration, allows stays up to 90 days in any 180-day period. Switzerland participates in ETIAS as Schengen member.",
     "source_url": "https://www.sem.admin.ch/sem/en/home/themen/einreise/faq.html",
     "source_official": true
    }
@@ -768,7 +768,7 @@
    "https://www.sem.admin.ch/dam/sem/en/data/rechtsgrundlagen/weisungen/visa/bfm/bfm-anh01-liste1-e.pdf.download.pdf/bfm-anh01-liste1-e.pdf",
    "https://www.sem.admin.ch/sem/en/home/themen/einreise/faq.html"
   ],
-  "notes": "Switzerland applies Schengen Area visa rules. Maximum stay for short-stay visits is 90 days in any 180-day period. V1 = visa-free for tourism but visa required for certain work sectors (construction, catering, cleaning, security, erotic services) or any work exceeding 8 days/year. V12/V13/V14/V16/V17/V18 = conditions apply (e.g. biometric passport required). Schengen/EEA member states: no visa required. No visa-on-arrival or e-visa system exists for Switzerland. ETIAS launching final quarter of 2026 for currently visa-exempt nationalities (fee EUR 20 confirmed); mandatory enforcement begins ~6 months post-launch (~April 2027), full enforcement ~October 2027. Source: Annex CH-1 List 1, version 3 April 2026, State Secretariat for Migration (SEM). Note: Vietnam (VNM) is NOT visa-free for ordinary passport holders - visa required; only diplomatic passport holders are exempt (see conditional_access)."
+  "notes": "Switzerland applies Schengen Area visa rules. Maximum stay for short-stay visits is 90 days in any 180-day period. V1 = visa-free for tourism but visa required for certain work sectors (construction, catering, cleaning, security, erotic services) or any work exceeding 8 days/year. V12/V13/V14/V16/V17/V18 = conditions apply (e.g. biometric passport required). Schengen/EEA member states: no visa required. No visa-on-arrival or e-visa system exists for Switzerland. ETIAS for currently visa-exempt nationalities (fee EUR 20): launch now planned for 2027 (no fixed date as of November 2026); not yet operational. Source: Annex CH-1 List 1, version 3 April 2026, State Secretariat for Migration (SEM). Note: Vietnam (VNM) is NOT visa-free for ordinary passport holders - visa required; only diplomatic passport holders are exempt (see conditional_access)."
  },
  "conditional_access": [
   {
@@ -1978,12 +1978,13 @@
    "Verified: cbi.has_program=false confirmed - Switzerland has no CBI program.",
    "Verified: rbi lump-sum tax program confirmed from efd.admin.ch; 5 cantons (Zurich, Basel-Stadt, Basel-Landschaft, Schaffhausen, Appenzell Ausserrhoden) have abolished it; minimum federal tax base figure (CHF 434,700) not re-confirmed from live page - retained with gap flag.",
    "Verified: ordinary naturalization requires 10 years residence + C permit - confirmed from sem.admin.ch/sem/en/home/integration-einbuergerung/schweizer-werden/ordentlich.html.",
-   "ENRICHED 2026-07-17: Argentina, Brazil, Chile, Paraguay, Peru, Uruguay confirmed via SEM Annex CH-1 List 1 (version 3 April 2026) to share the identical V1 footnote already verified for Colombia - replaced the vague 'certain gainful occupations' phrasing with the precise occupation list + 8-day/year threshold. The other 31 entries sharing the old phrasing were not individually re-verified and are left as-is (accurate, less precise)."
+   "ENRICHED 2026-07-17: Argentina, Brazil, Chile, Paraguay, Peru, Uruguay confirmed via SEM Annex CH-1 List 1 (version 3 April 2026) to share the identical V1 footnote already verified for Colombia - replaced the vague 'certain gainful occupations' phrasing with the precise occupation list + 8-day/year threshold. The other 31 entries sharing the old phrasing were not individually re-verified and are left as-is (accurate, less precise).",
+   "UPDATE (2026-11-23): ETIAS did not launch in Q4 2026 as previously recorded; launch now planned for 2027 (no fixed date as of November 2026). SEM FAQ states travellers need take no action at present and the EU will announce the exact date several months ahead; the derived enforcement dates (~April/~October 2027) were removed. Visa-exempt nationals remain in visa_free. Source: https://www.sem.admin.ch/en/faq-entry ; https://www.gov.pl/web/singapore/introduction-of-etias-in-2027"
   ],
   "gaps": [
    "Exact federal minimum lump-sum tax base (CHF 434,700 cited as 2025 figure) not confirmed from the live efd.admin.ch page during this validation; EFD page did not display the numeric figure explicitly. Recommend direct check of Art. 14 para. 2 DBG (Swiss Federal Direct Tax Act).",
    "Processing times for B permit (highly qualified worker) not published verbatim on official SEM English pages.",
-   "ETIAS exact launch date within Q4 2026 not yet finalized; EU will announce several months in advance.",
+   "ETIAS exact launch date (planned for 2027) not yet fixed as of November 2026; EU will announce several months in advance.",
    "No visa-on-arrival or e-visa system exists for Switzerland - these categories are empty by official confirmation, not by omission.",
    "Fast-track or dedicated startup/digital-nomad visa: no official SEM program found as of June 2026.",
    "No OCI (India Overseas Citizen of India) card exemption found for Switzerland - OCI is an Indian domestic benefit granting entry to India, not to Switzerland.",

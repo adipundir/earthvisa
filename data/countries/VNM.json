@@ -316,10 +316,10 @@
       {
         "nationality": "Indonesia",
         "iso3": "IDN",
-        "max_stay_days": 30,
-        "notes": "Bilateral visa exemption; ordinary passport with at least 6 months validity.",
-        "source_url": "https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html",
-        "source_official": true
+        "max_stay_days": 14,
+        "notes": "Visa exemption for ordinary passport holders under the ASEAN Framework Agreement on Visa Exemption: up to 14 days, for tourism and family visits only, from July 15, 2026 (previously 30 days). Passport must be valid for at least 6 months. Stays over 14 days or other purposes require a visa (e-visa). Source is the Indonesian MFA travel advisory (not a Vietnamese government page; Vietnam's MOFA exemption list had not been updated and still showed 30 days as of November 2026); change reported consistently by CNA, Kompas and CNN Indonesia citing the Indonesian Embassy in Hanoi.",
+        "source_url": "https://safetravel.kemlu.go.id/appeal/1/3604cf0d-b4aa-4136-ab85-6a3e8a8b5dbe",
+        "source_official": false
       },
       {
         "nationality": "Philippines",
@@ -358,14 +358,6 @@
         "iso3": "BRN",
         "max_stay_days": 14,
         "notes": "Bilateral visa exemption; ordinary passport holders. Maximum stay is 14 days per entry, consistent with bilateral agreement dated 1 November 1997 and confirmed by MOFA exemption list. (Corrected from 30 days - prior record was in error.)",
-        "source_url": "https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html",
-        "source_official": true
-      },
-      {
-        "nationality": "Timor-Leste",
-        "iso3": "TLS",
-        "max_stay_days": 30,
-        "notes": "Bilateral visa exemption; ordinary passport holders.",
         "source_url": "https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html",
         "source_official": true
       },
@@ -446,7 +438,7 @@
       "https://visasnews.com/en/vietnam-pre-arrival-declaration-becomes-mandatory-for-phu-quoc/",
       "https://en.baochinhphu.vn/kazakhstan-passes-visa-exemption-agreement-with-viet-nam-111230616171809661.htm"
     ],
-    "notes": "Vietnam's e-visa is open to all nationalities (90 days, single or multiple entry, USD 25 / USD 50). Unilateral visa exemptions cover 24 countries as of August 2025: Resolution 44/NQ-CP (March 2025) added 12 countries for 45 days all-purposes; Resolution 229/NQ-CP (August 2025) added 12 more European countries for 45 days for tourism purposes only, superseding the earlier Resolution 11/NQ-CP (March-August 2025) which covered only Poland, Czech Republic and Switzerland and required licensed tour operator booking (Resolution 229 does NOT require tour operators). Bilateral ordinary passport exemptions cover 17 additional countries: ASEAN members (Thailand, Malaysia, Singapore, Indonesia, Philippines, Cambodia, Laos, Myanmar, Brunei 14 days, Timor-Leste) plus Belarus (30 days, in force Jan 30 2025), Kyrgyzstan, Cuba, Chile (90 days), Panama (90 days), Kazakhstan (30 days, in force May 25 2024), and Mongolia (30 days, in force March 6 2024). Phu Quoc Island has universal 30-day visa-free exemption for all nationalities for island-only stays; pre-arrival declaration (PAI) mandatory at Phu Quoc airport since June 1, 2026 via prearrival.immigration.gov.vn."
+    "notes": "Vietnam's e-visa is open to all nationalities (90 days, single or multiple entry, USD 25 / USD 50). Unilateral visa exemptions cover 24 countries as of August 2025: Resolution 44/NQ-CP (March 2025) added 12 countries for 45 days all-purposes; Resolution 229/NQ-CP (August 2025) added 12 more European countries for 45 days for tourism purposes only, superseding the earlier Resolution 11/NQ-CP (March-August 2025) which covered only Poland, Czech Republic and Switzerland and required licensed tour operator booking (Resolution 229 does NOT require tour operators). Bilateral ordinary passport exemptions cover 16 additional countries: ASEAN members (Thailand, Malaysia, Singapore, Indonesia 14 days from July 15 2026, Philippines, Cambodia, Laos, Myanmar, Brunei 14 days; Timor-Leste ordinary-passport agreement signed June 9 2026 but not yet in force) plus Belarus (30 days, in force Jan 30 2025), Kyrgyzstan, Cuba, Chile (90 days), Panama (90 days), Kazakhstan (30 days, in force May 25 2024), and Mongolia (30 days, in force March 6 2024). Phu Quoc Island has universal 30-day visa-free exemption for all nationalities for island-only stays; pre-arrival declaration (PAI) mandatory at Phu Quoc airport since June 1, 2026 via prearrival.immigration.gov.vn."
   },
   "visa_types": [
     {
@@ -770,6 +762,21 @@
       "conditions": "Bilateral visa exemption agreements between Vietnam and each listed country for diplomatic and/or official passport holders. Stay duration varies by bilateral agreement and not individually specified in the official source reviewed. Cuba also includes Seaman's passports and ordinary passports for official missions. Brazil agreement dated 12 February 2005 covers diplomatic passports only. Source: Vietnam Government Portal official visa exemption page.",
       "source_url": "https://vietnam.gov.vn/visa-exemption-68946",
       "source_official": true
+    },
+    {
+      "basis": "route_specific",
+      "eligible_nationalities": [
+        "China"
+      ],
+      "passport_types": [
+        "ordinary"
+      ],
+      "credential": null,
+      "level": "visa_free",
+      "max_stay_days": 30,
+      "conditions": "Pilot under Resolution 325/NQ-CP (October 12, 2026), valid October 12, 2026 to December 31, 2027: visa exemption for PRC ordinary passport holders (not Hong Kong or Macao SAR passports) travelling in tour groups of 2 or more on a package tour (not exceeding 30 days) organised by a Vietnamese international tour operator during the Vietnam-China Tourism Cooperation Year 2026-2027. Travel limited to Khanh Hoa province; direct flight from mainland China to Cam Ranh International Airport; entry and exit through Cam Ranh only. Independent Chinese travellers still need an e-visa.",
+      "source_url": "https://baochinhphu.vn/thi-diem-mien-thi-thuc-cho-cong-dan-trung-quoc-di-du-lich-theo-doan-den-khanh-hoa-102261012185353656.htm",
+      "source_official": true
     }
   ],
   "cbi": {
@@ -848,7 +855,10 @@
       "[2026-06-29] RE-VERIFIED: Resolution 229/NQ-CP 12 European countries (Belgium, Bulgaria, Croatia, Czech Republic, Hungary, Luxembourg, Netherlands, Poland, Romania, Slovakia, Slovenia, Switzerland) at 45 days, tourism purposes, August 15 2025 - August 14 2028. Source: en.baochinhphu.vn (official Vietnam Gov portal).",
       "[2026-06-29] RE-VERIFIED: E-visa open to all nationalities, 90 days, all purposes. USD 25 single / USD 50 multiple. Source: evisa.xuatnhapcanh.gov.vn.",
       "[2026-06-29] NOTE: The MOFA exemption list page (mofa.gov.vn) fetched during this run still referenced Resolution 11/NQ-CP (March 1 - December 31, 2025, tour-operator requirement for PL, CZ, CH) - but this was superseded by Resolution 229/NQ-CP from August 15, 2025. The Resolution 229 entries for Poland, Czech Republic, and Switzerland in this record are correctly recorded without the tour-operator requirement.",
-      "[2026-06-29] CONFIRMED: Myanmar (MMR) ordinary passport bilateral agreement at 30 days retained. The MOFA exemption list confirms Myanmar in the bilateral ordinary passport group. The secondary source citing 14 days (noted in gaps) has not been confirmed from an official source; 30 days retained per MOFA page."
+      "[2026-06-29] CONFIRMED: Myanmar (MMR) ordinary passport bilateral agreement at 30 days retained. The MOFA exemption list confirms Myanmar in the bilateral ordinary passport group. The secondary source citing 14 days (noted in gaps) has not been confirmed from an official source; 30 days retained per MOFA page.",
+      "UPDATE (2026-11-23): Indonesia (IDN) ordinary-passport visa-free stay cut from 30 to 14 days (tourism and family visits only) under the ASEAN Framework Agreement on Visa Exemption, effective July 15, 2026; entry marked source_official false because only the Indonesian MFA advisory and press citing the Indonesian Embassy in Hanoi confirm it (Vietnam's MOFA list not yet updated). Source: https://safetravel.kemlu.go.id/appeal/1/3604cf0d-b4aa-4136-ab85-6a3e8a8b5dbe",
+      "CORRECTION (2026-11-23): Timor-Leste (TLS) removed from visa_free - Vietnam's MOFA exemption list marks Timor-Leste for Diplomatic and Official/Service passports only (Ordinary column blank); the ordinary-passport visa exemption agreement was only signed on June 9, 2026 and is not yet in force, so Timorese ordinary passport holders need a visa (e-visa). Source: https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html",
+      "UPDATE (2026-11-23): Added conditional_access entry for Resolution 325/NQ-CP pilot visa exemption for Chinese ordinary-passport package-tour groups to Khanh Hoa via Cam Ranh airport, effective October 12, 2026 to December 31, 2027. Source: https://baochinhphu.vn/thi-diem-mien-thi-thuc-cho-cong-dan-trung-quoc-di-du-lich-theo-doan-den-khanh-hoa-102261012185353656.htm"
     ],
     "gaps": [
       "Full list of countries with diplomatic/official/service passport exemptions: individual stay durations for all countries in the full diplomatic agreement list not independently verified against individual bilateral treaties.",

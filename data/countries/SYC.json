@@ -325,6 +325,23 @@
    "notes": "Seychelles and Angola signed an Agreement on Mutual Visa Exemption on August 18, 2025 at the Ivato Conference Center in Antananarivo, Madagascar. Covers ONLY diplomatic, official, and service passports - NOT ordinary passports. Signed by Angola's Minister of Foreign Affairs Téte António and Seychelles Prime Minister and Minister of Fisheries and Economy Jean-François Ferrari. Angolan ordinary passport holders continue to enter Seychelles under the general universal visa-free policy (not under this agreement). No official Seychelles MFA press release confirmed; source is Africa-Press reporting.",
    "source_url": "https://www.africa-press.net/angola/all-news/angola-and-seychelles-sign-visa-waiver-agreement",
    "source_official": false
+  },
+  {
+   "partner": "Tajikistan",
+   "iso3": "TJK",
+   "type": "visa_waiver",
+   "passport_types": [
+    "diplomatic",
+    "service",
+    "official",
+    "ordinary"
+   ],
+   "direction": "bilateral",
+   "signed_date": "2026-09-23",
+   "in_force": null,
+   "notes": "Seychelles and Tajikistan signed a Visa Waiver Agreement on the margins of UNGA 81 in New York (announced by State House on 23 September 2026). Holders of valid diplomatic, service, official or ordinary passports are exempt from visa requirements for short stays of up to 30 days per visit, cumulative stay not exceeding 90 days within a calendar year. No entry-into-force date published. Tajik nationals already enter Seychelles visa-free (Travel Authorisation still required) under the general policy.",
+   "source_url": "https://statehouse.gov.sc/news/7274/seychelles-and-tajikistan-strengthen-relations-with-visa-waiver-agreement",
+   "source_official": true
   }
  ],
  "official_domains": [
@@ -362,7 +379,8 @@
    "2026-06-29 ADDED: Maldives visa waiver agreement (in force May 15, 2026) - short-stay up to 30 days mutual visa-free. Maldivian nationals already entered Seychelles under the universal visa-free policy; added to agreements[] with source_official=false (no mfa.gov.sc press release confirmed; sourced from Maldivian press en.maaldif.com).",
    "2026-06-29 ADDED: Angola visa waiver agreement (signed August 18, 2025) - covers ONLY diplomatic, official, and service passports. Same pattern as Egypt agreement. Angolan ordinary passport holders already entered under general policy; added to agreements[] with source_official=false (no mfa.gov.sc press release confirmed; sourced from Africa-Press).",
    "2026-06-29 CONFIRMED: No new agreements found on mfa.gov.sc beyond those already in the record (Lebanon Nov 2024, Egypt Apr 2025 diplomatic/official, Kyrgyz Republic May 2026, Maldives May 2026, Angola Aug 2025 diplomatic/official/service). No inbound policy changes found.",
-   "RECLASSIFIED 2026-07-10: removed the blanket visa_free entry; Seychelles now resolves as eta for all nationalities except Kosovo. Entry is visa-exempt on paper (ics.gov.sc) but the mandatory paid pre-departure Travel Authorisation (mfa.gov.sc, seychelles.govtas.com, EUR 10/30) is a blocking pre-travel step - the dataset's eta definition. Both official pages re-verified 2026-07-10; facts unchanged, classification corrected."
+   "RECLASSIFIED 2026-07-10: removed the blanket visa_free entry; Seychelles now resolves as eta for all nationalities except Kosovo. Entry is visa-exempt on paper (ics.gov.sc) but the mandatory paid pre-departure Travel Authorisation (mfa.gov.sc, seychelles.govtas.com, EUR 10/30) is a blocking pre-travel step - the dataset's eta definition. Both official pages re-verified 2026-07-10; facts unchanged, classification corrected.",
+   "UPDATE (2026-11-23): Added Seychelles-Tajikistan Visa Waiver Agreement (signed September 2026, all passport types, up to 30 days per visit / 90 days per calendar year; entry into force not yet announced) to agreements[]. Inbound classification unchanged (TA still required for all). Source: https://statehouse.gov.sc/news/7274/seychelles-and-tajikistan-strengthen-relations-with-visa-waiver-agreement"
   ],
   "gaps": [
    "ETA/TA exact fee: Resolved as of 2026-06-27. The canonical base fee is EUR 10 standard / EUR 30 premium per govtas.com FAQ. The EUR 10.90 figure on mfa.gov.sc/travelling-to-seychelles/ is a payment processing surcharge. Dynamic page content at govtas.com could not be fully scraped but FAQ link confirmed EUR 10 as the advertised price.",

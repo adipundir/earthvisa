@@ -1,7 +1,7 @@
 {
   "iso3": "AFG",
   "name": "Afghanistan",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -21,12 +21,27 @@
       "name": "Tourist e-visa (E-Afghans portal, launched March 2026)",
       "amount": 120,
       "currency": "USD",
-      "amount_usd": 128,
+      "amount_usd": 120,
       "validity": "90 days validity from issue, 30 days stay, single entry, Kabul International Airport entry only",
-      "applies": "eligible nationalities",
-      "official": false,
-      "source_url": "https://eafghans.com/e-visa/",
-      "notes": "USD 8 non-refundable application fee paid upfront, then USD 120 visa fee plus ~3% payment processing charge (~USD 3.71) after approval; total ~USD 128-132. E-Afghans portal (eafghans.com) is the official application site but was not directly fetchable at time of research; fee figures corroborated by multiple independent reports of the portal's published schedule, so marked official:false pending direct verification."
+      "applies": "eligible nationalities other than USA (USA citizens pay USD 200, see separate row)",
+      "official": true,
+      "source_url": "https://eafghans.com/e-visa/visa-requirements.html",
+      "notes": "Official E-Afghans e-Visa portal fee table: Initial Fee USD 8 + USD 0.25 payment processing (USD 8.25, non-refundable) at submission; Remainder Fee after approval: e-Visa Fee (Tourist - 30 days) USD 120 + USD 3.71 payment processing = USD 123.71 (Standard). Express (up to 1 business day): + USD 50, total remainder USD 175.26. Amount shown is the e-Visa fee only."
+    },
+    {
+      "kind": "e_visa",
+      "name": "Tourist e-visa (E-Afghans portal) - USA citizens",
+      "amount": 200,
+      "currency": "USD",
+      "amount_usd": 200,
+      "validity": "90 days validity from issue, 30 days stay, single entry, Kabul International Airport entry only",
+      "applies": "USA citizens",
+      "applies_nationalities": [
+        "USA"
+      ],
+      "official": true,
+      "source_url": "https://eafghans.com/e-visa/visa-requirements.html",
+      "notes": "Official E-Afghans e-Visa portal fee table: e-Visa Fee (Tourist - 30 days) for USA USD 200 + USD 6.19 payment processing = USD 206.19 (Standard); Express adds USD 50 (total remainder USD 257.73). Plus the USD 8 (+USD 0.25) non-refundable initial fee at submission."
     },
     {
       "kind": "business_visa",
@@ -43,26 +58,26 @@
     {
       "kind": "visa_on_arrival",
       "name": "Arrival visa (Kabul International Airport, invitation-based)",
-      "amount": null,
+      "amount": 200,
       "currency": "USD",
-      "amount_usd": null,
-      "validity": null,
+      "amount_usd": 200,
+      "validity": "One month (one month stay)",
       "applies": "holders of official letter from a domestic organization or invitation from an international organization operating in Afghanistan; also business people/investors",
       "official": true,
-      "source_url": "https://mfa.gov.af/en/page/38942",
-      "notes": "Arrival visas exist but require prior MFA approval and an official invitation; they are not a walk-up tourist VOA. MFA page cites fees per Article 27 of the Travel and Residence Law without publishing an amount, so amount left null."
+      "source_url": "https://mfa.gov.af/en/arrival-visa",
+      "notes": "Arrival visas exist but require prior MFA approval and an official invitation; they are not a walk-up tourist VOA. Fee USD 200 as published on the MFA arrival-visa page."
     },
     {
       "kind": "transit_visa",
       "name": "Transit visa",
-      "amount": null,
+      "amount": 80,
       "currency": "USD",
-      "amount_usd": null,
-      "validity": "up to 72 hours (per general visa-type descriptions)",
-      "applies": "all",
+      "amount_usd": 80,
+      "validity": "One month validity (three to six days stay); fee USD 80-150",
+      "applies": "holders of a valid visa or travel documents for the destination country transiting Afghanistan",
       "official": true,
-      "source_url": "https://mfa.gov.af/en/types-of-visa",
-      "notes": "Transit visa is listed among official visa categories, but no fee amount is published on the MFA type page; amount left null rather than estimated."
+      "source_url": "https://mfa.gov.af/en/transit-visa",
+      "notes": "MFA publishes a fee range of USD 80-150; amount shows the lower bound. Issued by Afghanistan's political and consular missions abroad."
     }
   ],
   "reciprocity_variations": [],

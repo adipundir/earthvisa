@@ -617,7 +617,7 @@
         "nationality": "Uzbekistan",
         "iso3": "UZB",
         "max_stay_days": 14,
-        "notes": "Group 1 - unconditional visa-free entry for 14 days.",
+        "notes": "Group 1 - unconditional visa-free entry for 14 days. A mutual visa exemption agreement for holders of ordinary passports was signed with Uzbekistan in Muscat on 17 November 2026; not yet in force or ratified as of November 2026, so the 14-day Group 1 terms still apply (fm.gov.om/en/65274/).",
         "source_url": "https://www.fm.gov.om/en/visitors/entry-visas/",
         "source_official": true
       },
@@ -941,13 +941,13 @@
     {
       "basis": "passport_type",
       "eligible_nationalities": ["Spain"],
-      "passport_types": ["diplomatic", "service"],
+      "passport_types": ["diplomatic", "special", "service"],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": null,
-      "conditions": "Mutual visa-free travel for diplomatic and service passport holders. Agreement signed in Madrid on 5 November 2025, entered into force upon publication in Oman's Official Gazette on 4 January 2026.",
-      "source_url": "https://www.visahq.com/news/2026-01-04/es/spain-and-oman-ratify-mutual-visa-free-travel-for-diplomatic-and-service-passports/",
-      "source_official": false
+      "conditions": "Mutual visa-free travel for diplomatic, special and service passport holders. Agreement signed in Madrid on 5 November 2025, ratified by Royal Decree No. 3/2026 of 4 January 2026, enforced from its date of issue.",
+      "source_url": "https://www.fm.gov.om/en/41716/",
+      "source_official": true
     }
   ],
   "cbi": {
@@ -1006,21 +1006,23 @@
       "NOTE: The fm.gov.om entry-visas page does not yet reflect updated bilateral stay durations for Russia, Turkey, and Belarus - the page still lists all Group 1 countries at 14 days. The bilateral-specific stay durations are sourced from dedicated fm.gov.om bilateral announcement pages.",
       "CONFIRMED (2026-06-14): India (IND) classification as 'conditional' is correct. India is an Oman Group 2 country per fm.gov.om/en/visitors/entry-visas/ - ordinary passport holders may enter visa-free for 14 days ONLY if holding a valid visa or residence permit from USA, UK, Canada, Schengen area, Australia, or Japan, or if resident in a GCC state. Without such credentials, Indians must apply for an e-visa via evisa.rop.gov.om. Aggregator claim of visa-free or visa-on-arrival for India is incorrect. Source: https://www.fm.gov.om/en/visitors/entry-visas/",
       "VALIDATED (2026-06-27): Full re-fetch of fm.gov.om/en/visitors/entry-visas/ confirmed Group 1 and Group 2 lists are unchanged. All 76 Group 1 nationalities and 24 Group 2 nationalities match current file entries exactly. Belarus 30-day bilateral exemption effective March 17, 2026 confirmed from fm.gov.om/en/39389/. Russia 30-day bilateral exemption effective July 18, 2025 confirmed from multiple corroborating sources. No new ordinary-passport visa-free additions found beyond existing record. Colombia Oman agreement (2022) confirmed diplomatic/service passports only, not ordinary passports - no change to Group 1 Colombia entry needed. Mongolia agreement confirmed diplomatic/official/special/service passports only - no change to conditional_access entry needed.",
-      "VALIDATED (2026-06-29): Full re-fetch of fm.gov.om/en/visitors/entry-visas/ confirmed all Group 1 (76 nationalities) and Group 2 (24 nationalities) lists are unchanged. Turkey: 30-day bilateral exemption effective December 22, 2025 re-confirmed from fm.gov.om/en/33835/ (max 30 consecutive days per visit, 90 days in any 180-day period). Belarus: 30-day bilateral exemption effective March 17, 2026 re-confirmed from fm.gov.om/en/39389/ (max 30 days per visit, 90 days per calendar year, no paid activities). Russia: 30-day bilateral exemption effective July 18, 2025 confirmed via multiple corroborating official sources including Russian MFA press releases, interfax.com, and Royal Decree 53/2025; the fm.gov.om/en/24628/ page is a pre-implementation notice only - it does not confirm the implementation date but the agreement is confirmed in force since July 18, 2025. Philippines: confirmed in Group 1 at 14 days, consistent with December 2025 fm.gov.om exemption announcement. No new ordinary-passport visa-free additions found for 2026. Spain ordinary-passport entry in Group 1 confirmed unchanged; the January 2026 agreement with Spain covers diplomatic/service passports only. An early 2020 archived page (archive.fm.gov.om/en/469/) referenced 10-day visa-free for 103 countries - this is a superseded pre-2022 policy; current policy is 14 days for Group 1."
+      "VALIDATED (2026-06-29): Full re-fetch of fm.gov.om/en/visitors/entry-visas/ confirmed all Group 1 (76 nationalities) and Group 2 (24 nationalities) lists are unchanged. Turkey: 30-day bilateral exemption effective December 22, 2025 re-confirmed from fm.gov.om/en/33835/ (max 30 consecutive days per visit, 90 days in any 180-day period). Belarus: 30-day bilateral exemption effective March 17, 2026 re-confirmed from fm.gov.om/en/39389/ (max 30 days per visit, 90 days per calendar year, no paid activities). Russia: 30-day bilateral exemption effective July 18, 2025 confirmed via multiple corroborating official sources including Russian MFA press releases, interfax.com, and Royal Decree 53/2025; the fm.gov.om/en/24628/ page is a pre-implementation notice only - it does not confirm the implementation date but the agreement is confirmed in force since July 18, 2025. Philippines: confirmed in Group 1 at 14 days, consistent with December 2025 fm.gov.om exemption announcement. No new ordinary-passport visa-free additions found for 2026. Spain ordinary-passport entry in Group 1 confirmed unchanged; the January 2026 agreement with Spain covers diplomatic/service passports only. An early 2020 archived page (archive.fm.gov.om/en/469/) referenced 10-day visa-free for 103 countries - this is a superseded pre-2022 policy; current policy is 14 days for Group 1.",
+      "UPDATE (2026-11-23): New free 14-day tourist visa added to visa_types - created by Inspector General of Police and Customs decision amending the Foreign Residence Law Executive Regulations (Arts. 10 and 29), published in Official Gazette No. 1659 on 2 August 2026, in force 3 August 2026; granted only to nationals of countries designated by the competent authority (no list published), so no visa_policy change. Source: https://www.fm.gov.om/en/52262/",
+      "UPDATE (2026-11-23): Uzbekistan visa_free note - mutual visa exemption agreement for ordinary passports signed 17 November 2026, not yet in force; Uzbekistan stays in Group 1 at 14 days. Source: https://www.fm.gov.om/en/65274/",
+      "CORRECTION (2026-11-23): Spain diplomatic/special/service passport waiver (conditional_access) re-sourced from visahq.com (non-official) to the official fm.gov.om Royal Decree No. 3/2026 page; passport types now include special passports as stated in the decree. Source: https://www.fm.gov.om/en/41716/"
     ],
     "gaps": [
       "The evisa.rop.gov.om eligibility wizard is interactive and does not expose a static list of e-visa eligible nationalities; the full list of nationalities eligible for e-visa vs. requiring embassy visa could not be scraped from official pages.",
       "Specific investment minimum amounts per category for the Golden Residency Programme (e.g., separate real estate vs. bonds thresholds) were not listed verbatim on omanresidence.gov.om; only the aggregate OMR 200,000 threshold appeared on investoman.om.",
       "Dual citizenship policy for Oman not confirmed from an official government source.",
       "Diplomatic passport waiver for Mongolia: maximum stay duration not accessible publicly on decree.om (subscription required); lawrtal.com used as secondary source, source_official=false.",
-      "Diplomatic passport waiver for Spain: no direct official Omani government URL found for this specific decree at time of research; visahq.com used as secondary source, source_official=false.",
       "GCC resident visa approved professions list (139 professions per ROP platform) not fully enumerated from official sources; only the general framework confirmed from gov.om.",
       "The fm.gov.om entry-visas page has not been updated to reflect bilateral stay durations for Turkey, Russia, and Belarus - it still shows all Group 1 countries at 14 days. The actual permissible stay for these three countries (30 days) is sourced from separate bilateral announcement pages on fm.gov.om. Turkey effective date of December 22, 2025 confirmed from fm.gov.om/en/33835/; the earlier 'November 1, 2025' date appeared in aggregator sources but is not stated on any official Oman government page.",
       "Philippines visa exemption announcement (fm.gov.om/en/32199/) confirms visa-free status from 2026 but does not specify the exact maximum stay duration.",
       "Fast-track, digital nomad, and skilled talent visa programs referenced in media but no official government page with binding details found; omitted.",
       "'French Guinea' listing on official source is ambiguous - may refer to French Guiana (an overseas territory of France, not a sovereign state); no iso3 assigned.",
       "Russia visa_free source_url (fm.gov.om/notice-on-mutual-visa-exemption-agreement-with-russian-federation/ = same as fm.gov.om/en/24628/) is a pre-implementation notice page that does not state the July 18, 2025 effective date or stay terms. Implementation confirmed via external official sources (Russian MFA press release mid.ru/en/foreign_policy/news/1572401/, Royal Decree 53/2025, interfax.com/newsroom/top-stories/112679/) but no standalone official Oman government page confirming 'agreement now in force as of July 18, 2025' was reachable. The source remains the best available official Oman government URL for this bilateral agreement.",
-      "Spain bilateral agreement for ordinary passports (Royal Decree 3/2026, possibly ratifying agreement): one secondary source referenced 'Royal Decree 3/2026' in connection with the Spain diplomatic/service passport agreement, but no official decree.om page was reached to confirm this numbering. The file's conditional_access entry for Spain uses a non-official source (visahq.com); source_official=false retained."
+      "Free 14-day tourist visa (in force 3 August 2026, fm.gov.om/en/52262/): the countries designated by the competent authority as eligible have not been published on any official page reached as of November 2026."
     ]
   },
   "outbound_official": {
@@ -1192,6 +1194,21 @@
       "on_arrival": false,
       "official_url": "https://gov.om/en/w/get-qatar-oman-joint-tourist-visa",
       "notes": "No fee (0 OMR). Applicant must be a national of a country eligible for the Qatar-Oman Joint Tourist Visa, hold a valid Qatar entry visa, and arrive in Oman directly from Qatar (no intervening country). Only a valid passport is required. Applied via the ROP eVisa portal / gov.om."
+    },
+    {
+      "category": "tourist",
+      "name": "Free 14-Day Tourist Visa",
+      "purpose": "Free tourist visa for 14 days, granted upon request to nationals of countries designated by the competent authority, under conditions it specifies.",
+      "max_stay_days": 14,
+      "validity_days": null,
+      "entries": null,
+      "fee_usd": 0,
+      "processing_days_min": null,
+      "processing_days_max": null,
+      "online": null,
+      "on_arrival": null,
+      "official_url": "https://www.fm.gov.om/en/52262/",
+      "notes": "Introduced by a decision of the Inspector General of Police and Customs amending Articles 10 and 29 of the Executive Regulations of the Foreign Residence Law; published in Official Gazette No. 1659 on 2 August 2026, in force from 3 August 2026. Listed as a separate visa category free of charge. Holders may replace it before expiry with any other tourist visa category, subject to requirements and fees. Eligible designated countries not published as of November 2026."
     },
     {
       "category": "transit",

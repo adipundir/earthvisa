@@ -1589,6 +1589,14 @@
     "source_official": true
    },
    {
+    "nationality": "Nicaragua",
+    "iso3": "NIC",
+    "max_stay_days": 30,
+    "notes": "Visa-free from 26 August 2026 (ImmD press release 27 July 2026).",
+    "source_url": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html",
+    "source_official": true
+   },
+   {
     "nationality": "Niger",
     "iso3": "NER",
     "max_stay_days": 14,
@@ -1785,6 +1793,14 @@
     "iso3": "SVN",
     "max_stay_days": 90,
     "notes": "",
+    "source_url": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html",
+    "source_official": true
+   },
+   {
+    "nationality": "Solomon Islands",
+    "iso3": "SLB",
+    "max_stay_days": 30,
+    "notes": "Visa-free from 26 August 2026 (ImmD press release 27 July 2026).",
     "source_url": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html",
     "source_official": true
    },
@@ -2806,7 +2822,8 @@
    "CORRECTION (2026-06-27): Added Armenia (30 days) to visa_policy.visa_free. Was entirely missing from the prior record despite appearing on the live IMMD table. Confirmed from live IMMD visit-visa-entry-permit page (last updated 06-01-2026).",
    "CONFIRMED (2026-06-27): Bosnia and Herzegovina remains at 14 days - live page confirms. South Africa remains at 30 days - live page confirms. Marshall Islands at 14 days - confirmed. India PAR (14 days, eta) - confirmed. Lebanon is visa required - confirmed not in visa_free list. Palau 14 days - confirmed. Algeria, Armenia, Albania (biometric) were the only omissions found.",
    "CONFIRMED (2026-06-29): Full re-verification run against live IMMD visit-visa-entry-permit page (last updated 06-01-2026, content November 2025). Cross-checked all 163 visa_free entries. No additions, removals, or stay-duration changes required. Specifically confirmed: Rwanda (RWA), Iran (IRN), Yemen (YEM) are NOT in visa_policy.visa_free (they only appear in outbound_official.visa_free, which is correct - those are HK passport outbound rights, not inbound). Ethiopia (ETH) correctly in conditional_access only (diplomatic/official 14 days; ordinary = visa required with ^ footnote). Thailand confirmed 30 days. UAE confirmed 30 days. Saudi Arabia confirmed 90 days. Egypt confirmed 90 days. Tonga confirmed 90 days. Tuvalu confirmed 90 days. Kiribati confirmed 90 days. Nauru confirmed 90 days. Serbia biometric-only entry confirmed 14 days. India PAR (eta, 14 days, free, valid 6 months multiple entry) confirmed still in operation. No press releases from January-June 2026 affected inbound visa-free policy. The IMMD press releases from 2026 (Azerbaijan visa-free Jan 2026, Sri Lanka VOA Apr 2026) are OUTBOUND changes for HKSAR passport holders, not inbound changes. Record is fully consistent with live official source.",
-   "CORRECTED 2026-07-17: the USA entry's nationality string ('U.S.A. (except U.S.A. Diplomatic passports)') false-triggered the builder's diplomatic-passport-only detector (the words 'passport' and 'diplomatic' both appearing in the nationality field), silently dropping the ordinary-passport visa_free edge entirely - the actual USA outbound reach was missing Hong Kong. Reworded to include 'ordinary passport', which the builder recognizes as an explicit unrestricted grant."
+   "CORRECTED 2026-07-17: the USA entry's nationality string ('U.S.A. (except U.S.A. Diplomatic passports)') false-triggered the builder's diplomatic-passport-only detector (the words 'passport' and 'diplomatic' both appearing in the nationality field), silently dropping the ordinary-passport visa_free edge entirely - the actual USA outbound reach was missing Hong Kong. Reworded to include 'ordinary passport', which the builder recognizes as an explicit unrestricted grant.",
+   "UPDATE (2026-11-23): Added Nicaragua (NIC) and Solomon Islands (SLB) to visa_policy.visa_free, 30 days, effective 26 August 2026 (reciprocal arrangement; IMMD visa table updated August 2026 lists both at 30 Days). Source: https://www.info.gov.hk/gia/general/202607/27/P2026072700708.htm"
   ],
   "gaps": [
    "The exact bilateral treaty names, dates, and signatories for the diplomatic/official passport waivers (Bangladesh, Ghana, Sri Lanka, Togo, Pakistan, Kyrgyzstan, Laos, Moldova, Myanmar, Nepal, Tajikistan, Turkmenistan, Uzbekistan, Angola, Burundi, Cameroon, Congo (Republic), Ethiopia, Azerbaijan, Cambodia, Vietnam) are not published on the IMMD visit-visa-entry-permit page.",

@@ -1,20 +1,56 @@
 {
   "iso3": "KEN",
   "name": "Kenya",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
       "kind": "eta",
-      "name": "Electronic Travel Authorisation (eTA) - standard processing",
-      "amount": 32.5,
+      "name": "Electronic Travel Authorisation (eTA) - standard (single entry)",
+      "amount": 30,
       "currency": "USD",
-      "amount_usd": 32.5,
+      "amount_usd": 30,
       "validity": "Valid for travel within 90 days of issuance; stay duration determined at port of entry (typically up to 90 days)",
       "applies": "all non-exempt nationalities (Kenya abolished visas in Jan 2024; the eTA replaced tourist/business/transit visas)",
       "official": true,
-      "source_url": "https://etakenya.go.ke/",
-      "notes": "Fee shown at checkout on the official portal is USD 32.50 standard processing plus ~USD 1.59 bank/payment fee (total ~USD 34.09). The portal does not publish the fee on static pages, so the exact split could not be re-verified on a static official page; base government figure sometimes cited as USD 30. EAC citizens (Burundi, DRC, Rwanda, South Sudan, Tanzania, Uganda) are exempt and may stay up to 180 days. Same-aircraft/airside airport transit passengers are exempt per Kenya Embassy Washington DC."
+      "source_url": "https://etakenya.go.ke/eligibility",
+      "notes": "Official fee schedule on etakenya.go.ke/eligibility (checked 2026-11-23): Standard eTA USD 30, excluding payment/bank charges (earlier figure of USD 32.50 was a checkout total, not the government fee). Exempt (per Kenya Embassy Washington DC): EAC citizens (Burundi, DRC, Rwanda, South Sudan, Tanzania, Uganda) up to 180 days; nationals of a listed group of African, Caribbean and Pacific states up to 90 days or 60 days; same-aircraft/airside airport transit passengers. Mandatory Kenya Inbound Travel Health Insurance applies separately since 5 October 2026."
+    },
+    {
+      "kind": "eta",
+      "name": "Transit eTA",
+      "amount": 20,
+      "currency": "USD",
+      "amount_usd": 20,
+      "validity": "Transit through Kenya",
+      "applies": "travellers on a transit flight through Kenya who are not exempt (airside/same-aircraft transit passengers are exempt)",
+      "official": true,
+      "source_url": "https://etakenya.go.ke/eligibility",
+      "notes": "Official portal fee, excluding payment charges."
+    },
+    {
+      "kind": "eta",
+      "name": "One Year Multi-Entry eTA",
+      "amount": 300,
+      "currency": "USD",
+      "amount_usd": 300,
+      "validity": "Multiple entries for one year",
+      "applies": "all non-exempt nationalities",
+      "official": true,
+      "source_url": "https://etakenya.go.ke/eligibility",
+      "notes": "Official portal fee, excluding payment charges."
+    },
+    {
+      "kind": "eta",
+      "name": "Five Year Multi-Entry eTA",
+      "amount": 185,
+      "currency": "USD",
+      "amount_usd": 185,
+      "validity": "Multiple entries for five years",
+      "applies": "US nationals only",
+      "official": true,
+      "source_url": "https://etakenya.go.ke/eligibility",
+      "notes": "Official portal fee, excluding payment charges; portal describes it as 'For American nationals visiting the country for multiple times for five years'."
     },
     {
       "kind": "tourist_visa",
@@ -26,7 +62,7 @@
       "applies": "travellers visiting Kenya, Uganda and Rwanda on one itinerary; apply via the country of first entry",
       "official": true,
       "source_url": "https://www.immigration.go.ug/services/east-african-tourist-visa",
-      "notes": "Joint EAC visa; flat USD 100 fee confirmed on Uganda NCIC official page. For Kenya as first entry, applied via etakenya.go.ke."
+      "notes": "Joint EAC visa; flat USD 100 fee confirmed on Uganda NCIC official page. Kenya's eTA portal lists the 'East African Tourist eTA' as 'COMING SOON' (checked 2026-11-23), so it cannot yet be obtained online with Kenya as first entry."
     },
     {
       "kind": "transit_visa",
@@ -48,10 +84,11 @@
   },
   "sources": [
     "https://etakenya.go.ke/",
+    "https://etakenya.go.ke/eligibility",
     "https://immigration.go.ke/eta/",
     "https://kenyaembassydc.org/eta/",
     "https://www.immigration.go.ug/services/east-african-tourist-visa",
     "https://www.gov.uk/foreign-travel-advice/kenya/entry-requirements"
   ],
-  "free_visa_notes": "Kenya abolished visas for all nationalities in January 2024; entry is visa-free but requires a paid eTA (~USD 32.50 + bank fee) except for EAC citizens, who enter free for up to 180 days."
+  "free_visa_notes": "Kenya abolished visas for all nationalities in January 2024; entry is visa-free but requires a paid eTA (standard USD 30 excluding payment charges) except for exempt nationals: EAC citizens (up to 180 days) and a listed group of African, Caribbean and Pacific states (up to 90 or 60 days)."
 }

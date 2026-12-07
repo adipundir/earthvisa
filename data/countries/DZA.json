@@ -99,7 +99,7 @@
    "https://embabudhabi.mfa.gov.dz/en/visa/entry-visa-to-algeria-1",
    "https://embdublin.mfa.gov.dz/en/visas/general-information"
   ],
-  "notes": "All non-Algerians require a visa except for citizens of: Libya, Malaysia, Maldives, Mali, Mauritania, Sahrawi Arab Democratic Republic, Seychelles, and Tunisia (ordinary passports, up to 90 days), plus Hong Kong SAR passport holders (visa-free up to 14 days, effective 25 November 2025 per Hong Kong Immigration Department; verified 2026-07). Morocco's ordinary-passport visa exemption was cancelled by Algeria effective 26 September 2024 (announced via state news agency APS); Moroccan nationals now require a visa (verified 2026-07). Diplomatic passport-only exemptions: Argentina, Croatia, France, Germany, Hungary, Poland, Romania. Diplomatic or service/official passport exemptions: Albania, Benin, Brazil, Cuba, Egypt, Ethiopia, Greece, Guinea, Italy, Malaysia, Mali, Malta, Mexico, Niger, Peru, Portugal, Republic of Korea, Senegal, Slovakia, South Africa, Spain, Switzerland, Tanzania, Turkey, United Arab Emirates, Venezuela, Vietnam, Belarus. A regularization visa (visa on arrival) exists only for organized tours to southern Algeria (all nationalities). Citizens of Hungary and Slovenia (ordinary passports) and holders of a residence permit from those countries may obtain a regularization visa on arrival for southern Algeria without prior embassy visa (southern provinces only, organized tour required). No e-visa or ETA system is in place. Visa validity periods: 90 days, 180 days, 1 year, or 2 years. Max stay per entry: 90 days; cumulative: 180 days per year."
+  "notes": "All non-Algerians require a visa except for citizens of: Libya, Malaysia, Maldives, Mali, Mauritania, Sahrawi Arab Democratic Republic, Seychelles, and Tunisia (ordinary passports, up to 90 days), plus Hong Kong SAR passport holders (visa-free up to 14 days, effective 25 November 2025 per Hong Kong Immigration Department; verified 2026-07). Morocco's ordinary-passport visa exemption was cancelled by Algeria effective 26 September 2024 (announced via state news agency APS); Moroccan nationals now require a visa (verified 2026-07). Diplomatic passport-only exemptions: Argentina, Croatia, Germany, Hungary, Poland, Romania (France's exemption ended 7 August 2025 when Algeria denounced the 2013 agreement). Diplomatic or service/official passport exemptions: Albania, Benin, Brazil, Cuba, Egypt, Ethiopia, Greece, Guinea, Italy, Malaysia, Mali, Malta, Mexico, Niger, Peru, Portugal, Republic of Korea, Senegal, Slovakia, South Africa, Spain, Switzerland, Tanzania, Turkey, United Arab Emirates, Venezuela, Vietnam, Belarus. A regularization visa (visa on arrival) exists only for organized tours to southern Algeria (all nationalities). Citizens of Hungary and Slovenia (ordinary passports) and holders of a residence permit from those countries may obtain a regularization visa on arrival for southern Algeria without prior embassy visa (southern provinces only, organized tour required). No e-visa or ETA system is in place. Visa validity periods: 90 days, 180 days, 1 year, or 2 years. Max stay per entry: 90 days; cumulative: 180 days per year."
  },
  "conditional_access": [
   {
@@ -171,21 +171,6 @@
    "basis": "passport_type",
    "eligible_nationalities": [
     "Croatia"
-   ],
-   "passport_types": [
-    "diplomatic"
-   ],
-   "credential": null,
-   "level": "visa_free",
-   "max_stay_days": null,
-   "conditions": "Diplomatic passport holders only are visa-free. Confirmed at Embassy of Algeria in Oslo and Dublin.",
-   "source_url": "https://emboslo.mfa.gov.dz/en/services-for-foreigners/entry-visa-to-algeria-1",
-   "source_official": true
-  },
-  {
-   "basis": "passport_type",
-   "eligible_nationalities": [
-    "France"
    ],
    "passport_types": [
     "diplomatic"
@@ -893,7 +878,7 @@
    "online": false,
    "on_arrival": false,
    "official_url": "https://emboslo.mfa.gov.dz/en/services-for-foreigners/entry-visa-to-algeria-1",
-   "notes": "Diplomatic-only exemptions: Argentina, Croatia, France, Germany, Hungary, Poland, Romania. Diplomatic or service/official passport exemptions: Albania, Belarus, Benin, Brazil, Cuba, Egypt, Ethiopia, Greece, Guinea, Italy, Malaysia, Mali, Malta, Mexico, Niger, Peru, Portugal, Republic of Korea, Senegal, Slovakia, South Africa, Spain, Switzerland, Tanzania, Turkey, United Arab Emirates, Venezuela, Vietnam. Confirmed across Oslo and Dublin embassy pages."
+   "notes": "Diplomatic-only exemptions: Argentina, Croatia, Germany, Hungary, Poland, Romania (France removed: Algeria denounced the 2013 Algeria-France agreement and has required visas for French diplomatic and service passports since 7 August 2025, per MFA statement https://mfa.gov.dz/fr/announcements/statement-from-the-ministry-of-foreign-affairs-france-02-07082025). Diplomatic or service/official passport exemptions: Albania, Belarus, Benin, Brazil, Cuba, Egypt, Ethiopia, Greece, Guinea, Italy, Malaysia, Mali, Malta, Mexico, Niger, Peru, Portugal, Republic of Korea, Senegal, Slovakia, South Africa, Spain, Switzerland, Tanzania, Turkey, United Arab Emirates, Venezuela, Vietnam. Confirmed across Oslo and Dublin embassy pages."
   }
  ],
  "cbi": {
@@ -940,7 +925,8 @@
    "CONFIRMED: Belarus in diplomatic+service list per Dublin embassy - prior record correct.",
    "CONFIRMED: Regularization visa (VoA for organized southern tours) confirmed on Oslo page with same list of wilayas - no change to that entry.",
    "CONFIRMED: No e-visa, no ETA system in place per all official sources checked.",
-   "CONFIRMED: No CBI, RBI, or fast_track programs on any official source."
+   "CONFIRMED: No CBI, RBI, or fast_track programs on any official source.",
+   "CORRECTION (2026-11-23): France was wrongly listed as visa-free for diplomatic passports (stale embassy pages). Algeria denounced the 2013 Algeria-France reciprocal visa exemption agreement for diplomatic and service passports and has required visas from French diplomatic/service passport holders with immediate effect since 7 August 2025; France conditional_access entry removed. Source: https://mfa.gov.dz/fr/announcements/statement-from-the-ministry-of-foreign-affairs-france-02-07082025"
   ],
   "gaps": [
    "Morocco is in the London CG visa-free list but absent from the Dublin list - minor inter-post discrepancy; London CG is the primary UK-facing official source and is used here.",

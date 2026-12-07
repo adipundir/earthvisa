@@ -310,7 +310,9 @@ async function crawlOne(corridor) {
     visa_type_count: visaTypes.length,
     visa_types: visaTypes,
   };
-  await writeFile(file, JSON.stringify(out, null, 2));
+  // Trailing newline matches every committed corridor file (promote-vfs-sections.mjs
+  // writes one); without it a --force re-crawl rewrites all ~1,200 files for nothing.
+  await writeFile(file, JSON.stringify(out, null, 2) + "\n");
   return { src, tgt, status: "ok", n: visaTypes.length };
 }
 

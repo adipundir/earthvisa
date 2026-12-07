@@ -196,7 +196,7 @@
    "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa-free-transit-facility",
    "https://washington.mfa.gov.sg/visa-and-entry-requirements/"
   ],
-  "notes": "Singapore's ICA publishes a list of countries requiring visas; all other nationalities are visa-exempt and receive a Visit Pass on arrival (14, 30, or 90 days depending on nationality). The official ICA page does not enumerate all visa-free countries by name - it only lists visa-required countries. A 96-hour Visa Free Transit Facility (VFTF) is available: (1) for India and selected PRC nationals who also hold a valid visa/long-term pass from Australia, Canada, Germany, Japan, New Zealand, Switzerland, UK, or USA; (2) for CIS, Georgia, Turkmenistan, and Ukraine nationals who hold a valid onward air ticket - NO third-country credential is required for this second group."
+  "notes": "Singapore's ICA publishes a list of countries requiring visas; all other nationalities are visa-exempt and receive a Visit Pass on arrival (14, 30, or 90 days depending on nationality). The official ICA page does not enumerate all visa-free countries by name - it only lists visa-required countries. A 96-hour Visa Free Transit Facility (VFTF) is available: (1) for India nationals who also hold a valid visa/long-term pass from Australia, Canada, Germany, Japan, New Zealand, Switzerland, UK, or USA; (2) for holders of PRC Travel Documents, Hong Kong SAR Documents of Identity and Macau SAR Travel Permits who hold a valid onward air, ferry or cruise ticket - no third-country credential required since the ICA page update of 28 Oct 2026; (3) for CIS, Georgia, Turkmenistan, and Ukraine nationals who hold a valid onward air ticket - NO third-country credential is required for this group."
  },
  "conditional_access": [
   {
@@ -219,21 +219,17 @@
    "source_official": true
   },
   {
-   "basis": "credential",
+   "basis": "transit_nationality",
    "eligible_nationalities": [
     "China"
    ],
    "passport_types": [
     "other"
    ],
-   "credential": {
-    "issuer": "Australia, Canada, Germany, Japan, New Zealand, Switzerland, United Kingdom, or United States of America",
-    "type": "visa_or_long_term_pass",
-    "subtype": "any valid visa or long-term pass with at least 1 month remaining validity - applicable only to PRC nationals NOT holding ordinary, diplomatic, public affairs or service PRC passports"
-   },
+   "credential": null,
    "level": "visa_free_transit",
    "max_stay_days": 4,
-   "conditions": "96-hour Visa-Free Transit Facility (VFTF) for selected PRC nationals NOT holding ordinary, diplomatic, public affairs or service PRC passports - specifically holders of PRC Travel Documents, Hong Kong SAR Documents of Identity, and Macau SAR Travel Permits. Must hold a valid visa or long-term pass issued by and/or good for entry into Australia, Canada, Germany, Japan, New Zealand, Switzerland, United Kingdom, or United States of America, with validity of at least one month from date of entry into Singapore under VFTF. Must have valid onward air ticket departing within 96 hours. Must enter Singapore in transit to/from a third country. May enter by any mode but must depart by air or sea. Extension of stay strictly not allowed.",
+   "conditions": "96-hour Visa-Free Transit Facility (VFTF) for selected PRC nationals NOT holding ordinary, diplomatic, public affairs or service PRC passports - specifically holders of PRC Travel Documents, Hong Kong SAR Documents of Identity, and Macau SAR Travel Permits. NO third-country visa credential required (ICA page updated 28 Oct 2026 limits the visa/long-term pass requirement to Indian nationals only). Must have valid onward air, ferry or cruise ticket departing within 96 hours. Must enter Singapore in transit to/from a third country. May enter by any mode but must depart by air or sea. Extension of stay strictly not allowed.",
    "source_url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa-free-transit-facility",
    "source_official": true
   },
@@ -456,7 +452,8 @@
    "2026-06-29 VALIDATION - VERIFIED UNCHANGED: Saudi Arabia diplomatic passport exemption confirmed (ICA media release 789, effective 1 January 2007). All other Saudi passport types still require a visa.",
    "2026-06-29 VALIDATION - CORRECTED: China VFTF conditional_access entry conditions text updated to explicitly name 'Hong Kong SAR Documents of Identity' and 'Macau SAR Travel Permits' as the specific PRC travel document types eligible for VFTF (in addition to PRC Travel Documents). Live ICA VFTF page (2026-06-29) explicitly lists these three document types. Prior text referenced 'PRC Travel Documents or other PRC travel documents' which was accurate but insufficiently specific.",
    "2026-06-29 VALIDATION - VERIFIED UNCHANGED: No new visa exemption arrangements announced for Singapore in 2025-2026. No countries added to or removed from the visa-required list. Web search and ICA newsroom search found no relevant new media releases.",
-   "2026-06-29 VALIDATION - VERIFIED UNCHANGED: VFTF for CIS, Georgia, Turkmenistan, Ukraine nationalities requires only a valid onward air ticket (no third-country credential). VFTF for India and selected PRC nationals requires valid credential from Australia/Canada/Germany/Japan/New Zealand/Switzerland/UK/USA. Confirmed on live ICA VFTF page."
+   "2026-06-29 VALIDATION - VERIFIED UNCHANGED: VFTF for CIS, Georgia, Turkmenistan, Ukraine nationalities requires only a valid onward air ticket (no third-country credential). VFTF for India and selected PRC nationals requires valid credential from Australia/Canada/Germany/Japan/New Zealand/Switzerland/UK/USA. Confirmed on live ICA VFTF page.",
+   "UPDATE (2026-11-23): VFTF for holders of PRC Travel Documents, Hong Kong SAR Documents of Identity and Macau SAR Travel Permits no longer requires a valid visa/long-term pass from Australia/Canada/Germany/Japan/New Zealand/Switzerland/UK/USA; the ICA VFTF page (last updated 28 Oct 2026) marks that requirement 'Applicable to Indian nationals only' (the July 2026 version applied it to both India and PRC document holders). Onward air, ferry or cruise ticket within 96 hours still required. Source: https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/entry-requirements/visa-free-transit-facility"
   ]
  },
  "sources_checked": [
@@ -745,7 +742,7 @@
    "online": false,
    "on_arrival": true,
    "official_url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa-free-transit-facility",
-   "notes": "Free 96-hour transit granted at the checkpoint. India nationals and selected PRC travel-document holders must hold a valid visa or long-term pass for Australia, Canada, Germany, Japan, New Zealand, Switzerland, the UK or the USA; nationals of CIS countries, Georgia, Turkmenistan and Ukraine need only a confirmed onward air ticket. No extension allowed."
+   "notes": "Free 96-hour transit granted at the checkpoint. India nationals must hold a valid visa or long-term pass for Australia, Canada, Germany, Japan, New Zealand, Switzerland, the UK or the USA; selected PRC travel-document holders (PRC Travel Document, Hong Kong SAR DOI, Macau SAR Travel Permit) need only an onward air/ferry/cruise ticket (credential requirement limited to Indian nationals per ICA page updated 28 Oct 2026); nationals of CIS countries, Georgia, Turkmenistan and Ukraine need only a confirmed onward air ticket. No extension allowed."
   },
   {
    "category": "work",

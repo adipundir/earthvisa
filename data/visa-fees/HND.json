@@ -1,7 +1,7 @@
 {
   "iso3": "HND",
   "name": "Honduras",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -14,7 +14,7 @@
       "applies": "nationalities whose visa can be issued directly by a Honduran consulate without prior INM authorization (covers tourism and business travel)",
       "official": true,
       "source_url": "https://embajadahondurasencanada.hn/en/visas-2/",
-      "notes": "Issued by Honduran diplomatic/consular officer without Foreign Ministry/INM authorization. Also confirmed at https://hondurasembassyuk.com/visa/ (single US$30 / multiple US$60). Honduras has no e-visa, no visa on arrival and no eTA; CA-4 nationals (GTM, SLV, NIC) enter freely."
+      "notes": "Issued by Honduran diplomatic/consular officer without Foreign Ministry/INM authorization. The Honduran Embassy in the UK page (https://hondurasembassyuk.com/visa/) no longer itemizes the consular-visa price (checked 2026-11-23). Honduras has no e-visa, no visa on arrival and no eTA; CA-4 nationals (GTM, SLV, NIC) enter freely."
     },
     {
       "kind": "tourist_visa",
@@ -26,7 +26,7 @@
       "applies": "same nationalities as single-entry consular visa; covers tourism and business",
       "official": true,
       "source_url": "https://embajadahondurasencanada.hn/en/visas-2/",
-      "notes": "Also listed by the Honduran Embassy in the UK as US$60 for multiple entry."
+      "notes": "Multiple-entry US$60 confirmed on the Embassy of Honduras in Canada page (2026-11-23)."
     },
     {
       "kind": "tourist_visa",
@@ -67,11 +67,11 @@
   ],
   "reciprocity_variations": [
     {
-      "nationalities": ["USA", "GBR_note", "CAN", "RUS"],
+      "nationalities": ["USA", "GBR", "CAN", "RUS"],
       "kind": "tourist_visa",
       "amount": 0,
       "currency": "USD",
-      "note": "Most Western nationalities (USA, Canada, EU, Russia and others) are visa-exempt for up to 90 days and pay no visa fee. Caveat: the Honduran Embassy in Canada page states British citizens require a visa prior to travel, which conflicts with common visa-exempt listings; treat GBR as verify-before-travel. Fee variation in Honduras is by visa category (consular US$30/60 vs consulted US$100), not by per-nationality price."
+      "note": "Most Western nationalities (USA, Canada, EU, Russia and others) are visa-exempt for up to 90 days and pay no visa fee. British citizens are visa-exempt (no consular visa, no fee) since 31 October 2026 under Acuerdo No. 005-SG-2026 (La Gaceta); before that they needed a consular visa. Fee variation in Honduras is by visa category (consular US$30/60 vs consulted US$100), not by per-nationality price."
     }
   ],
   "vfs": { "used": false },

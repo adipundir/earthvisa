@@ -150,14 +150,6 @@
         "source_official": true
       },
       {
-        "nationality": "Bosnia and Herzegovina",
-        "iso3": "BIH",
-        "max_stay_days": null,
-        "notes": "Listed as visa-exempt on official Bahamas MOFA not-need-visas page. Note: also appeared on a needs-visas list; the affirmative not-need-visas page is considered authoritative.",
-        "source_url": "https://mofa.gov.bs/consular-services/not-need-visas-enter-bahamas/",
-        "source_official": true
-      },
-      {
         "nationality": "Botswana",
         "iso3": "BWA",
         "max_stay_days": null,
@@ -699,6 +691,14 @@
         "max_stay_days": 90,
         "notes": "Listed as visa-exempt; permitted up to 3 months.",
         "source_url": "https://mofa.gov.bs/consular-services/not-need-visas-enter-bahamas/",
+        "source_official": true
+      },
+      {
+        "nationality": "Micronesia",
+        "iso3": "FSM",
+        "max_stay_days": 90,
+        "notes": "Diplomatic, ordinary and official passport holders are exempt from a visa for up to 3 months per the MOFA Visa Information for Foreigners page (published 31 Oct 2026) and the Immigration Department 3-month list ('Micronesia (Federated States of)'). Previously listed on the MOFA needs-visas page.",
+        "source_url": "https://mofa.gov.bs/visa-information-for-foreigners/",
         "source_official": true
       },
       {
@@ -1694,6 +1694,126 @@
       "conditions": "Effective August 2019, holders of diplomatic, official and service passports from Chile do not need visas to enter The Bahamas.",
       "source_url": "https://mofa.gov.bs/consular-services/not-need-visas-enter-bahamas/",
       "source_official": true
+    },
+    {
+      "basis": "credential",
+      "eligible_nationalities": ["Haiti", "Dominican Republic", "Saudi Arabia"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "US",
+        "type": "visa",
+        "subtype": "any valid visa"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "Ordinary passport holders are exempt for up to 3 months only if they hold a valid visa issued by the United States of America with at least 6 months' remaining validity. All other ordinary passport holders must obtain a visa.",
+      "source_url": "https://www.immigration.gov.bs/entry-requirements/before-your-arrival/",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "eligible_nationalities": ["Haiti", "Dominican Republic", "Saudi Arabia"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "UK",
+        "type": "visa",
+        "subtype": "any valid visa"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "Ordinary passport holders are exempt for up to 3 months only if they hold a valid visa issued by the United Kingdom with at least 6 months' remaining validity. All other ordinary passport holders must obtain a visa.",
+      "source_url": "https://www.immigration.gov.bs/entry-requirements/before-your-arrival/",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "eligible_nationalities": ["Haiti", "Dominican Republic", "Saudi Arabia"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Canada",
+        "type": "visa",
+        "subtype": "any valid visa"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "Ordinary passport holders are exempt for up to 3 months only if they hold a valid visa issued by Canada with at least 6 months' remaining validity. All other ordinary passport holders must obtain a visa.",
+      "source_url": "https://www.immigration.gov.bs/entry-requirements/before-your-arrival/",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "eligible_nationalities": ["Haiti", "Dominican Republic", "Saudi Arabia"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "visa",
+        "subtype": "any valid visa"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "Ordinary passport holders are exempt for up to 3 months only if they hold a valid visa issued by a Schengen Member State with at least 6 months' remaining validity. All other ordinary passport holders must obtain a visa.",
+      "source_url": "https://www.immigration.gov.bs/entry-requirements/before-your-arrival/",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "eligible_nationalities": ["Haiti", "Dominican Republic"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "US",
+        "type": "permanent_resident",
+        "subtype": "permanent residence card"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "Ordinary passport holders are exempt for up to 3 months only if they hold a valid permanent residence card issued by the United States of America with at least 6 months' remaining validity. All other ordinary passport holders must obtain a visa.",
+      "source_url": "https://www.immigration.gov.bs/entry-requirements/before-your-arrival/",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "eligible_nationalities": ["Haiti", "Dominican Republic"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "UK",
+        "type": "permanent_resident",
+        "subtype": "permanent residence card"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "Ordinary passport holders are exempt for up to 3 months only if they hold a valid permanent residence card issued by the United Kingdom with at least 6 months' remaining validity. All other ordinary passport holders must obtain a visa.",
+      "source_url": "https://www.immigration.gov.bs/entry-requirements/before-your-arrival/",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "eligible_nationalities": ["Haiti", "Dominican Republic"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Canada",
+        "type": "permanent_resident",
+        "subtype": "permanent residence card"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "Ordinary passport holders are exempt for up to 3 months only if they hold a valid permanent residence card issued by Canada with at least 6 months' remaining validity. All other ordinary passport holders must obtain a visa.",
+      "source_url": "https://www.immigration.gov.bs/entry-requirements/before-your-arrival/",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "eligible_nationalities": ["Haiti", "Dominican Republic"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "permanent_resident",
+        "subtype": "permanent residence card"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "Ordinary passport holders are exempt for up to 3 months only if they hold a valid permanent residence card issued by a Schengen Member State with at least 6 months' remaining validity. All other ordinary passport holders must obtain a visa.",
+      "source_url": "https://www.immigration.gov.bs/entry-requirements/before-your-arrival/",
+      "source_official": true
     }
   ],
   "cbi": {
@@ -1780,7 +1900,10 @@
       "UPDATED 'Macedonia' to 'North Macedonia' (MKD) to use current official country name.",
       "UPDATED 'Swaziland' note to reflect current country name 'Eswatini' while preserving the MOFA source text.",
       "CLARIFIED: India is NOT unconditionally visa-free - it appears on the MOFA not-need-visas list ONLY because holders of US/UK/Canada/Schengen visas or PR cards do not need a visa. India remains in conditional_access and is not added to visa_policy.visa_free.",
-      "CORRECTED 2026-07: The Bahamas MOFA now operates an online Electronic Entry Visa (EEV) eVisa for ordinary-passport nationals of visa-required countries (evisa.mofa.gov.bs / mofa.gov.bs/evisa-online-services). Added 36 confirmed visa-required nationalities to e_visa. There is no visa-on-arrival for general travellers; no active digital nomad visa as of 2026 re-verification."
+      "CORRECTED 2026-07: The Bahamas MOFA now operates an online Electronic Entry Visa (EEV) eVisa for ordinary-passport nationals of visa-required countries (evisa.mofa.gov.bs / mofa.gov.bs/evisa-online-services). Added 36 confirmed visa-required nationalities to e_visa. There is no visa-on-arrival for general travellers; no active digital nomad visa as of 2026 re-verification.",
+      "CORRECTION (2026-11-23): Bosnia and Herzegovina removed from visa_free - it is not on the MOFA not-need-visas page, and both the MOFA needs-visas page and the new MOFA per-country page state 'Diplomatic, ordinary, and official passport holders are required to obtain a visa to enter The Bahamas'; the Immigration Department lists it among countries that must obtain a visa. Source: https://mofa.gov.bs/visa-information-for-foreigners/",
+      "UPDATE (2026-11-23): Micronesia (FSM) added to visa_free for up to 3 months - the new MOFA per-country page (published 31 Oct 2026) and the Immigration Department entry list (updated 4 Nov 2026) now list it as visa-exempt; it was previously on the MOFA needs-visas page. Source: https://mofa.gov.bs/visa-information-for-foreigners/",
+      "UPDATE (2026-11-23): Added conditional_access for Haiti, Dominican Republic and Saudi Arabia ordinary passports - exempt for up to 3 months with a valid visa (Haiti and Dominican Republic: also a permanent residence card) issued by Canada, the UK, the USA or a Schengen State with at least 6 months' remaining validity, as published on the MOFA per-country page (31 Oct 2026) and the Immigration Department page (updated 4 Nov 2026). Source: https://www.immigration.gov.bs/entry-requirements/before-your-arrival/"
     ],
     "gaps": [
       "Exact max_stay_days not confirmed for all visa-free nationalities - general rule is up to 8 months for most, 3 months for South/Central American nationals; specific bilateral agreements not all available verbatim.",
@@ -1793,7 +1916,7 @@
       "The BSD $1.5 million expedited PR tier for real estate investors could not be re-confirmed on the live immigration.gov.bs page as of 2026; may exist as internal policy or may have been updated.",
       "Processing time for Economic Permanent Residence not stated on official page for the standard USD $1M investment route.",
       "Some MOFA not-need-visas list entries appear to be data quality issues on the official page itself: individual UAE emirates listed (Dubai, Fujairah, Ras Al Khaimah, Sharjah, Umm Al Quwain) alongside UAE; 'Scotland' listed as separate entry; 'Spain' listed as 'Span' (typo confirmed corrected); 'Galapagos Island' as separate entry; 'French Southern Territories' and 'South Georgia and South Sandwich' listed as separate entries (non-passport-issuing territories, covered by France/FRA and UK/GBR). These have been consolidated but the underlying MOFA list data quality is noted.",
-      "Countries explicitly listed on MOFA needs-visas page include: Afghanistan, Albania, Algeria, Angola, Belarus, Bhutan, Bosnia (contradicted by not-need-visas list), Burkina Faso, Burundi, Cambodia, Cameroon, Central African Republic, Chad, Comoros, Congo, Cote d'Ivoire, Cuba, Djibouti, Dominican Republic, Egypt, Equatorial Guinea, Eritrea, Ethiopia, Gabon, Guinea, Guinea-Bissau, Haiti, Indonesia, Iran, Iraq, Jordan, Kazakhstan, Kyrgyzstan, Laos, Lebanon, Liberia, Libya, Macau, Madagascar, Mauritania, Micronesia, Mongolia, Montenegro, Morocco, Mozambique, Myanmar, Nepal, Niger, Nigeria, North Korea, Pakistan, Palau, Palestine, Philippines, Saudi Arabia, Senegal, Serbia, Somalia, Sudan, Syria, Taiwan, Tajikistan, Thailand, Timor-Leste, Togo, Tunisia, Turkmenistan, Ukraine, Uzbekistan, Vietnam, Yemen, Zaire. Bosnia appears on both lists - a contradiction on official MOFA pages.",
+      "Countries explicitly listed on MOFA needs-visas page include: Afghanistan, Albania, Algeria, Angola, Belarus, Bhutan, Bosnia, Burkina Faso, Burundi, Cambodia, Cameroon, Central African Republic, Chad, Comoros, Congo, Cote d'Ivoire, Cuba, Djibouti, Dominican Republic, Egypt, Equatorial Guinea, Eritrea, Ethiopia, Gabon, Guinea, Guinea-Bissau, Haiti, Indonesia, Iran, Iraq, Jordan, Kazakhstan, Kyrgyzstan, Laos, Lebanon, Liberia, Libya, Macau, Madagascar, Mauritania, Micronesia, Mongolia, Montenegro, Morocco, Mozambique, Myanmar, Nepal, Niger, Nigeria, North Korea, Pakistan, Palau, Palestine, Philippines, Saudi Arabia, Senegal, Serbia, Somalia, Sudan, Syria, Taiwan, Tajikistan, Thailand, Timor-Leste, Togo, Tunisia, Turkmenistan, Ukraine, Uzbekistan, Vietnam, Yemen, Zaire.",
       "No evidence found of conditional entry based on holding Australian, Japanese, GCC, or UAE credentials on official sources (beyond UAE nationals themselves being visa-free)."
     ]
   },

@@ -1,7 +1,7 @@
 {
   "iso3": "FRA",
   "name": "France",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "high",
   "fees": [
     {
@@ -79,11 +79,18 @@
   ],
   "reciprocity_variations": [
     {
-      "nationalities": ["ALB", "ARM", "AZE", "BIH", "GEO", "MKD", "MDA", "MNE", "UKR", "CPV"],
+      "nationalities": ["ALB", "ARM", "AZE", "BIH", "GEO", "MKD", "MDA", "MNE", "UKR", "BLR"],
       "kind": "tourist_visa",
       "amount": 35,
       "currency": "EUR",
       "note": "Reduced fee under EU visa facilitation agreements (Ukrainians are additionally visa-exempt with biometric passports)."
+    },
+    {
+      "nationalities": ["CPV"],
+      "kind": "tourist_visa",
+      "amount": 67.5,
+      "currency": "EUR",
+      "note": "Reduced fee under the amended EU-Cabo Verde visa facilitation agreement (EUR 67.50, not EUR 35). Corrected 2026-11-23 per European Commission: \"EUR 67,50 for applicants from Cabo Verde.\""
     },
     {
       "nationalities": ["RUS"],

@@ -1,7 +1,7 @@
 {
   "iso3": "EGY",
   "name": "Egypt",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -31,38 +31,38 @@
     {
       "kind": "visa_on_arrival",
       "name": "Visa on arrival (tourist, single entry)",
-      "amount": 30,
+      "amount": 36,
       "currency": "USD",
-      "amount_usd": 30,
+      "amount_usd": 36,
       "validity": "30-day stay",
       "applies": "eligible nationalities (broadly same list as e-visa)",
-      "official": false,
-      "source_url": "https://visasnews.com/en/egypt-visa-on-arrival-fee-has-officially-increased/",
-      "notes": "Increased from USD 25 to USD 30 effective 1 March 2026 per Egyptian Travel Agents Association circular; no detailed public government announcement located, so amount not fully verified on an official portal. Payable in cash (USD/EUR/GBP) at bank kiosks before immigration."
+      "official": true,
+      "source_url": "https://www.prnewswire.com/news-releases/egypt-launches-new-digital-visa-on-arrival-system-for-a-faster-seamless-arrival-experience-302832519.html",
+      "notes": "Visa on arrival is now issued as a digital QR code (pilot at Cairo from 1 August 2026; all Egyptian airports from 1 September 2026 per the Egyptian Embassy Washington DC). Total USD 36 = USD 30 visa fee (raised from USD 25 on 1 March 2026) + USD 6 QR-code issuing fee, per the Egyptian Tourism Authority release. QR code valid 48 hours from issuance."
     },
     {
       "kind": "tourist_visa",
       "name": "Embassy tourist visa - single entry (Washington DC schedule)",
-      "amount": 27,
+      "amount": 32,
       "currency": "USD",
-      "amount_usd": 27,
+      "amount_usd": 32,
       "validity": null,
       "applies": "applicants at Egyptian Embassy Washington DC (US and most other passports)",
       "official": true,
-      "source_url": "https://egyptembassy.net/consular-services/visas-travel/6874-2/",
-      "notes": "Multiple entry USD 62. UK, Canadian, Zimbabwean and Nigerian passport holders have different (reciprocity) fee schedules per the embassy. Consular fees vary by mission."
+      "source_url": "https://egyptembassy.net/consular-services/visas-travel/visa-requirements/",
+      "notes": "Multiple entry USD 67 (raised from USD 27/62; the older embassy page /6874-2/ still shows USD 27/62). UK, Canadian, Zimbabwean and Nigerian passport holders have different (reciprocity) fee schedules per the embassy. Consular fees vary by mission."
     },
     {
       "kind": "business_visa",
       "name": "Embassy business visa - single entry (Washington DC schedule)",
-      "amount": 62,
+      "amount": 67,
       "currency": "USD",
-      "amount_usd": 62,
+      "amount_usd": 67,
       "validity": null,
       "applies": "applicants at Egyptian Embassy Washington DC",
       "official": true,
-      "source_url": "https://egyptembassy.net/consular-services/visas-travel/6874-2/",
-      "notes": "Multiple entry USD 87."
+      "source_url": "https://egyptembassy.net/consular-services/visas-travel/visa-requirements/",
+      "notes": "Multiple entry USD 92 (raised from USD 62/87)."
     },
     {
       "kind": "transit_visa",
@@ -95,7 +95,7 @@
       "kind": "tourist_visa",
       "amount": null,
       "currency": "USD",
-      "note": "Egyptian Embassy Washington DC states UK, Canadian, Zimbabwean and Nigerian passport holders pay different consular fees than the standard USD 27/62 schedule; exact amounts not published on the page, so left null."
+      "note": "Egyptian Embassy Washington DC states UK, Canadian, Zimbabwean and Nigerian passport holders pay different consular fees than the standard USD 32/67 schedule; exact amounts not published on the page, so left null."
     },
     {
       "nationalities": ["IND"],
@@ -115,9 +115,11 @@
   },
   "sources": [
     "https://visa2egypt.gov.eg/",
+    "https://egyptembassy.net/consular-services/visas-travel/visa-requirements/",
     "https://egyptembassy.net/consular-services/visas-travel/6874-2/",
     "https://visa.vfsglobal.com/one-pager/egypt/india/english/",
     "https://visa.vfsglobal.com/ind/en/egy/visa-type",
+    "https://www.prnewswire.com/news-releases/egypt-launches-new-digital-visa-on-arrival-system-for-a-faster-seamless-arrival-experience-302832519.html",
     "https://visasnews.com/en/egypt-visa-on-arrival-fee-has-officially-increased/"
   ],
   "free_visa_notes": ""

@@ -1,7 +1,7 @@
 {
   "iso3": "MYS",
   "name": "Malaysia",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -35,10 +35,10 @@
       "currency": "MYR",
       "amount_usd": 45,
       "validity": "Stay up to 15 days, non-extendable",
-      "applies": "India and China nationals arriving from Singapore, Thailand, Indonesia or Brunei with a valid visa of that country",
-      "official": true,
+      "applies": "Not currently listed by the Immigration Department: imi.gov.my lists only Single Entry, Multiple Entry and Transit visas and does not publish a visa-on-arrival category or fee (as of 2026-11-23). Formerly: India and China nationals arriving from Singapore, Thailand, Indonesia or Brunei with a valid visa of that country",
+      "official": false,
       "source_url": "https://www.imi.gov.my/index.php/en/main-services/visa/types-of-visas/",
-      "notes": "RM200 payable in cash; must show min USD500 funds and confirmed return ticket. Note: India and China citizens are visa-exempt for stays up to 30 days until 31 Dec 2026, so VOA is rarely needed currently."
+      "notes": "Unverified legacy fee: RM200 payable in cash; min USD500 funds and confirmed return ticket. The cited imi.gov.my Types of Visas page does not mention a visa on arrival or this fee (checked 2026-11-23). China citizens are visa-exempt under the permanent mutual exemption agreement in force since 17 July 2025; the India visa exemption ends 31 Dec 2026 and Indian nationals must obtain a visa before arrival from 1 Jan 2027 (Immigration Department notice, malaysiavisa.imi.gov.my)."
     },
     {
       "kind": "eta",
@@ -78,8 +78,8 @@
     }
   ],
   "reciprocity_variations": [
-    { "nationalities": ["IND"], "kind": "tourist_visa", "amount": 50, "currency": "MYR", "note": "Single/multiple entry RM50; transit RM50 (imi.gov.my fee table). Visa-exempt for 30-day visits until 31 Dec 2026." },
-    { "nationalities": ["CHN"], "kind": "tourist_visa", "amount": 30, "currency": "MYR", "note": "Single/multiple entry RM30 (multiple entry RM30 per imi.gov.my). Visa-exempt for 30-day visits until 31 Dec 2026." },
+    { "nationalities": ["IND"], "kind": "tourist_visa", "amount": 50, "currency": "MYR", "note": "Single/multiple entry RM50; transit RM50 (imi.gov.my fee table). Visa-exempt for 30-day visits until 31 Dec 2026; exemption not renewed, so from 1 Jan 2027 Indian nationals need a visa obtained before arrival (MyVISA applications from 1 Dec 2026)." },
+    { "nationalities": ["CHN"], "kind": "tourist_visa", "amount": 30, "currency": "MYR", "note": "Single/multiple entry RM30 (multiple entry RM30 per imi.gov.my). Visa-exempt for 30-day visits (max 90 days in 180) under the permanent Malaysia-China mutual visa exemption agreement in force since 17 July 2025." },
     { "nationalities": ["USA"], "kind": "tourist_visa", "amount": 6, "currency": "MYR", "note": "RM6 single/multiple entry, RM20 transit per imi.gov.my table; USA citizens are visa-free for up to 90 days, so rarely applicable." },
     { "nationalities": ["PAK"], "kind": "tourist_visa", "amount": 20, "currency": "MYR", "note": "RM20 single/multiple entry and transit per imi.gov.my table." },
     { "nationalities": ["BGD"], "kind": "tourist_visa", "amount": 20, "currency": "MYR", "note": "RM20 single/multiple entry and transit per imi.gov.my table; eVisa route adds RM105 processing charge." },
@@ -100,5 +100,5 @@
     "https://visaapplicationmalaysia.com/india/",
     "https://imigresen-online.imi.gov.my/mdac/main"
   ],
-  "free_visa_notes": "Most Western, ASEAN and many other nationalities enter Malaysia visa-free (30-90 days). India and China nationals are visa-exempt for 30-day visits until 31 Dec 2026. The free MDAC digital arrival card is required for nearly all foreign visitors."
+  "free_visa_notes": "Most Western, ASEAN and many other nationalities enter Malaysia visa-free (30-90 days). China nationals are visa-exempt for 30-day visits under the mutual visa exemption agreement in force since 17 July 2025. India nationals are visa-exempt for 30-day visits until 31 Dec 2026; from 1 Jan 2027 they need a visa obtained before arrival. The free MDAC digital arrival card is required for nearly all foreign visitors."
 }

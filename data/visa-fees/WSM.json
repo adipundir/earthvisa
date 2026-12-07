@@ -1,5 +1,5 @@
 {
-  "iso3": "WSM", "name": "Samoa", "updated": "2026-07-02",
+  "iso3": "WSM", "name": "Samoa", "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -17,14 +17,14 @@
     {
       "kind": "tourist_visa",
       "name": "Visitor Permit extension",
-      "amount": 100,
+      "amount": 200,
       "currency": "WST",
-      "amount_usd": null,
+      "amount_usd": 71.81,
       "validity": "extension beyond initial 90 days",
       "applies": "all nationalities already in Samoa on a Visitor's Permit",
-      "official": false,
-      "source_url": "https://samoapocketguide.com/how-much-does-a-visa-cost-for-samoa/",
-      "notes": "Reported extension fee of ST$100 (Samoan Tala) for extending a visitor permit beyond the initial free 90-day stay. Sourced from secondary travel-guide sites citing the Ministry of the Prime Minister and Cabinet (MPMC) Immigration Division; the MPMC official page (mpmc.gov.ws/divisions/immigration/) returned HTTP 403 on direct fetch so this could not be verified against the primary source in this session."
+      "official": true,
+      "source_url": "https://immigration.gov.ws/fees/",
+      "notes": "Official Samoa Immigration (MPMC) fee schedule lists 'Visitor entry permit SAT$200' (main applicant; all fees in Samoan Tala, non-refundable). Visitors already in Samoa extend beyond the 90-day Visitor Permit via form MPMC100 ('incl. visitor extensions'). The older ST$100 figure came from the 2019 MPMC forms ('Visitors - Application for permit for further stay ... Fee - WST$100 per person'), which the current schedule supersedes (all permit fees raised). Processing: 10 working days."
     }
   ],
   "reciprocity_variations": [],
@@ -32,9 +32,11 @@
   "sources": [
     "https://www.mfat.gov.ws/visas/",
     "https://mpmc.gov.ws/divisions/immigration/",
+    "https://immigration.gov.ws/fees/",
+    "https://immigration.gov.ws/permits/",
     "https://samoapocketguide.com/how-much-does-a-visa-cost-for-samoa/",
     "https://thingstodoinsamoa.com/entry-requirements/",
     "https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Samoa.html"
   ],
-  "free_visa_notes": "Samoa issues a free 90-day Visitor's Permit on arrival to most eligible nationalities (no visa application fee). No evidence found of a paid e-visa, eTA, or VFS-outsourced visa process for Samoa. Long-stay/work permits and visitor-permit extensions (reported ST$100) are outside the free entry-permit scope. Government primary source (mpmc.gov.ws Immigration Division) could not be fetched directly (403) to confirm exact figures, hence confidence is medium rather than high."
+  "free_visa_notes": "Samoa issues a free 90-day Visitor's Permit on arrival to most eligible nationalities (no visa application fee). No evidence found of a paid e-visa, eTA, or VFS-outsourced visa process for Samoa. Long-stay/work permits and visitor-permit extensions (SAT$200 per the official Samoa Immigration fee schedule, immigration.gov.ws/fees/) are outside the free entry-permit scope. The official site does not explicitly state the on-arrival permit is free, hence confidence is medium rather than high."
 }

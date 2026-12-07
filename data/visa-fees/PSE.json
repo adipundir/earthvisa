@@ -1,7 +1,7 @@
 {
   "iso3": "PSE",
   "name": "Palestine",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -15,6 +15,18 @@
       "official": true,
       "source_url": "https://israel-entry.piba.gov.il/",
       "notes": "Palestine issues no entry visas of its own; all access to the West Bank (Ben Gurion Airport, Allenby/King Hussein Bridge) is controlled by Israel. Mandatory since 1 Jan 2025; fee non-refundable, paid online by card."
+    },
+    {
+      "kind": "e_visa",
+      "name": "Israel eVisa-B2 (online B/2 tourist visa, alternative to the consular sticker visa for non-visa-exempt nationalities travelling via Israel to the West Bank)",
+      "amount": 105,
+      "currency": "ILS",
+      "amount_usd": 31,
+      "validity": "Single or multiple journey as issued; apply within 30 days before arrival",
+      "applies": "Nationalities on Israel's visa-required list (gov.il/en/departments/dynamiccollectors/ashrotzarim)",
+      "official": true,
+      "source_url": "https://israel-entry.piba.gov.il/learn-about-evisa-b2",
+      "notes": "Handling fee 105 NIS per the Population and Immigration Authority eVisa FAQ; non-refundable regardless of outcome. Processing usually within 10 days; an interview at an Israeli mission may be requested. Minors must still attend a mission appointment."
     },
     {
       "kind": "tourist_visa",

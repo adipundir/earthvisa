@@ -1,7 +1,7 @@
 {
   "iso3": "ISR",
   "name": "Israel",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -19,14 +19,14 @@
     {
       "kind": "e_visa",
       "name": "eVisa-B2 (electronic visitor visa)",
-      "amount": 100,
+      "amount": 105,
       "currency": "ILS",
-      "amount_usd": 28,
+      "amount_usd": 31,
       "validity": "90 days validity, max stay 90 days",
       "applies": "visa-required nationalities eligible for the eVisa-B2 online channel (incl. IND)",
       "official": true,
       "source_url": "https://israel-entry.piba.gov.il/learn-about-evisa-b2",
-      "notes": "Applied online via PIBA portal; processing about 10 business days. Fee NIS 100."
+      "notes": "Applied online via PIBA portal; processing about 10 business days. Fee NIS 105 handling fee, non-refundable (PIBA portal: 'Valid for 2026'; was NIS 100)."
     },
     {
       "kind": "tourist_visa",
@@ -50,7 +50,7 @@
       "applies": "visa-required nationalities",
       "official": true,
       "source_url": "https://www.gov.il/en/departments/dynamiccollectors/tarifimconsularim",
-      "notes": "Israel does not have a separate short-stay business visa; business visitors use the B/2 (or eVisa-B2 at NIS 100 where eligible). Consular fee same as tourist B/2."
+      "notes": "Israel does not have a separate short-stay business visa; business visitors use the B/2 (or eVisa-B2 at NIS 105 where eligible). Consular fee same as tourist B/2."
     },
     {
       "kind": "visa_on_arrival",
@@ -88,9 +88,9 @@
     {
       "nationalities": ["IND"],
       "kind": "e_visa",
-      "amount": 100,
+      "amount": 105,
       "currency": "ILS",
-      "note": "Indian citizens resident in India are eligible for the eVisa-B2 online channel at NIS 100."
+      "note": "Indian citizens resident in India are eligible for the eVisa-B2 online channel at NIS 105."
     },
     {
       "nationalities": ["USA", "GBR", "CAN"],

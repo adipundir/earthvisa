@@ -1,20 +1,20 @@
 {
   "iso3": "KWT",
   "name": "Kuwait",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
       "kind": "e_visa",
       "name": "Kuwait Tourist e-Visa (MOI portal kuwaitvisa.moi.gov.kw)",
-      "amount": 10,
+      "amount": 3,
       "currency": "KWD",
-      "amount_usd": 33,
-      "validity": "Typically issued for stays up to 3 months; visit visas priced KWD 10 per month under Ministerial Resolution 2249/2025 (in force 23 Dec 2025)",
+      "amount_usd": 10,
+      "validity": "Visa valid one month from issuance, single entry; stay up to 3 months from date of entry",
       "applies": "eligible nationalities (GCC residents and ~50+ visa-eligible countries)",
-      "official": false,
-      "source_url": "https://www.lexismiddleeast.com/news/2025-12-24_3/en",
-      "notes": "Historic e-visa fee was KWD 3; from 23 Dec 2025 all entry/visit visas (family, business, tourist, medical) cost KWD 10 per month under the new Executive Regulations of the Residence of Foreigners Law (Ministerial Resolution No. 2249 of 2025). Exact per-issuance amount on the MOI portal could not be scraped (JS-rendered); apply only via the official portal kuwaitvisa.moi.gov.kw."
+      "official": true,
+      "source_url": "https://kuwaitvisa.moi.gov.kw/tourist-visa-instructions",
+      "notes": "Official MOI Kuwait Tourist Visa Instructions (checked 2026-11-23): 'The tourist visa fee is 3 Kuwaiti Dinars. (The fee may vary depending on the visitor’s nationality)'. Earlier press reports (Dec 2025) of a KWD 10/month visit-visa fee under Ministerial Resolution 2249/2025 are not reflected on the official e-visa portal. Apply only via the official portal kuwaitvisa.moi.gov.kw."
     },
     {
       "kind": "visa_on_arrival",

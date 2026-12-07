@@ -1,7 +1,7 @@
 {
   "iso3": "CIV",
   "name": "Côte d'Ivoire",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
@@ -26,7 +26,7 @@
       "applies": "all (fee varies by embassy: EUR 50 excl. bank fees in France, EUR 58 in the UK, CAD 100 in Canada)",
       "official": true,
       "source_url": "https://france.diplomatie.gouv.ci/visa.php?num=1",
-      "notes": "Fee paid online (snedai.com or ci-embassyepay.org depending on mission) before the enrollment appointment. Amount is set per embassy/currency rather than by nationality. Diplomatic and service passport holders are exempt."
+      "notes": "Fee paid online (snedai.com or ci-embassyepay.org depending on mission) before the enrollment appointment. Amount is set mainly per embassy/currency; the Ottawa embassy also varies it by nationality (CAD 150 short stay for French passports, CAD 250 for Cameroonian and Gabonese passports, CAD 100 for others). Diplomatic and service passport holders are exempt."
     },
     {
       "kind": "business_visa",
@@ -53,7 +53,10 @@
       "notes": "No separately published transit visa fee found on official sources; transit travellers use the standard e-visa (EUR 73) or embassy biometric visa. Airside transit without entry does not require a visa."
     }
   ],
-  "reciprocity_variations": [],
+  "reciprocity_variations": [
+    { "nationalities": ["FRA"], "kind": "tourist_visa", "amount": 150, "currency": "CAD", "note": "Applies at the embassy in Canada (Ottawa): short-stay visa CAD 150 for French passport holders (standard CAD 100). Source: https://canada.diplomatie.gouv.ci/visa.php?lang=&num=47" },
+    { "nationalities": ["CMR", "GAB"], "kind": "tourist_visa", "amount": 250, "currency": "CAD", "note": "Applies at the embassy in Canada (Ottawa): short-stay visa CAD 250 for Cameroonian and Gabonese passport holders (standard CAD 100). Source: https://canada.diplomatie.gouv.ci/visa.php?lang=&num=47" }
+  ],
   "vfs": {
     "used": false,
     "note": "Côte d'Ivoire does not use VFS Global/TLScontact/BLS. Visa processing is outsourced to SNEDAI (official government partner); its handling fee is bundled into the published visa fee (e.g. EUR 70 + EUR 3 payment fee for the e-visa)."

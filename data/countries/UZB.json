@@ -1300,7 +1300,7 @@
         "nationality": "Oman",
         "iso3": "OMN",
         "max_stay_days": 10,
-        "notes": "Reverted to 10-day visa-free per official MFA visa page, which lists Oman under 'Up to 10 days' (entry 89) and states: 'Citizens of Bahrain, Qatar, Kuwait, Oman and China are granted a visa-free regime for a period of 10 days, provided they have a flight ticket to their home country or a third country.' The 30-day claim was sourced only to the kursiv.media aggregator and is contradicted by the official source; reverted on 2026-06-27 re-verification.",
+        "notes": "Reverted to 10-day visa-free per official MFA visa page, which lists Oman under 'Up to 10 days' (entry 89) and states: 'Citizens of Bahrain, Qatar, Kuwait, Oman and China are granted a visa-free regime for a period of 10 days, provided they have a flight ticket to their home country or a third country.' The 30-day claim was sourced only to the kursiv.media aggregator and is contradicted by the official source; reverted on 2026-06-27 re-verification. Scheduled: an Uzbekistan-Oman agreement on mutual visa exemption for holders of ordinary passports was signed on 17 November 2026 (reported terms: up to 30 days per visit, 180 days per calendar year); it enters into force 30 days after the final notification that domestic procedures are complete - not yet in force as of November 2026 (https://www.fm.gov.om/en/65274/).",
         "source_url": "https://gov.uz/en/mfa/activity_page/o-zbekiston-respublikasi-vizasi",
         "source_official": true
       },
@@ -2241,6 +2241,17 @@
       "conditions": "Visa-free regime for holders of diplomatic passports of Japan (up to 90 days). Ordinary passport holders are visa-free for 30 days; diplomatic passport holders receive an extended 90-day waiver. Accredited diplomatic mission employees and family members may stay for the entire period of work without a visa.",
       "source_url": "https://gov.uz/en/mfa/activity_page/o-zbekiston-respublikasi-vizasi",
       "source_official": true
+    },
+    {
+      "basis": "credential",
+      "eligible_nationalities": ["India"],
+      "passport_types": ["ordinary"],
+      "credential": {"issuer": "Australia, USA, UK, Canada, South Korea, Schengen states, New Zealand, Japan", "type": "visa", "subtype": "valid multiple-entry business or tourist visa"},
+      "level": "visa_free",
+      "max_stay_days": 30,
+      "conditions": "From 1 September 2026 (Presidential Decree No. UP-180 of 29 August 2026, in force 3 September 2026): citizens of India holding a valid multiple-entry business or tourist visa of Australia, the USA, the UK, Canada, the Republic of Korea, a Schengen state, New Zealand or Japan, and presenting an air ticket to their own or a third country, may stay visa-free for up to 30 days from entry, within the validity of that visa. Indian nationals without such a visa still need an e-visa.",
+      "source_url": "https://lex.uz/ru/docs/8450765",
+      "source_official": true
     }
   ],
   "cbi": {
@@ -2367,7 +2378,9 @@
       "2026-06-27 REMOVAL: Mauritius (MUS) removed from visa_policy.visa_free. The official MFA inbound visa page does NOT list Mauritius as a visa-free country. Mauritius appears only in the OUTBOUND section (Uzbek citizens get visa-on-arrival to Mauritius) and as a separate unrelated entry. Keeping Mauritius as visa-free would be a false visa-free error. Moved to gaps for future verification.",
       "2026-06-27 ADDITION: Mongolia (MNG) added to visa_policy.visa_free at 30 days. Mongolia was in the outbound visa_free list and confirmed by the official MFA page as a 30-day visa-free country for inbound travel to Uzbekistan, but was missing from the inbound visa_policy.visa_free list.",
       "2026-06-27 JORDAN SOURCE CORRECTION: Jordan entry source updated to bilateral agreement source (gazeta.uz/en/2025/08/29/jordan/); effective date confirmed as September 25, 2025 via bilateral agreement. Prior note only cited October 21 Cabinet resolution.",
-      "2026-06-29 RE-VERIFICATION: Re-fetched official MFA page (gov.uz/en/mfa/activity_page/o-zbekiston-respublikasi-vizasi). Key findings: (1) Mauritius IS listed as 30-day visa-free on the official MFA page. The 2026-06-27 removal was incorrect. Mauritius ADDED BACK to visa_policy.visa_free at 30 days with source_official:true. (2) China, Bahrain, Kuwait, Oman, Qatar continue to appear in the '10 days' group on the MFA activity page - but the specific bilateral agreement page (gov.uz/en/mfa/news/view/53659) confirmed China is 30 days effective June 1, 2025. Bahrain/Kuwait/Oman remain at 10 days in the record (source_official:true from MFA page). The October 2025 Cabinet resolution for Qatar/Saudi Arabia/Jordan 30-day entries remains at source_official:false. (3) UAE confirmed as 30-day visa-free from March 2019 (dubai.mfa.uz). (4) USA confirmed as 30-day visa-free from January 1, 2026 (gov.uz/en/eco/news/view/99182). (5) Kuwait conditional_access note corrected to reflect that the official MFA page shows 10 days for ordinary passports, not 30 days. Sources reached this run: gov.uz MFA activity page, gov.uz/en/mfa/news/view/53659, gov.uz/en/eco/news/view/99182, dubai.mfa.uz, uz.kursiv.media, web searches."
+      "2026-06-29 RE-VERIFICATION: Re-fetched official MFA page (gov.uz/en/mfa/activity_page/o-zbekiston-respublikasi-vizasi). Key findings: (1) Mauritius IS listed as 30-day visa-free on the official MFA page. The 2026-06-27 removal was incorrect. Mauritius ADDED BACK to visa_policy.visa_free at 30 days with source_official:true. (2) China, Bahrain, Kuwait, Oman, Qatar continue to appear in the '10 days' group on the MFA activity page - but the specific bilateral agreement page (gov.uz/en/mfa/news/view/53659) confirmed China is 30 days effective June 1, 2025. Bahrain/Kuwait/Oman remain at 10 days in the record (source_official:true from MFA page). The October 2025 Cabinet resolution for Qatar/Saudi Arabia/Jordan 30-day entries remains at source_official:false. (3) UAE confirmed as 30-day visa-free from March 2019 (dubai.mfa.uz). (4) USA confirmed as 30-day visa-free from January 1, 2026 (gov.uz/en/eco/news/view/99182). (5) Kuwait conditional_access note corrected to reflect that the official MFA page shows 10 days for ordinary passports, not 30 days. Sources reached this run: gov.uz MFA activity page, gov.uz/en/mfa/news/view/53659, gov.uz/en/eco/news/view/99182, dubai.mfa.uz, uz.kursiv.media, web searches.",
+      "UPDATE (2026-11-23): Added conditional_access entry - Indian citizens holding a valid multiple-entry business/tourist visa of Australia, USA, UK, Canada, South Korea, a Schengen state, New Zealand or Japan, with an onward/return air ticket, are visa-free for up to 30 days, effective 1 September 2026 (Presidential Decree UP-180 of 29 August 2026). Source: https://lex.uz/ru/docs/8450765",
+      "UPDATE (2026-11-23): Oman entry notes record the Uzbekistan-Oman mutual visa exemption agreement for ordinary passports signed 17 November 2026 (not yet in force; enters into force 30 days after final notification of completed domestic procedures); Oman classification unchanged. Source: https://www.fm.gov.om/en/65274/"
     ],
     "gaps": [
       "The complete official enumeration of all e-visa eligible countries (full Appendix 1 referenced in gov.uz decree) could not be directly accessed as e-visa.gov.uz renders dynamically; the list has reportedly expanded to 76+ countries as of 2025.",
@@ -2379,7 +2392,7 @@
       "Dual citizenship policy for RBI/golden visa holders not confirmed from official source.",
       "CIS free movement: Uzbekistan is in CIS but not EAEU; the unlimited stay for certain CIS nationals is based on bilateral agreements not a formal CIS-wide freedom of movement treaty.",
       "The updated 76-country e-visa list was not individually enumerated from an official source.",
-      "No official Uzbekistan government source found confirming any conditional entry rule based on holding a foreign visa (US, Schengen, UK, etc.) - credential-based conditional access appears absent from Uzbekistan's policy.",
+      "Credential-based conditional access exists only for Indian citizens holding qualifying visas (Presidential Decree UP-180, from 1 September 2026); no official source found for any other foreign-visa-based entry rule.",
       "No OCI (Overseas Citizen of India) or equivalent special diaspora/heritage status exemption found from any official Uzbekistan government source.",
       "For Latvia, Romania, and Slovakia: some aggregator sources state 'diplomatic and service passports' are covered, but the official gov.uz page consistently states 'diplomatic passports' only. The service passport scope for these three countries could not be verified from a directly-fetched official source.",
       "Bilateral visa-exemption agreements for diplomatic and service passports signed with Albania (September 2024) and others may be pending ratification and have not been recorded as in-force conditional access rules.",

@@ -1,5 +1,5 @@
 {
-  "iso3": "TZA", "name": "Tanzania", "updated": "2026-07-02",
+  "iso3": "TZA", "name": "Tanzania", "updated": "2026-11-23",
   "confidence": "high",
   "fees": [
     {
@@ -12,7 +12,7 @@
       "applies": "most nationalities, tourism purpose",
       "official": true,
       "source_url": "https://www.immigration.go.tz/index.php/fees/visa-fees",
-      "notes": "As of Jan 2025, visa on arrival was abolished; all visitors must apply via the official e-visa portal visa.immigration.go.tz before arrival. Official notice warns any invoice above 50 USD for the Ordinary Visa indicates use of an unauthorised agent."
+      "notes": "Visa on arrival remains available at official entry points for eligible nationalities, but the Immigration Department recommends applying online via the official e-visa portal visa.immigration.go.tz before arrival. Official notice warns any invoice above 50 USD for the Ordinary Visa indicates use of an unauthorised agent."
     },
     {
       "kind": "e_visa",
@@ -53,14 +53,14 @@
     {
       "kind": "visa_on_arrival",
       "name": "Visa on Arrival",
-      "amount": null,
-      "currency": null,
-      "amount_usd": null,
-      "validity": null,
-      "applies": "none",
+      "amount": 50,
+      "currency": "USD",
+      "amount_usd": 50,
+      "validity": "Up to 90 days",
+      "applies": "nationals listed as eligible for visa on arrival in the official guidelines (not Referral Visa category nationals, stateless persons or refugees); same visa types and fees as online (Ordinary Visa 50 USD; US citizens Multiple Visa 100 USD)",
       "official": true,
-      "source_url": "https://www.immigration.go.tz/index.php/fees/visa-fees",
-      "notes": "Visa on arrival was abolished as of January 2025; all applicants must now obtain an e-visa online prior to travel."
+      "source_url": "https://visa.immigration.go.tz/guidelines",
+      "notes": "CORRECTION (2026-11-23): earlier data said visa on arrival was abolished in January 2025; the official Immigration guidelines still list 'obtaining Visa on arrival at official entry point' as one of two options, with the online e-visa recommended."
     }
   ],
   "reciprocity_variations": [

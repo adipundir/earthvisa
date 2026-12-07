@@ -192,8 +192,8 @@
       {
         "nationality": "Serbia",
         "iso3": "SRB",
-        "max_stay_days": 30,
-        "notes": "Visa-free entry for up to 30 days within any 60-day period.",
+        "max_stay_days": 90,
+        "notes": "Visa-free entry for up to 90 days within any 180-day period (official MFA entry-regime table: 'visa-free up to 90 days within 180 days').",
         "source_url": "https://mfa.gov.ua/en/consular-affairs/entry-and-stay-foreigners-ukraine/entry-regime-ukraine-foreign-citizens",
         "source_official": true
       },
@@ -1155,7 +1155,8 @@
       "CONFIRMED 2026-06-29: No visa-on-arrival policy exists for Ukraine. visa_on_arrival[] correctly remains empty.",
       "CONFIRMED 2026-06-29: Philippines (PHL) ordinary-passport holders require a consular Type C visa for Ukraine - confirmed by multiple secondary sources and absence from any official e-visa country list. Philippines gap note retained.",
       "CONFIRMED 2026-06-29: Taiwan noted as e-visa eligible by Wikipedia but not confirmed from any official Ukrainian government (mfa.gov.ua) domain. Not added per official-source-first policy.",
-      "CORRECTED 2026-07: Accessed the authoritative mfa.gov.ua entry-regime table directly (stealth proxy bypassing the HTTP 403 that blocked prior automated runs). The table (as of 08 June 2023) resolves several prior gaps: ADDED Mongolia to visa_free ('visa-free for up to 90 days for 180 days (for business, tourist, private trips with supporting documents)'); ADDED Philippines, Belize, Kiribati, Nauru, and Solomon Islands to e_visa (each listed as 'visa, including e-Visa', the same designation as India/China/South Africa and all other confirmed e-visa nationalities). The USA-embassy e-visa sub-list previously relied upon is an outdated subset (it also omits China, India, and South Africa, which are e-visa). Belarus remains listed as 'visa-free 90/180' on the official table but is deliberately RETAINED as excluded (treated visa_required) per the documented wartime national-security entry-denial rationale; no change made."
+      "CORRECTED 2026-07: Accessed the authoritative mfa.gov.ua entry-regime table directly (stealth proxy bypassing the HTTP 403 that blocked prior automated runs). The table (as of 08 June 2023) resolves several prior gaps: ADDED Mongolia to visa_free ('visa-free for up to 90 days for 180 days (for business, tourist, private trips with supporting documents)'); ADDED Philippines, Belize, Kiribati, Nauru, and Solomon Islands to e_visa (each listed as 'visa, including e-Visa', the same designation as India/China/South Africa and all other confirmed e-visa nationalities). The USA-embassy e-visa sub-list previously relied upon is an outdated subset (it also omits China, India, and South Africa, which are e-visa). Belarus remains listed as 'visa-free 90/180' on the official table but is deliberately RETAINED as excluded (treated visa_required) per the documented wartime national-security entry-denial rationale; no change made.",
+      "CORRECTION (2026-11-23): Serbia visa-free stay was recorded as 30 days within 60 days; the official MFA entry-regime table lists Serbia (ordinary passport) as 'visa-free up to 90 days within 180 days'. max_stay_days corrected to 90. Source: https://mfa.gov.ua/en/consular-affairs/entry-and-stay-foreigners-ukraine/entry-regime-ukraine-foreign-citizens"
     ],
     "gaps": [
       "The main mfa.gov.ua entry regime page returns HTTP 403 to automated tools, preventing direct scraping of the full visa-free country list. Countries listed in visa_free are confirmed via official embassy sub-domain pages and search snippets.",

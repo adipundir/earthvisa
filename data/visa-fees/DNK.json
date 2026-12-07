@@ -1,7 +1,7 @@
 {
   "iso3": "DNK",
   "name": "Denmark",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "high",
   "fees": [
     {
@@ -25,8 +25,8 @@
       "validity": "Up to 90 days in any 180-day period",
       "applies": "all visa-required nationalities",
       "official": true,
-      "source_url": "https://www.vfsglobal.com/one-pager/denmark/india/english/index.html",
-      "notes": "All short-stay categories (tourist, business, transit) share the identical EUR 90 fee per VFS Denmark fee schedule."
+      "source_url": "https://nyidanmark.dk/en-GB/You-want-to-apply/Short-stay-visa/Business-visits",
+      "notes": "nyidanmark.dk: the visa fee is normally EUR 90; children aged 6-11 pay EUR 45. All short-stay categories (tourist, business, transit) share the identical EUR 90 fee; a separate VAC service fee also applies."
     },
     {
       "kind": "transit_visa",
@@ -37,17 +37,18 @@
       "validity": null,
       "applies": "nationalities requiring airport transit visa",
       "official": true,
-      "source_url": "https://www.vfsglobal.com/one-pager/denmark/india/english/index.html",
-      "notes": "Same fee as other short-stay categories per VFS Denmark fee schedule."
+      "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy/applying-schengen-visa_en",
+      "notes": "Same fee as other Schengen short-stay categories under the EU Visa Code (EUR 90 adults, EUR 45 children aged 6-12), per the European Commission's Schengen visa page."
     }
   ],
   "reciprocity_variations": [
     {
       "nationalities": ["ARM"],
       "kind": "tourist_visa",
-      "amount": null,
+      "amount": 35,
       "currency": "EUR",
-      "note": "Denmark (nyidanmark.dk) notes EU visa-facilitation agreements with Armenia and several other states (Albania, Bosnia and Herzegovina, Moldova, Montenegro, Serbia, Ukraine - most of which are now visa-exempt with biometric passports). Reduced facilitation fee (typically EUR 35) could not be verified on the official Danish page, so amount is left null."
+      "note": "EU visa-facilitation fee: European Commission lists EUR 35 for applicants from Armenia (also Azerbaijan and Belarus; EUR 67.50 for Cabo Verde). Denmark (nyidanmark.dk) notes EU visa-facilitation agreements with Armenia and several other states (Albania, Bosnia and Herzegovina, Moldova, Montenegro, Serbia, Ukraine - most of which are now visa-exempt with biometric passports).",
+      "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy/applying-schengen-visa_en"
     }
   ],
   "vfs": {
@@ -60,7 +61,9 @@
   },
   "sources": [
     "https://nyidanmark.dk/en-GB/You-want-to-apply/Short-stay-visa/Private-visits-and-tourist-visits-",
-    "https://www.vfsglobal.com/one-pager/denmark/india/english/index.html"
+    "https://www.vfsglobal.com/one-pager/denmark/india/english/index.html",
+    "https://nyidanmark.dk/en-GB/You-want-to-apply/Short-stay-visa/Business-visits",
+    "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy/applying-schengen-visa_en"
   ],
   "free_visa_notes": "Denmark is a Schengen member: nationals of the EU/EEA and ~60 visa-exempt countries need no visa for short stays. Children under 6 pay no visa fee. Denmark has no e-visa, visa-on-arrival, or eTA scheme; the EU ETIAS travel authorisation (EUR 20) for visa-exempt travellers is expected but was not yet in operation at the time of writing."
 }

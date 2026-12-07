@@ -1,7 +1,7 @@
 {
   "iso3": "MAR",
   "name": "Morocco",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "low",
   "fees": [
     {
@@ -54,15 +54,27 @@
     },
     {
       "kind": "e_visa",
-      "name": "Morocco eVisa (Acces Maroc / acces-maroc.ma)",
-      "amount": null,
+      "name": "Morocco eVisa (Acces Maroc / acces-maroc.ma), Standard processing",
+      "amount": 770,
       "currency": "MAD",
-      "amount_usd": null,
-      "validity": null,
-      "applies": "nationals of countries designated eligible for eVisa (e.g. India, and others per official eligibility checker), express (24h) or standard (72h) processing",
+      "amount_usd": 77,
+      "validity": "single entry, stay up to 30 days, valid 180 days",
+      "applies": "nationals of countries designated eligible for eVisa (e.g. India, and others per official eligibility checker); standard processing 3-7 working days",
       "official": true,
       "source_url": "https://www.acces-maroc.ma/",
-      "notes": "acces-maroc.ma is the official Kingdom of Morocco eVisa portal (launched 10 July 2022, announced via diplomatie.ma). The exact government eVisa fee could not be confirmed on the official portal itself (page is a dynamic eligibility-checker app with no visible pricing in fetched content). Secondary sources mention a non-refundable service fee 'of approximately 258 MAD per file' but this was not confirmed on an official page, so amount is left null rather than guessed. Do not trust third-party reseller sites (e.g. moroccan-visa.com quoting $90+$69) as these are not official and appear inflated with markup."
+      "notes": "acces-maroc.ma is the official Kingdom of Morocco eVisa portal (launched 10 July 2022, announced via diplomatie.ma). Fee confirmed 2026-11-23 from the portal's own price feed (https://api.acces-maroc.ma/api/api/referentiel/prixEvisa, rendered on the portal's eVisa page): Standard 770 MAD, processing 3-7 working days, stay 30 days, validity 180 days. Do not trust third-party reseller sites (e.g. moroccan-visa.com quoting $90+$69) as these are not official and appear inflated with markup."
+    },
+    {
+      "kind": "e_visa",
+      "name": "Morocco eVisa (Acces Maroc / acces-maroc.ma), Express processing",
+      "amount": 1100,
+      "currency": "MAD",
+      "amount_usd": 110,
+      "validity": "single entry, stay up to 30 days, valid 180 days",
+      "applies": "nationals of countries designated eligible for eVisa; express processing 1-3 working days",
+      "official": true,
+      "source_url": "https://www.acces-maroc.ma/",
+      "notes": "Fee confirmed 2026-11-23 from the official portal's price feed (https://api.acces-maroc.ma/api/api/referentiel/prixEvisa): Express 1100 MAD, processing 1-3 working days, stay 30 days, validity 180 days."
     }
   ],
   "reciprocity_variations": [],

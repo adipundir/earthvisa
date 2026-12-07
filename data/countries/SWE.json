@@ -541,9 +541,9 @@
       {
         "system": "ETIAS (European Travel Information and Authorisation System)",
         "status": "forthcoming",
-        "expected_launch": "Q4 2026",
+        "expected_launch": "2027 (no fixed date as of November 2026)",
         "applies_to": "All visa-exempt nationalities (Annex II of EU Regulation 2018/1806)",
-        "notes": "ETIAS (European Travel Information and Authorisation System) is expected to launch in Q4 2026. Once operational, all visa-exempt nationals travelling to the Schengen area (including Sweden) will require prior ETIAS authorisation. Fee: EUR 20 per person (updated from the originally announced EUR 7; persons under 18 and over 70 are exempt from the fee). Valid 3 years or until passport expiry. As of June 2026, ETIAS has not yet launched.",
+        "notes": "ETIAS (European Travel Information and Authorisation System) launch now planned for 2027 (no fixed date as of November 2026); previously expected in Q4 2026. Once operational, all visa-exempt nationals travelling to the Schengen area (including Sweden) will require prior ETIAS authorisation. Fee: EUR 20 per person (updated from the originally announced EUR 7; persons under 18 and over 70 are exempt from the fee). Valid 3 years or until passport expiry. As of November 2026, ETIAS has not yet launched.",
         "source_url": "https://travel-europe.europa.eu/en/etias",
         "source_official": true
       }
@@ -554,7 +554,7 @@
       "https://www.government.se/government-policy/migration-and-asylum/list-of-foreign-citizens-who-require-visa-for-entry-into-sweden/",
       "https://travel-europe.europa.eu/en/etias"
     ],
-    "notes": "Sweden is a Schengen member state. Visa policy is governed by EU Regulation 2018/1806. Citizens of countries in Annex II are visa-free for up to 90 days in any 180-day period across all Schengen states. Citizens of countries in Annex I must obtain a Schengen visa prior to travel. EU/EEA citizens have unrestricted right of residence. Nordic citizens (Denmark, Finland, Norway, Iceland) have additional rights under the Nordic Passport Union. Sweden does not offer an e-visa. ETIAS (pre-travel authorisation for visa-exempt nationals) is expected to launch Q4 2026 at a fee of EUR 20. Vanuatu was permanently removed from Annex II (transferred to Annex I) via Regulation (EU) 2025/11 of the European Parliament and of the Council, effective 14 January 2025; Vanuatu nationals now require a Schengen visa. Russia and Belarus visa facilitation agreements are suspended."
+    "notes": "Sweden is a Schengen member state. Visa policy is governed by EU Regulation 2018/1806. Citizens of countries in Annex II are visa-free for up to 90 days in any 180-day period across all Schengen states. Citizens of countries in Annex I must obtain a Schengen visa prior to travel. EU/EEA citizens have unrestricted right of residence. Nordic citizens (Denmark, Finland, Norway, Iceland) have additional rights under the Nordic Passport Union. Sweden does not offer an e-visa. ETIAS (pre-travel authorisation for visa-exempt nationals) is now planned to launch in 2027 (no fixed date as of November 2026) at a fee of EUR 20. Vanuatu was permanently removed from Annex II (transferred to Annex I) via Regulation (EU) 2025/11 of the European Parliament and of the Council, effective 14 January 2025; Vanuatu nationals now require a Schengen visa. Russia and Belarus visa facilitation agreements are suspended."
   },
   "conditional_access": [
     {
@@ -804,7 +804,8 @@
       "VERIFIED (2026-06-29): Vanuatu permanent removal from Annex II confirmed via EUR-Lex search - Regulation (EU) 2025/11 moved Vanuatu to Annex I effective 14 January 2025. No additional Annex I/II changes found beyond what was already in this record.",
       "VERIFIED (2026-06-29): Nicaragua (NIC) and Venezuela (VEN) confirmed still in Annex II visa-free list. No suspensions enacted. European Parliament approved reform of suspension mechanism in 2025 (Regulation (EU) 2025/2441), but no individual country suspension has been triggered for Latin American countries.",
       "VERIFIED (2026-06-29): Georgia (GEO) ordinary passport holders remain visa-free. Diplomatic/service/official passport suspension (Regulation (EU) 2026/496, valid 6 March 2026-6 March 2027) correctly noted in visa_free entry. No escalation to all Georgian nationals as of June 2026.",
-      "VERIFIED (2026-06-29): government.se visa list page returned HTTP 403 on re-fetch; no indication of update since September 2023. Conditional_access entries remain grounded in that source without change."
+      "VERIFIED (2026-06-29): government.se visa list page returned HTTP 403 on re-fetch; no indication of update since September 2023. Conditional_access entries remain grounded in that source without change.",
+      "UPDATE (2026-11-23): ETIAS launch timeline changed from Q4 2026 to 2027 (no fixed date as of November 2026); ETIAS not operational, visa-exempt nationals remain visa_free. Updated forthcoming_systems entry, visa_policy.notes and gaps. Source: https://www.gov.pl/web/singapore/introduction-of-etias-in-2027"
     ],
     "gaps": [
       "The Swedish government.se visa list page was last updated 01 September 2023; no more recent version found. Exact agreement dates for bilateral diplomatic passport waivers (footnotes */**) are not stated on that page.",
@@ -812,7 +813,7 @@
       "Turkey 'special passports' (footnote *): the precise definition of 'special passport' was not further described in the official source. Likely refers to official/government service-equivalent passports but not confirmed.",
       "No held-credential (Type A) rules found from official Swedish/Schengen sources: Sweden follows standard Schengen rules whereby a valid Schengen visa or residence permit from any member state grants entry; this is a function of the Schengen visa itself, not a standalone Swedish credential waiver. No US/UK/Canadian/Australian visa credential waivers found in official Swedish sources.",
       "No special-status (OCI/diaspora) rules found: OCI cardholders are not mentioned in any official Swedish government or Migrationsverket source as receiving special entry privileges.",
-      "ETIAS exact launch date: expected Q4 2026 per European Council announcement (March 2025) but not yet confirmed by final EU implementing decision; confirmed via travel-europe.europa.eu as of June 2026.",
+      "ETIAS exact launch date: now planned for 2027 with no fixed date as of November 2026 (previously expected Q4 2026).",
       "Sweden does not have a standalone 'digital nomad visa' program; no dedicated program found on official sources.",
       "Vanuatu: permanently removed from Annex II via Regulation (EU) 2025/11 (effective 14 January 2025) - confirmed from EUR-Lex consolidated regulation (December 2025) and EU Council press release.",
       "Exact list of all Annex I countries was extracted from EUR-Lex consolidated regulation (30 December 2025); the new suspension mechanism (Articles 8a-8f, added by Regulation (EU) 2025/2441) enables delegated acts to suspend individual Annex II countries - monitor for further Georgian escalation beyond the diplomatic/official passport suspension currently in force.",

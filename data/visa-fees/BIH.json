@@ -1,32 +1,32 @@
 {
   "iso3": "BIH",
   "name": "Bosnia and Herzegovina",
-  "updated": "2026-07-02",
+  "updated": "2026-11-23",
   "confidence": "medium",
   "fees": [
     {
       "kind": "tourist_visa",
       "name": "Short-stay visa (Type C), single entry",
-      "amount": 39,
+      "amount": 72,
       "currency": "USD",
-      "amount_usd": 39,
+      "amount_usd": 72,
       "validity": "up to 90 days in any 180-day period",
-      "applies": "nationalities requiring a visa; fee as published by BiH Embassy in Washington DC",
+      "applies": "nationalities requiring a visa; fee per the BiH Embassy in Washington DC consular price list effective 11 February 2026",
       "official": true,
-      "source_url": "https://www.bhembassy.org/visainfo.html",
-      "notes": "Fees are set centrally in EUR by BiH regulation but published by each embassy in local currency, so amounts vary by mission: BiH Embassy Washington DC lists USD 39 single / USD 70 multiple; BiH Embassy Amman lists USD 71 for Visa C. The central MFA (mfa.gov.ba) fee schedule was unreachable at time of research. Applicants must apply at a BiH diplomatic/consular mission - there is no e-visa."
+      "source_url": "https://www.bhembassy.org/documents/Cjenovnik_konzularnih_usluga.pdf",
+      "notes": "BiH Embassy Washington DC consular price list (Cjenovnik konzularnih usluga) effective 11 February 2026: Visa C (or airport transit visa A) USD 72, plus USD 25 delivery cost if mailed (USD 97 total); the list does not distinguish single from multiple entry. The embassy's visainfo.html page still shows an older USD 39 single / USD 70 multiple. BiH Embassy Amman lists USD 71 for Visa C. Fees are set centrally by BiH regulation and published by each embassy in local currency, so amounts vary slightly by mission. Applicants must apply at a BiH diplomatic/consular mission - there is no e-visa."
     },
     {
       "kind": "tourist_visa",
       "name": "Short-stay visa (Type C), multiple entry",
-      "amount": 70,
+      "amount": 72,
       "currency": "USD",
-      "amount_usd": 70,
+      "amount_usd": 72,
       "validity": "up to 90 days in any 180-day period, multiple entries",
-      "applies": "nationalities requiring a visa; fee as published by BiH Embassy in Washington DC",
+      "applies": "nationalities requiring a visa; fee per the BiH Embassy in Washington DC consular price list effective 11 February 2026",
       "official": true,
-      "source_url": "https://www.bhembassy.org/visainfo.html",
-      "notes": "BiH Embassy Amman also lists USD 71 for multiple-entry Visa C; amounts vary by embassy."
+      "source_url": "https://www.bhembassy.org/documents/Cjenovnik_konzularnih_usluga.pdf",
+      "notes": "The Washington DC price list effective 11 February 2026 sets one Visa C fee (USD 72) regardless of number of entries (older visainfo.html page text: USD 70 multiple). BiH Embassy Amman lists USD 71 for multiple-entry Visa C; amounts vary by embassy."
     },
     {
       "kind": "business_visa",
@@ -59,6 +59,7 @@
     "note": "Bosnia and Herzegovina does not outsource inbound visa applications to VFS Global/TLScontact/BLS; applications are lodged directly at BiH embassies and consulates. (VFS centres located inside BiH serve outbound travellers applying for UK/Canada/Schengen visas, not visas to BiH.)"
   },
   "sources": [
+    "https://www.bhembassy.org/documents/Cjenovnik_konzularnih_usluga.pdf",
     "https://www.bhembassy.org/visainfo.html",
     "http://bhembassyjo.com/en/visas-and-consular-services",
     "https://msb.gov.ba/inf_za_strance/default.aspx?id=3068&langTag=en-US"

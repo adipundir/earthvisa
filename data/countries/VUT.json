@@ -972,14 +972,6 @@
         "notes": "Visa-exempt; listed in Europe section on official page. Previously excluded from this file pending clarification of apparent conflict (appeared in both exempted and non-exempted lists). Multiple independent sources confirm Turkey is in the Europe exempted group of 40 countries. Re-classified to visa_free as of 2026-06-27 validation.",
         "source_url": "https://immigration.gov.vu/visa-exempted-countries/",
         "source_official": true
-      },
-      {
-        "nationality": "Macau SAR",
-        "iso3": "MAC",
-        "max_stay_days": 120,
-        "notes": "Visa-exempt; listed in Asia section on official page alongside Hong Kong. Confirmed via Wikipedia Visa policy of Vanuatu (citing immigration.gov.vu).",
-        "source_url": "https://immigration.gov.vu/visa-exempted-countries/",
-        "source_official": true
       }
     ],
     "visa_on_arrival": [],
@@ -1509,7 +1501,8 @@
       "NOTE: Monaco appears in both exempted and non-exempted lists - exempted section entry retained as primary; noted in the entry.",
       "NOTE: Rwanda appears in both exempted and non-exempted lists - exempted section entry retained as primary; noted in the entry.",
       "2026-06-27 RE-VALIDATION: immigration.gov.vu returned HTTP 403 during this session; official source could not be directly re-fetched. Cross-referenced against Wikipedia 'Visa policy of Vanuatu' (which cites immigration.gov.vu), embassies.net aggregation, and web search snippets citing the official page. Five entries ADDED to visa_free: Iceland (ISL), Turkey (TUR), Cameroon (CMR), Mozambique (MOZ), Macau SAR (MAC) - all confirmed by at least two corroborating secondary sources citing immigration.gov.vu. TURKEY GAP RESOLVED: Multiple sources (Wikipedia, Wego, embassies.net) confirm Turkey is in the Europe exempted group of 40 countries; Turkey reclassified from 'gap' to visa_free. TOTAL visa_free entries now ~122 (including territories). No entries were removed from prior record - conservative approach applied (preservation beats guessing when direct official re-fetch is unavailable).",
-      "2026-06-29 RE-VALIDATION: immigration.gov.vu returned HTTP 403 again; direct official page re-fetch blocked. Cross-referenced against embassies.net (2026), Wikipedia 'Visa policy of Vanuatu', and Google web search snippet directly quoting the official page. FINDING: Iceland (ISL) was confirmed on the official page by (a) embassies.net 40-country Europe list including Iceland, and (b) Google search snippet of immigration.gov.vu. Iceland was previously noted in data_quality.gaps as unresolved; now ADDED to visa_free. FINDING: Albania, Armenia, Georgia, Kosovo, Montenegro confirmed NOT on visa-exempt list (they appear in the NON-EXEMPT section of the official page per Google snippet and are listed as requiring visas on embassies.net). GAP RESOLVED for these five countries. Seychelles (SYC) - present in current file but not in Wikipedia or embassies.net lists - RETAINED per preservation rule (was in original immigration.gov.vu crawl; requires direct official page access to confirm/deny). TOTAL visa_free entries now ~123 (including territories). No entries removed - conservative approach."
+      "2026-06-29 RE-VALIDATION: immigration.gov.vu returned HTTP 403 again; direct official page re-fetch blocked. Cross-referenced against embassies.net (2026), Wikipedia 'Visa policy of Vanuatu', and Google web search snippet directly quoting the official page. FINDING: Iceland (ISL) was confirmed on the official page by (a) embassies.net 40-country Europe list including Iceland, and (b) Google search snippet of immigration.gov.vu. Iceland was previously noted in data_quality.gaps as unresolved; now ADDED to visa_free. FINDING: Albania, Armenia, Georgia, Kosovo, Montenegro confirmed NOT on visa-exempt list (they appear in the NON-EXEMPT section of the official page per Google snippet and are listed as requiring visas on embassies.net). GAP RESOLVED for these five countries. Seychelles (SYC) - present in current file but not in Wikipedia or embassies.net lists - RETAINED per preservation rule (was in original immigration.gov.vu crawl; requires direct official page access to confirm/deny). TOTAL visa_free entries now ~123 (including territories). No entries removed - conservative approach.",
+      "CORRECTION (2026-11-23): Macau SAR (MAC) removed from visa_free. Direct read of the official exempted-countries page shows Macau in neither the exempted nor the non-exempted list (only Hong Kong is exempt); the June 2026 addition rested on Wikipedia only. Macau nationals fall under the general non-exempt eVisa rule. Source: https://immigration.gov.vu/visa-exempted-countries/"
     ],
     "gaps": [
       "Direct official re-fetch of immigration.gov.vu/visa-exempted-countries/ was blocked (HTTP 403) during 2026-06-27 and 2026-06-29 re-validations. All additions and confirmations are based on secondary sources (Wikipedia Visa policy of Vanuatu, embassies.net) citing the official page and/or Google web search snippets quoting immigration.gov.vu - not a direct official page read. Verify directly when the site becomes accessible.",
@@ -1523,8 +1516,7 @@
       "The income requirement for the Self-Funded/Direct Investor Visa category (formerly noted as VT 20,000,000 assets) could not be re-verified directly from the new evisa.gov.vu page which uses different criteria.",
       "Conditional credential-based access rules (e.g., entry permitted if holding a valid US/Schengen visa) are not documented on any official Vanuatu source found. May exist in unpublished bilateral instruments.",
       "Bermuda, New Caledonia, Niue, Cook Islands: Listed in prior official-source crawl of immigration.gov.vu but absent from Wikipedia/embassies.net cross-references. However, a Google search snippet quoting the official page does mention 'New Caledonia' and 'Niue'; and the official page is known to include some territories. Retained in file (preservation rule); status should be re-confirmed when direct official page access is restored. Vatican City (VAT): Confirmed as separate from Holy See entry on Wikipedia list; retained.",
-      "Seychelles (SYC): Present in this file from prior official crawl but NOT present in either Wikipedia Visa policy of Vanuatu or embassies.net 2026 aggregation. Retained per preservation rule; requires direct official page re-confirmation.",
-      "Macau SAR (MAC): Added in this session based on Wikipedia citing immigration.gov.vu. iso3 'MAC' is the standard ISO 3166-1 alpha-3 for Macau; verify against the exact wording used on the official Vanuatu page."
+      "Seychelles (SYC): Present in this file from prior official crawl but NOT present in either Wikipedia Visa policy of Vanuatu or embassies.net 2026 aggregation. Retained per preservation rule; requires direct official page re-confirmation."
     ]
   },
   "sources_checked": [

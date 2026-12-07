@@ -116,6 +116,43 @@
     "notes": "ECOWAS member state; visa not required for all passport types",
     "source_url": "https://gis.gov.gh/visas/",
     "source_official": true
+   }
+  ],
+  "visa_on_arrival": [],
+  "e_visa": [
+   {
+    "nationality": "190+ countries - Tourist, Business, Student, Transit (paid)",
+    "iso3": null,
+    "max_stay_days": 60,
+    "notes": "Official Ghana e-Visa portal launched May 25, 2026 at evisa.immigration.gov.gh. Tourist, Business, Student and Transit visa types available for all nationalities not eligible for visa-free or ETA entry. Fee structure confirmed: Single-entry standard $260 (72 hrs), priority $338 (48 hrs), express $442 (5 hrs); Multiple-entry standard $468, priority $608, express $796. Visa sent to email inbox for presentation at port of entry. Per the portal's applicant guide, a single-entry eVisa is valid for 90 days from issue and the immigration officer sets the permitted stay on entry, 'up to a maximum of 60 days' (the specimen eVisa shows 30 days). African passport holders do not pay visa fees (free ETA channel) per May 25 2026 MFA announcement.",
+    "source_url": "https://evisa.immigration.gov.gh/",
+    "source_official": true
+   },
+   {
+    "nationality": "United States of America",
+    "iso3": "USA",
+    "max_stay_days": 60,
+    "notes": "E-visa required for all visitors, including US citizens - no visa-free or on-arrival option. Fee: USD 260 total (Tourist or Business, single entry), no hidden charges per the portal. Apply online: check eligibility, create an account, complete the application and upload documents, then pay online. Passport valid 6+ months beyond arrival with 1 blank page.",
+    "source_url": "https://evisa.immigration.gov.gh/",
+    "source_official": true
+   }
+  ],
+  "eta": [
+   {
+    "nationality": "African Union (non-ECOWAS/AES), Caribbean and other bilateral visa-waiver nationals - Free ETA",
+    "iso3": null,
+    "max_stay_days": null,
+    "notes": "Effective May 25, 2026 (Africa Day), Ghana launched a free Electronic Travel Authorisation (ETA) via the e-visa portal (evisa.immigration.gov.gh). This product is distinct from the paid e-Visa and is issued at no charge. Per the portal's eligibility checker and applicant guide (checked 2026-11-23), only ECOWAS/AES nationals need neither a visa nor an ETA ('Visa Free - ECOWAS/AES member · No visa or ETA required'); all other African Union nationals ('African Union citizen - ETA replaces Visa on Arrival') and Caribbean and other bilateral visa-waiver nationals must obtain the free ETA before travel ('Citizens of {country} don't need a visa, but must get an ETA before travelling to Ghana'). ETA: fee 0, valid 90 days, single entry. Max stay not stated by the portal for the ETA; the GIS visas page gives 60 days for the bilateral visa-exempt countries. The MFA launch announcement (mfa.gov.gh) confirms that 'holders of African passports would not be required to pay visa fees when travelling to Ghana'.",
+    "source_url": "https://evisa.immigration.gov.gh/",
+    "source_official": true
+   },
+   {
+    "nationality": "Egypt",
+    "iso3": "EGY",
+    "max_stay_days": 60,
+    "notes": "Previously recorded as visa_on_arrival ('Gratis visa - Granted on arrival/Mission', 60 days, GIS visas page). The official e-visa portal eligibility checker (checked 2026-11-23) classifies Egypt as 'African Union citizen - ETA replaces Visa on Arrival': a free ETA (fee 0, valid 90 days, single entry) is required before travel. Max stay 60 days retained from the GIS visas page.",
+    "source_url": "https://evisa.immigration.gov.gh/",
+    "source_official": true
    },
    {
     "nationality": "Singapore",
@@ -209,7 +246,7 @@
     "nationality": "Rwanda",
     "iso3": "RWA",
     "max_stay_days": 60,
-    "notes": "Canberra MFA bilateral arrangements page lists Rwanda under 'All Passports' visa-free category. GIS visas page classifies Rwanda as 'Gratis visa - Granted on arrival/Mission' (60 days). There is a genuine conflict between these two official Ghana government sources. The MFA bilateral arrangements page is treated as representing the formal bilateral policy; recorded here under visa_free. The GIS on-arrival mechanism may coexist as an operational fallback. See data_quality.gaps.",
+    "notes": "Canberra MFA bilateral arrangements page lists Rwanda under 'All Passports' visa-free category. GIS visas page classifies Rwanda as 'Gratis visa - Granted on arrival/Mission' (60 days). There is a genuine conflict between these two official Ghana government sources. The MFA bilateral arrangements page is treated as representing the formal bilateral policy; recorded here as visa-exempt, under eta because the official e-visa portal now requires a free ETA ('African Union citizen - ETA replaces Visa on Arrival'). See data_quality.gaps.",
     "source_url": "https://canberra.mfa.gov.gh/visa-arrangements/",
     "source_official": true
    },
@@ -238,44 +275,6 @@
     "source_official": true
    }
   ],
-  "visa_on_arrival": [
-   {
-    "nationality": "Egypt",
-    "iso3": "EGY",
-    "max_stay_days": 60,
-    "notes": "Listed on GIS visas page as 'Gratis visa - Granted on arrival/Mission' for 60 days. Egypt is also an African Union member state eligible for the free ETA via the e-visa portal (effective May 25, 2026). The GIS visas page remains the primary source for port-of-entry classification; recorded here as visa_on_arrival (gratis). The free ETA via the portal may provide an alternative pre-arrival channel.",
-    "source_url": "https://gis.gov.gh/visas/",
-    "source_official": true
-   }
-  ],
-  "e_visa": [
-   {
-    "nationality": "190+ countries - Tourist, Business, Student, Transit (paid)",
-    "iso3": null,
-    "max_stay_days": 30,
-    "notes": "Official Ghana e-Visa portal launched May 25, 2026 at evisa.immigration.gov.gh. Tourist, Business, Student and Transit visa types available for all nationalities not eligible for visa-free or ETA entry. Fee structure confirmed: Single-entry standard $260 (72 hrs), priority $338 (48 hrs), express $442 (5 hrs); Multiple-entry standard $468, priority $608, express $796. Visa sent to email inbox for presentation at port of entry. 30 days max stay cited in portal sample documents. African passport holders do not pay visa fees (free ETA channel) per May 25 2026 MFA announcement.",
-    "source_url": "https://evisa.immigration.gov.gh/",
-    "source_official": true
-   },
-   {
-    "nationality": "United States of America",
-    "iso3": "USA",
-    "max_stay_days": 30,
-    "notes": "E-visa required for all visitors, including US citizens - no visa-free or on-arrival option. Fee: USD 260 total (Tourist or Business, single entry), no hidden charges per the portal. Apply online: check eligibility, create an account, complete the application and upload documents, then pay online. Passport valid 6+ months beyond arrival with 1 blank page.",
-    "source_url": "https://evisa.immigration.gov.gh/",
-    "source_official": true
-   }
-  ],
-  "eta": [
-   {
-    "nationality": "ECOWAS, African Union member states, and Caribbean nationals - Free ETA",
-    "iso3": null,
-    "max_stay_days": null,
-    "notes": "Effective May 25, 2026 (Africa Day), Ghana launched a free Electronic Travel Authorisation (ETA) for ECOWAS, African Union, and Caribbean nationals. The e-visa portal (evisa.immigration.gov.gh) explicitly states: 'ECOWAS, African Union & Caribbean nationals qualify for a free Electronic Travel Authorisation.' This product is distinct from the paid e-Visa and is issued at no charge. The portal shows '12 ETA' as a category in the eligibility checker. ECOWAS nationals retain their unconditional visa-free status at ports of entry; the free ETA provides an optional pre-arrival digital authorization channel for AU/Caribbean nationals not already visa-free. Max stay duration not explicitly confirmed on the official portal; the MFA launch announcement (mfa.gov.gh) confirms that 'holders of African passports would not be required to pay visa fees when travelling to Ghana' but does not state duration. Caribbean fee-waiver not explicitly mentioned in MFA press release, but portal groups them for the free ETA category.",
-    "source_url": "https://evisa.immigration.gov.gh/",
-    "source_official": true
-   }
-  ],
   "source_urls": [
    "https://gis.gov.gh/visas/",
    "https://gis.gov.gh/service/visa-on-arrival-emergency-entry-visa/",
@@ -284,7 +283,7 @@
    "https://canberra.mfa.gov.gh/visa-arrangements/",
    "https://windhoek.mfa.gov.gh/visa-application/"
   ],
-  "notes": "As of June 2026, Ghana's visa regime: (1) ECOWAS member states (14 countries) remain visa-free for 90 days on all passport types per GIS visas page. (2) Singapore, Trinidad and Tobago, and Mauritius are visa-free for 60 days - confirmed by both GIS and Canberra MFA. (3) Eight Southern and Eastern African countries (Lesotho, Tanzania, Uganda, Zimbabwe, Kenya - confirmed on both GIS and Canberra MFA; Botswana, Malawi, Eswatini/Swaziland - confirmed on GIS only) are visa-free for 60 days. Namibia has been moved OUT of visa_free due to conflict (see below). (4) Rwanda and Barbados, Jamaica, Seychelles are visa-free per Canberra MFA 'All Passports' table - Rwanda also appears as 'Gratis VoA' on GIS (conflict flagged). (5) Egypt remains under 'Gratis visa - Granted on arrival/Mission' per GIS for 60 days; also eligible for free ETA as AU member. (6) NAMIBIA CONFLICT: GIS visas page lists Namibia among the 9 Southern/Eastern African visa-free countries (all passports, 60 days). However, the Canberra MFA bilateral arrangements page lists Namibia ONLY under 'Diplomatic and Service passports only.' The Ghana High Commission in Windhoek (windhoek.mfa.gov.gh) explicitly states 'all visitors to Ghana are required to obtain entry visas at the High Commission' and lists B2/tourist visa fees for Namibians - confirming ordinary passport holders require a visa. Two official Ghana government sources (Canberra MFA, Windhoek embassy) contradict the GIS listing for ordinary passports. Per safety rules (classify DOWN; two official sources contradict the visa-free classification), Namibia has been moved from visa_free to conditional_access (diplomatic/service only, 90 days per Canberra MFA). The GIS page discrepancy is flagged in data_quality.gaps. (7) Effective May 25, 2026: ECOWAS, AU, and Caribbean nationals qualify for a FREE ETA (Electronic Travel Authorisation) via the e-visa portal - issued at no charge. (8) Paid e-Visa portal (evisa.immigration.gov.gh) launched May 25, 2026 for all other nationalities, fees $260 - $796. (9) Emergency Entry Visa (EEV) at $200 at immigration officer discretion. (10) Official and service passport holders of AU, RECs, UN and specialised agencies remain visa-free for 60 days (conditional_access)."
+  "notes": "As of June 2026, Ghana's visa regime: (1) ECOWAS member states (14 countries) remain visa-free for 90 days on all passport types per GIS visas page. (2) Singapore, Trinidad and Tobago, and Mauritius are visa-free for 60 days - confirmed by both GIS and Canberra MFA. (3) Eight Southern and Eastern African countries (Lesotho, Tanzania, Uganda, Zimbabwe, Kenya - confirmed on both GIS and Canberra MFA; Botswana, Malawi, Eswatini/Swaziland - confirmed on GIS only) are visa-free for 60 days. Namibia has been moved OUT of visa_free due to conflict (see below). (4) Rwanda and Barbados, Jamaica, Seychelles are visa-free per Canberra MFA 'All Passports' table - Rwanda also appears as 'Gratis VoA' on GIS (conflict flagged). (5) Egypt remains under 'Gratis visa - Granted on arrival/Mission' per GIS for 60 days; also eligible for free ETA as AU member. (6) NAMIBIA CONFLICT: GIS visas page lists Namibia among the 9 Southern/Eastern African visa-free countries (all passports, 60 days). However, the Canberra MFA bilateral arrangements page lists Namibia ONLY under 'Diplomatic and Service passports only.' The Ghana High Commission in Windhoek (windhoek.mfa.gov.gh) explicitly states 'all visitors to Ghana are required to obtain entry visas at the High Commission' and lists B2/tourist visa fees for Namibians - confirming ordinary passport holders require a visa. Two official Ghana government sources (Canberra MFA, Windhoek embassy) contradict the GIS listing for ordinary passports. Per safety rules (classify DOWN; two official sources contradict the visa-free classification), Namibia has been moved from visa_free to conditional_access (diplomatic/service only, 90 days per Canberra MFA). The GIS page discrepancy is flagged in data_quality.gaps. (7) Effective May 25, 2026: ECOWAS, AU, and Caribbean nationals qualify for a FREE ETA (Electronic Travel Authorisation) via the e-visa portal - issued at no charge. (8) Paid e-Visa portal (evisa.immigration.gov.gh) launched May 25, 2026 for all other nationalities, fees $260 - $796. (9) Emergency Entry Visa (EEV) at $200 at immigration officer discretion. (10) Official and service passport holders of AU, RECs, UN and specialised agencies remain visa-free for 60 days (conditional_access). UPDATE November 2026: the official e-visa portal's eligibility checker requires the free ETA before travel for all visa-exempt nationals outside ECOWAS/AES, so the countries in items (2)-(5) are now recorded under visa_policy.eta (still visa-exempt, 60 days per GIS); only ECOWAS/AES nationals need neither visa nor ETA."
  },
  "conditional_access": [
   {
@@ -598,7 +597,7 @@
    "credential": null,
    "level": "visa_free",
    "max_stay_days": 30,
-   "conditions": "Cabinet approved reciprocal visa waiver agreements with Zambia, Maldives, and Antigua and Barbuda on April 22, 2026. Covers all passport categories (ordinary, service, diplomatic). Maximum stay: 30 days per trip. Agreements pending parliamentary ratification before full implementation. Entry will be visa-free once in force.",
+   "conditions": "Cabinet approved reciprocal visa waiver agreements with Zambia, Maldives, and Antigua and Barbuda on April 22, 2026. Covers all passport categories (ordinary, service, diplomatic). Maximum stay: 30 days per trip. Ghanaian media report an MFA public notice dated September 8, 2026 announcing ratification and entry into force of the agreements; however Ghana's official e-visa eligibility checker (November 2026) still requires a free ETA for Zambian (AU) and Antiguan (Caribbean) nationals and an eVisa for Maldivian nationals.",
    "source_url": "https://www.pulse.com.gh/story/ghana-approves-additional-visa-waiver-agreements-for-maldives-zambia-and-antigua-and-barbuda-2026042209460018680",
    "source_official": false,
    "iso3_list": [
@@ -606,7 +605,7 @@
     "MDV",
     "ATG"
    ],
-   "notes": "Reported by multiple credible Ghanaian outlets (Pulse Ghana, Ghana Web, Citi News Room). No official MFA or GIS page directly confirmed; source_official=false. Status as of June 2026: pending parliamentary ratification."
+   "notes": "Reported by multiple credible Ghanaian outlets (Pulse Ghana, Ghana Web, Citi News Room). No official MFA or GIS page directly confirmed; source_official=false. Status as of November 2026: Citi Newsroom (10 Sept 2026) reports the MFA notice of 8 Sept 2026 on entry into force; mfa.gov.gh unreachable (site upgrade), so not confirmed officially; not visa-free in practice per the official e-visa portal."
   }
  ],
  "cbi": {
@@ -691,22 +690,24 @@
    "2026-06-27: CORRECTED - Egypt retained in visa_on_arrival (gratis visa). GIS visas page still lists Egypt as 'Gratis visa - Granted on arrival/Mission' for 60 days.",
    "RETAINED: South Korea diplomatic/service passport waiver (signed June 1, 2026) - confirmed on Seoul MFA consular page.",
    "RETAINED: All other conditional_access bilateral diplomatic/service passport waiver entries from the Canberra MFA page - verified still present.",
-   "RETAINED: Kyrgyzstan, Zambia/Maldives/Antigua waiver entries with source_official=false pending official page confirmation."
+   "RETAINED: Kyrgyzstan, Zambia/Maldives/Antigua waiver entries with source_official=false pending official page confirmation.",
+   "CORRECTION (2026-11-23): Ghana's official e-visa portal eligibility checker (api behind evisa.immigration.gov.gh, 'ETA Required - Citizens of {country} don't need a visa, but must get an ETA before travelling to Ghana') and applicant guide show only ECOWAS/AES nationals as visa-free with no ETA; Singapore, Trinidad and Tobago, Mauritius, Lesotho, Botswana, Malawi, Eswatini, Tanzania, Uganda, Zimbabwe, Kenya, Rwanda, Barbados, Jamaica and Seychelles moved from visa_free to eta (max stay unchanged), and Egypt moved from visa_on_arrival to eta ('African Union citizen - ETA replaces Visa on Arrival'). ETA group label/notes corrected (ECOWAS need no ETA). Source: https://evisa.immigration.gov.gh/applicant-guide.html",
+   "CORRECTION (2026-11-23): e-visa max_stay_days 30 -> 60; applicant guide states 'the immigration officer at the port of entry determines the permitted length of stay, up to a maximum of 60 days' (30 days was taken from the specimen eVisa). Source: https://evisa.immigration.gov.gh/applicant-guide.html",
+   "UPDATE (2026-11-23): Zambia/Maldives/Antigua and Barbuda waivers reported in force per MFA public notice of 8 September 2026 (press only; mfa.gov.gh unreachable); official e-visa portal still lists Zambia and Antigua as ETA and Maldives as eVisa, so no visa_free grant added. Source: https://evisa.immigration.gov.gh/"
   ],
   "gaps": [
    "CONFLICT (unresolved): GIS visas page lists Namibia as visa-free for all passports (Southern/Eastern African group, 60 days). Two other official Ghana government sources (Canberra MFA bilateral arrangements; Windhoek Ghana embassy) show Namibia as diplomatic/service only or requiring a visa for ordinary passport holders. Record corrected to diplomatic/service only per the safer classification - but the GIS page has not been updated and may represent a real policy if the bilateral agreement has a separate ordinary-passport visa-free component not reflected on the embassy pages.",
-   "CONFLICT (managed): Rwanda is classified as 'All Passports' visa-free on the Canberra MFA page but as 'Gratis visa - Granted on arrival/Mission' on the GIS page. The record retains Rwanda in visa_free based on the MFA bilateral arrangements page, but GIS classification suggests the mechanism is an on-arrival gratis grant rather than an unconditional pre-clearance.",
+   "CONFLICT (managed): Rwanda is classified as 'All Passports' visa-free on the Canberra MFA page but as 'Gratis visa - Granted on arrival/Mission' on the GIS page. The record treats Rwanda as visa-exempt based on the MFA bilateral arrangements page; since the e-visa portal now requires a free ETA ('ETA replaces Visa on Arrival'), Rwanda is recorded under eta.",
    "UNVERIFIED: Botswana, Malawi, and Eswatini/Swaziland appear in GIS's Southern/Eastern African 9-country visa-free group but are absent from the Canberra MFA 'All Passports' table. Classification retained from GIS as primary domestic source, but requires cross-verification against a Ghana embassy serving these countries.",
    "ETA max stay duration for ECOWAS/AU/Caribbean nationals not explicitly stated on evisa.immigration.gov.gh or mfa.gov.gh; confirmed free but duration unknown - do not assume 30 days.",
    "Specific list of 12 ETA-eligible nationalities not enumerated on the portal's public-facing page; only the count '12 ETA' is visible.",
    "Max stay duration for Barbados, Jamaica, and Seychelles not stated on the Canberra MFA arrangements page; 60 days is a conservative inference pending explicit confirmation from GIS or a GHA embassy page.",
-   "Egypt classification ambiguity: GIS shows 'Gratis visa - Granted on arrival/Mission' while the free ETA also applies as an AU member state; whether the gratis VoA still operates at ports of entry alongside the free ETA portal option is not explicitly confirmed on official sources.",
    "E-visa fees for non-African nationals: fee structure confirmed from pre-launch reports ($260 - $796) but live portal landing page does not display fee amounts publicly; confirm from portal application flow.",
    "The full April 7, 2026 updated visa waiver regime PDF (referenced by ghanaembassy.at Vienna) remains inaccessible as an attachment; may contain additional country entries not yet reflected in this record.",
    "Kyrgyzstan visa waiver (March 2026) not yet reflected on any official Ghana MFA or GIS page - source_official=false.",
-   "Zambia, Maldives, and Antigua and Barbuda visa waivers (Cabinet approved April 22, 2026) pending parliamentary ratification - effective date not yet confirmed.",
+   "Zambia, Maldives, and Antigua and Barbuda visa waivers (Cabinet approved April 22, 2026) reportedly in force per MFA notice of September 8, 2026 (press reports only; mfa.gov.gh offline for upgrade); Ghana's e-visa portal still requires an ETA (Zambia, Antigua) or eVisa (Maldives).",
    "Path-to-citizenship timeline from residence permit not stated on official GIS pages.",
-   "Caribbean nationals: the portal groups 'ECOWAS, African Union & Caribbean nationals' for the free ETA - the specific Caribbean countries covered beyond Trinidad and Tobago (already visa-free) and Barbados/Jamaica (now visa-free) are not individually enumerated on the official portal.",
+   "Caribbean nationals: the portal groups 'ECOWAS, African Union & Caribbean nationals' for the free ETA - the specific Caribbean countries covered beyond Trinidad and Tobago, Barbados and Jamaica (all ETA-required per the portal's eligibility checker) are not individually enumerated on the official portal.",
    "No official digital nomad, startup, or skilled-worker fast-track scheme found on official government domains."
   ]
  },

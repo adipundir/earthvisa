@@ -542,6 +542,14 @@
         "source_official": true
       },
       {
+        "nationality": "Philippines",
+        "iso3": "PHL",
+        "max_stay_days": 90,
+        "notes": "Up to 30 days per entry, up to 90 days per calendar year; tourism only. Added to the Annex of Presidential Decree No. 189/23 by Presidential Decree No. 193/25 (Diário da República I Série n.º 198 of 17 October 2025; in force on publication), approved by the Council of Ministers on 27 August 2025. Not yet shown on the SME FAQ page list as of November 2026.",
+        "source_url": "https://sys.portais.gov.ao/uploads/COMUNICADO_DE_IMPRENSA_8_SESSAO_CM_ec18cf333e.pdf",
+        "source_official": true
+      },
+      {
         "nationality": "Poland",
         "iso3": "POL",
         "max_stay_days": 90,
@@ -1122,7 +1130,8 @@
       "VERIFIED (2026-06-13): CBI section confirmed as null - no citizenship-by-investment program found on any official Angolan government source.",
       "VERIFIED (2026-06-13): e-visa fee confirmed at 36,600 KZ paid in cash at the border per official SME FAQ page.",
       "VERIFIED (2026-06-27): Re-fetched SME FAQ page (sme.gov.ao/ao/perguntas-frequentes/evisa-english-version/) and governo.gov.ao decree page. All 98 visa-free countries confirmed unchanged. The 5 bilateral exemption countries (Mozambique, Namibia, Sao Tome and Principe, South Africa, Zambia) confirmed. e-visa fee 36,600 KZ confirmed. Philippines does NOT appear on the SME official page despite a Council of Ministers approval reported by O País (27 Aug 2025) and Philippine media (Inquirer, citing DFA notification from Angola Embassy Manila). The Philippines addition cannot be confirmed from an official Angolan government web page; it has been placed in gaps, not visa_free. Kenya - Angola mutual visa exemption agreed October 2023 but not reflected in any official Angolan source page; retained in gaps.",
-      "VERIFIED (2026-06-27): No new Presidential Decree (beyond 189/23) found on governo.gov.ao that expands, modifies, or revokes the visa-free tourism list. Record unchanged."
+      "VERIFIED (2026-06-27): No new Presidential Decree (beyond 189/23) found on governo.gov.ao that expands, modifies, or revokes the visa-free tourism list. Record unchanged.",
+      "CORRECTION (2026-11-23): Philippines (PHL) was missing from visa_free. Presidential Decree No. 193/25 (Diário da República I Série n.º 198, 17 October 2025, in force on publication) amended the Annex of Decree 189/23 to add the Republic of the Philippines to the tourist visa exemption (30 days per entry, 90 days per year); the Council of Ministers communiqué of its 8th Ordinary Session (27 August 2025) states the decree 'integra a República das Filipinas no leque de países abrangidos pelo regime de isenção do visto de turismo'. Philippines added to visa_free and the related UNRESOLVED gap removed. Source: https://sys.portais.gov.ao/uploads/COMUNICADO_DE_IMPRENSA_8_SESSAO_CM_ec18cf333e.pdf"
     ],
     "gaps": [
       "The SME portal pages for individual visa categories (e-visa, residence title, work visa) are behind a login wall and detailed eligibility criteria could not be confirmed from the public-facing official pages.",
@@ -1136,7 +1145,6 @@
       "The MIREX bilateral agreements document (angola.or.jp, dated 12 February 2019) may not reflect post-2019 agreements. Wikipedia notes pending (not-yet-in-force) agreements with Benin, Republic of the Congo, Djibouti, Ghana, Morocco and Timor-Leste for diplomatic passports - these were not confirmed on any official Angolan government source and are excluded per strict official-source rule.",
       "Exact agreement dates for Cuba, Ecuador, and Zambia diplomatic/service passport waivers are not stated in the official MIREX document.",
       "Angola - Congo Republic (Republic of the Congo, COG) diplomatic/service passport agreement details were found on angolex.com (non-official aggregator), not on an official .gov.ao domain; excluded from conditional_access per official-source rule - noted here as a gap.",
-      "UNRESOLVED (2026-06-27): Philippines (PHL) - Council of Ministers reportedly approved adding the Philippines to the visa-free tourism list at its 8th Ordinary Session (O País, 27 Aug 2025; Philippine Inquirer citing Angola Embassy Manila DFA notification). Wikipedia's Angola visa policy article (updated June 2026) records an October 17, 2025 effective date. However, the official Angolan SME FAQ page (sme.gov.ao/ao/perguntas-frequentes/evisa-english-version/) does NOT list the Philippines as of 2026-06-27 re-fetch. Per strict safety rule, Philippines has NOT been added to visa_free. Monitor the SME page and governo.gov.ao for publication of the amending Presidential Decree.",
       "UNRESOLVED (2026-06-27): Kenya (KEN) - Angola and Kenya agreed on mutual visa exemption for ordinary passport holders on 21 October 2023. Kenya has broadened eTA exemptions to include Angolans (Legal Notice No. 93, May 2025). The reciprocal Angolan side (Kenyans entering Angola visa-free) is not confirmed on any official Angolan government page (SME, governo.gov.ao, MIREX). Kenya NOT added to visa_free pending official Angolan source confirmation.",
       "UNRESOLVED (2026-06-27): The African Union Laissez-passer agreement signed in Addis Ababa (reported by africadosul.mirex.gov.ao) covers AU officials, dependents, and work specialists - it is NOT an ordinary-passport nationality-based exemption and does not affect the visa_free list. Correctly excluded."
     ]
