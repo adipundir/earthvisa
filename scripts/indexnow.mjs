@@ -19,12 +19,20 @@ const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const SITEMAP = `https://${HOST}/sitemap.xml`;
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 
-async function urlsFromSitemap() {
-  const res = await fetch(SITEMAP);
-  if (!res.ok) throw new Error(`Failed to fetch sitemap: ${res.status} ${res.statusText}`);
+async function locsOf(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status} ${res.statusText}`);
   const xml = await res.text();
-  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
-  return [...new Set(locs)];
+  return { xml, locs: [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim()) };
+}
+
+// /sitemap.xml is a sitemap index: its <loc>s are the per-region sitemap files.
+async function urlsFromSitemap() {
+  const { xml, locs } = await locsOf(SITEMAP);
+  if (!xml.includes("<sitemapindex")) return [...new Set(locs)];
+  const pages = [];
+  for (const file of locs) pages.push(...(await locsOf(file)).locs);
+  return [...new Set(pages)];
 }
 
 async function submit(urlList) {

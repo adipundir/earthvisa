@@ -1,11 +1,7 @@
 import { dataset } from "@/lib/dataset";
 import type { MetadataRoute } from "next";
-import { corridorPairs, TOP_NATIONALITIES } from "@/lib/corridors";
+import { corridorPairs, nameToSlug, TOP_NATIONALITIES } from "@/lib/corridors";
 import { aliasBySlug } from "@/lib/colloquial";
-
-function nameToSlug(name: string): string {
-  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-}
 
 // Static SEO routes built outside the country/corridor graph.
 const GUIDE_PAGES = ["/guide", "/guide/schengen", "/guide/etias", "/guide/esta", "/guide/umrah-visa", "/guide/gcc-visa", "/guide/proof-of-funds", "/guide/visa-types", "/guide/transit-visa", "/guide/applying-from-your-country-of-residence", "/guide/japan-visa-fee-increase-2026", "/guide/thailand-visa-changes-2026", "/guide/argentina-citizenship", "/guide/mexico-citizenship"];
@@ -79,18 +75,44 @@ const LIST_PAGES = [
   "/list/countries-with-us-visa-for-saudi-citizens",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://earthvisa.in";
-  // Fallback for static/aggregate pages and anything missing from
-  // countryLastUpdated (e.g. a country file that's never been committed yet).
-  const lastModified = new Date(dataset.meta.lastUpdated);
-  // Per-country dates (from that country's own git history - see
-  // countryLastUpdated in build-dataset.mjs) so updating one country's data
-  // doesn't bump every URL's timestamp and trigger a full-site recrawl wave.
-  const dateFor = (iso3: string): Date => {
-    const d = dataset.countryLastUpdated?.[iso3];
-    return d ? new Date(d) : lastModified;
-  };
+// /sitemap.xml is an index (app/sitemap.xml/route.ts) over these files, each
+// served at /sitemaps/sitemap/<id>.xml. Corridors are split by the passport's region:
+// every file stays far below Google's 50,000-URL cap (Africa, the largest, is
+// about 10,700), Search Console reports indexing per region, and a URL never
+// moves between files because a country's region never changes.
+const CORRIDOR_REGIONS = ["Africa", "Americas", "Asia", "Europe", "Oceania"];
+export const SITEMAP_IDS = ["core", ...CORRIDOR_REGIONS.map((r) => `corridors-${r.toLowerCase()}`)];
+
+export const SITE_BASE = "https://earthvisa.in";
+// Fallback for static/aggregate pages and anything missing from
+// countryLastUpdated (e.g. a country file that's never been committed yet).
+const lastModified = new Date(dataset.meta.lastUpdated);
+// Per-country dates (from that country's own git history - see
+// countryLastUpdated in build-dataset.mjs) so updating one country's data
+// doesn't bump every URL's timestamp and trigger a full-site recrawl wave.
+const dateFor = (iso3: string): Date => {
+  const d = dataset.countryLastUpdated?.[iso3];
+  return d ? new Date(d) : lastModified;
+};
+
+export function sitemapEntries(id: string): MetadataRoute.Sitemap {
+  const base = SITE_BASE;
+  if (id !== "core") {
+    const region = CORRIDOR_REGIONS.find((r) => `corridors-${r.toLowerCase()}` === id);
+    const nationalities = new Set(dataset.allCountries.filter((c) => c.region === region).map((c) => c.iso3));
+    return corridorPairs().filter((c) => nationalities.has(c.nat)).map((c) => {
+      const natDate = dateFor(c.nat);
+      const destDate = dateFor(c.dest);
+      return {
+        url: `${base}/passport/${c.natSlug}/${c.destSlug}`,
+        // a corridor page's content depends on BOTH countries' data, so use
+        // whichever changed more recently.
+        lastModified: natDate > destDate ? natDate : destDate,
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      };
+    });
+  }
   const passportPages = dataset.allCountries.map((c) => ({
     url: `${base}/passport/${nameToSlug(c.name)}`,
     lastModified: dateFor(c.iso3),
@@ -103,18 +125,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
-  const corridorPages = corridorPairs().map((c) => {
-    const natDate = dateFor(c.nat);
-    const destDate = dateFor(c.dest);
-    return {
-      url: `${base}/passport/${c.natSlug}/${c.destSlug}`,
-      // a corridor page's content depends on BOTH countries' data, so use
-      // whichever changed more recently.
-      lastModified: natDate > destDate ? natDate : destDate,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    };
-  });
   // Colloquial alias destinations (dubai, bali, ...) - high-volume query tokens.
   const aliasPages = [...aliasBySlug.values()].map((a) => ({
     url: `${base}/destination/${a.slug}`,
@@ -158,6 +168,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...aliasPages,
     ...passportPages,
     ...destinationPages,
-    ...corridorPages,
   ];
 }

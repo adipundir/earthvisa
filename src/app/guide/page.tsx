@@ -6,7 +6,7 @@ import { DEMONYM, TOP_NATIONALITIES } from "@/lib/corridors";
 // Index for every /guide/* route, so the bare /guide prefix resolves (it used
 // to 404 while nine child routes lived beneath it) and each guide has one more
 // crawlable inbound link. Must list every static guide route (mirrors
-// GUIDE_PAGES in src/app/sitemap.ts).
+// GUIDE_PAGES in src/lib/sitemap.ts).
 const GUIDES: { href: string; title: string; desc: string }[] = [
   {
     href: "/guide/schengen",
