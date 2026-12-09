@@ -117,6 +117,18 @@ with `--ingress=internal-and-cloud-load-balancing`, set `GCP_TRUST_LOAD_BALANCER
 
 ## App backend (iOS 1.0)
 
+**Database: done 2026-12-09.** Neon, database `earthvisa_app` in the existing Neon project
+(AWS us-east-1), separate from the website's old `neondb`. Every migration and the corridor
+seed have run (59 corridors, 19 open). The connection strings live in `~/.earthvisa/neon.env`
+on the owner's Mac, never in git: `DATABASE_URL` (pooled, for the server) and
+`DATABASE_URL_DIRECT` (migrations, pg_dump). Smoke-tested with the real server: sign-in,
+catalogue, create an application, delete the account (cascades).
+
+Latency: the database is in Virginia. A server in Mumbai pays ~230 ms per query, so a
+request with three queries takes ~0.6 s (measured). Either run the server in a US East
+region next to it, or create a Neon project in ap-southeast-1 (Singapore) and re-run
+`migrate.mjs` and `seed-corridors.mjs` there before launch, while it holds no user data.
+
 The same Cloud Run service serves the app's API (`docs/app-api-v1.md`), the pay page and the ops
 console (`/ops`). Everything below is one-time setup plus the env the deploy passes. Each group
 is all-or-nothing: partially configured, the server refuses to start and says which variable.
