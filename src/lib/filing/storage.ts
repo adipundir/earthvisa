@@ -1,4 +1,12 @@
 import { Storage } from "@google-cloud/storage";
+import {
+  DeleteObjectCommand,
+  GetObjectCommand,
+  HeadObjectCommand,
+  PutObjectCommand,
+  S3Client,
+} from "@aws-sdk/client-s3";
+import { getSignedUrl as s3Presign } from "@aws-sdk/s3-request-presigner";
 import { createHmac, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import { mkdir, open, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, resolve, sep } from "node:path";
@@ -14,9 +22,14 @@ import { getGcsUploadConfig } from "@/lib/gcp-config";
 // `readHead`, which is what `complete` needs to check the upload is what the
 // client said it was.
 //
-// Two drivers, chosen by configuration:
+// Three drivers, chosen by configuration:
 //
-//   gcs   - production. Uploads land in the private quarantine bucket, signed
+//   s3    - production on any S3-compatible store: Cloudflare R2, Oracle
+//           Object Storage, AWS S3, MinIO. Signed V4 PUT with Content-Type,
+//           Content-Length and (by default) If-None-Match: * inside the
+//           signature, so the URL writes exactly the file it was minted for
+//           and never overwrites one. The provider encrypts at rest.
+//   gcs   - production on Google Cloud. Uploads land in the private quarantine bucket, signed
 //           V4 with Content-Type, Content-Length, the CMEK key and a
 //           create-only precondition all inside the signature. The bucket's
 //           default CMEK is checked before the first signature.
@@ -150,7 +163,7 @@ export function sniffContentType(head: Uint8Array): string | null {
 // ── Driver selection ─────────────────────────────────────────────────────────
 
 type Environment = Record<string, string | undefined>;
-type DriverName = "gcs" | "local";
+type DriverName = "gcs" | "s3" | "local";
 
 const LOCAL_BUCKET = "local";
 
@@ -162,6 +175,7 @@ export function storageDriver(env: Environment = process.env): DriverName | null
   const explicit = env.STORAGE_DRIVER?.trim();
   if (explicit === "local") return env.NODE_ENV === "production" ? null : "local";
   if (explicit === "gcs") return "gcs";
+  if (explicit === "s3") return "s3";
   if (explicit) return null;
   return env.GCS_DOCS_QUARANTINE_BUCKET?.trim() || env.GCS_DOCS_KMS_KEY?.trim() ? "gcs" : null;
 }
@@ -184,7 +198,15 @@ export function storageConfigErrors(env: Environment = process.env): string[] {
       return [err instanceof Error ? err.message : String(err)];
     }
   }
-  return [`STORAGE_DRIVER must be "gcs" or "local", not "${explicit}"`];
+  if (explicit === "s3") {
+    try {
+      getS3Config(env);
+      return [];
+    } catch (err) {
+      return [err instanceof Error ? err.message : String(err)];
+    }
+  }
+  return [`STORAGE_DRIVER must be "s3", "gcs" or "local", not "${explicit}"`];
 }
 
 function requireDriver(): DriverName {
@@ -195,7 +217,10 @@ function requireDriver(): DriverName {
 
 function driverForRef(ref: ObjectRef): DriverName {
   const driver = requireDriver();
-  const wanted: DriverName = ref.bucket === LOCAL_BUCKET ? "local" : "gcs";
+  // A real bucket name belongs to whichever cloud driver is configured; only
+  // "local" is pinned. A local row never reaches a cloud driver or the reverse.
+  const isLocal = ref.bucket === LOCAL_BUCKET;
+  const wanted: DriverName = isLocal ? "local" : driver === "local" ? "gcs" : driver;
   if (wanted !== driver) {
     throw new StorageUnavailableError(`object is in ${wanted} storage but the ${driver} driver is active`);
   }
@@ -212,6 +237,7 @@ export function newObjectRef(applicationId: string, ext: string): ObjectRef {
   const driver = requireDriver();
   const key = `applications/${applicationId}/${randomUUID()}.${ext}`;
   if (driver === "local") return { bucket: LOCAL_BUCKET, key };
+  if (driver === "s3") return { bucket: s3Config().bucket, key };
   try {
     return { bucket: getGcsUploadConfig().quarantineBucket, key };
   } catch (err) {
@@ -230,8 +256,10 @@ export async function signUpload(
   const contentType = opts.contentType.trim().toLowerCase();
   const rejection = checkUploadRequest(contentType, opts.byteSize);
   if (rejection) throw new UploadRejectedError(rejection);
-  return driverForRef(ref) === "local"
-    ? localSignUpload(ref, contentType, opts.byteSize, opts.origin)
+  const driver = driverForRef(ref);
+  if (driver === "local") return localSignUpload(ref, contentType, opts.byteSize, opts.origin);
+  return driver === "s3"
+    ? s3SignUpload(ref, contentType, opts.byteSize)
     : gcsSignUpload(ref, contentType, opts.byteSize);
 }
 
@@ -241,8 +269,10 @@ export async function signDownload(
   opts: { filename?: string | null; contentType?: string; origin?: string; ttlSeconds?: number } = {},
 ): Promise<SignedDownload> {
   const ttl = opts.ttlSeconds ?? URL_TTL_SECONDS;
-  return driverForRef(ref) === "local"
-    ? localSignDownload(ref, opts.filename ?? null, ttl, opts.origin)
+  const driver = driverForRef(ref);
+  if (driver === "local") return localSignDownload(ref, opts.filename ?? null, ttl, opts.origin);
+  return driver === "s3"
+    ? s3SignDownload(ref, opts.filename ?? null, opts.contentType, ttl)
     : gcsSignDownload(ref, opts.filename ?? null, opts.contentType, ttl);
 }
 
@@ -250,17 +280,20 @@ export async function signDownload(
 export async function statObject(
   ref: ObjectRef,
 ): Promise<{ byteSize: number; contentType: string | null } | null> {
-  return driverForRef(ref) === "local" ? localStat(ref) : gcsStat(ref);
+  const driver = driverForRef(ref);
+  return driver === "local" ? localStat(ref) : driver === "s3" ? s3Stat(ref) : gcsStat(ref);
 }
 
 /** The first `n` bytes (fewer when the object is shorter). */
 export async function readHead(ref: ObjectRef, n: number): Promise<Uint8Array> {
-  return driverForRef(ref) === "local" ? localReadHead(ref, n) : gcsReadHead(ref, n);
+  const driver = driverForRef(ref);
+  return driver === "local" ? localReadHead(ref, n) : driver === "s3" ? s3ReadHead(ref, n) : gcsReadHead(ref, n);
 }
 
 /** Deletes the object. Idempotent: a missing object is success. */
 export async function deleteObject(ref: ObjectRef): Promise<void> {
-  return driverForRef(ref) === "local" ? localDelete(ref) : gcsDelete(ref);
+  const driver = driverForRef(ref);
+  return driver === "local" ? localDelete(ref) : driver === "s3" ? s3Delete(ref) : gcsDelete(ref);
 }
 
 /** What `complete` needs: does the object exist, is it the size the row says,
@@ -391,6 +424,169 @@ async function gcsDelete(ref: ObjectRef): Promise<void> {
   await provider("delete the object", () =>
     client().bucket(ref.bucket).file(ref.key).delete({ ignoreNotFound: true }),
   );
+}
+
+// ── S3-compatible driver ─────────────────────────────────────────────────────
+
+export interface S3Config {
+  bucket: string;
+  endpoint: string | undefined;
+  region: string;
+  accessKeyId: string;
+  secretAccessKey: string;
+  forcePathStyle: boolean;
+  /** Sign If-None-Match: * so a URL can only create, never overwrite. R2, AWS
+   *  and MinIO honour it; set S3_CREATE_ONLY=0 for a store that rejects it. */
+  createOnly: boolean;
+}
+
+/** S3_BUCKET, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY are required; S3_ENDPOINT
+ *  (https, or http to localhost only) is required for anything but AWS itself.
+ *  S3_REGION defaults to "auto" (R2's value); S3_FORCE_PATH_STYLE=1 for MinIO
+ *  and Oracle; S3_CREATE_ONLY=0 to stop signing If-None-Match. */
+export function getS3Config(env: Environment = process.env): S3Config {
+  const need = (name: string) => {
+    const value = env[name]?.trim();
+    if (!value) throw new Error(`${name} is required when STORAGE_DRIVER=s3`);
+    return value;
+  };
+  const bucket = need("S3_BUCKET");
+  if (!/^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/.test(bucket) || bucket === LOCAL_BUCKET) {
+    throw new Error("S3_BUCKET is not a valid bucket name");
+  }
+  const endpoint = env.S3_ENDPOINT?.trim() || undefined;
+  if (endpoint) {
+    let url: URL;
+    try {
+      url = new URL(endpoint);
+    } catch {
+      throw new Error("S3_ENDPOINT must be a URL");
+    }
+    const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+    if (url.protocol !== "https:" && !(local && url.protocol === "http:")) {
+      throw new Error("S3_ENDPOINT must be https (http only to localhost)");
+    }
+  }
+  return {
+    bucket,
+    endpoint,
+    region: env.S3_REGION?.trim() || "auto",
+    accessKeyId: need("S3_ACCESS_KEY_ID"),
+    secretAccessKey: need("S3_SECRET_ACCESS_KEY"),
+    forcePathStyle: env.S3_FORCE_PATH_STYLE?.trim() === "1",
+    createOnly: env.S3_CREATE_ONLY?.trim() !== "0",
+  };
+}
+
+function s3Config(): S3Config {
+  try {
+    return getS3Config();
+  } catch (err) {
+    throw new StorageUnavailableError(err instanceof Error ? err.message : "storage misconfigured");
+  }
+}
+
+let s3: S3Client | null = null;
+function s3Client(): S3Client {
+  if (s3) return s3;
+  const cfg = s3Config();
+  s3 = new S3Client({
+    region: cfg.region,
+    endpoint: cfg.endpoint,
+    forcePathStyle: cfg.forcePathStyle,
+    credentials: { accessKeyId: cfg.accessKeyId, secretAccessKey: cfg.secretAccessKey },
+    // The SDK otherwise adds a CRC32 of the EMPTY body to a presigned PUT, and
+    // every real upload then fails its checksum. Checksums only when required.
+    requestChecksumCalculation: "WHEN_REQUIRED",
+    responseChecksumValidation: "WHEN_REQUIRED",
+  });
+  return s3;
+}
+
+const s3NotFound = (err: unknown) => {
+  const e = err as { name?: string; $metadata?: { httpStatusCode?: number } } | null;
+  return e?.name === "NotFound" || e?.name === "NoSuchKey" || e?.$metadata?.httpStatusCode === 404;
+};
+
+async function s3SignUpload(ref: ObjectRef, contentType: string, byteSize: number): Promise<UploadTicket> {
+  const { createOnly } = s3Config();
+  const expires = Date.now() + URL_TTL_SECONDS * 1000;
+  const headers: Record<string, string> = { "content-type": contentType };
+  if (createOnly) headers["if-none-match"] = "*";
+  const url = await provider("sign the upload", () =>
+    s3Presign(
+      s3Client(),
+      new PutObjectCommand({
+        Bucket: ref.bucket,
+        Key: ref.key,
+        ContentType: contentType,
+        ContentLength: byteSize,
+        ...(createOnly ? { IfNoneMatch: "*" } : {}),
+      }),
+      {
+        expiresIn: URL_TTL_SECONDS,
+        // Signed as HEADERS, not hoisted into the query: a different type, a
+        // different length or a missing create-only condition fails the signature.
+        signableHeaders: new Set(["content-type", "content-length", ...(createOnly ? ["if-none-match"] : [])]),
+        unhoistableHeaders: new Set(["content-type", ...(createOnly ? ["if-none-match"] : [])]),
+      },
+    ),
+  );
+  return { url, method: "PUT", headers, expiresAt: new Date(expires).toISOString() };
+}
+
+async function s3SignDownload(
+  ref: ObjectRef,
+  filename: string | null,
+  contentType: string | undefined,
+  ttl: number,
+): Promise<SignedDownload> {
+  const expires = Date.now() + ttl * 1000;
+  const url = await provider("sign the download", () =>
+    s3Presign(
+      s3Client(),
+      new GetObjectCommand({
+        Bucket: ref.bucket,
+        Key: ref.key,
+        ResponseContentDisposition: contentDisposition(filename),
+        ...(contentType ? { ResponseContentType: contentType } : {}),
+      }),
+      { expiresIn: ttl },
+    ),
+  );
+  return { url, expiresAt: new Date(expires).toISOString() };
+}
+
+async function s3Stat(ref: ObjectRef) {
+  return provider("read the object", async () => {
+    try {
+      const head = await s3Client().send(new HeadObjectCommand({ Bucket: ref.bucket, Key: ref.key }));
+      return { byteSize: Number(head.ContentLength ?? 0), contentType: head.ContentType ?? null };
+    } catch (err) {
+      if (s3NotFound(err)) return null;
+      throw err;
+    }
+  });
+}
+
+async function s3ReadHead(ref: ObjectRef, n: number): Promise<Uint8Array> {
+  return provider("read the object", async () => {
+    const out = await s3Client().send(
+      new GetObjectCommand({ Bucket: ref.bucket, Key: ref.key, Range: `bytes=0-${n - 1}` }),
+    );
+    const bytes = out.Body ? await out.Body.transformToByteArray() : new Uint8Array();
+    return bytes.subarray(0, n);
+  });
+}
+
+async function s3Delete(ref: ObjectRef): Promise<void> {
+  await provider("delete the object", async () => {
+    try {
+      await s3Client().send(new DeleteObjectCommand({ Bucket: ref.bucket, Key: ref.key }));
+    } catch (err) {
+      if (!s3NotFound(err)) throw err;
+    }
+  });
 }
 
 /** RFC 6266 attachment with an ASCII fallback and the UTF-8 original, so a

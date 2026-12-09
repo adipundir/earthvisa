@@ -1,0 +1,36 @@
+# Earth Visa on one Oracle Cloud Always Free ARM VM.
+#
+#   web          the Next.js server (site, app API, pay page, /ops), port 3000 on
+#                the Docker network only: nothing on the VM listens publicly.
+#   cloudflared  an outbound Cloudflare Tunnel to origin.earthvisa.in. The
+#                earthvisa-edge Worker (deploy/cloudflare) fetches that origin
+#                with the edge secret, so the VM needs no open port and no TLS cert.
+#
+# Secrets live in /opt/earthvisa/.env on the VM (chmod 600), never in git.
+# See README.md in this directory.
+services:
+  web:
+    image: earthvisa-web:current
+    restart: unless-stopped
+    env_file: /opt/earthvisa/.env
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    logging:
+      driver: json-file
+      options: { max-size: "20m", max-file: "5" }
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    env_file: /opt/earthvisa/tunnel.env   # TUNNEL_TOKEN=... from the Cloudflare dashboard
+    depends_on:
+      web: { condition: service_healthy }

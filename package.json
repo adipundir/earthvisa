@@ -18,6 +18,8 @@
     "mobile:fixtures": "node scripts/verify-mobile-bundle.mjs --fixtures"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1187.0",
+    "@aws-sdk/s3-request-presigner": "^3.1187.0",
     "@google-cloud/cloud-sql-connector": "^1.12.0",
     "@google-cloud/storage": "^8.4.0",
     "@types/pg": "^8.21.0",
