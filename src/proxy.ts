@@ -13,10 +13,18 @@ const CANONICAL = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://earthvisa
 //
 // www.earthvisa.in reaches the app unchanged only behind the Google load
 // balancer (the worker redirects it itself); it gets the same answer.
+//
+// On Vercel, the production build is also served on *.vercel.app. That copy is
+// a full duplicate of the site, so production sends it to the apex too. Preview
+// builds stay reachable on their own URLs (robots.ts already keeps them out of
+// search, because previews don't carry the canonical NEXT_PUBLIC_SITE_URL).
 export function proxy(req: NextRequest) {
   const secret = process.env.EDGE_SHARED_SECRET?.trim();
   const bypassedEdge = secret ? !hasEdgeAuth(req.headers, secret) : false;
-  if (bypassedEdge || req.headers.get("host") === `www.${CANONICAL.host}`) {
+  const host = req.headers.get("host") ?? "";
+  const vercelDuplicate =
+    process.env.VERCEL_ENV === "production" && host.endsWith(".vercel.app");
+  if (bypassedEdge || vercelDuplicate || host === `www.${CANONICAL.host}`) {
     return NextResponse.redirect(
       new URL(`${req.nextUrl.pathname}${req.nextUrl.search}`, CANONICAL.origin),
       308,
