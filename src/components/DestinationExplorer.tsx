@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { isoToFlag, nameToSlug } from "@/lib/format";
 import ReportIssue from "@/components/ReportIssue";

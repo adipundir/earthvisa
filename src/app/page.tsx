@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import PassportExplorer from "@/components/PassportExplorer";
 import { dataset, nameFor } from "@/lib/dataset";
 import type { AccessLevel } from "@/lib/types";

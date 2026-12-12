@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { dataset, flagFor, nameFor, nameToSlug } from "@/lib/dataset";
 import { SEO_YEAR } from "@/lib/seo-year";
 const TOTAL_PASSPORTS = dataset.allCountries.length;

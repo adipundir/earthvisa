@@ -34,6 +34,20 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Corridor pages render per request (see the comment on `dynamic` in
+        // app/passport/[slug]/[dest]/page.tsx) and are cached here, at Vercel's
+        // CDN, instead of in the metered ISR store. Vercel-CDN-Cache-Control is
+        // read only by Vercel's edge and is not rewritten by Next, which forces
+        // "private, no-store" on Cache-Control for dynamic pages - browsers and
+        // other CDNs keep that. A new deployment purges the CDN, so data fixes
+        // still go live on deploy. Elsewhere (next start, Cloud Run) the header
+        // is inert.
+        source: "/passport/:slug/:dest",
+        headers: [
+          { key: "Vercel-CDN-Cache-Control", value: "max-age=86400, stale-while-revalidate=604800" },
+        ],
+      },
+      {
         // The manifest is the ONLY mutable URL in the mobile data channel, so it
         // is the only one that must not be cached hard. Five minutes keeps a
         // data correction propagating quickly without making every app launch

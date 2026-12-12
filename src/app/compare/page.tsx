@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import CompareExplorer from "@/components/CompareExplorer";
 import { dataset } from "@/lib/dataset";
 import { nameToSlug } from "@/lib/format";

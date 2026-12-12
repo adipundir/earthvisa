@@ -10,7 +10,7 @@
 // via useExplorerCore/useComputeData - NEVER @/lib/dataset in a client bundle.
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { track } from "@/lib/analytics";
 import { isoToFlag, nameToSlug } from "@/lib/format";
 import ReportIssue from "@/components/ReportIssue";

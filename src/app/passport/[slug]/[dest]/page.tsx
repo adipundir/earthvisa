@@ -1,12 +1,12 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { dataset, flagFor, nameFor } from "@/lib/dataset";
 import { compute, LEVEL_LABEL } from "@/lib/compute";
 import type { AccessLevel, VisaType } from "@/lib/types";
-import { TOP_NATIONALITIES, TOP_DESTINATIONS, preWarmCorridorPairs, isUsefulCorridor, nameToSlug, DEMONYM } from "@/lib/corridors";
+import { TOP_NATIONALITIES, TOP_DESTINATIONS, isUsefulCorridor, nameToSlug, DEMONYM } from "@/lib/corridors";
 import { SHORT_NAME, CORRIDOR_TITLE_ALIAS, ALIASES, UMRAH_NATIONALITIES } from "@/lib/colloquial";
 import { feesFor, relevantFees, variationFor } from "@/lib/fees";
 import { applicationNoteFor } from "@/lib/applicationNotes";
@@ -48,14 +48,17 @@ const bySlug = new Map(dataset.allCountries.map((c) => [nameToSlug(c.name), c]))
 const slugToCountry = (slug: string) => bySlug.get(slug) ?? null;
 
 // Full coverage (owner directive): every nationality->destination pair renders
-// a corridor page (199 x 198). isUsefulCorridor() below now only rejects
-// invalid slugs and self-pairs; preWarmCorridorPairs() still SSGs the
-// high-traffic subset and the rest render on demand via dynamicParams.
-export const dynamicParams = true;
-
-export function generateStaticParams() {
-  return preWarmCorridorPairs().map((c) => ({ slug: c.natSlug, dest: c.destSlug }));
-}
+// a corridor page (199 x 198). isUsefulCorridor() below only rejects invalid
+// slugs and self-pairs.
+//
+// Rendered per request and cached by the CDN (Vercel-CDN-Cache-Control in
+// next.config.ts), NOT by ISR. On Vercel every ISR fill is a metered "ISR
+// write" in 8 KB units, and a ~250 KB corridor costs ~30 of them. Crawlers
+// walking 39,000 corridors used the Hobby plan's whole 200,000-write month in
+// a day (12 Dec 2026). A render costs ~15-150 ms of CPU, so a full crawl is
+// well under an hour; the CDN copy answers repeat hits. Same URL, same HTML,
+// same status code - nothing a search engine can see changed.
+export const dynamic = "force-dynamic";
 
 // compute() is pure and per-nationality - memoize it so metadata, the page and
 // the hero's reach stat share one result instead of re-deriving the graph.
@@ -461,8 +464,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: { absolute: `${title} | Earth Visa` },
     description,
     alternates: { canonical },
-    openGraph: { title, description, url: canonical, type: "article" },
-    twitter: { card: "summary_large_image", title, description },
+    // The share image is the nationality's passport card (199 images, built
+    // once at deploy) rather than one generated per corridor: a per-corridor
+    // image cost ~1.3 s of CPU each, and 39,000 of them is ~14 CPU-hours.
+    openGraph: { title, description, url: canonical, type: "article", images: [{ url: `/passport/${slug}/opengraph-image`, width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image", title, description, images: [`/passport/${slug}/opengraph-image`] },
   };
 }
 

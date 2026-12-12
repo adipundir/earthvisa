@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { dataset, flagFor, nameFor } from "@/lib/dataset";
 import { corridorsForDestination, isUsefulCorridor, DEMONYM } from "@/lib/corridors";
 import { aliasBySlug, SHORT_NAME, type ColloquialAlias } from "@/lib/colloquial";

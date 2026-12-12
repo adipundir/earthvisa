@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { dataset } from "@/lib/dataset";
 import CountryIndex from "@/components/CountryIndex";
 import { buildRegions } from "@/lib/regions";

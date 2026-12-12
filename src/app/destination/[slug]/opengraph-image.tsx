@@ -26,6 +26,13 @@ function reverseCounts(destIso3: string): Record<AccessLevel, number> {
   return counts;
 }
 
+// Built once at deploy, one per country. Without this the image route is
+// dynamic and every fetch (crawlers, link previews) re-draws it - ~1.3 s of
+// metered CPU each time. Corridor pages also point their share image here.
+export function generateStaticParams() {
+  return dataset.allCountries.map((c) => ({ slug: nameToSlug(c.name) }));
+}
+
 export default async function Image({
   params,
 }: {

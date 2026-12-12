@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { dataset, flagFor, nameFor } from "@/lib/dataset";
 import { isUsefulCorridor, DEMONYM, nameToSlug } from "@/lib/corridors";
 import { LEVEL_LABEL } from "@/lib/compute";

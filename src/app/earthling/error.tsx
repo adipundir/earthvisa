@@ -3,7 +3,7 @@
 // (leaderboard, profiles), so a DB outage throws in a Server Component. This
 // keeps the failure inside the Earthling section with a scoped retry.
 import { useEffect } from "react";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 
 export default function EarthlingError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { GUIDES } from "@/components/ProgramsNav";
 
 // Index for every /programs/* route, so the bare /programs prefix resolves

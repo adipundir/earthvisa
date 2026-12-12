@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { flagFor } from "@/lib/dataset";
 import SearchableLedger from "@/components/SearchableLedger";
 

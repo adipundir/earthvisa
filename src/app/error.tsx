@@ -3,7 +3,7 @@
 // the root layout renders THIS (branded) instead of Next's raw default screen.
 // Keeps the "official records" trust framing intact even when something breaks.
 import { useEffect } from "react";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 
 export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {

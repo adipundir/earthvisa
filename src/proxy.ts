@@ -34,6 +34,19 @@ export function proxy(req: NextRequest) {
 }
 
 export const config = {
-  // /api/health stays answerable on run.app for uptime checks.
-  matcher: ["/((?!api/health$).*)"],
+  // Run ONLY for hosts that can be redirected. The old catch-all matcher ran the
+  // proxy on every request - every page, script, image and data file on
+  // earthvisa.in - where it always answered "next". On Vercel each run is a
+  // metered function invocation (~200/minute under crawl on 12 Dec 2026), for
+  // nothing. The host test here happens at the edge router, for free.
+  //
+  // run.app is kept for the Cloud Run deployment (EDGE_SHARED_SECRET), whose
+  // direct-origin hits arrive on *.run.app. /api/health stays answerable there
+  // for uptime checks.
+  matcher: [
+    {
+      source: "/((?!api/health$).*)",
+      has: [{ type: "header", key: "host", value: "(?:.*\\.vercel\\.app|.*\\.run\\.app|www\\..*)(?::\\d+)?" }],
+    },
+  ],
 };

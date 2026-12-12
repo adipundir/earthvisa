@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { notFound } from "next/navigation";
 import type { Application, DocumentRecord, OperatorView, StatusEventRecord } from "@/lib/filing/store";
 import { getForOps, OPERATOR_TRANSITIONS, type OperatorTarget } from "@/lib/ops/applications";

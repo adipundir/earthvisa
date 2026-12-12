@@ -12,7 +12,7 @@
 // computeWith(data, [iso]) so the two sides share a single network round-trip.
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { track } from "@/lib/analytics";
 import { isoToFlag, nameToSlug } from "@/lib/format";
 import {

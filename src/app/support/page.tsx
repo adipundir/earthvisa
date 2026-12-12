@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 
 // Help and support. Also the App Store "Support URL" for the iOS app, so it must
 // answer the questions a person who just paid will ask, and give a way to reach

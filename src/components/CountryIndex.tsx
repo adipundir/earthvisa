@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useId } from "react";
 import { useSearchParams } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { isoToFlag, nameToSlug } from "@/lib/format";
 import { ALIASES, SHORT_NAME } from "@/lib/colloquial";
 

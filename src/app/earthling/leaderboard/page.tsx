@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { dataset } from "@/lib/dataset";
 import { isoToFlag } from "@/lib/format";
 import { leaderboard, earthlingCount } from "@/lib/earthling/store";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import type { ApplicationState } from "@/lib/filing/store";
 import type { AccessMeta } from "@/lib/ops/access";
 import type { Operator } from "@/lib/ops/auth";

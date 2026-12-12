@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { dataset, flagFor, nameToSlug } from "@/lib/dataset";
 import { REGION_ORDER } from "@/lib/programs";
 import ProgramsNav from "@/components/ProgramsNav";

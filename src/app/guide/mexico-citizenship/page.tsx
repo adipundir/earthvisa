@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { dataset, flagFor } from "@/lib/dataset";
 import { fmtMoney } from "@/lib/compute";
 import ReportLine from "@/components/ReportLine";
