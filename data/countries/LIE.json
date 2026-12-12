@@ -788,6 +788,54 @@
   },
   "conditional_access": [
     {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": "any",
+      "credential": {
+        "issuer": "Schengen",
+        "type": "residence_permit",
+        "subtype": "any valid Schengen member state residence permit"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "Liechtenstein Office of Migration and Passports (LLV, 'Visum' page, read in Safari 2026-12-12): 'Die Schweiz und Liechtenstein verfuegen in der Regel ueber dieselben Einreisevorschriften' (Switzerland and Liechtenstein generally have the same entry rules; visa requirement is checked via the Swiss SEM rules). Swiss SEM rule applied to Liechtenstein: Third-country nationals holding both a valid residence permit issued by a Schengen member state AND a recognized valid travel document are exempt from the visa requirement. Maximum stay 90 days in any 180-day period. Exception: holders of a valid residence permit issued for the purpose of transit to the issuing Schengen state are excluded. The recognized Schengen residence permits are listed in the SEM's official compilation (PDF updated 08.05.2026).",
+      "source_url": "https://www.llv.li/de/privatpersonen/migration-und-integration/einwanderung/visum",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": "any",
+      "credential": {
+        "issuer": "Schengen",
+        "type": "visa",
+        "subtype": "Type D (national/long-stay)"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "Liechtenstein Office of Migration and Passports (LLV, 'Visum' page, read in Safari 2026-12-12): 'Die Schweiz und Liechtenstein verfuegen in der Regel ueber dieselben Einreisevorschriften' (Switzerland and Liechtenstein generally have the same entry rules; visa requirement is checked via the Swiss SEM rules). Swiss SEM rule applied to Liechtenstein: Third-country nationals holding both a valid Type D (national long-stay) visa issued by a Schengen member state AND a recognized valid travel document are exempt from the visa requirement. Maximum stay 90 days in any 180-day period. Exception: holders of a valid Type D visa issued for the purpose of transit to the issuing Schengen state are excluded. Also exempts holder from work-visa obligation for certain gainful activities (long-term permit or Type D visa holders under footnotes V1, V12, V13, V14, V16, V17, V18).",
+      "source_url": "https://www.llv.li/de/privatpersonen/migration-und-integration/einwanderung/visum",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": "any",
+      "credential": {
+        "issuer": "Schengen",
+        "type": "visa",
+        "subtype": "Type C (short-stay)"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "Liechtenstein Office of Migration and Passports (LLV, 'Visum' page, read in Safari 2026-12-12): 'Die Schweiz und Liechtenstein verfuegen in der Regel ueber dieselben Einreisevorschriften' (Switzerland and Liechtenstein generally have the same entry rules; visa requirement is checked via the Swiss SEM rules). Swiss SEM rule applied to Liechtenstein: A valid Schengen Type C (short-stay) visa issued by any other Schengen member state is also valid for entry into and stays in Switzerland/Liechtenstein during its period of validity, as Switzerland is a Schengen member. The visa must not be restricted to a specific Schengen state. Maximum stay subject to the 90-days-in-180-days rule across the whole Schengen Area.",
+      "source_url": "https://www.llv.li/de/privatpersonen/migration-und-integration/einwanderung/visum",
+      "source_official": true
+    },
+    {
       "basis": "passport_type",
       "eligible_nationalities": [
         "Albania"

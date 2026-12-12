@@ -591,6 +591,150 @@
       "source_official": true
     },
     {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "visa",
+        "subtype": "valid uniform Schengen visa (Type C) issued by any Schengen state"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "Czech MFA 90/180 Rule page: 'The short-term stay in the Schengen Area (based on a Schengen visa or a visa-free regime) cannot exceed 90 days within 180 days.' A valid uniform Schengen visa covers the Czech Republic within its validity, entries and days allowed; max 90 days in any 180.",
+      "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/short_stay_visa/x90_180_rule/index.html",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "US",
+        "type": "visa",
+        "subtype": "valid visa of US"
+      },
+      "level": "visa_free_transit",
+      "max_stay_days": null,
+      "conditions": "AIRPORT TRANSIT ONLY - no entry into the Czech Republic/Schengen. Czech MFA (mzv.gov.cz) Airport Transit Visa page: nationals of Afghanistan, Algeria, Armenia, Bangladesh, Chad, DR Congo, Cuba, Egypt, Eritrea, Ethiopia, Ghana, India, Iran, Iraq, Lebanon, Libya, Mali, Mauritania, Niger, Nigeria, Pakistan, Palestine, Russia, Somalia, South Sudan, Sri Lanka, Sudan, Syria, Turkey, Yemen need an airport transit visa to transit a Czech international airport, but are exempt if they are holders of visas for stay in the United States. Other exempt categories: holders of Schengen visas, long-term visas/residence permits, EEA visas, family members of EU citizens, diplomatic passports.",
+      "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/short_stay_visa/airport_visa.html",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Canada",
+        "type": "visa",
+        "subtype": "valid visa of Canada"
+      },
+      "level": "visa_free_transit",
+      "max_stay_days": null,
+      "conditions": "AIRPORT TRANSIT ONLY - no entry into the Czech Republic/Schengen. Czech MFA (mzv.gov.cz) Airport Transit Visa page: nationals of Afghanistan, Algeria, Armenia, Bangladesh, Chad, DR Congo, Cuba, Egypt, Eritrea, Ethiopia, Ghana, India, Iran, Iraq, Lebanon, Libya, Mali, Mauritania, Niger, Nigeria, Pakistan, Palestine, Russia, Somalia, South Sudan, Sri Lanka, Sudan, Syria, Turkey, Yemen need an airport transit visa to transit a Czech international airport, but are exempt if they are holders of visas for stay in Canada. Other exempt categories: holders of Schengen visas, long-term visas/residence permits, EEA visas, family members of EU citizens, diplomatic passports.",
+      "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/short_stay_visa/airport_visa.html",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Japan",
+        "type": "visa",
+        "subtype": "valid visa of Japan"
+      },
+      "level": "visa_free_transit",
+      "max_stay_days": null,
+      "conditions": "AIRPORT TRANSIT ONLY - no entry into the Czech Republic/Schengen. Czech MFA (mzv.gov.cz) Airport Transit Visa page: nationals of Afghanistan, Algeria, Armenia, Bangladesh, Chad, DR Congo, Cuba, Egypt, Eritrea, Ethiopia, Ghana, India, Iran, Iraq, Lebanon, Libya, Mali, Mauritania, Niger, Nigeria, Pakistan, Palestine, Russia, Somalia, South Sudan, Sri Lanka, Sudan, Syria, Turkey, Yemen need an airport transit visa to transit a Czech international airport, but are exempt if they are holders of visas for stay in Japan. Other exempt categories: holders of Schengen visas, long-term visas/residence permits, EEA visas, family members of EU citizens, diplomatic passports.",
+      "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/short_stay_visa/airport_visa.html",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "US",
+        "type": "residence_permit",
+        "subtype": "valid residence permit of US"
+      },
+      "level": "visa_free_transit",
+      "max_stay_days": null,
+      "conditions": "AIRPORT TRANSIT ONLY - no entry into the Czech Republic/Schengen. Czech MFA (mzv.gov.cz) Airport Transit Visa page: nationals of Afghanistan, Algeria, Armenia, Bangladesh, Chad, DR Congo, Cuba, Egypt, Eritrea, Ethiopia, Ghana, India, Iran, Iraq, Lebanon, Libya, Mali, Mauritania, Niger, Nigeria, Pakistan, Palestine, Russia, Somalia, South Sudan, Sri Lanka, Sudan, Syria, Turkey, Yemen need an airport transit visa to transit a Czech international airport, but are exempt if they are holders of residence permits in the United States. Other exempt categories: holders of Schengen visas, long-term visas/residence permits, EEA visas, family members of EU citizens, diplomatic passports.",
+      "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/short_stay_visa/airport_visa.html",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Canada",
+        "type": "residence_permit",
+        "subtype": "valid residence permit of Canada"
+      },
+      "level": "visa_free_transit",
+      "max_stay_days": null,
+      "conditions": "AIRPORT TRANSIT ONLY - no entry into the Czech Republic/Schengen. Czech MFA (mzv.gov.cz) Airport Transit Visa page: nationals of Afghanistan, Algeria, Armenia, Bangladesh, Chad, DR Congo, Cuba, Egypt, Eritrea, Ethiopia, Ghana, India, Iran, Iraq, Lebanon, Libya, Mali, Mauritania, Niger, Nigeria, Pakistan, Palestine, Russia, Somalia, South Sudan, Sri Lanka, Sudan, Syria, Turkey, Yemen need an airport transit visa to transit a Czech international airport, but are exempt if they are holders of residence permits in Canada. Other exempt categories: holders of Schengen visas, long-term visas/residence permits, EEA visas, family members of EU citizens, diplomatic passports.",
+      "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/short_stay_visa/airport_visa.html",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Japan",
+        "type": "residence_permit",
+        "subtype": "valid residence permit of Japan"
+      },
+      "level": "visa_free_transit",
+      "max_stay_days": null,
+      "conditions": "AIRPORT TRANSIT ONLY - no entry into the Czech Republic/Schengen. Czech MFA (mzv.gov.cz) Airport Transit Visa page: nationals of Afghanistan, Algeria, Armenia, Bangladesh, Chad, DR Congo, Cuba, Egypt, Eritrea, Ethiopia, Ghana, India, Iran, Iraq, Lebanon, Libya, Mali, Mauritania, Niger, Nigeria, Pakistan, Palestine, Russia, Somalia, South Sudan, Sri Lanka, Sudan, Syria, Turkey, Yemen need an airport transit visa to transit a Czech international airport, but are exempt if they are holders of residence permits in Japan. Other exempt categories: holders of Schengen visas, long-term visas/residence permits, EEA visas, family members of EU citizens, diplomatic passports.",
+      "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/short_stay_visa/airport_visa.html",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Andorra",
+        "type": "residence_permit",
+        "subtype": "valid residence permit of Andorra"
+      },
+      "level": "visa_free_transit",
+      "max_stay_days": null,
+      "conditions": "AIRPORT TRANSIT ONLY - no entry into the Czech Republic/Schengen. Czech MFA (mzv.gov.cz) Airport Transit Visa page: nationals of Afghanistan, Algeria, Armenia, Bangladesh, Chad, DR Congo, Cuba, Egypt, Eritrea, Ethiopia, Ghana, India, Iran, Iraq, Lebanon, Libya, Mali, Mauritania, Niger, Nigeria, Pakistan, Palestine, Russia, Somalia, South Sudan, Sri Lanka, Sudan, Syria, Turkey, Yemen need an airport transit visa to transit a Czech international airport, but are exempt if they are holders of residence permits in Andorra. Other exempt categories: holders of Schengen visas, long-term visas/residence permits, EEA visas, family members of EU citizens, diplomatic passports.",
+      "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/short_stay_visa/airport_visa.html",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "San Marino",
+        "type": "residence_permit",
+        "subtype": "valid residence permit of San Marino"
+      },
+      "level": "visa_free_transit",
+      "max_stay_days": null,
+      "conditions": "AIRPORT TRANSIT ONLY - no entry into the Czech Republic/Schengen. Czech MFA (mzv.gov.cz) Airport Transit Visa page: nationals of Afghanistan, Algeria, Armenia, Bangladesh, Chad, DR Congo, Cuba, Egypt, Eritrea, Ethiopia, Ghana, India, Iran, Iraq, Lebanon, Libya, Mali, Mauritania, Niger, Nigeria, Pakistan, Palestine, Russia, Somalia, South Sudan, Sri Lanka, Sudan, Syria, Turkey, Yemen need an airport transit visa to transit a Czech international airport, but are exempt if they are holders of residence permits in San Marino. Other exempt categories: holders of Schengen visas, long-term visas/residence permits, EEA visas, family members of EU citizens, diplomatic passports.",
+      "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/short_stay_visa/airport_visa.html",
+      "source_official": true
+    },
+    {
       "basis": "passport_type",
       "eligible_nationalities": "any",
       "passport_types": ["diplomatic", "service", "official", "special"],

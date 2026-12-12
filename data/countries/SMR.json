@@ -641,7 +641,40 @@
     "startup.sm",
     "consigliograndeegenerale.sm"
   ],
-  "conditional_access": [],
+  "conditional_access": [
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "visa",
+        "subtype": "valid Schengen visa (Type C) or national long-stay visa (Type D) of a Schengen state"
+      },
+      "level": "visa_free",
+      "max_stay_days": null,
+      "conditions": "San Marino Ministry of Foreign Affairs (read in Safari 2026-12-12): 'San Marino does not grant entry visas (for nationals of non-EU countries not belonging to the Schengen area)'; stays over 30 days need a San Marino stay permit. San Marino is enclosed by Italy and has no border control, so it can only be reached through the Schengen area: a traveller who may lawfully enter Italy/Schengen with a valid Schengen visa can visit San Marino. Stays beyond 30 days require a San Marino stay permit; Schengen 90/180 limits continue to apply to the Italian legs. Stay length in San Marino itself is not stated as a visa-free period, so max_stay_days is null.",
+      "source_url": "https://www.esteri.sm/pub2/EsteriSM/en/Servizi-per-utenza/Permessi-di-Soggiorno-e-Residenze.html",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "residence_permit",
+        "subtype": "valid residence permit of a Schengen state"
+      },
+      "level": "visa_free",
+      "max_stay_days": null,
+      "conditions": "San Marino Ministry of Foreign Affairs (read in Safari 2026-12-12): 'San Marino does not grant entry visas (for nationals of non-EU countries not belonging to the Schengen area)'; stays over 30 days need a San Marino stay permit. San Marino is enclosed by Italy and has no border control, so it can only be reached through the Schengen area: a traveller who may lawfully enter Italy/Schengen with a valid Schengen-state residence permit can visit San Marino. Stays beyond 30 days require a San Marino stay permit; Schengen 90/180 limits continue to apply to the Italian legs. Stay length in San Marino itself is not stated as a visa-free period, so max_stay_days is null.",
+      "source_url": "https://www.esteri.sm/pub2/EsteriSM/en/Servizi-per-utenza/Permessi-di-Soggiorno-e-Residenze.html",
+      "source_official": true
+    }
+  ],
   "data_quality": {
     "completeness": "medium",
     "validation_notes": [

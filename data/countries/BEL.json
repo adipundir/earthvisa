@@ -575,7 +575,7 @@
       },
       "level": "visa_free",
       "max_stay_days": 90,
-      "conditions": "Third-country nationals holding a valid long-stay visa (national long-stay visa, more than 90 days) issued by any Schengen Member State may travel visa-free to Belgium for up to 90 days within any 180-day period. Five identity parameters must match 100% between travel document and visa: name, first name, sex, date of birth, nationality. For stays exceeding 90 days in Belgium specifically, a Belgian residence permit or Belgian D visa is always required.",
+      "conditions": "Third-country nationals holding a valid long-stay visa (national long-stay visa, more than 90 days) issued by any Schengen Member State may travel visa-free to Belgium for up to 90 days within any 180-day period. Five identity parameters must match 100% between travel document and visa: name, first name, sex, date of birth, nationality. For stays exceeding 90 days in Belgium specifically, a Belgian residence permit or Belgian D visa is always required. Re-verified 2026-12-12 in Safari on the DOFI page: 'holders of a valid long-stay visa (D) or residence permit issued by one of the Schengen states may travel visa-free to the territory of other Schengen Member states ... maximum of 90 days within a period of 180 days', within the document's validity. Identity data on passport and permit must match exactly; receipts/attestations do not count; Cyprus and Irish permits/visas in principle have no visa-free value; UK residence cards/visas do not replace a Schengen visa.",
       "source_url": "https://dofi.ibz.be/en/themes/entry/border-control/visa-free-residence-permits/general-principles",
       "source_official": true
     },
@@ -593,7 +593,7 @@
       },
       "level": "visa_free",
       "max_stay_days": 90,
-      "conditions": "Third-country nationals holding a valid residence permit issued by any Schengen Member State may travel visa-free to Belgium for up to 90 days within any 180-day period. Five identity parameters must match 100% between travel document and permit: name, first name, sex, date of birth, nationality. Certain French temporary receipts (récépissé) and German Aufenthaltstitel without specific endorsements lack visa-free value. Cyprus and Ireland residence permits in principle have no Schengen visa-free value except those explicitly issued to family members of EU citizens under Directive 2004/38. UK residence cards and visas carry no Schengen visa-free value.",
+      "conditions": "Third-country nationals holding a valid residence permit issued by any Schengen Member State may travel visa-free to Belgium for up to 90 days within any 180-day period. Five identity parameters must match 100% between travel document and permit: name, first name, sex, date of birth, nationality. Certain French temporary receipts (récépissé) and German Aufenthaltstitel without specific endorsements lack visa-free value. Cyprus and Ireland residence permits in principle have no Schengen visa-free value except those explicitly issued to family members of EU citizens under Directive 2004/38. UK residence cards and visas carry no Schengen visa-free value. Re-verified 2026-12-12 in Safari on the DOFI page: 'holders of a valid long-stay visa (D) or residence permit issued by one of the Schengen states may travel visa-free to the territory of other Schengen Member states ... maximum of 90 days within a period of 180 days', within the document's validity. Identity data on passport and permit must match exactly; receipts/attestations do not count; Cyprus and Irish permits/visas in principle have no visa-free value; UK residence cards/visas do not replace a Schengen visa.",
       "source_url": "https://dofi.ibz.be/en/themes/entry/border-control/visa-free-residence-permits/general-principles",
       "source_official": true
     },
@@ -1155,6 +1155,114 @@
       "max_stay_days": 90,
       "conditions": "Bilateral visa waiver agreement. Applies to holders of diplomatic, service/official, and special passports.",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52023XC0927(01)",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": "any",
+      "passport_types": [
+        "ordinary"
+      ],
+      "credential": {
+        "issuer": "UK",
+        "type": "residence_permit",
+        "subtype": "residence permit of UK listed by the EU as entitling airport transit"
+      },
+      "level": "visa_free_transit",
+      "max_stay_days": null,
+      "conditions": "AIRPORT TRANSIT ONLY - no entry into Belgium/Schengen. Belgian Immigration Office (DOFI) Visa type A page: 'List of Residence permits delivered by the United Kingdom, Andorra, Canada, Japan, San Marino and the United States of America entitling their holder to transit through the airports of member states without being required to hold an airport transit visa.' Relevant to nationals who otherwise need an airport transit visa (EU list: Afghanistan, Bangladesh, DR Congo, Eritrea, Ethiopia, Ghana, Iran, Iraq, Nigeria, Pakistan, Somalia, Sri Lanka; Belgium adds Dominican Republic, Guinea, Guinea-Bissau, Haiti, Nepal, South Sudan, Sudan, Syria, Turkey, Yemen, Palestinians, Uzbekistan, Tajikistan, Burundi from 1 Aug 2026). Only the specific permit types in the Annex PDF qualify (PDF not machine-readable this session).",
+      "source_url": "https://dofi.ibz.be/en/themes/entry/border-control/visa/visa-type-airport-transit-visa",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": "any",
+      "passport_types": [
+        "ordinary"
+      ],
+      "credential": {
+        "issuer": "Andorra",
+        "type": "residence_permit",
+        "subtype": "residence permit of Andorra listed by the EU as entitling airport transit"
+      },
+      "level": "visa_free_transit",
+      "max_stay_days": null,
+      "conditions": "AIRPORT TRANSIT ONLY - no entry into Belgium/Schengen. Belgian Immigration Office (DOFI) Visa type A page: 'List of Residence permits delivered by the United Kingdom, Andorra, Canada, Japan, San Marino and the United States of America entitling their holder to transit through the airports of member states without being required to hold an airport transit visa.' Relevant to nationals who otherwise need an airport transit visa (EU list: Afghanistan, Bangladesh, DR Congo, Eritrea, Ethiopia, Ghana, Iran, Iraq, Nigeria, Pakistan, Somalia, Sri Lanka; Belgium adds Dominican Republic, Guinea, Guinea-Bissau, Haiti, Nepal, South Sudan, Sudan, Syria, Turkey, Yemen, Palestinians, Uzbekistan, Tajikistan, Burundi from 1 Aug 2026). Only the specific permit types in the Annex PDF qualify (PDF not machine-readable this session).",
+      "source_url": "https://dofi.ibz.be/en/themes/entry/border-control/visa/visa-type-airport-transit-visa",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": "any",
+      "passport_types": [
+        "ordinary"
+      ],
+      "credential": {
+        "issuer": "Canada",
+        "type": "residence_permit",
+        "subtype": "residence permit of Canada listed by the EU as entitling airport transit"
+      },
+      "level": "visa_free_transit",
+      "max_stay_days": null,
+      "conditions": "AIRPORT TRANSIT ONLY - no entry into Belgium/Schengen. Belgian Immigration Office (DOFI) Visa type A page: 'List of Residence permits delivered by the United Kingdom, Andorra, Canada, Japan, San Marino and the United States of America entitling their holder to transit through the airports of member states without being required to hold an airport transit visa.' Relevant to nationals who otherwise need an airport transit visa (EU list: Afghanistan, Bangladesh, DR Congo, Eritrea, Ethiopia, Ghana, Iran, Iraq, Nigeria, Pakistan, Somalia, Sri Lanka; Belgium adds Dominican Republic, Guinea, Guinea-Bissau, Haiti, Nepal, South Sudan, Sudan, Syria, Turkey, Yemen, Palestinians, Uzbekistan, Tajikistan, Burundi from 1 Aug 2026). Only the specific permit types in the Annex PDF qualify (PDF not machine-readable this session).",
+      "source_url": "https://dofi.ibz.be/en/themes/entry/border-control/visa/visa-type-airport-transit-visa",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": "any",
+      "passport_types": [
+        "ordinary"
+      ],
+      "credential": {
+        "issuer": "Japan",
+        "type": "residence_permit",
+        "subtype": "residence permit of Japan listed by the EU as entitling airport transit"
+      },
+      "level": "visa_free_transit",
+      "max_stay_days": null,
+      "conditions": "AIRPORT TRANSIT ONLY - no entry into Belgium/Schengen. Belgian Immigration Office (DOFI) Visa type A page: 'List of Residence permits delivered by the United Kingdom, Andorra, Canada, Japan, San Marino and the United States of America entitling their holder to transit through the airports of member states without being required to hold an airport transit visa.' Relevant to nationals who otherwise need an airport transit visa (EU list: Afghanistan, Bangladesh, DR Congo, Eritrea, Ethiopia, Ghana, Iran, Iraq, Nigeria, Pakistan, Somalia, Sri Lanka; Belgium adds Dominican Republic, Guinea, Guinea-Bissau, Haiti, Nepal, South Sudan, Sudan, Syria, Turkey, Yemen, Palestinians, Uzbekistan, Tajikistan, Burundi from 1 Aug 2026). Only the specific permit types in the Annex PDF qualify (PDF not machine-readable this session).",
+      "source_url": "https://dofi.ibz.be/en/themes/entry/border-control/visa/visa-type-airport-transit-visa",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": "any",
+      "passport_types": [
+        "ordinary"
+      ],
+      "credential": {
+        "issuer": "San Marino",
+        "type": "residence_permit",
+        "subtype": "residence permit of San Marino listed by the EU as entitling airport transit"
+      },
+      "level": "visa_free_transit",
+      "max_stay_days": null,
+      "conditions": "AIRPORT TRANSIT ONLY - no entry into Belgium/Schengen. Belgian Immigration Office (DOFI) Visa type A page: 'List of Residence permits delivered by the United Kingdom, Andorra, Canada, Japan, San Marino and the United States of America entitling their holder to transit through the airports of member states without being required to hold an airport transit visa.' Relevant to nationals who otherwise need an airport transit visa (EU list: Afghanistan, Bangladesh, DR Congo, Eritrea, Ethiopia, Ghana, Iran, Iraq, Nigeria, Pakistan, Somalia, Sri Lanka; Belgium adds Dominican Republic, Guinea, Guinea-Bissau, Haiti, Nepal, South Sudan, Sudan, Syria, Turkey, Yemen, Palestinians, Uzbekistan, Tajikistan, Burundi from 1 Aug 2026). Only the specific permit types in the Annex PDF qualify (PDF not machine-readable this session).",
+      "source_url": "https://dofi.ibz.be/en/themes/entry/border-control/visa/visa-type-airport-transit-visa",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": "any",
+      "passport_types": [
+        "ordinary"
+      ],
+      "credential": {
+        "issuer": "US",
+        "type": "residence_permit",
+        "subtype": "residence permit of US listed by the EU as entitling airport transit"
+      },
+      "level": "visa_free_transit",
+      "max_stay_days": null,
+      "conditions": "AIRPORT TRANSIT ONLY - no entry into Belgium/Schengen. Belgian Immigration Office (DOFI) Visa type A page: 'List of Residence permits delivered by the United Kingdom, Andorra, Canada, Japan, San Marino and the United States of America entitling their holder to transit through the airports of member states without being required to hold an airport transit visa.' Relevant to nationals who otherwise need an airport transit visa (EU list: Afghanistan, Bangladesh, DR Congo, Eritrea, Ethiopia, Ghana, Iran, Iraq, Nigeria, Pakistan, Somalia, Sri Lanka; Belgium adds Dominican Republic, Guinea, Guinea-Bissau, Haiti, Nepal, South Sudan, Sudan, Syria, Turkey, Yemen, Palestinians, Uzbekistan, Tajikistan, Burundi from 1 Aug 2026). Only the specific permit types in the Annex PDF qualify (PDF not machine-readable this session).",
+      "source_url": "https://dofi.ibz.be/en/themes/entry/border-control/visa/visa-type-airport-transit-visa",
       "source_official": true
     }
   ],

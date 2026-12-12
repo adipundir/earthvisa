@@ -652,3 +652,136 @@ TTO, USA, VEN, AUS, KIR, MHL, FSM, NRU, PLW, WSM, SLB, TON, TUV, VUT, VAT, PSE, 
 - TWN TAC for an expired Australian/NZ physical label or resident card: possible, but modelled as valid-only (see above).
 - Kosovo source is the MFA "arkivi" (archive) site. I found no newer official page; Wikipedia agrees with it.
 - NZL `visa_policy` notes say Australian PRs need no NZeTA. INZ says they DO need one. I did not touch that key.
+
+---
+
+# G9 - Safari re-verification of sites that blocked automated fetching (2026-12-12)
+
+Safari captures: /private/tmp/evb/safari/*.txt ; PDFs: /private/tmp/evb/safari/pdf/
+
+### MAR Morocco
+Source: official eVisa terms "GENERAL INFORMATION" PDF, https://www.acces-maroc.ma/assets/docs/Conditions%20utilisation%20eVisa%20-%20An.pdf (linked from acces-maroc.ma footer, read via Safari + curl). Also re-read https://diplomatie.ma/en/launch-electronic-visa-evisa in Safari (2022 launch text, older list).
+- verified + fixed (17 kept): residence-permit e-visa (Category B) for EU, US, Canada, UK, Japan, Norway, Switzerland, New Zealand, Australia, UAE; visa-holder e-visa (Category C) for US, Australia, Canada, UK, Ireland, New Zealand, Schengen. All re-sourced to the PDF.
+- fixed conditions on all: the old text "E-visa valid 30 days, extendable up to 6 months with multiple entries" was wrong. Official: single entry, valid up to 180 days from issue, stay max 30 days; passport valid 90 days; tourism/business only.
+- fixed UAE residence entry: source Wikipedia -> official PDF (UAE is in the Category B list); source_official true.
+- REMOVED Israel residence-permit entry: Israel is only in Category A (Israeli NATIONALS get e-visa); it is not in the Category B residence list (nor in the 2022 diplomatie.ma text). False-permissive.
+- ADDED Japan visa (Category C) e-visa 30d.
+- ADDED Norway visa (Category C) e-visa 30d.
+- not added: Ireland residence permit (not in Category B list; Ireland is only listed for visas).
+
+### CRI Costa Rica
+Source: Directrices Generales de Visas, Alcance N° 148 a La Gaceta N° 216 (17 Nov 2025), section QUINTO. Link found via Safari on https://migracion.go.cr/visas/ (safari/CRI-2.txt). The migracion.go.cr PDF itself is behind Cloudflare for curl and shows no text in Safari's PDF viewer, so the identical official text was read from the Imprenta Nacional copy: https://www.imprentanacional.go.cr/pub/2025/11/17/ALCA148_17_11_2025.pdf (pp. 104-106). source_url set to the migracion.go.cr PDF.
+- verified (11/11): US visa, US residence, Canada visa, Canada residence, Schengen C multiple-entry, Schengen D multiple-entry, EU / UK / Iceland / Norway / Switzerland residence (multiple-entry or 90 days validity, refugee/asylum excluded). Group 3/4 only; visa_free; 30 days.
+- fixed conditions: stay "up to 30 days, extendable up to 90, never beyond credential validity"; ICAO-document requirements; US/Canada residence must allow multiple entries (subtype); refugee-status 90-day validity rule.
+- confirmed NOT covered: Japan, Korea, Australia visas (not in section QUINTO). Nothing added.
+
+### QAT Qatar
+Source: Hayya FAQ tabs read in Safari: https://hayya.qa/en/faq?tab=a3 (safari/QAT-4.txt), https://hayya.qa/en/faq?tab=a2 (safari/QAT-5.txt); tab links found on https://hayya.qa/en (A3 "Tailored for nationals or residents of specific countries only").
+- verified (6): A3 "Visa with ETA" for holders of US, UK, Canada, Schengen, Australia, NZ visas. Official text: "your US, UK, Canadian, Schengen, Australian or New Zealand visa or residency must be valid when you receive your E-Visa"; passport 3 months. Removed the "could not re-verify" note; source -> faq?tab=a3. Fee (QAR 100) and 30-day stay for A3 still not visible in the expanded text; kept and flagged in conditions.
+- ADDED (6): the same A3 rule as separate residence_permit entries (US, UK, Canada, Schengen, Australia, NZ). The official text says "visa or residency"; before, only visa-typed entries existed.
+- verified GCC residence A2 (1): "single-entry visa ... remain in Qatar for up to 30 days"; profession eligibility applies. Source -> faq?tab=a2.
+- visitqatar.com visas page: accordion/widget content is hidden from page text even in Safari; nothing usable.
+
+### EGY Egypt
+Pages read: visaonarrival.gov.eg (Safari: JS app, landing text only, no eligibility rules - safari/EGY-1.txt); visa2egypt.gov.eg Home + FAQ (Safari: accordions hidden; WebFetch of the FAQ: nationality-based e-visa list only, no visa/residence-holder rule); https://egyptembassy.net/consular-services/visas-travel/visa-requirements/ (Safari, safari/EGY-4.txt); https://cs.mfa.gov.eg/en/MOR/faq?page=2 (Safari shows collapsed headings; answer read via WebFetch).
+- verified (7): used-visa VoA for US, UK, Schengen, Canada, Australia, Japan, NZ visas ("valid and previously used visa ... visa on arrival at Egyptian airports", 30 days). Added note: since 1 Sep 2026 airport VoA is an electronic QR-code visa (Washington consulate), so the route still exists in electronic form.
+- verified (1): US Green Card VoA ("US Green Card must be valid for more than 6 months", Washington consulate, Visa On Arrival section).
+- REMOVED (6): VoA for UK residence permit, Schengen residence permit, Canada PR, Australia, Japan and NZ residence permits. No official Egyptian page supports them (Rabat FAQ covers visas only; Washington page covers only the US Green Card; e-visa FAQ has nothing). False-permissive risk.
+
+### KWT Kuwait - still unconfirmed
+- kuwaitvisa.moi.gov.kw read in Safari (safari/KWT-1.txt): Tourism Visa = passport 6 months, entry permit valid 30 days, stay up to 90 days, single entry. FAQ answers collapsed. Portal text file https://kuwaitvisa.moi.gov.kw/assets/i18n/en.json (curl) lists only nationality-based e-visa/VoA countries plus GCC residents (profession list); there is a "Valid Visa Certificate" upload field but NO published US/UK/Schengen visa/residence eligibility rule.
+- verified GCC residence entry (added the Safari-read stay/validity facts).
+- kept 6 US/UK/Schengen visa+residence e-visa entries (source_official false), conditions note updated. e.gov.kw returned 403 in Safari.
+
+### JOR Jordan - still blocked
+- moi.gov.jo (all pages) never loaded in Safari (blank after 45s, twice); jordanembassyus.org also blank; mfa.gov.jo loads but has no visa rules; international.visitjordan.com visa URL now shows an entrance-fees page and links the e-visa to moi.gov.jo. No changes; the 8 VoA residence entries, EFTA entry and Iraq + US/UK/Schengen entries remain unverified.
+
+### KGZ Kyrgyzstan - still blocked
+- mfa.gov.kg: 502 Bad Gateway in Safari (home and visa-regime page). evisa.e-gov.kg loads but its "Do I need visa?" tool needs a form selection (not used); info page text has only HK/Macao PR and Maldives rules. No changes to the 10 entries.
+
+### BEL Belgium
+- verified (2): Schengen D visa + Schengen residence permit, 90/180 - https://dofi.ibz.be/en/themes/entry/border-control/visa-free-residence-permits/general-principles (Safari). Added conditions: exact identity match, receipts not valid, Cyprus/Irish permits generally no value, UK cards don't replace a Schengen visa.
+- ADDED 6 transit (scope transit, visa_free_transit): residence permits of UK, Andorra, Canada, Japan, San Marino, US exempt from the airport transit visa - https://dofi.ibz.be/en/themes/entry/border-control/visa/visa-type-airport-transit-visa. The visa-based exemptions are in an annex PDF that is behind a bot wall for curl, so they were NOT added.
+- Not added: a Type C visa entry (no DOFI page states it in so many words).
+
+### CZE Czech Republic
+- ipc.gov.cz never loaded in Safari (blank) -> the existing 3 EU-residence entries stay unverified.
+- ADDED Schengen C visa entry, visa_free 90/180 - https://mzv.gov.cz/jnp/en/information_for_aliens/short_stay_visa/x90_180_rule/index.html ("short-term stay in the Schengen Area (based on a Schengen visa ...) cannot exceed 90 days within 180 days").
+- ADDED 8 transit: US/Canada/Japan visas; US/Canada/Japan/Andorra/San Marino residence permits - https://mzv.gov.cz/jnp/en/information_for_aliens/short_stay_visa/airport_visa.html. NB: the Czech ATV list INCLUDES INDIA (also Algeria, Armenia, Cuba, Egypt, Lebanon, Libya, Russia, Turkey, etc.).
+
+### DNK Denmark
+- verified (4): Schengen RP, D visa, re-entry permit, EU residence card - nyidanmark PDF (curl, 25 pp) section IV points 5-6.
+- ADDED 13 transit from section VI of the same PDF: visas of Canada, Cyprus, Ireland, Japan, US; residence permits of Cyprus, Ireland, Andorra, Canada, Japan, San Marino, UK, US. Expired visa explicitly does NOT exempt a traveller going home from a third country -> no accepts_expired.
+
+### FIN Finland
+- FIXED entry 3 (Schengen C visa): dead source (home-affairs.ec.europa.eu 404) -> https://um.fi/faq-visas-and-residence-permits (Safari).
+- FIXED (false-permissive): added excluded_nationalities ["Russia"] to the C-visa entry. um.fi FAQ: entry restrictions on Russian holders of Schengen visas (non-essential travel / transit) remain in force until further notice.
+- migri.fi/en/travelling now 404 (site rebuilt); RP and D entries (EUR-Lex sources) unchanged.
+
+### FRA France
+- ADDED 12 transit from https://france-visas.gouv.fr/en/visa-de-transit-aeroportuaire (Safari): visas of Canada, US, Japan, EU/EEA; residence permits (right of return) of Monaco, Andorra, Japan, Canada, UK, US, San Marino, EU/EEA. Page also says a used, expired visa still exempts on the return trip from the issuing country - noted in conditions, not modelled as accepts_expired (too narrow).
+- Existing 2 entries (legifrance) unchanged. No national page states a general Schengen-visa entry rule (la-france-dans-l-espace-schengen lists states only), so no entry rules added.
+
+### GRC Greece - still unverified
+- mfa.gr loads in Safari, but the rebuilt site (https://www.mfa.gr/en/services/schengen-visas/) has only link lists and no entry-rule text. The 2 entries (EUR-Lex sources) are unchanged.
+
+### LUX Luxembourg - source dead
+- Both cited guichet.public.lu pages return 404 (Safari and WebFetch). The new "Visiting Luxembourg > Leisure" section covers only EU citizens. Entries kept (standard Art. 21 CISA rules) with a 404 note in conditions. maee.gouvernement.lu not reached.
+
+### MLT Malta - blocked
+- identita.gov.mt (home and central-visa-unit) never loaded in Safari (blank). No changes.
+
+### BGR Bulgaria
+- verified the Schengen C/D visa entry in Safari: https://www.mfa.bg/en/services-travel/consular-services/travel-bulgaria/visa-bulgaria (no Radware wall in Safari). Conditions note added. The 4 Turkey transit entries were already verified from the 2026 PDF.
+
+### LIE Liechtenstein
+- ADDED 3 entry rules (Schengen residence permit, Schengen D visa, Schengen C visa; visa_free, 90/180), copied from the SEM-sourced CHE entries. LLV "Visum" page (https://www.llv.li/de/privatpersonen/migration-und-integration/einwanderung/visum, Safari): "Die Schweiz und Liechtenstein verfuegen in der Regel ueber dieselben Einreisevorschriften", and visa requirements are checked via the Swiss SEM rules. The English LLV visa URL is 404.
+
+### ARG Argentina
+- RESOLVED the India + US visa conflict in favour of the broader list (B1/B2, B2, J, B1, O, P1-P3, E, H-1B). Evidence: the Embassy of Argentina in India notice (https://eindi.cancilleria.gob.ar/en/exemption-indian-citizens-us-b1b2-b1-b2-j-o-p-p1-p2-and-p3-e-and-h-1b-visas) and the CG New Delhi page (https://csidn.cancilleria.gob.ar/en/visas-foreign-citizens), both read in Safari. The esing page still describes the earlier Resolution 353/2025 (B2 / B1/B2 only, "not Green Card, H-1B") and is outdated. Entry 0 re-sourced to the India embassy notice.
+- verified India Green Card entry (csidn: Green Cards valid for CHN, DOM and IND since 15 Jan 2026).
+
+### SLV El Salvador / GTM Guatemala
+- rree.gob.sv: Cloudflare "Sorry, you have been blocked" even in Safari (not bypassed).
+- Found the official CA-4 classification via https://www.migracion.gob.sv/servicios/listado-visa/ (Safari). It links a Google Drive PDF, downloaded with curl: "Clasificacion para Fines de Exencion y Obligatoriedad de Visas de El Salvador, Guatemala, Honduras y Nicaragua", 23 Jan 2019.
+- FIXED (false-permissive) SLV, 3 entries: added China to excluded_nationalities. China is Category C (consultada) for ordinary passports and was missing. Cuba is C in the list, but El Salvador gives Cuban ordinary passports Category B treatment, so Cuba was not added.
+- FIXED (false-permissive) GTM, 8 entries: added China and Cuba to excluded_nationalities. The exclusion list is now backed by the official shared CA-4 list, not just borrowed. igm.gob.gt/clasificacion-de-paises redirects to extranjeria.igm.gob.gt and shows no list text; the IGM-015-2025 visa regulation PDF now 404s (old and new URLs). The residence-permit entries are still not re-verified.
+- HND / NIC / PRY: nothing added. The CA-4 list is a nationality classification, not a credential rule.
+
+### SUR Suriname
+- verified the 2 Dominican Republic + US/Schengen visa entries in Safari on https://suriname.vfsevisa.com/ ("Effective 1 September 2026 ... provided they hold a valid Schengen visa or U.S. visa at the time of travel").
+
+### STP Sao Tome and Principe
+- https://www.smf.st has an invalid certificate in Safari (warning page, not bypassed). The http:// URL served the same notice: "Isencao de Visto para Sao Tome e Principe" (4 Dec 2025).
+- verified + FIXED 2 entries: any nationality with a passport valid more than 3 months plus "um visto Schengen valido ou um visto valido dos Estados Unidos" gets 15 days, extendable to 90. Subtype narrowed from "visa or resident permit" to visa only (residence permits are not in the official text).
+
+### SMR San Marino
+- ADDED 2 entries (Schengen visa, Schengen residence permit; visa_free, max_stay null). Source: https://www.esteri.sm/pub2/EsteriSM/en/Servizi-per-utenza/Permessi-di-Soggiorno-e-Residenze.html (Safari): "San Marino does not grant entry visas (for nationals of non-EU countries not belonging to the Schengen area)". Access is only via Italy/Schengen, and stays over 30 days need a stay permit. Modelled like AND.
+
+### OMN Oman
+- fm.gov.om/en/visitors/entry-visas re-read in Safari: 14-day exemption in two groups still published (group lists collapsed). Type 29A (gov.om/en/w/get-a-gcc-resident-visa): passport 6 months, GCC residency 3 months, must be employed; NO stay length shown. evisa.rop.gov.om visa types need a form selection, so it was not used. No changes; 29A stay length still unknown.
+
+### PNG Papua New Guinea
+- icsa.gov.pg loads in Safari. The entry-requirements and visa-on-arrival pages have no AU/NZ-visa transit rule. Nothing added.
+
+### ALB Albania
+- punetejashtme.gov.al "Visa regime for foreign citizens" loads in Safari (no Incapsula wall), but it is only a link list to the same PDFs already cited. No changes.
+
+### SDN Sudan
+- Not re-checked (no official Sudanese immigration page identified). The Saudi business-letter entry stays Wikipedia-sourced.
+
+## Still blocked / unverifiable even in Safari
+- rree.gob.sv (Cloudflare block page); smf.st (invalid TLS certificate; http worked)
+- moi.gov.jo, jordanembassyus.org, jordanembassy.org.uk (no load / DNS failure)
+- mfa.gov.kg (502 Bad Gateway)
+- ipc.gov.cz (never loads), identita.gov.mt (never loads)
+- e.gov.kw (403 Azure gateway)
+- dofi.ibz.be PDFs and the migracion.go.cr PDF: bot wall for curl. migracion.go.cr text was read from the identical Imprenta Nacional copy.
+- guichet.public.lu (LUX source pages now 404), migri.fi/en/travelling (404, site rebuilt), um.fi/visa-free-travel (404), llv.li English visa URL (404)
+- Pages with collapsed or interactive content that sfetch cannot expand: visitqatar.com visas, visa2egypt FAQ, cs.mfa.gov.eg FAQ, kuwaitvisa FAQ, evisa.rop.gov.om, evisa.e-gov.kg "Do I need visa". The Egypt FAQ answers were read with WebFetch instead.
+
+## Counts
+Added 53 (MAR 2, QAT 6, BEL 6 transit, CZE 1 entry + 8 transit, DNK 13 transit, FRA 12 transit, LIE 3, SMR 2).
+Removed 7 (MAR 1, EGY 6).
+Fixed 49 (MAR 17, CRI 11, QAT 6 source, FIN 1, ARG 1, SLV 3, GTM 8, STP 2), plus 9 notes-only updates (KWT 7, LUX 2).
+Verified unchanged in substance: about 20 (EGY 8, DNK 4, BEL 2, QAT GCC 1, KWT GCC 1, BGR 1, ARG 1, SUR 2).

@@ -602,6 +602,7 @@
       "basis": "credential",
       "scope": "entry",
       "eligible_nationalities": "any",
+      "excluded_nationalities": ["Russia"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Schengen",
@@ -610,8 +611,8 @@
       },
       "level": "visa_free",
       "max_stay_days": 90,
-      "conditions": "A valid Schengen short-stay (Type C / uniform) visa issued by any Schengen member state is valid for travel to and entry into all Schengen states including Finland, for a maximum of 90 days in any 180-day period (Schengen Visa Code, Regulation EC 810/2009; Schengen Borders Code Regulation EU 2016/399). A single-entry visa permits one entry; double-entry two entries; multiple-entry permits multiple entries within validity. Holders of a uniform (Type C) Schengen visa are also exempt from the ETIAS travel authorisation requirement (ETIAS Regulation EU 2018/1240, Article 2(2)(e)). Source also confirmed at home-affairs.ec.europa.eu: 'A Schengen visa is generally valid for every country in the Schengen area.'",
-      "source_url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en",
+      "conditions": "A valid Schengen short-stay (Type C / uniform) visa issued by any Schengen member state is valid for travel to and entry into all Schengen states including Finland, for a maximum of 90 days in any 180-day period (Schengen Visa Code, Regulation EC 810/2009; Schengen Borders Code Regulation EU 2016/399). A single-entry visa permits one entry; double-entry two entries; multiple-entry permits multiple entries within validity. Holders of a uniform (Type C) Schengen visa are also exempt from the ETIAS travel authorisation requirement (ETIAS Regulation EU 2018/1240, Article 2(2)(e)). Source also confirmed at home-affairs.ec.europa.eu: 'A Schengen visa is generally valid for every country in the Schengen area.' The previous source (home-affairs.ec.europa.eu visa-policy page) now returns 404; re-sourced to the Finnish MFA FAQ ('A visa is intended for short stays of less than 90 days'). Finland (um.fi FAQ, re-read 2026-12-12): restrictions on entry by RUSSIAN holders of a Schengen visa travelling for non-essential purposes or in transit to another Schengen country remain in force until further notice (exceptions: family members, work visa, students, business, treatment, property owners, etc.); Russian nationals are therefore excluded here.",
+      "source_url": "https://um.fi/faq-visas-and-residence-permits",
       "source_official": true
     },
     {
