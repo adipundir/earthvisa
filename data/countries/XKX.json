@@ -894,6 +894,7 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -909,6 +910,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -923,14 +925,10 @@
       "source_official": true
     },
     {
-      "basis": "credential",
+      "basis": "travel_document",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "EU | Schengen | UK | US | Canada | Australia | Japan",
-        "type": "other",
-        "subtype": "refugee or stateless person travel document (1951 Refugee Convention / 1954 Stateless Persons Convention) or valid travel document for foreigners"
-      },
+      "credential": "refugee or stateless person travel document (1951 Refugee Convention / 1954 Stateless Persons Convention) or valid travel document for foreigners - issued by EU, Schengen, UK, US, Canada, Australia, Japan",
       "level": "visa_free",
       "max_stay_days": 15,
       "conditions": "Holders of travel documents issued by EU Member States, Schengen zone States, United Kingdom, United States of America, Canada, Australia or Japan based on the 1951 Convention on Refugee Status or the 1954 Convention on the Status of Stateless Persons, as well as holders of valid travel documents for foreigners, may enter, pass through the territory and stay for up to 15 days without a visa.",
@@ -938,14 +936,10 @@
       "source_official": true
     },
     {
-      "basis": "credential",
+      "basis": "travel_document",
       "eligible_nationalities": "any",
       "passport_types": ["any"],
-      "credential": {
-        "issuer": "UN | NATO | OSCE | Council of Europe | EU",
-        "type": "other",
-        "subtype": "Laissez-Passer (issued by UN Organizations, NATO, OSCE, Council of Europe, or European Union)"
-      },
+      "credential": "Laissez-Passer (issued by UN Organizations, NATO, OSCE, Council of Europe, or European Union) - issued by UN, NATO, OSCE, Council of Europe, EU",
       "level": "visa_free",
       "max_stay_days": null,
       "conditions": "Holders of Laissez-Passer, regardless of their nationality, issued by United Nations Organizations, NATO, OSCE, Council of Europe and European Union are exempt from the visa requirement.",

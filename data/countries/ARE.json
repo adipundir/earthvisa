@@ -1006,6 +1006,7 @@
  "conditional_access": [
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "India"
    ],
@@ -1025,6 +1026,7 @@
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "India"
    ],
@@ -1044,6 +1046,7 @@
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "India"
    ],
@@ -1063,6 +1066,7 @@
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "India"
    ],
@@ -1082,6 +1086,47 @@
   },
   {
    "basis": "credential",
+   "scope": "entry",
+   "eligible_nationalities": [
+    "India"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "Schengen",
+    "type": "visa",
+    "subtype": "any valid visa issued by an EU member state"
+   },
+   "level": "visa_on_arrival",
+   "max_stay_days": 14,
+   "conditions": "Indian citizens holding a valid visa or residence permit from the United States, a European Union member state or the United Kingdom are eligible for a UAE visa on arrival; documents (passport and the Schengen visa) must remain valid at least 6 months from arrival. 14-day visa AED 100, extendable once; or 60-day single-entry non-extendable visa AED 250. Overstay fine AED 50/day.",
+   "source_url": "https://www.uae-embassy.org/visas-services/visas-for-non-us-citizens",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "entry",
+   "eligible_nationalities": [
+    "India"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "UK",
+    "type": "visa",
+    "subtype": "any valid UK visa"
+   },
+   "level": "visa_on_arrival",
+   "max_stay_days": 14,
+   "conditions": "Indian citizens holding a valid visa or residence permit from the United States, a European Union member state or the United Kingdom are eligible for a UAE visa on arrival; documents (passport and the UK visa) must remain valid at least 6 months from arrival. 14-day visa AED 100, extendable once; or 60-day single-entry non-extendable visa AED 250. Overstay fine AED 50/day.",
+   "source_url": "https://www.uae-embassy.org/visas-services/visas-for-non-us-citizens",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "India"
    ],
@@ -1101,6 +1146,7 @@
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "India"
    ],
@@ -1120,6 +1166,7 @@
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "India"
    ],
@@ -1139,6 +1186,7 @@
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "India"
    ],
@@ -1158,6 +1206,7 @@
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "India"
    ],
@@ -1177,6 +1226,7 @@
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "India"
    ],
@@ -1212,6 +1262,7 @@
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "Indonesia",
     "Vietnam",
@@ -1224,13 +1275,213 @@
     "ordinary"
    ],
    "credential": {
-    "issuer": "US, EU member states, UK, Singapore, Japan, South Korea, Australia, New Zealand, or Canada",
+    "issuer": "US",
     "type": "residence_permit",
-    "subtype": "any valid residence permit from any of the nine approved countries"
+    "subtype": "valid residence permit issued by US"
    },
    "level": "visa_on_arrival",
    "max_stay_days": 60,
-   "conditions": "Ordinary passport holders of Indonesia, Vietnam, Thailand, Philippines, Kenya, and South Africa may obtain a visa on arrival provided they hold a valid residence permit issued by the United States, any EU member state, the United Kingdom, Singapore, Japan, the Republic of Korea, Australia, New Zealand, or Canada. Two options: (1) 14-day visa (AED 100 fee), extendable once during stay; (2) 60-day single-entry visa (AED 250 fee), non-extendable. Overstay fine: AED 50 per day. Accompanying family members also eligible. Effective June 25, 2026 per ICP and MOFA official announcements.",
+   "conditions": "Ordinary passport holders of Indonesia, Vietnam, Thailand, the Philippines, Kenya and South Africa holding a valid residence permit issued by the US, an EU member state, the UK, Singapore, Japan, South Korea, Australia, New Zealand or Canada may obtain a UAE entry visa on arrival (ICP, 25 June 2026; previously India only). Options: 14-day visa (AED 100), extendable once; or 60-day single-entry, non-extendable visa (AED 250). Overstay fine AED 50/day. Accompanying family members must also meet the conditions.",
+   "source_url": "https://icp.gov.ae/en/media-center/icp-expands-eligibility-for-uae-entry-visa-for-nationals-of-certain-countries/",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "entry",
+   "eligible_nationalities": [
+    "Indonesia",
+    "Vietnam",
+    "Thailand",
+    "Philippines",
+    "Kenya",
+    "South Africa"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "EU",
+    "type": "residence_permit",
+    "subtype": "valid residence permit issued by an EU member state"
+   },
+   "level": "visa_on_arrival",
+   "max_stay_days": 60,
+   "conditions": "Ordinary passport holders of Indonesia, Vietnam, Thailand, the Philippines, Kenya and South Africa holding a valid residence permit issued by the US, an EU member state, the UK, Singapore, Japan, South Korea, Australia, New Zealand or Canada may obtain a UAE entry visa on arrival (ICP, 25 June 2026; previously India only). Options: 14-day visa (AED 100), extendable once; or 60-day single-entry, non-extendable visa (AED 250). Overstay fine AED 50/day. Accompanying family members must also meet the conditions.",
+   "source_url": "https://icp.gov.ae/en/media-center/icp-expands-eligibility-for-uae-entry-visa-for-nationals-of-certain-countries/",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "entry",
+   "eligible_nationalities": [
+    "Indonesia",
+    "Vietnam",
+    "Thailand",
+    "Philippines",
+    "Kenya",
+    "South Africa"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "UK",
+    "type": "residence_permit",
+    "subtype": "valid residence permit issued by UK"
+   },
+   "level": "visa_on_arrival",
+   "max_stay_days": 60,
+   "conditions": "Ordinary passport holders of Indonesia, Vietnam, Thailand, the Philippines, Kenya and South Africa holding a valid residence permit issued by the US, an EU member state, the UK, Singapore, Japan, South Korea, Australia, New Zealand or Canada may obtain a UAE entry visa on arrival (ICP, 25 June 2026; previously India only). Options: 14-day visa (AED 100), extendable once; or 60-day single-entry, non-extendable visa (AED 250). Overstay fine AED 50/day. Accompanying family members must also meet the conditions.",
+   "source_url": "https://icp.gov.ae/en/media-center/icp-expands-eligibility-for-uae-entry-visa-for-nationals-of-certain-countries/",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "entry",
+   "eligible_nationalities": [
+    "Indonesia",
+    "Vietnam",
+    "Thailand",
+    "Philippines",
+    "Kenya",
+    "South Africa"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "Singapore",
+    "type": "residence_permit",
+    "subtype": "valid residence permit issued by Singapore"
+   },
+   "level": "visa_on_arrival",
+   "max_stay_days": 60,
+   "conditions": "Ordinary passport holders of Indonesia, Vietnam, Thailand, the Philippines, Kenya and South Africa holding a valid residence permit issued by the US, an EU member state, the UK, Singapore, Japan, South Korea, Australia, New Zealand or Canada may obtain a UAE entry visa on arrival (ICP, 25 June 2026; previously India only). Options: 14-day visa (AED 100), extendable once; or 60-day single-entry, non-extendable visa (AED 250). Overstay fine AED 50/day. Accompanying family members must also meet the conditions.",
+   "source_url": "https://icp.gov.ae/en/media-center/icp-expands-eligibility-for-uae-entry-visa-for-nationals-of-certain-countries/",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "entry",
+   "eligible_nationalities": [
+    "Indonesia",
+    "Vietnam",
+    "Thailand",
+    "Philippines",
+    "Kenya",
+    "South Africa"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "Japan",
+    "type": "residence_permit",
+    "subtype": "valid residence permit issued by Japan"
+   },
+   "level": "visa_on_arrival",
+   "max_stay_days": 60,
+   "conditions": "Ordinary passport holders of Indonesia, Vietnam, Thailand, the Philippines, Kenya and South Africa holding a valid residence permit issued by the US, an EU member state, the UK, Singapore, Japan, South Korea, Australia, New Zealand or Canada may obtain a UAE entry visa on arrival (ICP, 25 June 2026; previously India only). Options: 14-day visa (AED 100), extendable once; or 60-day single-entry, non-extendable visa (AED 250). Overstay fine AED 50/day. Accompanying family members must also meet the conditions.",
+   "source_url": "https://icp.gov.ae/en/media-center/icp-expands-eligibility-for-uae-entry-visa-for-nationals-of-certain-countries/",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "entry",
+   "eligible_nationalities": [
+    "Indonesia",
+    "Vietnam",
+    "Thailand",
+    "Philippines",
+    "Kenya",
+    "South Africa"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "South Korea",
+    "type": "residence_permit",
+    "subtype": "valid residence permit issued by South Korea"
+   },
+   "level": "visa_on_arrival",
+   "max_stay_days": 60,
+   "conditions": "Ordinary passport holders of Indonesia, Vietnam, Thailand, the Philippines, Kenya and South Africa holding a valid residence permit issued by the US, an EU member state, the UK, Singapore, Japan, South Korea, Australia, New Zealand or Canada may obtain a UAE entry visa on arrival (ICP, 25 June 2026; previously India only). Options: 14-day visa (AED 100), extendable once; or 60-day single-entry, non-extendable visa (AED 250). Overstay fine AED 50/day. Accompanying family members must also meet the conditions.",
+   "source_url": "https://icp.gov.ae/en/media-center/icp-expands-eligibility-for-uae-entry-visa-for-nationals-of-certain-countries/",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "entry",
+   "eligible_nationalities": [
+    "Indonesia",
+    "Vietnam",
+    "Thailand",
+    "Philippines",
+    "Kenya",
+    "South Africa"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "Australia",
+    "type": "residence_permit",
+    "subtype": "valid residence permit issued by Australia"
+   },
+   "level": "visa_on_arrival",
+   "max_stay_days": 60,
+   "conditions": "Ordinary passport holders of Indonesia, Vietnam, Thailand, the Philippines, Kenya and South Africa holding a valid residence permit issued by the US, an EU member state, the UK, Singapore, Japan, South Korea, Australia, New Zealand or Canada may obtain a UAE entry visa on arrival (ICP, 25 June 2026; previously India only). Options: 14-day visa (AED 100), extendable once; or 60-day single-entry, non-extendable visa (AED 250). Overstay fine AED 50/day. Accompanying family members must also meet the conditions.",
+   "source_url": "https://icp.gov.ae/en/media-center/icp-expands-eligibility-for-uae-entry-visa-for-nationals-of-certain-countries/",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "entry",
+   "eligible_nationalities": [
+    "Indonesia",
+    "Vietnam",
+    "Thailand",
+    "Philippines",
+    "Kenya",
+    "South Africa"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "New Zealand",
+    "type": "residence_permit",
+    "subtype": "valid residence permit issued by New Zealand"
+   },
+   "level": "visa_on_arrival",
+   "max_stay_days": 60,
+   "conditions": "Ordinary passport holders of Indonesia, Vietnam, Thailand, the Philippines, Kenya and South Africa holding a valid residence permit issued by the US, an EU member state, the UK, Singapore, Japan, South Korea, Australia, New Zealand or Canada may obtain a UAE entry visa on arrival (ICP, 25 June 2026; previously India only). Options: 14-day visa (AED 100), extendable once; or 60-day single-entry, non-extendable visa (AED 250). Overstay fine AED 50/day. Accompanying family members must also meet the conditions.",
+   "source_url": "https://icp.gov.ae/en/media-center/icp-expands-eligibility-for-uae-entry-visa-for-nationals-of-certain-countries/",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "entry",
+   "eligible_nationalities": [
+    "Indonesia",
+    "Vietnam",
+    "Thailand",
+    "Philippines",
+    "Kenya",
+    "South Africa"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "Canada",
+    "type": "residence_permit",
+    "subtype": "valid residence permit issued by Canada"
+   },
+   "level": "visa_on_arrival",
+   "max_stay_days": 60,
+   "conditions": "Ordinary passport holders of Indonesia, Vietnam, Thailand, the Philippines, Kenya and South Africa holding a valid residence permit issued by the US, an EU member state, the UK, Singapore, Japan, South Korea, Australia, New Zealand or Canada may obtain a UAE entry visa on arrival (ICP, 25 June 2026; previously India only). Options: 14-day visa (AED 100), extendable once; or 60-day single-entry, non-extendable visa (AED 250). Overstay fine AED 50/day. Accompanying family members must also meet the conditions.",
    "source_url": "https://icp.gov.ae/en/media-center/icp-expands-eligibility-for-uae-entry-visa-for-nationals-of-certain-countries/",
    "source_official": true
   }

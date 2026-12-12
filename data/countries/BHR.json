@@ -3394,56 +3394,58 @@
  },
  "conditional_access": [
   {
-   "basis": "credential",
-   "eligible_nationalities": "any",
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "GCC",
-    "type": "residence_permit",
-    "subtype": "any valid GCC residence permit"
-   },
-   "level": "e_visa",
-   "max_stay_days": 90,
-   "conditions": "Traveller must hold a valid GCC country (Kuwait, Oman, Qatar, Saudi Arabia, or UAE) residence permit with at least 3 months remaining validity. Entitles holder to apply for a 3-month multiple-entry visit eVisa (fee: 29 BD). Bank statement showing minimum regular monthly income of 300-500 BD required. Application submitted online via evisa.gov.bh; processing 3-5 working days.",
-   "source_url": "https://evisa.gov.bh/VISA/visaInput",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "GCC",
+      "type": "residence_permit",
+      "subtype": "any valid GCC residence permit"
+    },
+    "level": "e_visa",
+    "max_stay_days": 90,
+    "conditions": "Traveller must hold a valid GCC country (Kuwait, Oman, Qatar, Saudi Arabia, or UAE) residence permit with at least 3 months remaining validity. Entitles holder to apply for a 3-month multiple-entry visit eVisa (fee: 29 BD). Bank statement showing minimum regular monthly income of 300-500 BD required. Application submitted online via evisa.gov.bh; processing 3-5 working days.",
+    "source_url": "https://evisa.gov.bh/VISA/visaInput",
+    "source_official": true
   },
   {
-   "basis": "credential",
-   "eligible_nationalities": "any",
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "GCC",
-    "type": "visa",
-    "subtype": "any valid GCC visit visa"
-   },
-   "level": "e_visa",
-   "max_stay_days": 90,
-   "conditions": "Traveller must hold a current valid visit visa for a GCC country (Kuwait, Oman, Qatar, Saudi Arabia, or UAE). Entitles holder to apply for a 3-month multiple-entry visit eVisa via evisa.gov.bh. The official NPRA eligibility form (evisa.gov.bh/VISA/visaInput) asks 'Do you have a current valid Residence Permit or Visit Visa for a GCC country?' as a qualifier.",
-   "source_url": "https://evisa.gov.bh/VISA/visaInput",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "GCC",
+      "type": "visa",
+      "subtype": "any valid GCC visit visa"
+    },
+    "level": "e_visa",
+    "max_stay_days": 90,
+    "conditions": "Traveller must hold a current valid visit visa for a GCC country (Kuwait, Oman, Qatar, Saudi Arabia, or UAE). Entitles holder to apply for a 3-month multiple-entry visit eVisa via evisa.gov.bh. The official NPRA eligibility form (evisa.gov.bh/VISA/visaInput) asks 'Do you have a current valid Residence Permit or Visit Visa for a GCC country?' as a qualifier.",
+    "source_url": "https://evisa.gov.bh/VISA/visaInput",
+    "source_official": true
   },
   {
-   "basis": "passport_type",
-   "eligible_nationalities": [
-    "IND"
-   ],
-   "passport_types": [
-    "diplomatic",
-    "official"
-   ],
-   "credential": null,
-   "level": "visa_free",
-   "max_stay_days": 90,
-   "conditions": "Holders of Indian diplomatic or official/special passports are exempt from visa for stays up to 90 days, per bilateral visa exemption agreement between Bahrain and India signed 15 July 2018, entered into force 19 December 2018.",
-   "source_url": "https://www.mea.gov.in/bvwa-passport",
-   "source_official": true
+    "basis": "passport_type",
+    "eligible_nationalities": [
+      "IND"
+    ],
+    "passport_types": [
+      "diplomatic",
+      "official"
+    ],
+    "credential": null,
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Holders of Indian diplomatic or official/special passports are exempt from visa for stays up to 90 days, per bilateral visa exemption agreement between Bahrain and India signed 15 July 2018, entered into force 19 December 2018.",
+    "source_url": "https://www.mea.gov.in/bvwa-passport",
+    "source_official": true
   }
- ],
+],
  "agreements": [
   "GCC (Gulf Cooperation Council) - free movement and right of residence for GCC nationals among member states (Bahrain, Kuwait, Oman, Qatar, Saudi Arabia, UAE)"
  ],

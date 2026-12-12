@@ -13,7 +13,7 @@
 import { useEffect, useState } from "react";
 import { isoToFlag } from "./format";
 import { assertShape } from "./validate-shape";
-import type { ComputeData } from "./compute-core";
+import { parseCred, type ComputeData } from "./compute-core";
 import type {
   AccessEdge,
   CbiProgram,
@@ -130,7 +130,9 @@ export function groupMembers(key: string): string[] {
 }
 
 export function credShort(id: string): string | undefined {
-  return coreState?.credentials.find((c) => c.id === id)?.short;
+  const { base, expired } = parseCred(id);
+  const short = coreState?.credentials.find((c) => c.id === base)?.short;
+  return short && expired ? `expired ${short}` : short;
 }
 
 // ---- corridor gating ---------------------------------------------------------
@@ -160,7 +162,7 @@ async function assembleComputeData(selected: string[], creds: string[]): Promise
     loadCore(),
     fetchJson<ExplorerPrograms>("programs.json"),
     Promise.all(selected.map(loadPassportSlice)),
-    Promise.all(creds.map((id) => fetchJson<CredentialSlice>(`credential/${id}.json`))),
+    Promise.all([...new Set(creds.map((id) => parseCred(id).base))].map((id) => fetchJson<CredentialSlice>(`credential/${id}.json`))),
   ]);
   assertShape(programs, ["cbi", "rbi", "fastTrack"], "explorer programs.json");
   const passportAccess: Record<string, AccessEdge[]> = {};

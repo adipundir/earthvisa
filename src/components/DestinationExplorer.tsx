@@ -45,6 +45,7 @@ export const GROUP_ISO3: Record<string, string> = {
   "Australia": "AUS",
   "Schengen / EU": "DEU",
   "Japan": "JPN",
+  "Ireland": "IRL",
   "New Zealand": "NZL",
   "South Korea": "KOR",
   "Singapore": "SGP",

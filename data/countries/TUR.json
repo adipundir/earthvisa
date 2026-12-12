@@ -1156,9 +1156,11 @@
  "conditional_access": [
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "Afghanistan",
     "Bangladesh",
+    "Bhutan",
     "Cape Verde",
     "Egypt",
     "Equatorial Guinea",
@@ -1170,8 +1172,9 @@
     "Palestine",
     "Philippines",
     "Senegal",
+    "Solomon Islands",
     "Sri Lanka",
-    "Taiwan",
+    "Vanuatu",
     "Yemen"
    ],
    "passport_types": [
@@ -1180,19 +1183,21 @@
    "credential": {
     "issuer": "Schengen",
     "type": "visa",
-    "subtype": "any valid Schengen visa"
+    "subtype": "valid Schengen state visa"
    },
    "level": "e_visa",
    "max_stay_days": 30,
-   "conditions": "Holder of a valid Schengen visa or residence permit (previously used or unused single-entry visas accepted; e-visas of other countries not accepted; must be valid by date of entry into Türkiye). Egypt: ages 15-45 only. Iraq: ages 15-50 only. Libya: ages 16-45 only. Single entry, 1 month.",
-   "source_url": "https://www.evisa.gov.tr/en/info/what-are-the-criteria-for-the-validity-of-my-supporting-document-visa-or-residence-permit-from-schengen-or-from-us-uk-and-ireland/",
+   "conditions": "Conditional e-Visa via evisa.gov.tr for ordinary passport holders of the listed countries holding a valid visa or residence permit of a Schengen state, the USA, the UK or Ireland (Afghanistan and India: special/service passports too). Single entry, one month (30 days); duration not stated on the MFA page for Bhutan, Solomon Islands, Sri Lanka and Vanuatu. Tourism/commerce only; 'certain conditions' apply. Egypt: ages 15-45 only, and must fly Turkish Airlines, AJet, Pegasus, EgyptAir or Air Cairo (under 15 / over 45 get e-Visa without condition). Iraq: ages 15-50 (others visa-exempt). Libya: ages 16-45 (others visa-exempt). Algeria omitted: the conditional e-Visa covers only ages 15-18 and 35-50, so ages 19-34 cannot use it.",
+   "source_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "Afghanistan",
     "Bangladesh",
+    "Bhutan",
     "Cape Verde",
     "Egypt",
     "Equatorial Guinea",
@@ -1204,8 +1209,9 @@
     "Palestine",
     "Philippines",
     "Senegal",
+    "Solomon Islands",
     "Sri Lanka",
-    "Taiwan",
+    "Vanuatu",
     "Yemen"
    ],
    "passport_types": [
@@ -1214,19 +1220,21 @@
    "credential": {
     "issuer": "Schengen",
     "type": "residence_permit",
-    "subtype": "any valid Schengen residence permit"
+    "subtype": "valid Schengen state residence permit"
    },
    "level": "e_visa",
    "max_stay_days": 30,
-   "conditions": "Holder of a valid Schengen residence permit (must be valid by date of entry into Türkiye; e-visas of other countries not accepted). Egypt: ages 15-45 only. Iraq: ages 15-50 only. Libya: ages 16-45 only. Single entry, 1 month.",
-   "source_url": "https://www.evisa.gov.tr/en/info/what-are-the-criteria-for-the-validity-of-my-supporting-document-visa-or-residence-permit-from-schengen-or-from-us-uk-and-ireland/",
+   "conditions": "Conditional e-Visa via evisa.gov.tr for ordinary passport holders of the listed countries holding a valid visa or residence permit of a Schengen state, the USA, the UK or Ireland (Afghanistan and India: special/service passports too). Single entry, one month (30 days); duration not stated on the MFA page for Bhutan, Solomon Islands, Sri Lanka and Vanuatu. Tourism/commerce only; 'certain conditions' apply. Egypt: ages 15-45 only, and must fly Turkish Airlines, AJet, Pegasus, EgyptAir or Air Cairo (under 15 / over 45 get e-Visa without condition). Iraq: ages 15-50 (others visa-exempt). Libya: ages 16-45 (others visa-exempt). Algeria omitted: the conditional e-Visa covers only ages 15-18 and 35-50, so ages 19-34 cannot use it.",
+   "source_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "Afghanistan",
     "Bangladesh",
+    "Bhutan",
     "Cape Verde",
     "Egypt",
     "Equatorial Guinea",
@@ -1238,8 +1246,9 @@
     "Palestine",
     "Philippines",
     "Senegal",
+    "Solomon Islands",
     "Sri Lanka",
-    "Taiwan",
+    "Vanuatu",
     "Yemen"
    ],
    "passport_types": [
@@ -1248,19 +1257,21 @@
    "credential": {
     "issuer": "US",
     "type": "visa",
-    "subtype": "any valid US visa"
+    "subtype": "valid US visa"
    },
    "level": "e_visa",
    "max_stay_days": 30,
-   "conditions": "Holder of a valid US visa (previously used or unused single-entry visas accepted; e-visas of other countries not accepted; must be valid by date of entry into Türkiye). Egypt: ages 15-45 only. Iraq: ages 15-50 only. Libya: ages 16-45 only. Single entry, 1 month.",
-   "source_url": "https://www.evisa.gov.tr/en/info/what-are-the-criteria-for-the-validity-of-my-supporting-document-visa-or-residence-permit-from-schengen-or-from-us-uk-and-ireland/",
+   "conditions": "Conditional e-Visa via evisa.gov.tr for ordinary passport holders of the listed countries holding a valid visa or residence permit of a Schengen state, the USA, the UK or Ireland (Afghanistan and India: special/service passports too). Single entry, one month (30 days); duration not stated on the MFA page for Bhutan, Solomon Islands, Sri Lanka and Vanuatu. Tourism/commerce only; 'certain conditions' apply. Egypt: ages 15-45 only, and must fly Turkish Airlines, AJet, Pegasus, EgyptAir or Air Cairo (under 15 / over 45 get e-Visa without condition). Iraq: ages 15-50 (others visa-exempt). Libya: ages 16-45 (others visa-exempt). Algeria omitted: the conditional e-Visa covers only ages 15-18 and 35-50, so ages 19-34 cannot use it.",
+   "source_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "Afghanistan",
     "Bangladesh",
+    "Bhutan",
     "Cape Verde",
     "Egypt",
     "Equatorial Guinea",
@@ -1272,8 +1283,9 @@
     "Palestine",
     "Philippines",
     "Senegal",
+    "Solomon Islands",
     "Sri Lanka",
-    "Taiwan",
+    "Vanuatu",
     "Yemen"
    ],
    "passport_types": [
@@ -1282,19 +1294,21 @@
    "credential": {
     "issuer": "US",
     "type": "residence_permit",
-    "subtype": "any valid US residence permit"
+    "subtype": "valid US residence permit"
    },
    "level": "e_visa",
    "max_stay_days": 30,
-   "conditions": "Holder of a valid US residence permit (must be valid by date of entry into Türkiye). Egypt: ages 15-45 only. Iraq: ages 15-50 only. Libya: ages 16-45 only. Single entry, 1 month.",
-   "source_url": "https://www.evisa.gov.tr/en/info/what-are-the-criteria-for-the-validity-of-my-supporting-document-visa-or-residence-permit-from-schengen-or-from-us-uk-and-ireland/",
+   "conditions": "Conditional e-Visa via evisa.gov.tr for ordinary passport holders of the listed countries holding a valid visa or residence permit of a Schengen state, the USA, the UK or Ireland (Afghanistan and India: special/service passports too). Single entry, one month (30 days); duration not stated on the MFA page for Bhutan, Solomon Islands, Sri Lanka and Vanuatu. Tourism/commerce only; 'certain conditions' apply. Egypt: ages 15-45 only, and must fly Turkish Airlines, AJet, Pegasus, EgyptAir or Air Cairo (under 15 / over 45 get e-Visa without condition). Iraq: ages 15-50 (others visa-exempt). Libya: ages 16-45 (others visa-exempt). Algeria omitted: the conditional e-Visa covers only ages 15-18 and 35-50, so ages 19-34 cannot use it.",
+   "source_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "Afghanistan",
     "Bangladesh",
+    "Bhutan",
     "Cape Verde",
     "Egypt",
     "Equatorial Guinea",
@@ -1306,8 +1320,9 @@
     "Palestine",
     "Philippines",
     "Senegal",
+    "Solomon Islands",
     "Sri Lanka",
-    "Taiwan",
+    "Vanuatu",
     "Yemen"
    ],
    "passport_types": [
@@ -1316,19 +1331,21 @@
    "credential": {
     "issuer": "UK",
     "type": "visa",
-    "subtype": "any valid UK visa"
+    "subtype": "valid UK visa"
    },
    "level": "e_visa",
    "max_stay_days": 30,
-   "conditions": "Holder of a valid UK visa (previously used or unused single-entry visas accepted; e-visas of other countries not accepted; must be valid by date of entry into Türkiye). Egypt: ages 15-45 only. Iraq: ages 15-50 only. Libya: ages 16-45 only. Single entry, 1 month.",
-   "source_url": "https://www.evisa.gov.tr/en/info/what-are-the-criteria-for-the-validity-of-my-supporting-document-visa-or-residence-permit-from-schengen-or-from-us-uk-and-ireland/",
+   "conditions": "Conditional e-Visa via evisa.gov.tr for ordinary passport holders of the listed countries holding a valid visa or residence permit of a Schengen state, the USA, the UK or Ireland (Afghanistan and India: special/service passports too). Single entry, one month (30 days); duration not stated on the MFA page for Bhutan, Solomon Islands, Sri Lanka and Vanuatu. Tourism/commerce only; 'certain conditions' apply. Egypt: ages 15-45 only, and must fly Turkish Airlines, AJet, Pegasus, EgyptAir or Air Cairo (under 15 / over 45 get e-Visa without condition). Iraq: ages 15-50 (others visa-exempt). Libya: ages 16-45 (others visa-exempt). Algeria omitted: the conditional e-Visa covers only ages 15-18 and 35-50, so ages 19-34 cannot use it.",
+   "source_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "Afghanistan",
     "Bangladesh",
+    "Bhutan",
     "Cape Verde",
     "Egypt",
     "Equatorial Guinea",
@@ -1340,8 +1357,9 @@
     "Palestine",
     "Philippines",
     "Senegal",
+    "Solomon Islands",
     "Sri Lanka",
-    "Taiwan",
+    "Vanuatu",
     "Yemen"
    ],
    "passport_types": [
@@ -1350,19 +1368,21 @@
    "credential": {
     "issuer": "UK",
     "type": "residence_permit",
-    "subtype": "any valid UK residence permit"
+    "subtype": "valid UK residence permit"
    },
    "level": "e_visa",
    "max_stay_days": 30,
-   "conditions": "Holder of a valid UK residence permit (must be valid by date of entry into Türkiye). Egypt: ages 15-45 only. Iraq: ages 15-50 only. Libya: ages 16-45 only. Single entry, 1 month.",
-   "source_url": "https://www.evisa.gov.tr/en/info/what-are-the-criteria-for-the-validity-of-my-supporting-document-visa-or-residence-permit-from-schengen-or-from-us-uk-and-ireland/",
+   "conditions": "Conditional e-Visa via evisa.gov.tr for ordinary passport holders of the listed countries holding a valid visa or residence permit of a Schengen state, the USA, the UK or Ireland (Afghanistan and India: special/service passports too). Single entry, one month (30 days); duration not stated on the MFA page for Bhutan, Solomon Islands, Sri Lanka and Vanuatu. Tourism/commerce only; 'certain conditions' apply. Egypt: ages 15-45 only, and must fly Turkish Airlines, AJet, Pegasus, EgyptAir or Air Cairo (under 15 / over 45 get e-Visa without condition). Iraq: ages 15-50 (others visa-exempt). Libya: ages 16-45 (others visa-exempt). Algeria omitted: the conditional e-Visa covers only ages 15-18 and 35-50, so ages 19-34 cannot use it.",
+   "source_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "Afghanistan",
     "Bangladesh",
+    "Bhutan",
     "Cape Verde",
     "Egypt",
     "Equatorial Guinea",
@@ -1374,8 +1394,9 @@
     "Palestine",
     "Philippines",
     "Senegal",
+    "Solomon Islands",
     "Sri Lanka",
-    "Taiwan",
+    "Vanuatu",
     "Yemen"
    ],
    "passport_types": [
@@ -1384,19 +1405,21 @@
    "credential": {
     "issuer": "Ireland",
     "type": "visa",
-    "subtype": "any valid Ireland visa"
+    "subtype": "valid Irish visa"
    },
    "level": "e_visa",
    "max_stay_days": 30,
-   "conditions": "Holder of a valid Ireland visa (previously used or unused single-entry visas accepted; e-visas of other countries not accepted; must be valid by date of entry into Türkiye). Egypt: ages 15-45 only. Iraq: ages 15-50 only. Libya: ages 16-45 only. Single entry, 1 month.",
-   "source_url": "https://www.evisa.gov.tr/en/info/what-are-the-criteria-for-the-validity-of-my-supporting-document-visa-or-residence-permit-from-schengen-or-from-us-uk-and-ireland/",
+   "conditions": "Conditional e-Visa via evisa.gov.tr for ordinary passport holders of the listed countries holding a valid visa or residence permit of a Schengen state, the USA, the UK or Ireland (Afghanistan and India: special/service passports too). Single entry, one month (30 days); duration not stated on the MFA page for Bhutan, Solomon Islands, Sri Lanka and Vanuatu. Tourism/commerce only; 'certain conditions' apply. Egypt: ages 15-45 only, and must fly Turkish Airlines, AJet, Pegasus, EgyptAir or Air Cairo (under 15 / over 45 get e-Visa without condition). Iraq: ages 15-50 (others visa-exempt). Libya: ages 16-45 (others visa-exempt). Algeria omitted: the conditional e-Visa covers only ages 15-18 and 35-50, so ages 19-34 cannot use it.",
+   "source_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "Afghanistan",
     "Bangladesh",
+    "Bhutan",
     "Cape Verde",
     "Egypt",
     "Equatorial Guinea",
@@ -1408,8 +1431,9 @@
     "Palestine",
     "Philippines",
     "Senegal",
+    "Solomon Islands",
     "Sri Lanka",
-    "Taiwan",
+    "Vanuatu",
     "Yemen"
    ],
    "passport_types": [
@@ -1418,12 +1442,12 @@
    "credential": {
     "issuer": "Ireland",
     "type": "residence_permit",
-    "subtype": "any valid Ireland residence permit"
+    "subtype": "valid Irish residence permit"
    },
    "level": "e_visa",
    "max_stay_days": 30,
-   "conditions": "Holder of a valid Ireland residence permit (must be valid by date of entry into Türkiye). Egypt: ages 15-45 only. Iraq: ages 15-50 only. Libya: ages 16-45 only. Single entry, 1 month.",
-   "source_url": "https://www.evisa.gov.tr/en/info/what-are-the-criteria-for-the-validity-of-my-supporting-document-visa-or-residence-permit-from-schengen-or-from-us-uk-and-ireland/",
+   "conditions": "Conditional e-Visa via evisa.gov.tr for ordinary passport holders of the listed countries holding a valid visa or residence permit of a Schengen state, the USA, the UK or Ireland (Afghanistan and India: special/service passports too). Single entry, one month (30 days); duration not stated on the MFA page for Bhutan, Solomon Islands, Sri Lanka and Vanuatu. Tourism/commerce only; 'certain conditions' apply. Egypt: ages 15-45 only, and must fly Turkish Airlines, AJet, Pegasus, EgyptAir or Air Cairo (under 15 / over 45 get e-Visa without condition). Iraq: ages 15-50 (others visa-exempt). Libya: ages 16-45 (others visa-exempt). Algeria omitted: the conditional e-Visa covers only ages 15-18 and 35-50, so ages 19-34 cannot use it.",
+   "source_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
    "source_official": true
   },
   {

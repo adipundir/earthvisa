@@ -28,6 +28,7 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": [
         "IND"
       ],
@@ -47,6 +48,27 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": [
+        "IND"
+      ],
+      "passport_types": [
+        "ordinary"
+      ],
+      "credential": {
+        "issuer": "US",
+        "type": "permanent_resident",
+        "subtype": "US Green Card (permanent residence)"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "The Chilean Consular Section in New Delhi states Indian citizens holding a US visa of any type 'incluyendo Green Card' (except type C transit) with at least six months validity on arrival in Chile are exempt from a Chilean visa. Maximum stay 90 days; sufficient funds required. Tourist entry only.",
+      "source_url": "https://www.chile.gob.cl/nueva-delhi/visas/visas",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": [
         "DOM"
       ],
@@ -66,6 +88,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": [
         "CHN"
       ],
@@ -85,6 +108,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": [
         "CHN"
       ],
@@ -115,6 +139,26 @@
       "max_stay_days": 90,
       "conditions": "Chile has approximately 73 bilateral visa exemption agreements for holders of diplomatic, official, and/or service passports. Under these agreements, nationals of the partner country holding the specified passport type may enter Chile visa-free for up to 90 days (tourism, no paid employment). Officials posted to a diplomatic mission or consular office may remain for the duration of their assignment. Confirmed individual agreements include: Switzerland (diplomatic/official/service passports, signed 19 Jan 2024, ratified by Chilean Senate 7 Mar 2025); Oman (diplomatic/special/service/official passports, signed 22 Mar 2022); Morocco (diplomatic/official/special/service passports, signed 20 Sep 2016); South Africa (diplomatic/official passports, signed 1 Sep 2016); Azerbaijan (diplomatic/service/official passports, signed 13 Sep 2018); Bolivia (diplomatic/official passports, signed 25 Apr 2025, in force Mar 2026); Tajikistan (diplomatic/official/service passports, 90 days, signed 9 Mar 2023, in force 15 Aug 2026 per Decreto 186 of 29 Jul 2026, Diario Oficial 6 Oct 2026). Full authoritative list in MINREL VIDO Manual (May 2025 edition) - image-based PDF, not machine-readable.",
       "source_url": "https://www.minrel.gob.cl/minrel/site/docs/20250624/20250624181127/manual_vido_ultima_version_19_mayo_2025.pdf",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": [
+        "CHN"
+      ],
+      "passport_types": [
+        "ordinary"
+      ],
+      "credential": {
+        "issuer": "US",
+        "type": "permanent_resident",
+        "subtype": "US Green Card (permanent residence)"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "The Chilean Consular Section in Beijing states PRC nationals holding any Canadian or US visa (except type C) with at least 6 months validity, or a Green Card, enter Chile visa-exempt as tourists for up to 90 days with no paid work.",
+      "source_url": "https://www.chile.gob.cl/beijing/noticias/visa-de-estados-unidos-o-canada",
       "source_official": true
     }
   ],

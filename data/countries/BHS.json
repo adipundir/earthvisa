@@ -1524,156 +1524,6 @@
   },
   "conditional_access": [
     {
-      "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "US",
-        "type": "permanent_resident",
-        "subtype": "Alien Registration Card (Green Card)"
-      },
-      "level": "visa_free",
-      "max_stay_days": 30,
-      "conditions": "Alien residents of the United States who, upon arrival, are in possession of United States Alien Registration Cards for visits not exceeding thirty (30) days. Must also hold a valid national passport.",
-      "source_url": "https://www.immigration.gov.bs/entry-requirements/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Canada",
-        "type": "permanent_resident",
-        "subtype": "Canadian Permanent Resident Card / Form 1000"
-      },
-      "level": "visa_free",
-      "max_stay_days": 30,
-      "conditions": "Landed immigrants in possession of Canadian Immigration Record Form 1000, or holders of a Canadian Permanent Resident Card, may enter without a visa for visits not exceeding 30 days. Must hold a valid national passport. Passport and PR card expiry must not be less than 3 months after departure (direct travel) or 6 months if transiting through other countries.",
-      "source_url": "https://www.immigration.gov.bs/entry-requirements/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["India"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "US",
-        "type": "visa",
-        "subtype": "any valid visa"
-      },
-      "level": "visa_on_arrival",
-      "max_stay_days": null,
-      "conditions": "Indian Nationals who have a valid United States of America visa do not require a Bahamas visa. Visas will be issued on arrival. Must present the valid US visa together with valid passport to Immigration at time of entry. Indian nationals without a qualifying credential require a Bahamas visa in advance.",
-      "source_url": "https://mofa.gov.bs/visa-facilitation-indian-nationals/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["India"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "UK",
-        "type": "visa",
-        "subtype": "any valid visa"
-      },
-      "level": "visa_on_arrival",
-      "max_stay_days": null,
-      "conditions": "Indian Nationals who have a valid United Kingdom visa do not require a Bahamas visa. Visas will be issued on arrival. Must present the valid UK visa together with valid passport to Immigration at time of entry.",
-      "source_url": "https://mofa.gov.bs/visa-facilitation-indian-nationals/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["India"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Canada",
-        "type": "visa",
-        "subtype": "any valid visa"
-      },
-      "level": "visa_on_arrival",
-      "max_stay_days": null,
-      "conditions": "Indian Nationals who have a valid Canadian visa do not require a Bahamas visa. Visas will be issued on arrival. Must present the valid Canadian visa together with valid passport to Immigration at time of entry.",
-      "source_url": "https://mofa.gov.bs/visa-facilitation-indian-nationals/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["India"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Schengen",
-        "type": "visa",
-        "subtype": "any valid visa"
-      },
-      "level": "visa_on_arrival",
-      "max_stay_days": null,
-      "conditions": "Indian Nationals who have a valid Schengen visa do not require a Bahamas visa. Visas will be issued on arrival. Must present the valid Schengen visa together with valid passport to Immigration at time of entry.",
-      "source_url": "https://mofa.gov.bs/visa-facilitation-indian-nationals/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["India"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "US",
-        "type": "permanent_resident",
-        "subtype": "permanent resident"
-      },
-      "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Indian Nationals who are permanent residents of the United States of America do not require a Bahamas visa. Must present proof of Permanent Residency status together with valid passport to Immigration at time of entry.",
-      "source_url": "https://mofa.gov.bs/country/india/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["India"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "UK",
-        "type": "permanent_resident",
-        "subtype": "permanent resident"
-      },
-      "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Indian Nationals who are permanent residents of the United Kingdom do not require a Bahamas visa. Must present proof of Permanent Residency status together with valid passport to Immigration at time of entry.",
-      "source_url": "https://mofa.gov.bs/country/india/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["India"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Canada",
-        "type": "permanent_resident",
-        "subtype": "permanent resident"
-      },
-      "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Indian Nationals who are permanent residents of Canada do not require a Bahamas visa. Must present proof of Permanent Residency status together with valid passport to Immigration at time of entry.",
-      "source_url": "https://mofa.gov.bs/country/india/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["India"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Schengen",
-        "type": "permanent_resident",
-        "subtype": "permanent resident"
-      },
-      "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Indian Nationals who are permanent residents of a Schengen country do not require a Bahamas visa. Must present proof of Permanent Residency status together with valid passport to Immigration at time of entry.",
-      "source_url": "https://mofa.gov.bs/country/india/",
-      "source_official": true
-    },
-    {
       "basis": "passport_type",
       "eligible_nationalities": ["India"],
       "passport_types": ["diplomatic", "official"],
@@ -1697,7 +1547,8 @@
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["Haiti", "Dominican Republic", "Saudi Arabia"],
+      "scope": "entry",
+      "eligible_nationalities": ["Haiti", "Dominican Republic", "Saudi Arabia", "India"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "US",
@@ -1706,13 +1557,14 @@
       },
       "level": "visa_free",
       "max_stay_days": 90,
-      "conditions": "Ordinary passport holders are exempt for up to 3 months only if they hold a valid visa issued by the United States of America with at least 6 months' remaining validity. All other ordinary passport holders must obtain a visa.",
+      "conditions": "Ordinary passport holders are exempt for up to 3 months only if they hold a valid visa issued by the United States of America with at least 6 months' remaining validity. All other ordinary passport holders must obtain a visa. Applies to ordinary passport holders of Haiti, Dominican Republic, Saudi Arabia and India (India and Saudi Arabia: visa only, not permanent residence cards). Visa must have at least 6 months remaining validity.",
       "source_url": "https://www.immigration.gov.bs/entry-requirements/before-your-arrival/",
       "source_official": true
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["Haiti", "Dominican Republic", "Saudi Arabia"],
+      "scope": "entry",
+      "eligible_nationalities": ["Haiti", "Dominican Republic", "Saudi Arabia", "India"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "UK",
@@ -1721,13 +1573,14 @@
       },
       "level": "visa_free",
       "max_stay_days": 90,
-      "conditions": "Ordinary passport holders are exempt for up to 3 months only if they hold a valid visa issued by the United Kingdom with at least 6 months' remaining validity. All other ordinary passport holders must obtain a visa.",
+      "conditions": "Ordinary passport holders are exempt for up to 3 months only if they hold a valid visa issued by the United Kingdom with at least 6 months' remaining validity. All other ordinary passport holders must obtain a visa. Applies to ordinary passport holders of Haiti, Dominican Republic, Saudi Arabia and India (India and Saudi Arabia: visa only, not permanent residence cards). Visa must have at least 6 months remaining validity.",
       "source_url": "https://www.immigration.gov.bs/entry-requirements/before-your-arrival/",
       "source_official": true
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["Haiti", "Dominican Republic", "Saudi Arabia"],
+      "scope": "entry",
+      "eligible_nationalities": ["Haiti", "Dominican Republic", "Saudi Arabia", "India"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Canada",
@@ -1736,13 +1589,14 @@
       },
       "level": "visa_free",
       "max_stay_days": 90,
-      "conditions": "Ordinary passport holders are exempt for up to 3 months only if they hold a valid visa issued by Canada with at least 6 months' remaining validity. All other ordinary passport holders must obtain a visa.",
+      "conditions": "Ordinary passport holders are exempt for up to 3 months only if they hold a valid visa issued by Canada with at least 6 months' remaining validity. All other ordinary passport holders must obtain a visa. Applies to ordinary passport holders of Haiti, Dominican Republic, Saudi Arabia and India (India and Saudi Arabia: visa only, not permanent residence cards). Visa must have at least 6 months remaining validity.",
       "source_url": "https://www.immigration.gov.bs/entry-requirements/before-your-arrival/",
       "source_official": true
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["Haiti", "Dominican Republic", "Saudi Arabia"],
+      "scope": "entry",
+      "eligible_nationalities": ["Haiti", "Dominican Republic", "Saudi Arabia", "India"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Schengen",
@@ -1751,12 +1605,13 @@
       },
       "level": "visa_free",
       "max_stay_days": 90,
-      "conditions": "Ordinary passport holders are exempt for up to 3 months only if they hold a valid visa issued by a Schengen Member State with at least 6 months' remaining validity. All other ordinary passport holders must obtain a visa.",
+      "conditions": "Ordinary passport holders are exempt for up to 3 months only if they hold a valid visa issued by a Schengen Member State with at least 6 months' remaining validity. All other ordinary passport holders must obtain a visa. Applies to ordinary passport holders of Haiti, Dominican Republic, Saudi Arabia and India (India and Saudi Arabia: visa only, not permanent residence cards). Visa must have at least 6 months remaining validity.",
       "source_url": "https://www.immigration.gov.bs/entry-requirements/before-your-arrival/",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["Haiti", "Dominican Republic"],
       "passport_types": ["ordinary"],
       "credential": {
@@ -1772,6 +1627,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["Haiti", "Dominican Republic"],
       "passport_types": ["ordinary"],
       "credential": {
@@ -1787,6 +1643,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["Haiti", "Dominican Republic"],
       "passport_types": ["ordinary"],
       "credential": {
@@ -1802,6 +1659,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["Haiti", "Dominican Republic"],
       "passport_types": ["ordinary"],
       "credential": {

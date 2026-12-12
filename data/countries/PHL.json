@@ -1494,6 +1494,7 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["China"],
       "passport_types": ["ordinary"],
       "credential": {
@@ -1509,6 +1510,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["China"],
       "passport_types": ["ordinary"],
       "credential": {
@@ -1524,6 +1526,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["China"],
       "passport_types": ["ordinary"],
       "credential": {
@@ -1539,6 +1542,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["China"],
       "passport_types": ["ordinary"],
       "credential": {
@@ -1554,6 +1558,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["China"],
       "passport_types": ["ordinary"],
       "credential": {
@@ -1569,6 +1574,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["India"],
       "passport_types": ["ordinary"],
       "credential": {
@@ -1584,6 +1590,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["India"],
       "passport_types": ["ordinary"],
       "credential": {
@@ -1599,10 +1606,11 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["India"],
       "passport_types": ["ordinary"],
       "credential": {
-        "issuer": "USA",
+        "issuer": "US",
         "type": "visa",
         "subtype": "any valid tourist, business or resident visa"
       },
@@ -1614,6 +1622,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["India"],
       "passport_types": ["ordinary"],
       "credential": {
@@ -1629,6 +1638,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["India"],
       "passport_types": ["ordinary"],
       "credential": {
@@ -1644,6 +1654,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["India"],
       "passport_types": ["ordinary"],
       "credential": {
@@ -1659,6 +1670,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["India"],
       "passport_types": ["ordinary"],
       "credential": {
@@ -1669,6 +1681,118 @@
       "level": "visa_free",
       "max_stay_days": 30,
       "conditions": "Indian nationals traveling as tourists and holding a valid and current United Kingdom tourist, business or resident visa or residence permit may enter the Philippines without a visa for a non-extendible period of 30 days (AJACSSUK provision, effective June 8, 2025). Valid passport and return/onward ticket required. Admitted from any port of entry.",
+      "source_url": "https://evisa.gov.ph/page/policy?l1=Non-Immigrant+Visas&l2=Free+to+enter+the+Philippines+without+Visa",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Australia",
+        "type": "residence_permit",
+        "subtype": "valid and current Australian residence permit"
+      },
+      "level": "visa_free",
+      "max_stay_days": 30,
+      "conditions": "Indian nationals travelling as tourists holding a valid and current Australian residence permit (AJACSSUK: American, Japanese, Australian, Canadian, Schengen, Singapore or UK visas or residence permits) may enter the Philippines without a visa for a non-extendible 30 days. Passport valid at least 6 months beyond the stay; return/onward ticket; no derogatory record with the Bureau of Immigration; status cannot be converted.",
+      "source_url": "https://evisa.gov.ph/page/policy?l1=Non-Immigrant+Visas&l2=Free+to+enter+the+Philippines+without+Visa",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Japan",
+        "type": "residence_permit",
+        "subtype": "valid and current Japanese residence permit"
+      },
+      "level": "visa_free",
+      "max_stay_days": 30,
+      "conditions": "Indian nationals travelling as tourists holding a valid and current Japanese residence permit (AJACSSUK: American, Japanese, Australian, Canadian, Schengen, Singapore or UK visas or residence permits) may enter the Philippines without a visa for a non-extendible 30 days. Passport valid at least 6 months beyond the stay; return/onward ticket; no derogatory record with the Bureau of Immigration; status cannot be converted.",
+      "source_url": "https://evisa.gov.ph/page/policy?l1=Non-Immigrant+Visas&l2=Free+to+enter+the+Philippines+without+Visa",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "US",
+        "type": "residence_permit",
+        "subtype": "valid and current American residence permit"
+      },
+      "level": "visa_free",
+      "max_stay_days": 30,
+      "conditions": "Indian nationals travelling as tourists holding a valid and current American residence permit (AJACSSUK: American, Japanese, Australian, Canadian, Schengen, Singapore or UK visas or residence permits) may enter the Philippines without a visa for a non-extendible 30 days. Passport valid at least 6 months beyond the stay; return/onward ticket; no derogatory record with the Bureau of Immigration; status cannot be converted.",
+      "source_url": "https://evisa.gov.ph/page/policy?l1=Non-Immigrant+Visas&l2=Free+to+enter+the+Philippines+without+Visa",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Canada",
+        "type": "residence_permit",
+        "subtype": "valid and current Canadian residence permit"
+      },
+      "level": "visa_free",
+      "max_stay_days": 30,
+      "conditions": "Indian nationals travelling as tourists holding a valid and current Canadian residence permit (AJACSSUK: American, Japanese, Australian, Canadian, Schengen, Singapore or UK visas or residence permits) may enter the Philippines without a visa for a non-extendible 30 days. Passport valid at least 6 months beyond the stay; return/onward ticket; no derogatory record with the Bureau of Immigration; status cannot be converted.",
+      "source_url": "https://evisa.gov.ph/page/policy?l1=Non-Immigrant+Visas&l2=Free+to+enter+the+Philippines+without+Visa",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "residence_permit",
+        "subtype": "valid and current Schengen residence permit"
+      },
+      "level": "visa_free",
+      "max_stay_days": 30,
+      "conditions": "Indian nationals travelling as tourists holding a valid and current Schengen residence permit (AJACSSUK: American, Japanese, Australian, Canadian, Schengen, Singapore or UK visas or residence permits) may enter the Philippines without a visa for a non-extendible 30 days. Passport valid at least 6 months beyond the stay; return/onward ticket; no derogatory record with the Bureau of Immigration; status cannot be converted.",
+      "source_url": "https://evisa.gov.ph/page/policy?l1=Non-Immigrant+Visas&l2=Free+to+enter+the+Philippines+without+Visa",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Singapore",
+        "type": "residence_permit",
+        "subtype": "valid and current Singapore residence permit"
+      },
+      "level": "visa_free",
+      "max_stay_days": 30,
+      "conditions": "Indian nationals travelling as tourists holding a valid and current Singapore residence permit (AJACSSUK: American, Japanese, Australian, Canadian, Schengen, Singapore or UK visas or residence permits) may enter the Philippines without a visa for a non-extendible 30 days. Passport valid at least 6 months beyond the stay; return/onward ticket; no derogatory record with the Bureau of Immigration; status cannot be converted.",
+      "source_url": "https://evisa.gov.ph/page/policy?l1=Non-Immigrant+Visas&l2=Free+to+enter+the+Philippines+without+Visa",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "UK",
+        "type": "residence_permit",
+        "subtype": "valid and current United Kingdom residence permit"
+      },
+      "level": "visa_free",
+      "max_stay_days": 30,
+      "conditions": "Indian nationals travelling as tourists holding a valid and current United Kingdom residence permit (AJACSSUK: American, Japanese, Australian, Canadian, Schengen, Singapore or UK visas or residence permits) may enter the Philippines without a visa for a non-extendible 30 days. Passport valid at least 6 months beyond the stay; return/onward ticket; no derogatory record with the Bureau of Immigration; status cannot be converted.",
       "source_url": "https://evisa.gov.ph/page/policy?l1=Non-Immigrant+Visas&l2=Free+to+enter+the+Philippines+without+Visa",
       "source_official": true
     },
@@ -1689,6 +1813,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": "any",
       "credential": {
@@ -1704,6 +1829,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["Taiwan"],
       "passport_types": ["ordinary"],
       "credential": {

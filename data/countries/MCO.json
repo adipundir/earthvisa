@@ -278,7 +278,24 @@
   "legimonaco.mc",
   "journaldemonaco.gouv.mc"
  ],
- "conditional_access": [],
+ "conditional_access": [
+  {
+   "basis": "credential",
+   "scope": "entry",
+   "eligible_nationalities": "any",
+   "passport_types": ["ordinary"],
+   "credential": {
+    "issuer": "Schengen",
+    "type": "visa",
+    "subtype": "valid Schengen visa (Type C)"
+   },
+   "level": "visa_free",
+   "max_stay_days": 90,
+   "conditions": "Monaco has no visa policy of its own; entry is governed by the Schengen rules applied by France. Once a Schengen visa has been obtained, a visit to the Principality can be made with no additional formalities. Stay limited to the Schengen visa validity and 90 days in any 180-day period. Visas for tourism are issued by French consulates.",
+   "source_url": "https://monservicepublic.gouv.mc/en/thematiques/transports-et-mobilite/voyages/visiter-monaco/sejourner-a-monaco",
+   "source_official": true
+  }
+ ],
  "data_quality": {
   "completeness": "medium",
   "validation_notes": [

@@ -1506,67 +1506,68 @@
  ],
  "conditional_access": [
   {
-   "basis": "passport_type",
-   "eligible_nationalities": "any",
-   "passport_types": [
-    "diplomatic",
-    "service"
-   ],
-   "credential": null,
-   "level": "visa_free",
-   "max_stay_days": 30,
-   "conditions": "Diplomatic and service/official passport holders from 101 PBVDD partner countries are visa-exempt for visits up to 30 days under bilateral Perjanjian Bebas Visa Diplomatik dan Dinas (PBVDD) agreements. The list as of 12 August 2024 covers: Albania, Angola, Antigua & Barbuda, Argentina, Armenia, Austria, Azerbaijan, Bahrain, Bangladesh, Belarus, Belgium, Bosnia & Herzegovina, Brazil, Brunei Darussalam, Bulgaria, Burundi, Cambodia, Chile, China (PRC), Colombia, Costa Rica, Croatia, Cuba, Czechia, Denmark (e-passport only), Ecuador, Egypt, El Salvador, Equatorial Guinea, Ethiopia, Fiji, Hungary, India, Iran, Italy, Japan, Jordan, Kazakhstan, Kuwait, Kyrgyzstan, Laos, Lithuania, Luxembourg, Malaysia, Mexico, Moldova, Mongolia, Montenegro, Morocco, Mozambique, Myanmar, Namibia, Netherlands, Nicaragua, Niger, North Korea, North Macedonia, Norway, Pakistan, Panama, Papua New Guinea, Paraguay, Peru, Philippines, Poland, Portugal, Romania, Russia, Rwanda, Saint Kitts & Nevis, Senegal, Serbia, Slovakia, Slovenia, Solomon Islands, South Korea, Sri Lanka, Suriname, Switzerland, Ukraine, United Arab Emirates, Vietnam, Greece. NOTE: Ireland - diplomatic passport only. United Kingdom - diplomatic passport only. Denmark - e-passport only. Sweden - e-passport only. Holders must carry a Diplomatic Note of assignment or visit notification from their Foreign Ministry.",
-   "source_url": "https://kemlu.go.id/files/submenu/additional_file/1731913008673ae53035a06_Brosur_20240812_PBVDD_101_Negara.pdf",
-   "source_official": true
+    "basis": "passport_type",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "diplomatic",
+      "service"
+    ],
+    "credential": null,
+    "level": "visa_free",
+    "max_stay_days": 30,
+    "conditions": "Diplomatic and service/official passport holders from 101 PBVDD partner countries are visa-exempt for visits up to 30 days under bilateral Perjanjian Bebas Visa Diplomatik dan Dinas (PBVDD) agreements. The list as of 12 August 2024 covers: Albania, Angola, Antigua & Barbuda, Argentina, Armenia, Austria, Azerbaijan, Bahrain, Bangladesh, Belarus, Belgium, Bosnia & Herzegovina, Brazil, Brunei Darussalam, Bulgaria, Burundi, Cambodia, Chile, China (PRC), Colombia, Costa Rica, Croatia, Cuba, Czechia, Denmark (e-passport only), Ecuador, Egypt, El Salvador, Equatorial Guinea, Ethiopia, Fiji, Hungary, India, Iran, Italy, Japan, Jordan, Kazakhstan, Kuwait, Kyrgyzstan, Laos, Lithuania, Luxembourg, Malaysia, Mexico, Moldova, Mongolia, Montenegro, Morocco, Mozambique, Myanmar, Namibia, Netherlands, Nicaragua, Niger, North Korea, North Macedonia, Norway, Pakistan, Panama, Papua New Guinea, Paraguay, Peru, Philippines, Poland, Portugal, Romania, Russia, Rwanda, Saint Kitts & Nevis, Senegal, Serbia, Slovakia, Slovenia, Solomon Islands, South Korea, Sri Lanka, Suriname, Switzerland, Ukraine, United Arab Emirates, Vietnam, Greece. NOTE: Ireland - diplomatic passport only. United Kingdom - diplomatic passport only. Denmark - e-passport only. Sweden - e-passport only. Holders must carry a Diplomatic Note of assignment or visit notification from their Foreign Ministry.",
+    "source_url": "https://kemlu.go.id/files/submenu/additional_file/1731913008673ae53035a06_Brosur_20240812_PBVDD_101_Negara.pdf",
+    "source_official": true
   },
   {
-   "basis": "passport_type",
-   "eligible_nationalities": [
-    "IRL"
-   ],
-   "passport_types": [
-    "diplomatic"
-   ],
-   "credential": null,
-   "level": "visa_free",
-   "max_stay_days": 30,
-   "conditions": "Ireland: PBVDD visa exemption applies to diplomatic passport holders ONLY (not service/official passport). Per official kemlu.go.id PBVDD brochure dated 12 August 2024.",
-   "source_url": "https://kemlu.go.id/files/submenu/additional_file/1731913008673ae53035a06_Brosur_20240812_PBVDD_101_Negara.pdf",
-   "source_official": true
+    "basis": "passport_type",
+    "eligible_nationalities": [
+      "IRL"
+    ],
+    "passport_types": [
+      "diplomatic"
+    ],
+    "credential": null,
+    "level": "visa_free",
+    "max_stay_days": 30,
+    "conditions": "Ireland: PBVDD visa exemption applies to diplomatic passport holders ONLY (not service/official passport). Per official kemlu.go.id PBVDD brochure dated 12 August 2024.",
+    "source_url": "https://kemlu.go.id/files/submenu/additional_file/1731913008673ae53035a06_Brosur_20240812_PBVDD_101_Negara.pdf",
+    "source_official": true
   },
   {
-   "basis": "passport_type",
-   "eligible_nationalities": [
-    "GBR"
-   ],
-   "passport_types": [
-    "diplomatic"
-   ],
-   "credential": null,
-   "level": "visa_free",
-   "max_stay_days": 30,
-   "conditions": "United Kingdom: PBVDD visa exemption applies to diplomatic passport holders ONLY (not service/official passport). Per official kemlu.go.id PBVDD brochure dated 12 August 2024.",
-   "source_url": "https://kemlu.go.id/files/submenu/additional_file/1731913008673ae53035a06_Brosur_20240812_PBVDD_101_Negara.pdf",
-   "source_official": true
+    "basis": "passport_type",
+    "eligible_nationalities": [
+      "GBR"
+    ],
+    "passport_types": [
+      "diplomatic"
+    ],
+    "credential": null,
+    "level": "visa_free",
+    "max_stay_days": 30,
+    "conditions": "United Kingdom: PBVDD visa exemption applies to diplomatic passport holders ONLY (not service/official passport). Per official kemlu.go.id PBVDD brochure dated 12 August 2024.",
+    "source_url": "https://kemlu.go.id/files/submenu/additional_file/1731913008673ae53035a06_Brosur_20240812_PBVDD_101_Negara.pdf",
+    "source_official": true
   },
   {
-   "basis": "credential",
-   "eligible_nationalities": "any",
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Singapore",
-    "type": "residence_permit",
-    "subtype": "permanent residency"
-   },
-   "level": "visa_free",
-   "max_stay_days": 30,
-   "conditions": "Foreign nationals holding Singapore permanent residency (PR) status are eligible for BVK (visa-free entry), provided they enter through designated Immigration Checkpoint Authority posts. This is explicitly listed as item 17 on the official BVK subject list at imigrasi.go.id.",
-   "source_url": "https://www.imigrasi.go.id/wna/daftar-negara-voa-bvk-calling-visa/daftar-negara-bebas-visa-kunjungan",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Singapore",
+      "type": "residence_permit",
+      "subtype": "permanent residency"
+    },
+    "level": "visa_free",
+    "max_stay_days": 30,
+    "conditions": "Foreign nationals holding Singapore permanent residency (PR) status are eligible for BVK (visa-free entry), provided they enter through designated Immigration Checkpoint Authority posts. This is explicitly listed as the last item on the official BVK subject list at imigrasi.go.id. Re-verified Dec 2026 on imigrasi.go.id: 'Warga Negara Asing pemegang permanent resident Singapura yang melalui Tempat Pemeriksaan Imigrasi tertentu' (only via certain immigration checkpoints).",
+    "source_url": "https://www.imigrasi.go.id/wna/daftar-negara-voa-bvk-calling-visa/daftar-negara-bebas-visa-kunjungan",
+    "source_official": true
   }
- ],
+],
  "data_quality": {
   "completeness": "high",
   "validation_notes": [

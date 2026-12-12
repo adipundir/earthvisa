@@ -577,36 +577,23 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Schengen",
         "type": "visa",
-        "subtype": "Type C uniform visa (two or multiple entries)"
+        "subtype": "Type C uniform Schengen visa (valid for Schengen states)"
       },
       "level": "visa_free",
       "max_stay_days": 90,
-      "conditions": "Uniform Schengen Type C visa must be for two or multiple entries, valid for all Schengen Area Member States. Single-entry C visas (C01) do NOT qualify. A C02 visa is not considered valid if both entries into the Schengen Area are used before entering Croatia. Visa and passport must be valid at moment of entry, during stay, and at departure. Passport valid for at least 3 months after planned departure from Croatia. Stay not to exceed 90 days in any 180-day period.",
-      "source_url": "https://mvep.gov.hr/consular-information-125335/visas-180242/180242",
+      "conditions": "Croatia has fully applied the Schengen acquis since 1 January 2023. Croatian MFA: 'Holders of valid visas or residence permits in one of the Schengen area countries, may also visit the other Schengen countries.' A uniform C visa valid for the Schengen states covers Croatia; stay counts toward the common 90 days in any 180-day period. A single-entry visa cannot be reused once the holder has left the Schengen area. Visas with limited territorial validity are valid only for the states named on the sticker.",
+      "source_url": "https://mvep.gov.hr/consular-information-130483/visas-180450/visa-requirements-overview-180451/180451",
       "source_official": true
     },
     {
       "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Schengen",
-        "type": "visa",
-        "subtype": "Type C LTV visa (limited territorial validity, two or multiple entries)"
-      },
-      "level": "visa_free",
-      "max_stay_days": 90,
-      "conditions": "Visa with limited territorial validity (LTV visa) for two or multiple entries, issued to a holder of a travel document not recognized by one or more but not all Schengen Area Member States, valid for the territory of the member states recognizing the travel document. Visa and passport must be valid at moment of entry, during stay, and at departure. Stay not to exceed 90 days in any 180-day period.",
-      "source_url": "https://mvep.gov.hr/consular-information-125335/visas-180242/180242",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -616,12 +603,13 @@
       },
       "level": "visa_free",
       "max_stay_days": 90,
-      "conditions": "Long-stay visa (D) for stays exceeding three months, issued by one of the Schengen Area Member States. Visa and passport must be valid at moment of entry, during stay, and at departure. Passport valid for at least 3 months after planned departure from Croatia. Stay not to exceed 90 days in any 180-day period.",
-      "source_url": "https://mvep.gov.hr/consular-information-125335/visas-180242/180242",
+      "conditions": "Croatia applies the Schengen acquis since 1 January 2023. Croatian MFA: holders of valid visas or residence permits of one Schengen country may also visit the other Schengen countries. A long-stay (D) visa issued by another Schengen state allows visits to Croatia of up to 90 days in any 180-day period. Passport must be valid.",
+      "source_url": "https://mvep.gov.hr/consular-information-130483/visas-180450/visa-requirements-overview-180451/180451",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -631,12 +619,13 @@
       },
       "level": "visa_free",
       "max_stay_days": 90,
-      "conditions": "Residence permit issued by one of the Schengen Area Member States. Permit and passport must be valid at moment of entry, during stay, and at departure. Passport valid for at least 3 months after planned departure from Croatia. Stay not to exceed 90 days in any 180-day period.",
-      "source_url": "https://mvep.gov.hr/consular-information-125335/visas-180242/180242",
+      "conditions": "Croatia applies the Schengen acquis since 1 January 2023. Croatian MFA: 'Holders of valid visas or residence permits in one of the Schengen area countries, may also visit the other Schengen countries.' Stay up to 90 days in any 180-day period. Note: a UK residence permit does not exempt from the Croatian/Schengen visa requirement.",
+      "source_url": "https://mvep.gov.hr/consular-information-130483/visas-180450/visa-requirements-overview-180451/180451",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {

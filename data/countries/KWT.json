@@ -730,7 +730,9 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
+      "excluded_nationalities": ["Afghanistan", "Bangladesh", "Iran", "Iraq", "Pakistan", "Yemen"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "GCC",
@@ -739,13 +741,15 @@
       },
       "level": "visa_on_arrival",
       "max_stay_days": 90,
-      "conditions": "Traveller must hold a valid residence permit (iqama) issued by Saudi Arabia, UAE, Qatar, Bahrain, or Oman with at least 6 months remaining validity at time of travel. Passport must also be valid for at least 6 months on arrival. Confirmed return or onward ticket required. Visa issued at all entry points (air, land, sea). Tourism only - no work permitted. Nationals of Afghanistan, Bangladesh, Iran, Iraq, Pakistan, and Yemen are excluded from this facility and must apply at a Kuwaiti embassy or consulate. Policy effective 10 August 2025; replaced previous profession-based restriction that limited eligibility to doctors, engineers, lawyers, teachers, journalists, and business managers.",
-      "source_url": "https://blog.wego.com/kuwait-visa-on-arrival-for-gcc-residents/",
-      "source_official": false
+      "conditions": "Kuwait tourist visa (single entry; obtainable online via kuwaitvisa.moi.gov.kw or on arrival at Kuwait International Airport) for residents of GCC states (Saudi Arabia, UAE, Qatar, Bahrain, Oman). Per the official MOI portal's tourist-visa instructions: GCC residence must be valid for 6 months from the date of entry; passport valid 6 months; the portal lists eligible professions for GCC residents (doctors, pharmacists, lawyers, engineers, consultants, judges/prosecutors, university professors, journalists/media, pilots, systems analysts, programmers, managers, businessmen, diplomats, company owners/representatives) and requires a copy of the GCC residency showing the profession, a confirmed ticket and hotel reservation. Visa valid 1 month from issue; stay up to 3 months from entry. Media reported in 2025 that the profession restriction was lifted and that nationals of Afghanistan, Bangladesh, Iran, Iraq, Pakistan and Yemen are excluded (must apply via an embassy) - the exclusion is applied here conservatively; the profession relaxation is not confirmed on the portal.",
+      "source_url": "https://kuwaitvisa.moi.gov.kw/",
+      "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
+      "excluded_nationalities": ["Afghanistan", "Bangladesh", "Iran", "Iraq", "Pakistan", "Yemen"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "US",
@@ -760,7 +764,9 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
+      "excluded_nationalities": ["Afghanistan", "Bangladesh", "Iran", "Iraq", "Pakistan", "Yemen"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "US",
@@ -775,7 +781,9 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
+      "excluded_nationalities": ["Afghanistan", "Bangladesh", "Iran", "Iraq", "Pakistan", "Yemen"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Schengen",
@@ -790,7 +798,9 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
+      "excluded_nationalities": ["Afghanistan", "Bangladesh", "Iran", "Iraq", "Pakistan", "Yemen"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Schengen",
@@ -805,7 +815,9 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
+      "excluded_nationalities": ["Afghanistan", "Bangladesh", "Iran", "Iraq", "Pakistan", "Yemen"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "UK",
@@ -820,7 +832,9 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
+      "excluded_nationalities": ["Afghanistan", "Bangladesh", "Iran", "Iraq", "Pakistan", "Yemen"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "UK",

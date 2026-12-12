@@ -43,6 +43,7 @@
  "conditional_access": [
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -50,12 +51,12 @@
    "credential": {
     "issuer": "Schengen",
     "type": "visa",
-    "subtype": "double-entry or multiple-entry Schengen visa (Type C short-stay or Type D national)"
+    "subtype": "valid double-entry or multiple-entry Schengen visa"
    },
    "level": "visa_free",
-   "max_stay_days": 90,
-   "conditions": "Non-EU/EEA third-country nationals who require a Schengen visa must hold a valid double-entry or multiple-entry Schengen visa (Type C or Type D) to travel to Andorra, because Andorra is accessible only via France or Spain (both Schengen members). A single-entry Schengen visa does not suffice if the traveller intends to re-enter the Schengen area on return. Andorra itself imposes no visa; the credential requirement is a de facto consequence of Andorra's geographic position. Confirmed by govern.ad tourist visas page and visitandorra.com.",
-   "source_url": "https://www.govern.ad/en/ministries-and-secretaries-of-state/ministry-of-foreign-affairs/the-ministry/bilateral-and-consular-affairs/consular-affairs/tourist-visas",
+   "max_stay_days": null,
+   "conditions": "Andorra itself does not require any type of visa, but it is not in the Schengen Area and can only be reached through France or Spain. Government of Andorra: 'When the Schengen visa is required, third-country nationals shall apply for a double-entry or a multiple entry Schengen visa depending on how many times you will enter the Schengen area from Andorra.' A single-entry Schengen visa will not allow re-entry into France/Spain after leaving Andorra. Stay length in Andorra is not stated on the official page; Schengen time limits continue to apply to the France/Spain legs.",
+   "source_url": "https://www.govern.ad/en/travel-to-andorra",
    "source_official": true
   },
   {

@@ -29,6 +29,20 @@ export interface ComputeData {
   fastTrack: FastTrackProgram[];
 }
 
+/**
+ * A held credential is addressed by its catalog id ("JP_VISA"). Appending
+ * EXPIRED_SUFFIX ("JP_VISA.x") means the traveller's visa/permit has EXPIRED:
+ * it then only unlocks edges whose official rule accepts expired documents
+ * (e.g. Taiwan's TAC takes visas issued within the past 10 years). A valid
+ * credential unlocks every edge, expired-accepting ones included.
+ */
+export const EXPIRED_SUFFIX = ".x";
+export function parseCred(id: string): { base: string; expired: boolean } {
+  return id.endsWith(EXPIRED_SUFFIX)
+    ? { base: id.slice(0, -EXPIRED_SUFFIX.length), expired: true }
+    : { base: id, expired: false };
+}
+
 const LEVEL_RANK: Record<AccessLevel, number> = {
   visa_free: 4,
   visa_on_arrival: 3,
@@ -91,7 +105,12 @@ export function computeWith(
 
   const sel = [...new Set(selected)];
   const selSet = new Set(sel);
-  const creds = [...new Set(credentials)].filter((c) => data.credentialAccess[c]);
+  // A credential held both valid and expired collapses to the valid one (it unlocks a superset).
+  const credSet = new Set(credentials);
+  const creds = [...credSet].filter((c) => {
+    const { base, expired } = parseCred(c);
+    return data.credentialAccess[base] && !(expired && credSet.has(base));
+  });
 
   // --- combined visa reach (best level per destination across all passports) ---
   const best = new Map<string, CombinedEdge>();
@@ -132,8 +151,10 @@ export function computeWith(
   // Transit-only entries (ATV exemptions, TWOV) are kept separate - they are NOT tourist access.
   const transitBest = new Map<string, CombinedEdge>();
   for (const cred of creds) {
-    for (const e of data.credentialAccess[cred] ?? []) {
+    const { base, expired } = parseCred(cred);
+    for (const e of data.credentialAccess[base] ?? []) {
       if (selSet.has(e.dest)) continue;
+      if (expired && !e.acceptsExpired) continue;
       const scope = e.nationalityScope;
       if (scope && scope.length && !sel.some((p) => scope.includes(p))) continue;
       if (e.transit) {

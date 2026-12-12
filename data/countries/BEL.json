@@ -563,8 +563,11 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
+      "passport_types": [
+        "ordinary"
+      ],
       "credential": {
         "issuer": "Schengen",
         "type": "visa",
@@ -578,8 +581,11 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
+      "passport_types": [
+        "ordinary"
+      ],
       "credential": {
         "issuer": "Schengen",
         "type": "residence_permit",
@@ -592,39 +598,11 @@
       "source_official": true
     },
     {
-      "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Ireland",
-        "type": "residence_permit",
-        "subtype": "residence permit issued to EU citizen family member under Directive 2004/38"
-      },
-      "level": "visa_free",
-      "max_stay_days": 90,
-      "conditions": "Irish residence permits are generally excluded from Schengen visa-free travel. Exception: permits that explicitly state they were issued to a family member of an EU citizen or issued pursuant to Directive 2004/38 may grant visa-free access. This exception covers residence permits only - never visas. Each document must be individually verified against the official IBZ list.",
-      "source_url": "https://dofi.ibz.be/en/themes/entry/border-control/visa-free-residence-permits/visa-free-residence-permits-delivered-0",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Cyprus",
-        "type": "residence_permit",
-        "subtype": "residence permit issued to EU citizen family member under Directive 2004/38"
-      },
-      "level": "visa_free",
-      "max_stay_days": 90,
-      "conditions": "Cypriot residence permits are generally excluded from Schengen visa-free travel. Exception: permits that explicitly state they were issued to a family member of an EU citizen or issued pursuant to Directive 2004/38 may grant visa-free access. This exception covers residence permits only - never visas. Each document must be individually verified against the official IBZ list.",
-      "source_url": "https://dofi.ibz.be/en/themes/entry/border-control/visa-free-residence-permits/visa-free-residence-permits-delivered-0",
-      "source_official": true
-    },
-    {
       "basis": "special_status",
       "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
+      "passport_types": [
+        "ordinary"
+      ],
       "credential": {
         "issuer": "United States",
         "type": "other",
@@ -638,8 +616,13 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Algeria"],
-      "passport_types": ["diplomatic", "service"],
+      "eligible_nationalities": [
+        "Algeria"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -649,8 +632,14 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Bolivia"],
-      "passport_types": ["diplomatic", "service", "special"],
+      "eligible_nationalities": [
+        "Bolivia"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service",
+        "special"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -660,8 +649,14 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Cambodia"],
-      "passport_types": ["diplomatic", "service", "special"],
+      "eligible_nationalities": [
+        "Cambodia"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service",
+        "special"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -671,8 +666,13 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Cape Verde"],
-      "passport_types": ["diplomatic", "service"],
+      "eligible_nationalities": [
+        "Cape Verde"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -682,8 +682,14 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["China"],
-      "passport_types": ["diplomatic", "service", "special"],
+      "eligible_nationalities": [
+        "China"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service",
+        "special"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -693,8 +699,13 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Congo (Democratic Republic)"],
-      "passport_types": ["diplomatic", "service"],
+      "eligible_nationalities": [
+        "Congo (Democratic Republic)"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -704,8 +715,13 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Cote d'Ivoire"],
-      "passport_types": ["diplomatic", "service"],
+      "eligible_nationalities": [
+        "Cote d'Ivoire"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -715,8 +731,14 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Cuba"],
-      "passport_types": ["diplomatic", "service", "special"],
+      "eligible_nationalities": [
+        "Cuba"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service",
+        "special"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -726,8 +748,14 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Ecuador"],
-      "passport_types": ["diplomatic", "service", "special"],
+      "eligible_nationalities": [
+        "Ecuador"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service",
+        "special"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -737,8 +765,14 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Egypt"],
-      "passport_types": ["diplomatic", "service", "special"],
+      "eligible_nationalities": [
+        "Egypt"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service",
+        "special"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -748,8 +782,12 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Gabon"],
-      "passport_types": ["diplomatic"],
+      "eligible_nationalities": [
+        "Gabon"
+      ],
+      "passport_types": [
+        "diplomatic"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -759,8 +797,13 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Gambia"],
-      "passport_types": ["diplomatic", "service"],
+      "eligible_nationalities": [
+        "Gambia"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -770,8 +813,13 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Ghana"],
-      "passport_types": ["diplomatic", "service"],
+      "eligible_nationalities": [
+        "Ghana"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -781,8 +829,13 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Guinea"],
-      "passport_types": ["diplomatic", "service"],
+      "eligible_nationalities": [
+        "Guinea"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -792,8 +845,13 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Holy See"],
-      "passport_types": ["diplomatic", "service"],
+      "eligible_nationalities": [
+        "Holy See"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -803,8 +861,13 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["India"],
-      "passport_types": ["diplomatic", "service"],
+      "eligible_nationalities": [
+        "India"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -814,8 +877,14 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Indonesia"],
-      "passport_types": ["diplomatic", "service", "special"],
+      "eligible_nationalities": [
+        "Indonesia"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service",
+        "special"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -825,8 +894,14 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Iran"],
-      "passport_types": ["diplomatic", "service", "special"],
+      "eligible_nationalities": [
+        "Iran"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service",
+        "special"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -836,8 +911,13 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Jamaica"],
-      "passport_types": ["diplomatic", "service"],
+      "eligible_nationalities": [
+        "Jamaica"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -847,8 +927,14 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Jordan"],
-      "passport_types": ["diplomatic", "service", "special"],
+      "eligible_nationalities": [
+        "Jordan"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service",
+        "special"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -858,8 +944,13 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Kazakhstan"],
-      "passport_types": ["diplomatic", "service"],
+      "eligible_nationalities": [
+        "Kazakhstan"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -869,8 +960,13 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Malawi"],
-      "passport_types": ["diplomatic", "service"],
+      "eligible_nationalities": [
+        "Malawi"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -880,8 +976,14 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Mongolia"],
-      "passport_types": ["diplomatic", "service", "special"],
+      "eligible_nationalities": [
+        "Mongolia"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service",
+        "special"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -891,8 +993,14 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Morocco"],
-      "passport_types": ["diplomatic", "service", "special"],
+      "eligible_nationalities": [
+        "Morocco"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service",
+        "special"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -902,8 +1010,14 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Oman"],
-      "passport_types": ["diplomatic", "service", "special"],
+      "eligible_nationalities": [
+        "Oman"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service",
+        "special"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -913,8 +1027,13 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Pakistan"],
-      "passport_types": ["diplomatic", "service"],
+      "eligible_nationalities": [
+        "Pakistan"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -924,8 +1043,14 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Philippines"],
-      "passport_types": ["diplomatic", "service", "special"],
+      "eligible_nationalities": [
+        "Philippines"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service",
+        "special"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -935,8 +1060,14 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Qatar"],
-      "passport_types": ["diplomatic", "service", "special"],
+      "eligible_nationalities": [
+        "Qatar"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service",
+        "special"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -946,8 +1077,13 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Senegal"],
-      "passport_types": ["diplomatic", "service"],
+      "eligible_nationalities": [
+        "Senegal"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -957,8 +1093,13 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["South Africa"],
-      "passport_types": ["diplomatic", "service"],
+      "eligible_nationalities": [
+        "South Africa"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -968,8 +1109,13 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Thailand"],
-      "passport_types": ["diplomatic", "service"],
+      "eligible_nationalities": [
+        "Thailand"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -979,8 +1125,14 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Tunisia"],
-      "passport_types": ["diplomatic", "service", "special"],
+      "eligible_nationalities": [
+        "Tunisia"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service",
+        "special"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
@@ -990,8 +1142,14 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["Turkey"],
-      "passport_types": ["diplomatic", "service", "special"],
+      "eligible_nationalities": [
+        "Turkey"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service",
+        "special"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,

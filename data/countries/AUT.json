@@ -566,21 +566,23 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Schengen",
         "type": "visa",
-        "subtype": "Type C (short-stay uniform Schengen visa)"
+        "subtype": "Type C uniform Schengen visa (valid for Schengen states)"
       },
       "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Holder of a valid Schengen uniform visa (Visum C) is exempt from the airport transit visa (Category A) requirement. Applies to nationals of countries that otherwise require a transit visa (Afghanistan, Bangladesh, DRC, Eritrea, Ethiopia, Ghana, Iran, Iraq, Nigeria, Pakistan, Somalia, Sri Lanka, Syria). Does not grant entry into Austria beyond the transit zone; only exempts from the Category A transit visa requirement.",
-      "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
+      "max_stay_days": 90,
+      "conditions": "Austrian federal portal: a Type C visa 'can be issued for a total stay of 90 days within a 180-day period, and entitles the holder to enter and reside in the Schengen area' (Austria is a Schengen state). Applies to a uniform C visa valid for the Schengen states (not a limited-territorial-validity visa excluding Austria). Stay counts toward the common Schengen 90/180-day limit; visa must be valid and have entries remaining.",
+      "source_url": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/visum_fuer_oesterreich/Seite.3550020",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -589,13 +591,14 @@
         "subtype": "Type D (national long-stay visa)"
       },
       "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Holder of a valid national long-stay visa (Visum D) issued by any Schengen member state is exempt from the airport transit visa (Category A) requirement. Applies to nationals of countries that otherwise require a transit visa. Does not grant entry into Austria beyond the transit zone; only exempts from the Category A transit visa requirement.",
-      "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
+      "max_stay_days": 90,
+      "conditions": "Austrian federal portal: 'A (national) type D visa issued by Austria or another Schengen country permits the holder to travel freely within the territory of the other Schengen countries while holding this visa and a valid travel document for up to 90 days within a 180-day period, provided that the entry requirements set out in Article 6(1)(a), (c) and (e) of the Schengen Borders Code are met, and the person is not on the national list of alerts of the member country in question.'",
+      "source_url": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/visum_fuer_oesterreich/Seite.3550020",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -603,14 +606,15 @@
         "type": "residence_permit",
         "subtype": "any valid Schengen residence permit"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holder of a valid residence permit (Aufenthaltstitel) issued by any Schengen member state is exempt from the airport transit visa (Category A) requirement. Applies to nationals of countries that otherwise require a transit visa. Does not grant entry into Austria beyond the transit zone; only exempts from the Category A transit visa requirement.",
+      "conditions": "AIRPORT TRANSIT ONLY (exemption from the Austrian airport transit visa, Visum A, for the international transit zone of Austrian airports) - does NOT permit entry into Austria. Holder of a valid residence permit (Aufenthaltstitel) issued by any Schengen member state is exempt from the airport transit visa (Category A) requirement. Applies to nationals of countries that otherwise require a transit visa. Does not grant entry into Austria beyond the transit zone; only exempts from the Category A transit visa requirement. Only relevant to nationals who need a Visum A for Austria; most nationalities need no airport transit visa at all.",
       "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -618,14 +622,15 @@
         "type": "residence_permit",
         "subtype": "any valid Irish residence permit"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holder of a valid residence permit issued by Ireland is exempt from the airport transit visa (Category A) requirement. Applies to nationals of countries that otherwise require a transit visa. Does not grant entry into Austria beyond the transit zone; only exempts from the Category A transit visa requirement.",
+      "conditions": "AIRPORT TRANSIT ONLY (exemption from the Austrian airport transit visa, Visum A, for the international transit zone of Austrian airports) - does NOT permit entry into Austria. Holder of a valid residence permit issued by Ireland is exempt from the airport transit visa (Category A) requirement. Applies to nationals of countries that otherwise require a transit visa. Does not grant entry into Austria beyond the transit zone; only exempts from the Category A transit visa requirement. Only relevant to nationals who need a Visum A for Austria; most nationalities need no airport transit visa at all.",
       "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -633,14 +638,15 @@
         "type": "residence_permit",
         "subtype": "any valid Cypriot residence permit"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holder of a valid residence permit issued by Cyprus is exempt from the airport transit visa (Category A) requirement. Applies to nationals of countries that otherwise require a transit visa. Does not grant entry into Austria beyond the transit zone; only exempts from the Category A transit visa requirement.",
+      "conditions": "AIRPORT TRANSIT ONLY (exemption from the Austrian airport transit visa, Visum A, for the international transit zone of Austrian airports) - does NOT permit entry into Austria. Holder of a valid residence permit issued by Cyprus is exempt from the airport transit visa (Category A) requirement. Applies to nationals of countries that otherwise require a transit visa. Does not grant entry into Austria beyond the transit zone; only exempts from the Category A transit visa requirement. Only relevant to nationals who need a Visum A for Austria; most nationalities need no airport transit visa at all.",
       "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -648,14 +654,15 @@
         "type": "residence_permit",
         "subtype": "any valid residence permit guaranteeing unconditional readmission"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holder of a valid residence permit from Andorra that guarantees unconditional readmission of the holder (vorbehaltlose Rückübernahme) is exempt from the airport transit visa (Category A) requirement. Applies to nationals of countries that otherwise require a transit visa.",
+      "conditions": "AIRPORT TRANSIT ONLY (exemption from the Austrian airport transit visa, Visum A, for the international transit zone of Austrian airports) - does NOT permit entry into Austria. Holder of a valid residence permit from Andorra that guarantees unconditional readmission of the holder (vorbehaltlose Rückübernahme) is exempt from the airport transit visa (Category A) requirement. Applies to nationals of countries that otherwise require a transit visa. Only relevant to nationals who need a Visum A for Austria; most nationalities need no airport transit visa at all.",
       "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -663,14 +670,15 @@
         "type": "residence_permit",
         "subtype": "any valid residence permit guaranteeing unconditional readmission"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holder of a valid residence permit from Canada that guarantees unconditional readmission of the holder (vorbehaltlose Rückübernahme) is exempt from the airport transit visa (Category A) requirement. Applies to nationals of countries that otherwise require a transit visa.",
+      "conditions": "AIRPORT TRANSIT ONLY (exemption from the Austrian airport transit visa, Visum A, for the international transit zone of Austrian airports) - does NOT permit entry into Austria. Holder of a valid residence permit from Canada that guarantees unconditional readmission of the holder (vorbehaltlose Rückübernahme) is exempt from the airport transit visa (Category A) requirement. Applies to nationals of countries that otherwise require a transit visa. Only relevant to nationals who need a Visum A for Austria; most nationalities need no airport transit visa at all.",
       "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -678,14 +686,15 @@
         "type": "residence_permit",
         "subtype": "any valid residence permit guaranteeing unconditional readmission"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holder of a valid residence permit from Japan that guarantees unconditional readmission of the holder (vorbehaltlose Rückübernahme) is exempt from the airport transit visa (Category A) requirement. Applies to nationals of countries that otherwise require a transit visa.",
+      "conditions": "AIRPORT TRANSIT ONLY (exemption from the Austrian airport transit visa, Visum A, for the international transit zone of Austrian airports) - does NOT permit entry into Austria. Holder of a valid residence permit from Japan that guarantees unconditional readmission of the holder (vorbehaltlose Rückübernahme) is exempt from the airport transit visa (Category A) requirement. Applies to nationals of countries that otherwise require a transit visa. Only relevant to nationals who need a Visum A for Austria; most nationalities need no airport transit visa at all.",
       "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -693,14 +702,15 @@
         "type": "residence_permit",
         "subtype": "any valid residence permit guaranteeing unconditional readmission"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holder of a valid residence permit from San Marino that guarantees unconditional readmission of the holder (vorbehaltlose Rückübernahme) is exempt from the airport transit visa (Category A) requirement. Applies to nationals of countries that otherwise require a transit visa.",
+      "conditions": "AIRPORT TRANSIT ONLY (exemption from the Austrian airport transit visa, Visum A, for the international transit zone of Austrian airports) - does NOT permit entry into Austria. Holder of a valid residence permit from San Marino that guarantees unconditional readmission of the holder (vorbehaltlose Rückübernahme) is exempt from the airport transit visa (Category A) requirement. Applies to nationals of countries that otherwise require a transit visa. Only relevant to nationals who need a Visum A for Austria; most nationalities need no airport transit visa at all.",
       "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -708,14 +718,15 @@
         "type": "residence_permit",
         "subtype": "any valid UK residence permit guaranteeing unconditional readmission"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holder of a valid residence permit from the United Kingdom that guarantees unconditional readmission of the holder (vorbehaltlose Rückübernahme) is exempt from the airport transit visa (Category A) requirement. Applies to nationals of countries that otherwise require a transit visa.",
+      "conditions": "AIRPORT TRANSIT ONLY (exemption from the Austrian airport transit visa, Visum A, for the international transit zone of Austrian airports) - does NOT permit entry into Austria. Holder of a valid residence permit from the United Kingdom that guarantees unconditional readmission of the holder (vorbehaltlose Rückübernahme) is exempt from the airport transit visa (Category A) requirement. Applies to nationals of countries that otherwise require a transit visa. Only relevant to nationals who need a Visum A for Austria; most nationalities need no airport transit visa at all.",
       "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -723,14 +734,15 @@
         "type": "residence_permit",
         "subtype": "any valid US residence permit guaranteeing unconditional readmission"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holder of a valid residence permit from the United States that guarantees unconditional readmission of the holder (vorbehaltlose Rückübernahme) is exempt from the airport transit visa (Category A) requirement. Applies to nationals of countries that otherwise require a transit visa.",
+      "conditions": "AIRPORT TRANSIT ONLY (exemption from the Austrian airport transit visa, Visum A, for the international transit zone of Austrian airports) - does NOT permit entry into Austria. Holder of a valid residence permit from the United States that guarantees unconditional readmission of the holder (vorbehaltlose Rückübernahme) is exempt from the airport transit visa (Category A) requirement. Applies to nationals of countries that otherwise require a transit visa. Only relevant to nationals who need a Visum A for Austria; most nationalities need no airport transit visa at all.",
       "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -738,44 +750,47 @@
         "type": "visa",
         "subtype": "any valid Irish visa (when travelling to/from Ireland)"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holder of a valid Irish visa is exempt from the airport transit visa (Category A) requirement when travelling to or returning from Ireland. Applies to nationals of countries that otherwise require a transit visa.",
+      "conditions": "AIRPORT TRANSIT ONLY (exemption from the Austrian airport transit visa, Visum A, for the international transit zone of Austrian airports) - does NOT permit entry into Austria. Holder of a valid Irish visa is exempt from the airport transit visa (Category A) requirement when travelling to the issuing country or any other third country, or returning from Ireland. Applies to nationals of countries that otherwise require a transit visa. Only relevant to nationals who need a Visum A for Austria; most nationalities need no airport transit visa at all.",
       "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Bulgaria",
         "type": "visa",
-        "subtype": "any valid Bulgarian visa (when travelling to/from Bulgaria)"
+        "subtype": "national short-stay Bulgarian visa issued before 31 March 2024"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holder of a valid Bulgarian visa is exempt from the airport transit visa (Category A) requirement when travelling to or returning from Bulgaria. Applies to nationals of countries that otherwise require a transit visa.",
+      "conditions": "AIRPORT TRANSIT ONLY (exemption from the Austrian airport transit visa, Visum A, for the international transit zone of Austrian airports) - does NOT permit entry into Austria. Holder of a valid Bulgarian visa is exempt from the airport transit visa (Category A) requirement when travelling to the issuing country or any other third country, or returning from Bulgaria. Applies to nationals of countries that otherwise require a transit visa. Since 31 March 2024 Bulgaria issues Schengen visas; this exemption covers only older national Bulgarian visas still valid. Only relevant to nationals who need a Visum A for Austria; most nationalities need no airport transit visa at all.",
       "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Romania",
         "type": "visa",
-        "subtype": "any valid Romanian visa (when travelling to/from Romania)"
+        "subtype": "national short-stay Romanian visa issued before 31 March 2024"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holder of a valid Romanian visa is exempt from the airport transit visa (Category A) requirement when travelling to or returning from Romania. Applies to nationals of countries that otherwise require a transit visa.",
+      "conditions": "AIRPORT TRANSIT ONLY (exemption from the Austrian airport transit visa, Visum A, for the international transit zone of Austrian airports) - does NOT permit entry into Austria. Holder of a valid Romanian visa is exempt from the airport transit visa (Category A) requirement when travelling to the issuing country or any other third country, or returning from Romania. Applies to nationals of countries that otherwise require a transit visa. Since 31 March 2024 Romania issues Schengen visas; this exemption covers only older national Romanian visas still valid. Only relevant to nationals who need a Visum A for Austria; most nationalities need no airport transit visa at all.",
       "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -783,29 +798,31 @@
         "type": "visa",
         "subtype": "any valid Cypriot visa (when travelling to/from Cyprus)"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holder of a valid Cypriot visa is exempt from the airport transit visa (Category A) requirement when travelling to or returning from Cyprus. Applies to nationals of countries that otherwise require a transit visa.",
+      "conditions": "AIRPORT TRANSIT ONLY (exemption from the Austrian airport transit visa, Visum A, for the international transit zone of Austrian airports) - does NOT permit entry into Austria. Holder of a valid Cypriot visa is exempt from the airport transit visa (Category A) requirement when travelling to the issuing country or any other third country, or returning from Cyprus. Applies to nationals of countries that otherwise require a transit visa. Only relevant to nationals who need a Visum A for Austria; most nationalities need no airport transit visa at all.",
       "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Croatia",
         "type": "visa",
-        "subtype": "any valid Croatian visa (when travelling to/from Croatia)"
+        "subtype": "national short-stay Croatian visa issued before 1 January 2023"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holder of a valid Croatian visa is exempt from the airport transit visa (Category A) requirement when travelling to or returning from Croatia. Note: Croatia joined Schengen in 2024, so this provision may now be moot for Croatian visas issued after Schengen accession. Applies to nationals of countries that otherwise require a transit visa.",
+      "conditions": "AIRPORT TRANSIT ONLY (exemption from the Austrian airport transit visa, Visum A, for the international transit zone of Austrian airports) - does NOT permit entry into Austria. Holder of a valid Croatian visa is exempt from the airport transit visa (Category A) requirement when travelling to the issuing country or any other third country, or returning from Croatia. Croatian visas issued since 1 January 2023 are Schengen visas. Applies to nationals of countries that otherwise require a transit visa. Only relevant to nationals who need a Visum A for Austria; most nationalities need no airport transit visa at all.",
       "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -813,14 +830,15 @@
         "type": "visa",
         "subtype": "any valid Canadian visa (when travelling to/from Canada)"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holder of a valid Canadian visa is exempt from the airport transit visa (Category A) requirement when travelling to or returning from Canada. Applies to nationals of countries that otherwise require a transit visa.",
+      "conditions": "AIRPORT TRANSIT ONLY (exemption from the Austrian airport transit visa, Visum A, for the international transit zone of Austrian airports) - does NOT permit entry into Austria. Holder of a valid Canadian visa is exempt from the airport transit visa (Category A) requirement when travelling to the issuing country or any other third country, or returning from Canada. Applies to nationals of countries that otherwise require a transit visa. Only relevant to nationals who need a Visum A for Austria; most nationalities need no airport transit visa at all.",
       "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -828,14 +846,15 @@
         "type": "visa",
         "subtype": "any valid Japanese visa (when travelling to/from Japan)"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holder of a valid Japanese visa is exempt from the airport transit visa (Category A) requirement when travelling to or returning from Japan. Applies to nationals of countries that otherwise require a transit visa.",
+      "conditions": "AIRPORT TRANSIT ONLY (exemption from the Austrian airport transit visa, Visum A, for the international transit zone of Austrian airports) - does NOT permit entry into Austria. Holder of a valid Japanese visa is exempt from the airport transit visa (Category A) requirement when travelling to the issuing country or any other third country, or returning from Japan. Applies to nationals of countries that otherwise require a transit visa. Only relevant to nationals who need a Visum A for Austria; most nationalities need no airport transit visa at all.",
       "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -843,9 +862,9 @@
         "type": "visa",
         "subtype": "any valid US visa (when travelling to/from USA)"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holder of a valid US visa is exempt from the airport transit visa (Category A) requirement when travelling to or returning from the USA. Applies to nationals of countries that otherwise require a transit visa.",
+      "conditions": "AIRPORT TRANSIT ONLY (exemption from the Austrian airport transit visa, Visum A, for the international transit zone of Austrian airports) - does NOT permit entry into Austria. Holder of a valid US visa is exempt from the airport transit visa (Category A) requirement when travelling to the issuing country or any other third country, or returning from the USA. Applies to nationals of countries that otherwise require a transit visa. Only relevant to nationals who need a Visum A for Austria; most nationalities need no airport transit visa at all.",
       "source_url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Visumpflichtige_Laender/start.aspx",
       "source_official": true
     },

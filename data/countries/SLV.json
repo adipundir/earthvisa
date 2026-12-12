@@ -369,6 +369,7 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "excluded_nationalities": [
         "Afghanistan", "Algeria", "Angola", "Armenia", "Bangladesh",
@@ -394,6 +395,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "excluded_nationalities": [
         "Afghanistan", "Algeria", "Angola", "Armenia", "Bangladesh",
@@ -419,6 +421,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "excluded_nationalities": [
         "Afghanistan", "Algeria", "Angola", "Armenia", "Bangladesh",
@@ -439,22 +442,6 @@
       "level": "visa_free",
       "max_stay_days": null,
       "conditions": "Holder must possess a valid (unexpired) Schengen area visa. Nationals from the excluded list remain subject to Category C (consulted visa requiring prior DGME authorization) regardless of holding a Schengen visa. The official RREE visa checker (rree.gob.sv/visas/) explicitly asks whether the traveller holds a valid US, Canada, or Schengen visa as a determining condition for entry category.",
-      "source_url": "https://rree.gob.sv/visas/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": "any",
-      "excluded_nationalities": [],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "other",
-        "type": "residence_permit",
-        "subtype": "legal residence in another country"
-      },
-      "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "The official RREE visa checker (rree.gob.sv/visas/) explicitly asks '¿Usted reside legalmente en otro país diferente al de su nacionalidad?' (Do you legally reside in another country different from your nationality?) as a separate determining condition for entry category. The specific issuing countries of qualifying residence permits and any excluded nationalities are determined dynamically by the official tool and are not enumerated in a static official document accessible at time of validation.",
       "source_url": "https://rree.gob.sv/visas/",
       "source_official": true
     },

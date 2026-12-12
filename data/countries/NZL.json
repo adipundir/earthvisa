@@ -484,6 +484,7 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": [
         "China",
         "Federated States of Micronesia",
@@ -492,14 +493,16 @@
         "Nauru",
         "Palau",
         "Papua New Guinea",
-        "Republic of Marshall Islands",
+        "Marshall Islands",
         "Samoa",
         "Solomon Islands",
         "Tonga",
         "Tuvalu",
         "Vanuatu"
       ],
-      "passport_types": ["ordinary"],
+      "passport_types": [
+        "ordinary"
+      ],
       "credential": {
         "issuer": "Australia",
         "type": "visa",
@@ -513,8 +516,13 @@
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["Portugal"],
-      "passport_types": ["ordinary"],
+      "scope": "entry",
+      "eligible_nationalities": [
+        "Portugal"
+      ],
+      "passport_types": [
+        "ordinary"
+      ],
       "credential": {
         "issuer": "Portugal",
         "type": "permanent_resident",
@@ -528,8 +536,13 @@
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["Taiwan"],
-      "passport_types": ["ordinary"],
+      "scope": "entry",
+      "eligible_nationalities": [
+        "Taiwan"
+      ],
+      "passport_types": [
+        "ordinary"
+      ],
       "credential": {
         "issuer": "Taiwan",
         "type": "permanent_resident",
@@ -539,6 +552,42 @@
       "max_stay_days": 90,
       "conditions": "Visa waiver - NZeTA required. Applies to permanent residents travelling on Taiwan passports only. Max stay 3 months.",
       "source_url": "https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/visa-waiver-countries-and-territories/",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": [
+        "ordinary"
+      ],
+      "credential": {
+        "issuer": "Australia",
+        "type": "permanent_resident",
+        "subtype": "valid Australian Permanent Resident Visa or Resident Return Visa (not provisional), linked to the passport used"
+      },
+      "level": "eta",
+      "max_stay_days": null,
+      "conditions": "Australian permanent residents travelling on a foreign passport must hold an NZeTA before travel (International Visitor Levy not charged) and are granted an Australian Resident Visa on arrival, free of charge, subject to good character; it allows them to visit, work and live in New Zealand indefinitely and ends on departure. The Australian PR visa or RRV must be valid and, if electronic, linked to the passport being used.",
+      "source_url": "https://www.immigration.govt.nz/visas/australian-resident-visa",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": "any",
+      "passport_types": [
+        "ordinary"
+      ],
+      "credential": {
+        "issuer": "Australia",
+        "type": "visa",
+        "subtype": "current Australian visa allowing entry to Australia"
+      },
+      "level": "eta",
+      "max_stay_days": 1,
+      "conditions": "Transit only: any nationality travelling TO Australia via Auckland International Airport can transit with an NZeTA instead of a Transit Visa if they hold a current Australian visa that lets them enter Australia. Must stay airside in the Auckland transit area (or on board) for under 24 hours; no transit at other NZ airports. (Anyone travelling FROM Australia can also transit with an NZeTA regardless of visa.)",
+      "source_url": "https://www.immigration.govt.nz/visit/transiting-through-new-zealand/transiting-through-new-zealand-to-another-country/",
       "source_official": true
     }
   ],

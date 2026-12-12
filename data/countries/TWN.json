@@ -205,302 +205,638 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "US",
         "type": "visa",
-        "subtype": "any valid visa (electronic visas must be printed)"
+        "subtype": "entry visa (any type except work permits; electronic visas accepted) issued by the United States",
+        "accepts_expired": true,
+        "expired_within_years": 10
       },
-      "level": "e_visa",
-      "max_stay_days": 30,
-      "conditions": "Nationals of India, Indonesia, Laos, Myanmar, and Vietnam holding a valid entry visa issued by the United States (electronic visas must be printed) may apply for Taiwan Travel Authorization Certificate (TAC) - multiple-entry, valid 90 days, up to 30 days per stay. Passport must have at least 6 months remaining validity. Must possess onward/return air or ferry ticket. Must never have been employed as a blue-collar worker in Taiwan. Cambodian nationals no longer eligible for TAC from August 1, 2026.",
-      "source_url": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a visa document issued by the United States may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "US",
         "type": "residence_permit",
-        "subtype": "valid resident or permanent resident card"
+        "subtype": "resident certificate / residence permit issued by the United States",
+        "accepts_expired": true,
+        "expired_within_years": 10
       },
-      "level": "e_visa",
-      "max_stay_days": 30,
-      "conditions": "Nationals of India, Indonesia, Laos, Myanmar, and Vietnam holding a valid US resident or permanent resident card may apply for Taiwan Travel Authorization Certificate (TAC) - multiple-entry, valid 90 days, up to 30 days per stay. Passport must have at least 6 months remaining validity. Must possess onward/return air or ferry ticket. Must never have been employed as a blue-collar worker in Taiwan. Cambodian nationals no longer eligible for TAC from August 1, 2026.",
-      "source_url": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a residence permit document issued by the United States may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "US",
         "type": "permanent_resident",
-        "subtype": "permanent resident card expired within 10 years of date of expected arrival"
+        "subtype": "permanent resident certificate / status issued by the United States",
+        "accepts_expired": true,
+        "expired_within_years": 10
       },
-      "level": "e_visa",
-      "max_stay_days": 30,
-      "conditions": "Nationals of India, Indonesia, Laos, Myanmar, and Vietnam holding a US permanent resident card expired within 10 years of the date of expected arrival in Taiwan may apply for Taiwan Travel Authorization Certificate (TAC). Passport must have at least 6 months remaining validity. Must possess onward/return air or ferry ticket. Must never have been employed as a blue-collar worker in Taiwan. Cambodian nationals no longer eligible for TAC from August 1, 2026.",
-      "source_url": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a permanent resident document issued by the United States may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Canada",
         "type": "visa",
-        "subtype": "any valid visa"
+        "subtype": "entry visa (any type except work permits; electronic visas accepted) issued by Canada",
+        "accepts_expired": true,
+        "expired_within_years": 10
       },
-      "level": "e_visa",
-      "max_stay_days": 30,
-      "conditions": "Nationals of India, Indonesia, Laos, Myanmar, and Vietnam holding a valid entry visa issued by Canada may apply for Taiwan Travel Authorization Certificate (TAC) - multiple-entry, valid 90 days, up to 30 days per stay. Passport must have at least 6 months remaining validity. Must possess onward/return air or ferry ticket. Must never have been employed as a blue-collar worker in Taiwan. Cambodian nationals no longer eligible for TAC from August 1, 2026.",
-      "source_url": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a visa document issued by Canada may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Canada",
         "type": "residence_permit",
-        "subtype": "valid resident or permanent resident card (or expired within 10 years of arrival)"
+        "subtype": "resident certificate / residence permit issued by Canada",
+        "accepts_expired": true,
+        "expired_within_years": 10
       },
-      "level": "e_visa",
-      "max_stay_days": 30,
-      "conditions": "Nationals of India, Indonesia, Laos, Myanmar, and Vietnam holding a valid or recently expired (within 10 years) Canadian resident or permanent resident card may apply for Taiwan Travel Authorization Certificate (TAC). Cambodian nationals no longer eligible for TAC from August 1, 2026.",
-      "source_url": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a residence permit document issued by Canada may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Canada",
+        "type": "permanent_resident",
+        "subtype": "permanent resident certificate / status issued by Canada",
+        "accepts_expired": true,
+        "expired_within_years": 10
+      },
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a permanent resident document issued by Canada may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "UK",
         "type": "visa",
-        "subtype": "any valid visa"
+        "subtype": "entry visa (any type except work permits; electronic visas accepted) issued by the United Kingdom",
+        "accepts_expired": true,
+        "expired_within_years": 10
       },
-      "level": "e_visa",
-      "max_stay_days": 30,
-      "conditions": "Nationals of India, Indonesia, Laos, Myanmar, and Vietnam holding a valid entry visa issued by the United Kingdom may apply for Taiwan Travel Authorization Certificate (TAC) - multiple-entry, valid 90 days, up to 30 days per stay. Passport must have at least 6 months remaining validity. Must possess onward/return air or ferry ticket. Must never have been employed as a blue-collar worker in Taiwan. Cambodian nationals no longer eligible for TAC from August 1, 2026.",
-      "source_url": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a visa document issued by the United Kingdom may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "UK",
         "type": "residence_permit",
-        "subtype": "valid resident or permanent resident card (or expired within 10 years of arrival)"
+        "subtype": "resident certificate / residence permit issued by the United Kingdom",
+        "accepts_expired": true,
+        "expired_within_years": 10
       },
-      "level": "e_visa",
-      "max_stay_days": 30,
-      "conditions": "Nationals of India, Indonesia, Laos, Myanmar, and Vietnam holding a valid or recently expired (within 10 years) UK resident or permanent resident card may apply for Taiwan Travel Authorization Certificate (TAC). Cambodian nationals no longer eligible for TAC from August 1, 2026.",
-      "source_url": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a residence permit document issued by the United Kingdom may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "UK",
+        "type": "permanent_resident",
+        "subtype": "permanent resident certificate / status issued by the United Kingdom",
+        "accepts_expired": true,
+        "expired_within_years": 10
+      },
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a permanent resident document issued by the United Kingdom may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "visa",
+        "subtype": "entry visa (any type except work permits; electronic visas accepted) issued by a Schengen country",
+        "accepts_expired": true,
+        "expired_within_years": 10
+      },
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a visa document issued by a Schengen country may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "residence_permit",
+        "subtype": "resident certificate / residence permit issued by a Schengen country",
+        "accepts_expired": true,
+        "expired_within_years": 10
+      },
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a residence permit document issued by a Schengen country may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "permanent_resident",
+        "subtype": "permanent resident certificate / status issued by a Schengen country",
+        "accepts_expired": true,
+        "expired_within_years": 10
+      },
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a permanent resident document issued by a Schengen country may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "EU",
+        "type": "visa",
+        "subtype": "entry visa (any type except work permits; electronic visas accepted) issued by an EU member state (incl. non-Schengen EU states such as Ireland and Cyprus)",
+        "accepts_expired": true,
+        "expired_within_years": 10
+      },
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a visa document issued by an EU member state (incl. non-Schengen EU states such as Ireland and Cyprus) may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "EU",
+        "type": "residence_permit",
+        "subtype": "resident certificate / residence permit issued by an EU member state (incl. non-Schengen EU states such as Ireland and Cyprus)",
+        "accepts_expired": true,
+        "expired_within_years": 10
+      },
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a residence permit document issued by an EU member state (incl. non-Schengen EU states such as Ireland and Cyprus) may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "EU",
+        "type": "permanent_resident",
+        "subtype": "permanent resident certificate / status issued by an EU member state (incl. non-Schengen EU states such as Ireland and Cyprus)",
+        "accepts_expired": true,
+        "expired_within_years": 10
+      },
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a permanent resident document issued by an EU member state (incl. non-Schengen EU states such as Ireland and Cyprus) may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Australia",
         "type": "visa",
-        "subtype": "any valid visa"
+        "subtype": "entry visa (any type except work permits; electronic visas accepted) issued by Australia - must be valid (Australian/NZ electronic visas must still be valid on entry to Taiwan)"
       },
-      "level": "e_visa",
-      "max_stay_days": 30,
-      "conditions": "Nationals of India, Indonesia, Laos, Myanmar, and Vietnam holding a valid entry visa issued by Australia may apply for Taiwan Travel Authorization Certificate (TAC) - multiple-entry, valid 90 days, up to 30 days per stay. Passport must have at least 6 months remaining validity. Must possess onward/return air or ferry ticket. Must never have been employed as a blue-collar worker in Taiwan. Cambodian nationals no longer eligible for TAC from August 1, 2026.",
-      "source_url": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a visa document issued by Australia may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Australia and New Zealand issue visas/residence electronically, and the NIA requires an applicant relying on an Australian or New Zealand electronic visa to present a VALID one on entering Taiwan, so the 10-year expired rule is not modelled for this issuer (an expired physical label/resident card might still qualify; check with BOCA).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Australia",
+        "type": "residence_permit",
+        "subtype": "resident certificate / residence permit issued by Australia - must be valid (Australian/NZ electronic visas must still be valid on entry to Taiwan)"
+      },
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a residence permit document issued by Australia may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Australia and New Zealand issue visas/residence electronically, and the NIA requires an applicant relying on an Australian or New Zealand electronic visa to present a VALID one on entering Taiwan, so the 10-year expired rule is not modelled for this issuer (an expired physical label/resident card might still qualify; check with BOCA).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Australia",
         "type": "permanent_resident",
-        "subtype": "valid resident or permanent resident card (or expired within 10 years of arrival)"
+        "subtype": "permanent resident certificate / status issued by Australia - must be valid (Australian/NZ electronic visas must still be valid on entry to Taiwan)"
       },
-      "level": "e_visa",
-      "max_stay_days": 30,
-      "conditions": "Nationals of India, Indonesia, Laos, Myanmar, and Vietnam holding a valid or recently expired (within 10 years) Australian resident or permanent resident card may apply for Taiwan Travel Authorization Certificate (TAC). Cambodian nationals no longer eligible for TAC from August 1, 2026.",
-      "source_url": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a permanent resident document issued by Australia may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Australia and New Zealand issue visas/residence electronically, and the NIA requires an applicant relying on an Australian or New Zealand electronic visa to present a VALID one on entering Taiwan, so the 10-year expired rule is not modelled for this issuer (an expired physical label/resident card might still qualify; check with BOCA).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
       "source_official": true
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Japan",
-        "type": "visa",
-        "subtype": "any valid visa"
-      },
-      "level": "e_visa",
-      "max_stay_days": 30,
-      "conditions": "Nationals of India, Indonesia, Laos, and Myanmar holding a valid entry visa issued by Japan may apply for Taiwan Travel Authorization Certificate (TAC) - multiple-entry, valid 90 days, up to 30 days per stay. Passport must have at least 6 months remaining validity. Must possess onward/return air or ferry ticket. Must never have been employed as a blue-collar worker in Taiwan. Note: Indonesian nationals with a valid Japan Visa Waiver Registration are also eligible. Vietnamese nationals have not been eligible on the basis of a Japanese or Korean visa/residence document since September 14, 2023; Cambodian nationals no longer eligible for TAC from August 1, 2026.",
-      "source_url": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Japan",
-        "type": "residence_permit",
-        "subtype": "valid resident or permanent resident card (or expired within 10 years of arrival)"
-      },
-      "level": "e_visa",
-      "max_stay_days": 30,
-      "conditions": "Nationals of India, Indonesia, Laos, and Myanmar holding a valid or recently expired (within 10 years) Japanese resident or permanent resident card may apply for Taiwan Travel Authorization Certificate (TAC). Vietnamese nationals have not been eligible on the basis of a Japanese or Korean visa/residence document since September 14, 2023; Cambodian nationals no longer eligible for TAC from August 1, 2026.",
-      "source_url": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Republic of Korea",
-        "type": "visa",
-        "subtype": "any valid visa"
-      },
-      "level": "e_visa",
-      "max_stay_days": 30,
-      "conditions": "Nationals of India, Indonesia, Laos, and Myanmar holding a valid entry visa issued by the Republic of Korea may apply for Taiwan Travel Authorization Certificate (TAC) - multiple-entry, valid 90 days, up to 30 days per stay. Passport must have at least 6 months remaining validity. Vietnamese nationals have not been eligible on the basis of a Japanese or Korean visa/residence document since September 14, 2023; Cambodian nationals no longer eligible for TAC from August 1, 2026.",
-      "source_url": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Republic of Korea",
-        "type": "residence_permit",
-        "subtype": "valid resident or permanent resident card (or expired within 10 years of arrival)"
-      },
-      "level": "e_visa",
-      "max_stay_days": 30,
-      "conditions": "Nationals of India, Indonesia, Laos, and Myanmar holding a valid or recently expired (within 10 years) Korean resident or permanent resident card may apply for Taiwan Travel Authorization Certificate (TAC). Vietnamese nationals have not been eligible on the basis of a Japanese or Korean visa/residence document since September 14, 2023; Cambodian nationals no longer eligible for TAC from August 1, 2026.",
-      "source_url": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "New Zealand",
         "type": "visa",
-        "subtype": "any valid visa"
+        "subtype": "entry visa (any type except work permits; electronic visas accepted) issued by New Zealand - must be valid (Australian/NZ electronic visas must still be valid on entry to Taiwan)"
       },
-      "level": "e_visa",
-      "max_stay_days": 30,
-      "conditions": "Nationals of India, Indonesia, Laos, Myanmar, and Vietnam holding a valid entry visa issued by New Zealand may apply for Taiwan Travel Authorization Certificate (TAC) - multiple-entry, valid 90 days, up to 30 days per stay. Cambodian nationals no longer eligible for TAC from August 1, 2026.",
-      "source_url": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a visa document issued by New Zealand may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Australia and New Zealand issue visas/residence electronically, and the NIA requires an applicant relying on an Australian or New Zealand electronic visa to present a VALID one on entering Taiwan, so the 10-year expired rule is not modelled for this issuer (an expired physical label/resident card might still qualify; check with BOCA).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "New Zealand",
+        "type": "residence_permit",
+        "subtype": "resident certificate / residence permit issued by New Zealand - must be valid (Australian/NZ electronic visas must still be valid on entry to Taiwan)"
+      },
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a residence permit document issued by New Zealand may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Australia and New Zealand issue visas/residence electronically, and the NIA requires an applicant relying on an Australian or New Zealand electronic visa to present a VALID one on entering Taiwan, so the 10-year expired rule is not modelled for this issuer (an expired physical label/resident card might still qualify; check with BOCA).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "New Zealand",
         "type": "permanent_resident",
-        "subtype": "valid resident or permanent resident card (or expired within 10 years of arrival)"
+        "subtype": "permanent resident certificate / status issued by New Zealand - must be valid (Australian/NZ electronic visas must still be valid on entry to Taiwan)"
       },
-      "level": "e_visa",
-      "max_stay_days": 30,
-      "conditions": "Nationals of India, Indonesia, Laos, Myanmar, and Vietnam holding a valid or recently expired (within 10 years) New Zealand resident or permanent resident card may apply for Taiwan Travel Authorization Certificate (TAC). Cambodian nationals no longer eligible for TAC from August 1, 2026.",
-      "source_url": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam holding a permanent resident document issued by New Zealand may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Australia and New Zealand issue visas/residence electronically, and the NIA requires an applicant relying on an Australian or New Zealand electronic visa to present a VALID one on entering Taiwan, so the 10-year expired rule is not modelled for this issuer (an expired physical label/resident card might still qualify; check with BOCA).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
       "source_official": true
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
+      "scope": "entry",
+      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar"],
       "passport_types": ["ordinary"],
       "credential": {
-        "issuer": "Schengen",
+        "issuer": "Japan",
         "type": "visa",
-        "subtype": "any valid Schengen visa"
+        "subtype": "entry visa (any type except work permits; electronic visas accepted) issued by Japan",
+        "accepts_expired": true,
+        "expired_within_years": 10
       },
-      "level": "e_visa",
-      "max_stay_days": 30,
-      "conditions": "Nationals of India, Indonesia, Laos, Myanmar, and Vietnam holding a valid entry visa issued by a Schengen Agreement signatory country may apply for Taiwan Travel Authorization Certificate (TAC) - multiple-entry, valid 90 days, up to 30 days per stay. Passport must have at least 6 months remaining validity. Must possess onward/return air or ferry ticket. Must never have been employed as a blue-collar worker in Taiwan. Cambodian nationals no longer eligible for TAC from August 1, 2026.",
-      "source_url": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos and Myanmar holding a visa document issued by Japan may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date). Vietnamese nationals cannot use a Japanese or Korean visa/resident document (since 14 Sep 2023). Applicants relying on a Japanese visa must show proof of having entered Japan (NIA portal also accepts a confirmed onward ticket to Japan for Japan-visa holders).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
       "source_official": true
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
+      "scope": "entry",
+      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar"],
       "passport_types": ["ordinary"],
       "credential": {
-        "issuer": "Schengen",
+        "issuer": "Japan",
         "type": "residence_permit",
-        "subtype": "valid resident or permanent resident card (or expired within 10 years of arrival)"
+        "subtype": "resident certificate / residence permit issued by Japan",
+        "accepts_expired": true,
+        "expired_within_years": 10
       },
-      "level": "e_visa",
-      "max_stay_days": 30,
-      "conditions": "Nationals of India, Indonesia, Laos, Myanmar, and Vietnam holding a valid or recently expired (within 10 years) resident or permanent resident card from a Schengen Agreement signatory country may apply for Taiwan Travel Authorization Certificate (TAC). Cambodian nationals no longer eligible for TAC from August 1, 2026.",
-      "source_url": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos and Myanmar holding a residence permit document issued by Japan may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date). Vietnamese nationals cannot use a Japanese or Korean visa/resident document (since 14 Sep 2023). Applicants relying on a Japanese visa must show proof of having entered Japan (NIA portal also accepts a confirmed onward ticket to Japan for Japan-visa holders).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
       "source_official": true
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["Armenia", "Colombia", "Kazakhstan", "Uzbekistan"],
+      "scope": "entry",
+      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar"],
       "passport_types": ["ordinary"],
       "credential": {
-        "issuer": "Schengen",
-        "type": "visa",
-        "subtype": "any valid Schengen visa or residence certificate"
+        "issuer": "Japan",
+        "type": "permanent_resident",
+        "subtype": "permanent resident certificate / status issued by Japan",
+        "accepts_expired": true,
+        "expired_within_years": 10
       },
-      "level": "e_visa",
-      "max_stay_days": null,
-      "conditions": "Nationals of Armenia, Colombia, Kazakhstan, and Uzbekistan holding a valid visa or resident certificate issued by a Schengen country are eligible for Taiwan eVisa. Armenia, Kazakhstan, and Uzbekistan eligibility is valid through March 31, 2027.",
-      "source_url": "https://www.boca.gov.tw/cp-181-8051-69fbd-2.html",
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos and Myanmar holding a permanent resident document issued by Japan may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date). Vietnamese nationals cannot use a Japanese or Korean visa/resident document (since 14 Sep 2023). Applicants relying on a Japanese visa must show proof of having entered Japan (NIA portal also accepts a confirmed onward ticket to Japan for Japan-visa holders).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
       "source_official": true
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["Armenia", "Colombia", "Kazakhstan", "Uzbekistan"],
+      "scope": "entry",
+      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar"],
       "passport_types": ["ordinary"],
       "credential": {
-        "issuer": "US",
+        "issuer": "South Korea",
         "type": "visa",
-        "subtype": "valid US resident certificate or visa valid for more than 180 days"
+        "subtype": "entry visa (any type except work permits; electronic visas accepted) issued by South Korea (Republic of Korea)",
+        "accepts_expired": true,
+        "expired_within_years": 10
       },
-      "level": "e_visa",
-      "max_stay_days": null,
-      "conditions": "Nationals of Armenia, Colombia, Kazakhstan, and Uzbekistan holding a valid US resident certificate or visa valid for more than 180 days are eligible for Taiwan eVisa. Armenia, Kazakhstan, and Uzbekistan eligibility is valid through March 31, 2027.",
-      "source_url": "https://www.boca.gov.tw/cp-181-8051-69fbd-2.html",
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos and Myanmar holding a visa document issued by South Korea (Republic of Korea) may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date). Vietnamese nationals cannot use a Japanese or Korean visa/resident document (since 14 Sep 2023). Applicants relying on a Korean visa must show proof of having entered Korea (NIA portal also accepts a confirmed onward ticket to Japan for Japan-visa holders).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "South Korea",
+        "type": "residence_permit",
+        "subtype": "resident certificate / residence permit issued by South Korea (Republic of Korea)",
+        "accepts_expired": true,
+        "expired_within_years": 10
+      },
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos and Myanmar holding a residence permit document issued by South Korea (Republic of Korea) may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date). Vietnamese nationals cannot use a Japanese or Korean visa/resident document (since 14 Sep 2023). Applicants relying on a Korean visa must show proof of having entered Korea (NIA portal also accepts a confirmed onward ticket to Japan for Japan-visa holders).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "South Korea",
+        "type": "permanent_resident",
+        "subtype": "permanent resident certificate / status issued by South Korea (Republic of Korea)",
+        "accepts_expired": true,
+        "expired_within_years": 10
+      },
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos and Myanmar holding a permanent resident document issued by South Korea (Republic of Korea) may obtain a ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry). Expired documents count if the expiry date is less than 10 years before the date of arrival in Taiwan (if no expiry date is shown, 10 years from the issue date). Vietnamese nationals cannot use a Japanese or Korean visa/resident document (since 14 Sep 2023). Applicants relying on a Korean visa must show proof of having entered Korea (NIA portal also accepts a confirmed onward ticket to Japan for Japan-visa holders).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["Indonesia"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Japan",
+        "type": "visa",
+        "subtype": "Japan Visa Waiver Registration (e-passport registration for visa-exempt entry to Japan)"
+      },
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Indonesian nationals who possess a Japan Visa Waiver Registration are eligible for the ROC (Taiwan) Travel Authorization Certificate (TAC). ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["India", "Indonesia", "Laos", "Myanmar", "Vietnam"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Taiwan",
         "type": "visa",
-        "subtype": "prior ROC visitor visa or alien resident certificate issued within the past 10 years (excluding FL/X category visas and foreign laborer ARCs)"
+        "subtype": "ROC (Taiwan) entry visa or resident certificate issued at any point in the past 10 years (excluding FL / X / Project Kuan-Hong 'P' visas and migrant-worker ARCs)",
+        "accepts_expired": true,
+        "expired_within_years": 10
+      },
+      "level": "eta",
+      "max_stay_days": 14,
+      "conditions": "Nationals of India, Indonesia, Laos, Myanmar and Vietnam who held an ROC (Taiwan) entry visa or resident certificate issued within the past 10 years may obtain a TAC. Not eligible: ROC visas marked FL (migrant worker), X (others), or P with 'Special permission from MOFA' (Project Kuan-Hong group-tourist visa/eVisa), and resident certificates for migrant work. ROC (Taiwan) Travel Authorization Certificate (TAC), applied for online at niaspeedy.immigration.gov.tw/nia_southeast; free online pre-registration (no fee stated on the official page), so modelled as eta. TAC is valid 90 days, multiple entries, stay of 14 days per entry counted from the day after arrival; max 6 TAC entries per calendar year. Basic requirements: ordinary passport valid 6+ months from arrival, onward/return air or ferry ticket, never employed as a migrant worker in Taiwan, no immigration/law violations in Taiwan. Work permits do not count; visas stamped VOID / CANCELLED / CANCELLED WITHOUT PREJUDICE do not count. Print the TAC and carry the qualifying document for inspection on arrival. Cambodian nationals lost TAC eligibility from 1 Aug 2026; Philippine nationals are excluded from TAC (they currently have separate visa-free entry).",
+      "source_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["Colombia"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "visa",
+        "subtype": "valid visa issued by a Schengen country"
       },
       "level": "e_visa",
-      "max_stay_days": 30,
-      "conditions": "Nationals of India, Indonesia, Laos, Myanmar, and Vietnam who previously held a ROC (Taiwan) entry visa or alien resident certificate issued within the past 10 years, with no immigration violations or law-breaking history in Taiwan. Excluded: visas marked 'FL' (foreign laborer) or 'X' (others), and resident cards indicating foreign laborer status. Certificate valid for 90 days, multiple-entry, up to 30 days per stay. Cambodian nationals no longer eligible for TAC from August 1, 2026.",
-      "source_url": "https://www.boca.gov.tw/cp-220-1811-de86c-2.html",
+      "max_stay_days": null,
+      "conditions": "Nationals of Colombia are eligible for a Taiwan eVisa if they hold a valid visa issued by a Schengen country. Taiwan eVisa (paid, card payment only) via visawebapp.boca.gov.tw. Colombian nationals must hold the qualifying document (no end date stated). Not required if invited by a Taiwan central government agency or to an agency-(co)organized/sponsored international event (agency obtains an Ecode). Stay length is not stated on the eligibility page.",
+      "source_url": "https://www.boca.gov.tw/cp-181-8051-69fbd-2.html",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["Colombia"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "residence_permit",
+        "subtype": "valid resident certificate issued by a Schengen country"
+      },
+      "level": "e_visa",
+      "max_stay_days": null,
+      "conditions": "Nationals of Colombia are eligible for a Taiwan eVisa if they hold a valid resident certificate issued by a Schengen country. Taiwan eVisa (paid, card payment only) via visawebapp.boca.gov.tw. Colombian nationals must hold the qualifying document (no end date stated). Not required if invited by a Taiwan central government agency or to an agency-(co)organized/sponsored international event (agency obtains an Ecode). Stay length is not stated on the eligibility page.",
+      "source_url": "https://www.boca.gov.tw/cp-181-8051-69fbd-2.html",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["Colombia"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "US",
+        "type": "visa",
+        "subtype": "valid US visa with more than 180 days validity"
+      },
+      "level": "e_visa",
+      "max_stay_days": null,
+      "conditions": "Nationals of Colombia are eligible for a Taiwan eVisa if they hold a valid US visa valid for more than 180 days. Taiwan eVisa (paid, card payment only) via visawebapp.boca.gov.tw. Colombian nationals must hold the qualifying document (no end date stated). Not required if invited by a Taiwan central government agency or to an agency-(co)organized/sponsored international event (agency obtains an Ecode). Stay length is not stated on the eligibility page.",
+      "source_url": "https://www.boca.gov.tw/cp-181-8051-69fbd-2.html",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["Colombia"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "US",
+        "type": "permanent_resident",
+        "subtype": "valid US resident certificate (Green Card)"
+      },
+      "level": "e_visa",
+      "max_stay_days": null,
+      "conditions": "Nationals of Colombia are eligible for a Taiwan eVisa if they hold a valid US resident certificate. Taiwan eVisa (paid, card payment only) via visawebapp.boca.gov.tw. Colombian nationals must hold the qualifying document (no end date stated). Not required if invited by a Taiwan central government agency or to an agency-(co)organized/sponsored international event (agency obtains an Ecode). Stay length is not stated on the eligibility page.",
+      "source_url": "https://www.boca.gov.tw/cp-181-8051-69fbd-2.html",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["Armenia", "Kazakhstan", "Uzbekistan"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "visa",
+        "subtype": "valid visa issued by a Schengen country"
+      },
+      "level": "e_visa",
+      "max_stay_days": null,
+      "conditions": "Nationals of Armenia, Kazakhstan, Uzbekistan are eligible for a Taiwan eVisa if they hold a valid visa issued by a Schengen country. Taiwan eVisa (paid, card payment only) via visawebapp.boca.gov.tw. For Armenian, Kazakh and Uzbek nationals this document requirement applies from 31 Mar 2026 to 31 Mar 2027. Not required if invited by a Taiwan central government agency or to an agency-(co)organized/sponsored international event (agency obtains an Ecode). Stay length is not stated on the eligibility page.",
+      "source_url": "https://www.boca.gov.tw/cp-181-8051-69fbd-2.html",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["Armenia", "Kazakhstan", "Uzbekistan"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "residence_permit",
+        "subtype": "valid resident certificate issued by a Schengen country"
+      },
+      "level": "e_visa",
+      "max_stay_days": null,
+      "conditions": "Nationals of Armenia, Kazakhstan, Uzbekistan are eligible for a Taiwan eVisa if they hold a valid resident certificate issued by a Schengen country. Taiwan eVisa (paid, card payment only) via visawebapp.boca.gov.tw. For Armenian, Kazakh and Uzbek nationals this document requirement applies from 31 Mar 2026 to 31 Mar 2027. Not required if invited by a Taiwan central government agency or to an agency-(co)organized/sponsored international event (agency obtains an Ecode). Stay length is not stated on the eligibility page.",
+      "source_url": "https://www.boca.gov.tw/cp-181-8051-69fbd-2.html",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["Armenia", "Kazakhstan", "Uzbekistan"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "US",
+        "type": "visa",
+        "subtype": "valid US visa with more than 180 days validity"
+      },
+      "level": "e_visa",
+      "max_stay_days": null,
+      "conditions": "Nationals of Armenia, Kazakhstan, Uzbekistan are eligible for a Taiwan eVisa if they hold a valid US visa valid for more than 180 days. Taiwan eVisa (paid, card payment only) via visawebapp.boca.gov.tw. For Armenian, Kazakh and Uzbek nationals this document requirement applies from 31 Mar 2026 to 31 Mar 2027. Not required if invited by a Taiwan central government agency or to an agency-(co)organized/sponsored international event (agency obtains an Ecode). Stay length is not stated on the eligibility page.",
+      "source_url": "https://www.boca.gov.tw/cp-181-8051-69fbd-2.html",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["Armenia", "Kazakhstan", "Uzbekistan"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "US",
+        "type": "permanent_resident",
+        "subtype": "valid US resident certificate (Green Card)"
+      },
+      "level": "e_visa",
+      "max_stay_days": null,
+      "conditions": "Nationals of Armenia, Kazakhstan, Uzbekistan are eligible for a Taiwan eVisa if they hold a valid US resident certificate. Taiwan eVisa (paid, card payment only) via visawebapp.boca.gov.tw. For Armenian, Kazakh and Uzbek nationals this document requirement applies from 31 Mar 2026 to 31 Mar 2027. Not required if invited by a Taiwan central government agency or to an agency-(co)organized/sponsored international event (agency obtains an Ecode). Stay length is not stated on the eligibility page.",
+      "source_url": "https://www.boca.gov.tw/cp-181-8051-69fbd-2.html",
       "source_official": true
     }
   ],

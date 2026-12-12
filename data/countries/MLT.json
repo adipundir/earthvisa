@@ -547,12 +547,13 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Schengen",
         "type": "residence_permit",
-        "subtype": "any valid Schengen residence permit (Type C short-stay or Type D long-stay visa / national long-stay visa issued by another Schengen state)"
+        "subtype": "any valid residence permit issued by another Schengen state"
       },
       "level": "visa_free",
       "max_stay_days": 90,

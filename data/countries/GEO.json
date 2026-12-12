@@ -1601,401 +1601,1095 @@
  },
  "conditional_access": [
   {
-   "basis": "credential",
-   "eligible_nationalities": "any",
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "any of 50 qualifying states",
-    "type": "visa",
-    "subtype": "any valid visa"
-   },
-   "level": "visa_free",
-   "max_stay_days": 90,
-   "conditions": "Alien holding a valid visa and/or residence permit of any country listed in Government Ordinance No. 256 (5 June 2015, as amended) - Australia, Austria, USA, UAE, New Zealand, Bahrain, Belgium, Bulgaria, Germany, Denmark (incl. Faroe Islands and Greenland), UK (incl. overseas territories and Crown Dependencies), Spain, Estonia, Japan, Ireland, Iceland, Israel, Italy, Canada, Qatar, Cyprus, South Korea, Latvia, Lithuania, Liechtenstein, Luxembourg, Malta, Netherlands (incl. Aruba and Netherlands Antilles), Norway, Oman, Poland, Portugal, Romania, Greece, France (incl. French Polynesia and New Caledonia), Saudi Arabia, Slovakia, Slovenia, Hungary, Finland, Kuwait, Sweden, Switzerland, Czech Republic, Croatia - may enter and stay in Georgia without visa for 90 calendar days in any 180-day period. Visa/permit must be valid on the day of entry (crossing the border). Effective 17 April 2025 (Ordinance No. 122), nationals of Afghanistan, Bangladesh, Cameroon, DRC, Côte d'Ivoire, Eritrea, Ethiopia, Ghana, Morocco, Nigeria, Pakistan, Somalia, Sudan, Syria, Tanzania, Uganda, and Yemen must hold a multiple-entry visa or residence permit valid for not less than 1 year at the time of entry.",
-   "source_url": "https://matsne.gov.ge/en/document/view/2867377",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "US",
+      "type": "visa",
+      "subtype": "any valid US visa"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
   },
   {
-   "basis": "credential",
-   "eligible_nationalities": "any",
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "any of 50 qualifying states",
-    "type": "residence_permit",
-    "subtype": "any valid residence permit"
-   },
-   "level": "visa_free",
-   "max_stay_days": 90,
-   "conditions": "Alien holding a valid residence permit of any country listed in Government Ordinance No. 256 (5 June 2015, as amended) - same 50-country list as for visa holders - may enter and stay in Georgia without visa for 90 calendar days in any 180-day period. Permit must be valid on the day of entry (crossing the border). Effective 17 April 2025 (Ordinance No. 122), nationals of Afghanistan, Bangladesh, Cameroon, DRC, Côte d'Ivoire, Eritrea, Ethiopia, Ghana, Morocco, Nigeria, Pakistan, Somalia, Sudan, Syria, Tanzania, Uganda, and Yemen must hold a multiple-entry residence permit valid for not less than 1 year at the time of entry.",
-   "source_url": "https://matsne.gov.ge/en/document/view/2867377",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "US",
+      "type": "permanent_resident",
+      "subtype": "US residence permit / Green Card"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
   },
   {
-   "basis": "passport_type",
-   "eligible_nationalities": [
-    "China"
-   ],
-   "passport_types": [
-    "diplomatic",
-    "service",
-    "official"
-   ],
-   "credential": null,
-   "level": "visa_free",
-   "max_stay_days": 30,
-   "conditions": "Holders of valid diplomatic passports, service passports, and passports for public affairs (official passports) issued by the People's Republic of China (including Hong Kong and Macao SAR) may enter and stay in Georgia without a visa for 30 days. Based on bilateral visa exemption agreement between Georgia and China in force since 3 February 1994 (as referenced in China NIA mutual visa exemption records). Ordinary passport holders from China are separately covered by the 11 September 2023 ordinance and the 28 May 2024 bilateral agreement (30 days, tourism only) and are listed in visa_free.",
-   "source_url": "https://en.nia.gov.cn/n147418/n147463/c181470/content.html",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Canada",
+      "type": "visa",
+      "subtype": "any valid Canadian visa"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
   },
   {
-   "basis": "passport_type",
-   "eligible_nationalities": [
-    "Pakistan"
-   ],
-   "passport_types": [
-    "diplomatic",
-    "service",
-    "official"
-   ],
-   "credential": null,
-   "level": "visa_free",
-   "max_stay_days": 90,
-   "conditions": "Holders of valid diplomatic and official/service passports issued by Pakistan may enter, transit through, leave, and stay in Georgia without a visa for up to 90 days within any 180-day period. Based on 'Agreement between the Government of Georgia and the Government of the Islamic Republic of Pakistan on Visa Exemption for Holders of Diplomatic and Official/Service Passports', signed 21 September 2023, entered into force 2 April 2024.",
-   "source_url": "https://mfa.gov.ge/en/news/794969-saqartvelosa-da-pakistanis-islamur-respublikas-shoris-uvizo-mimosvlis-shesakheb-shetankhmeba-gaphorm",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Canada",
+      "type": "residence_permit",
+      "subtype": "Canadian residence permit (incl. PR)"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
   },
   {
-   "basis": "passport_type",
-   "eligible_nationalities": [
-    "India",
-    "Nepal",
-    "Peru",
-    "Indonesia",
-    "Egypt",
-    "Guyana",
-    "Sri Lanka"
-   ],
-   "passport_types": [
-    "diplomatic",
-    "service",
-    "official"
-   ],
-   "credential": null,
-   "level": "visa_free",
-   "max_stay_days": null,
-   "conditions": "Citizens of India, Nepal, Peru, Indonesia, Egypt, Guyana, and Sri Lanka holding valid diplomatic or official/service passports issued by their country may enter and stay in Georgia without a visa for a specified period under bilateral visa suppression/waiver agreements. Exact stay duration per bilateral agreement not specified on the source page. Confirmed via official Georgian tourism authority source (georgia.travel).",
-   "source_url": "https://georgia.travel/coming-to-georgia/georgia-travel-visa-application",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "UK",
+      "type": "visa",
+      "subtype": "any valid UK visa (incl. visas of UK overseas territories Bermuda, Cayman, BVI, Falklands, Turks and Caicos, Gibraltar and Crown Dependencies Jersey, Guernsey, Isle of Man)"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
   },
   {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Nigeria"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Schengen|OECD",
-    "type": "visa",
-    "subtype": "valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country (multiple-entry valid for at least 1 year required as of April 2025 amendments)"
-   },
-   "level": "e_visa",
-   "max_stay_days": null,
-   "conditions": "Conditional e-visa category: must possess a valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country. Note: as of April 2025 amendments, now requires multiple-entry visa or permit valid for at least 1 year if using third-country permit pathway.",
-   "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "UK",
+      "type": "residence_permit",
+      "subtype": "UK residence permit (incl. UK overseas territories and Crown Dependencies)"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
   },
   {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Cameroon"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Schengen|OECD",
-    "type": "visa",
-    "subtype": "valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country (multiple-entry valid for at least 1 year required as of April 2025 amendments)"
-   },
-   "level": "e_visa",
-   "max_stay_days": null,
-   "conditions": "Conditional e-visa category: must possess a valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country. Note: as of April 2025 amendments, now requires multiple-entry visa or permit valid for at least 1 year if using third-country permit pathway.",
-   "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Ireland",
+      "type": "visa",
+      "subtype": "any valid Irish visa"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
   },
   {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Somalia"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Schengen|OECD",
-    "type": "visa",
-    "subtype": "valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country (multiple-entry valid for at least 1 year required as of April 2025 amendments)"
-   },
-   "level": "e_visa",
-   "max_stay_days": null,
-   "conditions": "Conditional e-visa category: must possess a valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country. Note: as of April 2025 amendments, now requires multiple-entry visa or permit valid for at least 1 year if using third-country permit pathway.",
-   "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Ireland",
+      "type": "residence_permit",
+      "subtype": "Irish residence permit"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
   },
   {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Chad"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Schengen|OECD",
-    "type": "visa",
-    "subtype": "valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country"
-   },
-   "level": "e_visa",
-   "max_stay_days": null,
-   "conditions": "Conditional e-visa category: must possess a valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country.",
-   "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Schengen",
+      "type": "visa",
+      "subtype": "valid visa of any Schengen state (all 29 Schengen states are individually listed in the Ordinance; incl. Danish Faroe/Greenland, Dutch Aruba/Antilles, French Polynesia/New Caledonia)"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
   },
   {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Mali"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Schengen|OECD",
-    "type": "visa",
-    "subtype": "valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country"
-   },
-   "level": "e_visa",
-   "max_stay_days": null,
-   "conditions": "Conditional e-visa category: must possess a valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country.",
-   "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Schengen",
+      "type": "residence_permit",
+      "subtype": "residence permit of any Schengen state"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
   },
   {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Congo (Republic of)"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Schengen|OECD",
-    "type": "visa",
-    "subtype": "valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country"
-   },
-   "level": "e_visa",
-   "max_stay_days": null,
-   "conditions": "Conditional e-visa category: must possess a valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country.",
-   "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Cyprus",
+      "type": "visa",
+      "subtype": "any valid Cypriot visa"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
   },
   {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "South Sudan"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Schengen|OECD",
-    "type": "visa",
-    "subtype": "valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country"
-   },
-   "level": "e_visa",
-   "max_stay_days": null,
-   "conditions": "Conditional e-visa category: must possess a valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country.",
-   "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Cyprus",
+      "type": "residence_permit",
+      "subtype": "Cypriot residence permit"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
   },
   {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Gabon"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Schengen|OECD",
-    "type": "visa",
-    "subtype": "valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country"
-   },
-   "level": "e_visa",
-   "max_stay_days": null,
-   "conditions": "Conditional e-visa category: must possess a valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country. Note: the live evisa.gov.ge portal also shows Gabon under the standard e-visa category; both pathways appear available.",
-   "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Australia",
+      "type": "visa",
+      "subtype": "any valid Australian visa"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
   },
   {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Sierra Leone"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Schengen|OECD",
-    "type": "visa",
-    "subtype": "valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country"
-   },
-   "level": "e_visa",
-   "max_stay_days": null,
-   "conditions": "Conditional e-visa category: must possess a valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country.",
-   "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Australia",
+      "type": "residence_permit",
+      "subtype": "Australian residence permit (incl. PR)"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
   },
   {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Guinea"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Schengen|OECD",
-    "type": "visa",
-    "subtype": "valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country"
-   },
-   "level": "e_visa",
-   "max_stay_days": null,
-   "conditions": "Conditional e-visa category: must possess a valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country.",
-   "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "New Zealand",
+      "type": "visa",
+      "subtype": "any valid New Zealand visa"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
   },
   {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Liberia"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Schengen|OECD",
-    "type": "visa",
-    "subtype": "valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country"
-   },
-   "level": "e_visa",
-   "max_stay_days": null,
-   "conditions": "Conditional e-visa category: must possess a valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country.",
-   "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "New Zealand",
+      "type": "residence_permit",
+      "subtype": "New Zealand residence permit"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
   },
   {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Pakistan"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Schengen|OECD",
-    "type": "visa",
-    "subtype": "valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country (multiple-entry valid for at least 1 year required as of April 2025 amendments)"
-   },
-   "level": "e_visa",
-   "max_stay_days": null,
-   "conditions": "Conditional e-visa category: must possess a valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country. Note: as of April 2025 amendments, now requires multiple-entry visa or permit valid for at least 1 year if using third-country permit pathway.",
-   "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Japan",
+      "type": "visa",
+      "subtype": "any valid Japanese visa"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
   },
   {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Bangladesh"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Schengen|OECD",
-    "type": "visa",
-    "subtype": "valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country (multiple-entry valid for at least 1 year required as of April 2025 amendments)"
-   },
-   "level": "e_visa",
-   "max_stay_days": null,
-   "conditions": "Conditional e-visa category: must possess a valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country. Note: as of April 2025 amendments, now requires multiple-entry visa or permit valid for at least 1 year if using third-country permit pathway.",
-   "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Japan",
+      "type": "residence_permit",
+      "subtype": "Japanese residence permit"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
   },
   {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Sri Lanka"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Schengen|OECD",
-    "type": "visa",
-    "subtype": "valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country"
-   },
-   "level": "e_visa",
-   "max_stay_days": null,
-   "conditions": "Conditional e-visa category: must possess a valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country.",
-   "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "South Korea",
+      "type": "visa",
+      "subtype": "any valid South Korean visa"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
   },
   {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Afghanistan"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Schengen|OECD",
-    "type": "visa",
-    "subtype": "valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country (multiple-entry valid for at least 1 year required as of April 2025 amendments)"
-   },
-   "level": "e_visa",
-   "max_stay_days": null,
-   "conditions": "Conditional e-visa category: must possess a valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country. Note: as of April 2025 amendments, now requires multiple-entry visa or permit valid for at least 1 year if using third-country permit pathway.",
-   "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "South Korea",
+      "type": "residence_permit",
+      "subtype": "South Korean residence permit"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
   },
   {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Iraq"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Schengen|OECD",
-    "type": "visa",
-    "subtype": "valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country"
-   },
-   "level": "e_visa",
-   "max_stay_days": null,
-   "conditions": "Conditional e-visa category: must possess a valid Schengen visa, OECD-member-country visa, or valid residence permit of a Schengen or OECD country.",
-   "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Israel",
+      "type": "visa",
+      "subtype": "any valid Israeli visa"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Israel",
+      "type": "residence_permit",
+      "subtype": "Israeli residence permit"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "UAE",
+      "type": "visa",
+      "subtype": "valid UAE visa"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count. Since 16 May 2025 (Ordinance No. 122 of 17 April 2025, https://matsne.gov.ge/ka/document/view/6478000): nationals of Afghanistan, Bangladesh, Ghana, Ethiopia, Eritrea, Yemen, Cameroon, Côte d'Ivoire, DR Congo, Morocco, Nigeria, Pakistan, Somalia, Syria, Sudan, Tanzania and Uganda qualify with a Gulf (UAE, Bahrain, Saudi Arabia, Qatar, Kuwait, Oman) credential only if it is a MULTIPLE-ENTRY visa and/or residence permit valid for at least 1 year on the day of entry.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "UAE",
+      "type": "residence_permit",
+      "subtype": "UAE residence permit"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count. Since 16 May 2025 (Ordinance No. 122 of 17 April 2025, https://matsne.gov.ge/ka/document/view/6478000): nationals of Afghanistan, Bangladesh, Ghana, Ethiopia, Eritrea, Yemen, Cameroon, Côte d'Ivoire, DR Congo, Morocco, Nigeria, Pakistan, Somalia, Syria, Sudan, Tanzania and Uganda qualify with a Gulf (UAE, Bahrain, Saudi Arabia, Qatar, Kuwait, Oman) credential only if it is a MULTIPLE-ENTRY visa and/or residence permit valid for at least 1 year on the day of entry.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Bahrain",
+      "type": "visa",
+      "subtype": "valid Bahraini visa"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count. Since 16 May 2025 (Ordinance No. 122 of 17 April 2025, https://matsne.gov.ge/ka/document/view/6478000): nationals of Afghanistan, Bangladesh, Ghana, Ethiopia, Eritrea, Yemen, Cameroon, Côte d'Ivoire, DR Congo, Morocco, Nigeria, Pakistan, Somalia, Syria, Sudan, Tanzania and Uganda qualify with a Gulf (UAE, Bahrain, Saudi Arabia, Qatar, Kuwait, Oman) credential only if it is a MULTIPLE-ENTRY visa and/or residence permit valid for at least 1 year on the day of entry.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Bahrain",
+      "type": "residence_permit",
+      "subtype": "Bahraini residence permit"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count. Since 16 May 2025 (Ordinance No. 122 of 17 April 2025, https://matsne.gov.ge/ka/document/view/6478000): nationals of Afghanistan, Bangladesh, Ghana, Ethiopia, Eritrea, Yemen, Cameroon, Côte d'Ivoire, DR Congo, Morocco, Nigeria, Pakistan, Somalia, Syria, Sudan, Tanzania and Uganda qualify with a Gulf (UAE, Bahrain, Saudi Arabia, Qatar, Kuwait, Oman) credential only if it is a MULTIPLE-ENTRY visa and/or residence permit valid for at least 1 year on the day of entry.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Qatar",
+      "type": "visa",
+      "subtype": "valid Qatari visa"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count. Since 16 May 2025 (Ordinance No. 122 of 17 April 2025, https://matsne.gov.ge/ka/document/view/6478000): nationals of Afghanistan, Bangladesh, Ghana, Ethiopia, Eritrea, Yemen, Cameroon, Côte d'Ivoire, DR Congo, Morocco, Nigeria, Pakistan, Somalia, Syria, Sudan, Tanzania and Uganda qualify with a Gulf (UAE, Bahrain, Saudi Arabia, Qatar, Kuwait, Oman) credential only if it is a MULTIPLE-ENTRY visa and/or residence permit valid for at least 1 year on the day of entry.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Qatar",
+      "type": "residence_permit",
+      "subtype": "Qatari residence permit"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count. Since 16 May 2025 (Ordinance No. 122 of 17 April 2025, https://matsne.gov.ge/ka/document/view/6478000): nationals of Afghanistan, Bangladesh, Ghana, Ethiopia, Eritrea, Yemen, Cameroon, Côte d'Ivoire, DR Congo, Morocco, Nigeria, Pakistan, Somalia, Syria, Sudan, Tanzania and Uganda qualify with a Gulf (UAE, Bahrain, Saudi Arabia, Qatar, Kuwait, Oman) credential only if it is a MULTIPLE-ENTRY visa and/or residence permit valid for at least 1 year on the day of entry.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Saudi Arabia",
+      "type": "visa",
+      "subtype": "valid Saudi visa"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count. Since 16 May 2025 (Ordinance No. 122 of 17 April 2025, https://matsne.gov.ge/ka/document/view/6478000): nationals of Afghanistan, Bangladesh, Ghana, Ethiopia, Eritrea, Yemen, Cameroon, Côte d'Ivoire, DR Congo, Morocco, Nigeria, Pakistan, Somalia, Syria, Sudan, Tanzania and Uganda qualify with a Gulf (UAE, Bahrain, Saudi Arabia, Qatar, Kuwait, Oman) credential only if it is a MULTIPLE-ENTRY visa and/or residence permit valid for at least 1 year on the day of entry.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Saudi Arabia",
+      "type": "residence_permit",
+      "subtype": "Saudi residence permit (iqama)"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count. Since 16 May 2025 (Ordinance No. 122 of 17 April 2025, https://matsne.gov.ge/ka/document/view/6478000): nationals of Afghanistan, Bangladesh, Ghana, Ethiopia, Eritrea, Yemen, Cameroon, Côte d'Ivoire, DR Congo, Morocco, Nigeria, Pakistan, Somalia, Syria, Sudan, Tanzania and Uganda qualify with a Gulf (UAE, Bahrain, Saudi Arabia, Qatar, Kuwait, Oman) credential only if it is a MULTIPLE-ENTRY visa and/or residence permit valid for at least 1 year on the day of entry.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Kuwait",
+      "type": "visa",
+      "subtype": "valid Kuwaiti visa"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count. Since 16 May 2025 (Ordinance No. 122 of 17 April 2025, https://matsne.gov.ge/ka/document/view/6478000): nationals of Afghanistan, Bangladesh, Ghana, Ethiopia, Eritrea, Yemen, Cameroon, Côte d'Ivoire, DR Congo, Morocco, Nigeria, Pakistan, Somalia, Syria, Sudan, Tanzania and Uganda qualify with a Gulf (UAE, Bahrain, Saudi Arabia, Qatar, Kuwait, Oman) credential only if it is a MULTIPLE-ENTRY visa and/or residence permit valid for at least 1 year on the day of entry.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Kuwait",
+      "type": "residence_permit",
+      "subtype": "Kuwaiti residence permit"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count. Since 16 May 2025 (Ordinance No. 122 of 17 April 2025, https://matsne.gov.ge/ka/document/view/6478000): nationals of Afghanistan, Bangladesh, Ghana, Ethiopia, Eritrea, Yemen, Cameroon, Côte d'Ivoire, DR Congo, Morocco, Nigeria, Pakistan, Somalia, Syria, Sudan, Tanzania and Uganda qualify with a Gulf (UAE, Bahrain, Saudi Arabia, Qatar, Kuwait, Oman) credential only if it is a MULTIPLE-ENTRY visa and/or residence permit valid for at least 1 year on the day of entry.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Oman",
+      "type": "visa",
+      "subtype": "valid Omani visa"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count. Since 16 May 2025 (Ordinance No. 122 of 17 April 2025, https://matsne.gov.ge/ka/document/view/6478000): nationals of Afghanistan, Bangladesh, Ghana, Ethiopia, Eritrea, Yemen, Cameroon, Côte d'Ivoire, DR Congo, Morocco, Nigeria, Pakistan, Somalia, Syria, Sudan, Tanzania and Uganda qualify with a Gulf (UAE, Bahrain, Saudi Arabia, Qatar, Kuwait, Oman) credential only if it is a MULTIPLE-ENTRY visa and/or residence permit valid for at least 1 year on the day of entry.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Oman",
+      "type": "residence_permit",
+      "subtype": "Omani residence permit"
+    },
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Government of Georgia Ordinance No. 256 (5 June 2015, as amended): an alien holding a valid visa and/or residence permit of a listed country may enter and stay in Georgia without a visa for 90 calendar days in any 180-day period. The visa/permit must be valid on the day of entry (border crossing), evidenced by a travel or other document. No minimum remaining validity, entry count or prior use is required for non-Gulf credentials. Expired credentials do not count. Since 16 May 2025 (Ordinance No. 122 of 17 April 2025, https://matsne.gov.ge/ka/document/view/6478000): nationals of Afghanistan, Bangladesh, Ghana, Ethiopia, Eritrea, Yemen, Cameroon, Côte d'Ivoire, DR Congo, Morocco, Nigeria, Pakistan, Somalia, Syria, Sudan, Tanzania and Uganda qualify with a Gulf (UAE, Bahrain, Saudi Arabia, Qatar, Kuwait, Oman) credential only if it is a MULTIPLE-ENTRY visa and/or residence permit valid for at least 1 year on the day of entry.",
+    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": [
+      "Nigeria",
+      "Cameroon",
+      "Somalia",
+      "Chad",
+      "Mali",
+      "Republic of the Congo",
+      "South Sudan",
+      "Gabon",
+      "Sierra Leone",
+      "Guinea",
+      "Liberia",
+      "Pakistan",
+      "Bangladesh",
+      "Sri Lanka",
+      "Afghanistan",
+      "Iraq"
+    ],
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Schengen",
+      "type": "visa",
+      "subtype": "valid Schengen visa"
+    },
+    "level": "e_visa",
+    "max_stay_days": null,
+    "conditions": "Georgian e-Visa (paid online application via evisa.gov.ge; this is a full e-visa, not an automatic authorisation). Citizens of these countries are eligible for the e-Visa only if they hold a supporting document: a Schengen visa or a valid visa of any OECD member country, or a valid residence permit of a Schengen or OECD country. Holders of visas/permits of countries on Ordinance No. 256 (US, UK, Canada, Japan, Korea, Australia, NZ, Israel, EU/Schengen) can usually enter visa-free instead - see those entries.",
+    "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": [
+      "Nigeria",
+      "Cameroon",
+      "Somalia",
+      "Chad",
+      "Mali",
+      "Republic of the Congo",
+      "South Sudan",
+      "Gabon",
+      "Sierra Leone",
+      "Guinea",
+      "Liberia",
+      "Pakistan",
+      "Bangladesh",
+      "Sri Lanka",
+      "Afghanistan",
+      "Iraq"
+    ],
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Schengen",
+      "type": "residence_permit",
+      "subtype": "residence permit of a Schengen state"
+    },
+    "level": "e_visa",
+    "max_stay_days": null,
+    "conditions": "Georgian e-Visa (paid online application via evisa.gov.ge; this is a full e-visa, not an automatic authorisation). Citizens of these countries are eligible for the e-Visa only if they hold a supporting document: a Schengen visa or a valid visa of any OECD member country, or a valid residence permit of a Schengen or OECD country. Holders of visas/permits of countries on Ordinance No. 256 (US, UK, Canada, Japan, Korea, Australia, NZ, Israel, EU/Schengen) can usually enter visa-free instead - see those entries.",
+    "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": [
+      "Nigeria",
+      "Cameroon",
+      "Somalia",
+      "Chad",
+      "Mali",
+      "Republic of the Congo",
+      "South Sudan",
+      "Gabon",
+      "Sierra Leone",
+      "Guinea",
+      "Liberia",
+      "Pakistan",
+      "Bangladesh",
+      "Sri Lanka",
+      "Afghanistan",
+      "Iraq"
+    ],
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Mexico",
+      "type": "visa",
+      "subtype": "valid Mexican visa (OECD member)"
+    },
+    "level": "e_visa",
+    "max_stay_days": null,
+    "conditions": "Georgian e-Visa (paid online application via evisa.gov.ge; this is a full e-visa, not an automatic authorisation). Citizens of these countries are eligible for the e-Visa only if they hold a supporting document: a Schengen visa or a valid visa of any OECD member country, or a valid residence permit of a Schengen or OECD country. Holders of visas/permits of countries on Ordinance No. 256 (US, UK, Canada, Japan, Korea, Australia, NZ, Israel, EU/Schengen) can usually enter visa-free instead - see those entries.",
+    "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": [
+      "Nigeria",
+      "Cameroon",
+      "Somalia",
+      "Chad",
+      "Mali",
+      "Republic of the Congo",
+      "South Sudan",
+      "Gabon",
+      "Sierra Leone",
+      "Guinea",
+      "Liberia",
+      "Pakistan",
+      "Bangladesh",
+      "Sri Lanka",
+      "Afghanistan",
+      "Iraq"
+    ],
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Mexico",
+      "type": "residence_permit",
+      "subtype": "Mexican residence permit (OECD member)"
+    },
+    "level": "e_visa",
+    "max_stay_days": null,
+    "conditions": "Georgian e-Visa (paid online application via evisa.gov.ge; this is a full e-visa, not an automatic authorisation). Citizens of these countries are eligible for the e-Visa only if they hold a supporting document: a Schengen visa or a valid visa of any OECD member country, or a valid residence permit of a Schengen or OECD country. Holders of visas/permits of countries on Ordinance No. 256 (US, UK, Canada, Japan, Korea, Australia, NZ, Israel, EU/Schengen) can usually enter visa-free instead - see those entries.",
+    "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": [
+      "Nigeria",
+      "Cameroon",
+      "Somalia",
+      "Chad",
+      "Mali",
+      "Republic of the Congo",
+      "South Sudan",
+      "Gabon",
+      "Sierra Leone",
+      "Guinea",
+      "Liberia",
+      "Pakistan",
+      "Bangladesh",
+      "Sri Lanka",
+      "Afghanistan",
+      "Iraq"
+    ],
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Chile",
+      "type": "visa",
+      "subtype": "valid Chilean visa (OECD member)"
+    },
+    "level": "e_visa",
+    "max_stay_days": null,
+    "conditions": "Georgian e-Visa (paid online application via evisa.gov.ge; this is a full e-visa, not an automatic authorisation). Citizens of these countries are eligible for the e-Visa only if they hold a supporting document: a Schengen visa or a valid visa of any OECD member country, or a valid residence permit of a Schengen or OECD country. Holders of visas/permits of countries on Ordinance No. 256 (US, UK, Canada, Japan, Korea, Australia, NZ, Israel, EU/Schengen) can usually enter visa-free instead - see those entries.",
+    "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": [
+      "Nigeria",
+      "Cameroon",
+      "Somalia",
+      "Chad",
+      "Mali",
+      "Republic of the Congo",
+      "South Sudan",
+      "Gabon",
+      "Sierra Leone",
+      "Guinea",
+      "Liberia",
+      "Pakistan",
+      "Bangladesh",
+      "Sri Lanka",
+      "Afghanistan",
+      "Iraq"
+    ],
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Chile",
+      "type": "residence_permit",
+      "subtype": "Chilean residence permit (OECD member)"
+    },
+    "level": "e_visa",
+    "max_stay_days": null,
+    "conditions": "Georgian e-Visa (paid online application via evisa.gov.ge; this is a full e-visa, not an automatic authorisation). Citizens of these countries are eligible for the e-Visa only if they hold a supporting document: a Schengen visa or a valid visa of any OECD member country, or a valid residence permit of a Schengen or OECD country. Holders of visas/permits of countries on Ordinance No. 256 (US, UK, Canada, Japan, Korea, Australia, NZ, Israel, EU/Schengen) can usually enter visa-free instead - see those entries.",
+    "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": [
+      "Nigeria",
+      "Cameroon",
+      "Somalia",
+      "Chad",
+      "Mali",
+      "Republic of the Congo",
+      "South Sudan",
+      "Gabon",
+      "Sierra Leone",
+      "Guinea",
+      "Liberia",
+      "Pakistan",
+      "Bangladesh",
+      "Sri Lanka",
+      "Afghanistan",
+      "Iraq"
+    ],
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Colombia",
+      "type": "visa",
+      "subtype": "valid Colombian visa (OECD member)"
+    },
+    "level": "e_visa",
+    "max_stay_days": null,
+    "conditions": "Georgian e-Visa (paid online application via evisa.gov.ge; this is a full e-visa, not an automatic authorisation). Citizens of these countries are eligible for the e-Visa only if they hold a supporting document: a Schengen visa or a valid visa of any OECD member country, or a valid residence permit of a Schengen or OECD country. Holders of visas/permits of countries on Ordinance No. 256 (US, UK, Canada, Japan, Korea, Australia, NZ, Israel, EU/Schengen) can usually enter visa-free instead - see those entries.",
+    "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": [
+      "Nigeria",
+      "Cameroon",
+      "Somalia",
+      "Chad",
+      "Mali",
+      "Republic of the Congo",
+      "South Sudan",
+      "Gabon",
+      "Sierra Leone",
+      "Guinea",
+      "Liberia",
+      "Pakistan",
+      "Bangladesh",
+      "Sri Lanka",
+      "Afghanistan",
+      "Iraq"
+    ],
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Colombia",
+      "type": "residence_permit",
+      "subtype": "Colombian residence permit (OECD member)"
+    },
+    "level": "e_visa",
+    "max_stay_days": null,
+    "conditions": "Georgian e-Visa (paid online application via evisa.gov.ge; this is a full e-visa, not an automatic authorisation). Citizens of these countries are eligible for the e-Visa only if they hold a supporting document: a Schengen visa or a valid visa of any OECD member country, or a valid residence permit of a Schengen or OECD country. Holders of visas/permits of countries on Ordinance No. 256 (US, UK, Canada, Japan, Korea, Australia, NZ, Israel, EU/Schengen) can usually enter visa-free instead - see those entries.",
+    "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": [
+      "Nigeria",
+      "Cameroon",
+      "Somalia",
+      "Chad",
+      "Mali",
+      "Republic of the Congo",
+      "South Sudan",
+      "Gabon",
+      "Sierra Leone",
+      "Guinea",
+      "Liberia",
+      "Pakistan",
+      "Bangladesh",
+      "Sri Lanka",
+      "Afghanistan",
+      "Iraq"
+    ],
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Costa Rica",
+      "type": "visa",
+      "subtype": "valid Costa Rican visa (OECD member)"
+    },
+    "level": "e_visa",
+    "max_stay_days": null,
+    "conditions": "Georgian e-Visa (paid online application via evisa.gov.ge; this is a full e-visa, not an automatic authorisation). Citizens of these countries are eligible for the e-Visa only if they hold a supporting document: a Schengen visa or a valid visa of any OECD member country, or a valid residence permit of a Schengen or OECD country. Holders of visas/permits of countries on Ordinance No. 256 (US, UK, Canada, Japan, Korea, Australia, NZ, Israel, EU/Schengen) can usually enter visa-free instead - see those entries.",
+    "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": [
+      "Nigeria",
+      "Cameroon",
+      "Somalia",
+      "Chad",
+      "Mali",
+      "Republic of the Congo",
+      "South Sudan",
+      "Gabon",
+      "Sierra Leone",
+      "Guinea",
+      "Liberia",
+      "Pakistan",
+      "Bangladesh",
+      "Sri Lanka",
+      "Afghanistan",
+      "Iraq"
+    ],
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Costa Rica",
+      "type": "residence_permit",
+      "subtype": "Costa Rican residence permit (OECD member)"
+    },
+    "level": "e_visa",
+    "max_stay_days": null,
+    "conditions": "Georgian e-Visa (paid online application via evisa.gov.ge; this is a full e-visa, not an automatic authorisation). Citizens of these countries are eligible for the e-Visa only if they hold a supporting document: a Schengen visa or a valid visa of any OECD member country, or a valid residence permit of a Schengen or OECD country. Holders of visas/permits of countries on Ordinance No. 256 (US, UK, Canada, Japan, Korea, Australia, NZ, Israel, EU/Schengen) can usually enter visa-free instead - see those entries.",
+    "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": [
+      "Nigeria",
+      "Cameroon",
+      "Somalia",
+      "Chad",
+      "Mali",
+      "Republic of the Congo",
+      "South Sudan",
+      "Gabon",
+      "Sierra Leone",
+      "Guinea",
+      "Liberia",
+      "Pakistan",
+      "Bangladesh",
+      "Sri Lanka",
+      "Afghanistan",
+      "Iraq"
+    ],
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Turkey",
+      "type": "visa",
+      "subtype": "valid Turkish visa (OECD member)"
+    },
+    "level": "e_visa",
+    "max_stay_days": null,
+    "conditions": "Georgian e-Visa (paid online application via evisa.gov.ge; this is a full e-visa, not an automatic authorisation). Citizens of these countries are eligible for the e-Visa only if they hold a supporting document: a Schengen visa or a valid visa of any OECD member country, or a valid residence permit of a Schengen or OECD country. Holders of visas/permits of countries on Ordinance No. 256 (US, UK, Canada, Japan, Korea, Australia, NZ, Israel, EU/Schengen) can usually enter visa-free instead - see those entries.",
+    "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
+    "source_official": true
+  },
+  {
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": [
+      "Nigeria",
+      "Cameroon",
+      "Somalia",
+      "Chad",
+      "Mali",
+      "Republic of the Congo",
+      "South Sudan",
+      "Gabon",
+      "Sierra Leone",
+      "Guinea",
+      "Liberia",
+      "Pakistan",
+      "Bangladesh",
+      "Sri Lanka",
+      "Afghanistan",
+      "Iraq"
+    ],
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "Turkey",
+      "type": "residence_permit",
+      "subtype": "Turkish residence permit (OECD member)"
+    },
+    "level": "e_visa",
+    "max_stay_days": null,
+    "conditions": "Georgian e-Visa (paid online application via evisa.gov.ge; this is a full e-visa, not an automatic authorisation). Citizens of these countries are eligible for the e-Visa only if they hold a supporting document: a Schengen visa or a valid visa of any OECD member country, or a valid residence permit of a Schengen or OECD country. Holders of visas/permits of countries on Ordinance No. 256 (US, UK, Canada, Japan, Korea, Australia, NZ, Israel, EU/Schengen) can usually enter visa-free instead - see those entries.",
+    "source_url": "https://www.evisa.gov.ge/geovisa/countries/index.html",
+    "source_official": true
+  },
+  {
+    "basis": "passport_type",
+    "eligible_nationalities": [
+      "China"
+    ],
+    "passport_types": [
+      "diplomatic",
+      "service",
+      "official"
+    ],
+    "credential": null,
+    "level": "visa_free",
+    "max_stay_days": 30,
+    "conditions": "Holders of valid diplomatic passports, service passports, and passports for public affairs (official passports) issued by the People's Republic of China (including Hong Kong and Macao SAR) may enter and stay in Georgia without a visa for 30 days. Based on bilateral visa exemption agreement between Georgia and China in force since 3 February 1994 (as referenced in China NIA mutual visa exemption records). Ordinary passport holders from China are separately covered by the 11 September 2023 ordinance and the 28 May 2024 bilateral agreement (30 days, tourism only) and are listed in visa_free.",
+    "source_url": "https://en.nia.gov.cn/n147418/n147463/c181470/content.html",
+    "source_official": true
+  },
+  {
+    "basis": "passport_type",
+    "eligible_nationalities": [
+      "Pakistan"
+    ],
+    "passport_types": [
+      "diplomatic",
+      "service",
+      "official"
+    ],
+    "credential": null,
+    "level": "visa_free",
+    "max_stay_days": 90,
+    "conditions": "Holders of valid diplomatic and official/service passports issued by Pakistan may enter, transit through, leave, and stay in Georgia without a visa for up to 90 days within any 180-day period. Based on 'Agreement between the Government of Georgia and the Government of the Islamic Republic of Pakistan on Visa Exemption for Holders of Diplomatic and Official/Service Passports', signed 21 September 2023, entered into force 2 April 2024.",
+    "source_url": "https://mfa.gov.ge/en/news/794969-saqartvelosa-da-pakistanis-islamur-respublikas-shoris-uvizo-mimosvlis-shesakheb-shetankhmeba-gaphorm",
+    "source_official": true
+  },
+  {
+    "basis": "passport_type",
+    "eligible_nationalities": [
+      "India",
+      "Nepal",
+      "Peru",
+      "Indonesia",
+      "Egypt",
+      "Guyana",
+      "Sri Lanka"
+    ],
+    "passport_types": [
+      "diplomatic",
+      "service",
+      "official"
+    ],
+    "credential": null,
+    "level": "visa_free",
+    "max_stay_days": null,
+    "conditions": "Citizens of India, Nepal, Peru, Indonesia, Egypt, Guyana, and Sri Lanka holding valid diplomatic or official/service passports issued by their country may enter and stay in Georgia without a visa for a specified period under bilateral visa suppression/waiver agreements. Exact stay duration per bilateral agreement not specified on the source page. Confirmed via official Georgian tourism authority source (georgia.travel).",
+    "source_url": "https://georgia.travel/coming-to-georgia/georgia-travel-visa-application",
+    "source_official": true
   }
- ],
+],
  "visa_types": [
   {
    "category": "tourist",

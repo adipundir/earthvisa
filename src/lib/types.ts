@@ -33,6 +33,10 @@ export interface CredentialEdge extends AccessEdge {
   conditions?: string;
   /** true when access is airside/landside transit only - NOT regular tourist entry */
   transit?: boolean;
+  /** official rule also accepts an EXPIRED credential (e.g. Taiwan TAC) */
+  acceptsExpired?: boolean;
+  /** ...if it expired within this many years (null/absent = no stated limit) */
+  expiredWithinYears?: number | null;
   /** human name of the specific document for OTHER_CRED edges, e.g. "APEC Business Travel Card" */
   docLabel?: string;
 }

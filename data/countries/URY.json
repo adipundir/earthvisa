@@ -708,7 +708,8 @@
   "conditional_access": [
     {
       "basis": "credential",
-      "eligible_nationalities": ["CHN"],
+      "scope": "entry",
+      "eligible_nationalities": ["China"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "US",
@@ -723,7 +724,8 @@
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["CHN"],
+      "scope": "entry",
+      "eligible_nationalities": ["China"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Canada",
@@ -738,7 +740,8 @@
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["CHN"],
+      "scope": "entry",
+      "eligible_nationalities": ["China"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "UK",
@@ -753,7 +756,8 @@
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["CHN"],
+      "scope": "entry",
+      "eligible_nationalities": ["China"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "EU",
@@ -768,7 +772,8 @@
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["DOM"],
+      "scope": "entry",
+      "eligible_nationalities": ["Dominican Republic"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "US",
@@ -783,7 +788,8 @@
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["DOM"],
+      "scope": "entry",
+      "eligible_nationalities": ["Dominican Republic"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "UK",
@@ -793,6 +799,70 @@
       "level": "visa_free",
       "max_stay_days": 90,
       "conditions": "Portadores de pasaporte común de República Dominicana con visa de EE.UU. o Reino Unido vigente por al menos 6 meses pueden ingresar sin visa consular estampada. Visa must have at least 6 months remaining validity. Either US or UK visa qualifies.",
+      "source_url": "https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "US",
+        "type": "visa",
+        "subtype": "any valid visa"
+      },
+      "level": "visa_free",
+      "max_stay_days": null,
+      "conditions": "Note (12) of Uruguay's official visa regime: holders of Indian ordinary passports with chip (e-passport) holding a valid visa of the US, Canada, the United Kingdom and/or the Schengen Area, travelling temporarily for tourism, business, or national/international congresses, conventions and seminars, may enter without a Uruguayan consular visa provided the first entry is via Carrasco (Montevideo), Colonia or Laguna del Sauce. Any one of the four issuers suffices. Stay length not stated in the note (general visitor stay is 90 days per note (6)).",
+      "source_url": "https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Canada",
+        "type": "visa",
+        "subtype": "any valid visa"
+      },
+      "level": "visa_free",
+      "max_stay_days": null,
+      "conditions": "Note (12) of Uruguay's official visa regime: holders of Indian ordinary passports with chip (e-passport) holding a valid visa of the US, Canada, the United Kingdom and/or the Schengen Area, travelling temporarily for tourism, business, or national/international congresses, conventions and seminars, may enter without a Uruguayan consular visa provided the first entry is via Carrasco (Montevideo), Colonia or Laguna del Sauce. Any one of the four issuers suffices. Stay length not stated in the note (general visitor stay is 90 days per note (6)).",
+      "source_url": "https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "UK",
+        "type": "visa",
+        "subtype": "any valid visa"
+      },
+      "level": "visa_free",
+      "max_stay_days": null,
+      "conditions": "Note (12) of Uruguay's official visa regime: holders of Indian ordinary passports with chip (e-passport) holding a valid visa of the US, Canada, the United Kingdom and/or the Schengen Area, travelling temporarily for tourism, business, or national/international congresses, conventions and seminars, may enter without a Uruguayan consular visa provided the first entry is via Carrasco (Montevideo), Colonia or Laguna del Sauce. Any one of the four issuers suffices. Stay length not stated in the note (general visitor stay is 90 days per note (6)).",
+      "source_url": "https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["India"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "visa",
+        "subtype": "any valid visa"
+      },
+      "level": "visa_free",
+      "max_stay_days": null,
+      "conditions": "Note (12) of Uruguay's official visa regime: holders of Indian ordinary passports with chip (e-passport) holding a valid visa of the US, Canada, the United Kingdom and/or the Schengen Area, travelling temporarily for tourism, business, or national/international congresses, conventions and seminars, may enter without a Uruguayan consular visa provided the first entry is via Carrasco (Montevideo), Colonia or Laguna del Sauce. Any one of the four issuers suffices. Stay length not stated in the note (general visitor stay is 90 days per note (6)).",
       "source_url": "https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision",
       "source_official": true
     },

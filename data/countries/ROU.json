@@ -879,6 +879,7 @@
  "conditional_access": [
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -896,6 +897,7 @@
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -913,6 +915,7 @@
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -930,6 +933,7 @@
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -947,6 +951,7 @@
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -957,13 +962,14 @@
     "subtype": "any valid short-stay or long-stay visa issued by Bulgaria"
    },
    "level": "visa_free",
-   "max_stay_days": 5,
-   "conditions": "Transit only (Type B transit visa exemption). Holder of a valid short-stay or long-stay visa issued by Bulgaria (per EC Decision 582/2008). Transit through Romania must be a logical part of a coherent itinerary towards the country that issued the visa, the holder's home country, or country of residence. Visa must cover the transit period. Holders of exhausted single-entry visas may still transit if returning to home/country of residence.",
-   "source_url": "https://toronto.mae.ro/en/node/427",
+   "max_stay_days": 90,
+   "conditions": "Bulgaria has been a full Schengen member since 1 January 2025, so visas and residence permits it issues are Schengen documents. Under IGI rules, holders of a uniform visa valid for two or multiple entries, or of a long-stay visa or residence permit issued by a Schengen state, may enter Romania without a Romanian visa for stays not exceeding 90 days in any 180-day period, provided the document is valid and entries/authorised stay are not exhausted. (Replaces the former 5-day transit-only rule under Decision 582/2008, which lapsed when both states joined Schengen.)",
+   "source_url": "https://igi.mai.gov.ro/en/coming-travelling-to-romania/",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -974,47 +980,14 @@
     "subtype": "any valid residence permit issued by Bulgaria"
    },
    "level": "visa_free",
-   "max_stay_days": 5,
-   "conditions": "Transit only (Type B transit visa exemption). Holder of a valid residence permit issued by Bulgaria (per EC Decision 582/2008). Transit through Romania must be a logical part of a coherent itinerary. Permit must cover the transit period.",
-   "source_url": "https://toronto.mae.ro/en/node/427",
+   "max_stay_days": 90,
+   "conditions": "Bulgaria has been a full Schengen member since 1 January 2025, so visas and residence permits it issues are Schengen documents. Under IGI rules, holders of a uniform visa valid for two or multiple entries, or of a long-stay visa or residence permit issued by a Schengen state, may enter Romania without a Romanian visa for stays not exceeding 90 days in any 180-day period, provided the document is valid and entries/authorised stay are not exhausted. (Replaces the former 5-day transit-only rule under Decision 582/2008, which lapsed when both states joined Schengen.)",
+   "source_url": "https://igi.mai.gov.ro/en/coming-travelling-to-romania/",
    "source_official": true
   },
   {
    "basis": "credential",
-   "eligible_nationalities": "any",
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Cyprus",
-    "type": "visa",
-    "subtype": "any valid short-stay or long-stay visa issued by Cyprus"
-   },
-   "level": "visa_free",
-   "max_stay_days": 5,
-   "conditions": "Transit only (Type B transit visa exemption). Holder of a valid short-stay or long-stay visa issued by Cyprus (per EC Decision 895/2006). Transit through Romania must be a logical part of a coherent itinerary. Visa must cover the transit period.",
-   "source_url": "https://toronto.mae.ro/en/node/427",
-   "source_official": true
-  },
-  {
-   "basis": "credential",
-   "eligible_nationalities": "any",
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Cyprus",
-    "type": "residence_permit",
-    "subtype": "any valid residence permit issued by Cyprus"
-   },
-   "level": "visa_free",
-   "max_stay_days": 5,
-   "conditions": "Transit only (Type B transit visa exemption). Holder of a valid residence permit issued by Cyprus (per EC Decision 895/2006). Transit through Romania must be a logical part of a coherent itinerary. Permit must cover the transit period.",
-   "source_url": "https://toronto.mae.ro/en/node/427",
-   "source_official": true
-  },
-  {
-   "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -1025,13 +998,14 @@
     "subtype": "any valid residence permit issued by Switzerland"
    },
    "level": "visa_free",
-   "max_stay_days": 5,
-   "conditions": "Transit only (Type B transit visa exemption). Holder of a valid residence permit issued by Switzerland (per EC Decision 896/2006). Transit through Romania must be a logical part of a coherent itinerary. Permit must cover the transit period.",
-   "source_url": "https://toronto.mae.ro/en/node/427",
+   "max_stay_days": 90,
+   "conditions": "Switzerland is a Schengen state; its residence permits are Schengen residence permits. Under IGI rules, holders of a valid residence permit issued by a Schengen state may enter Romania without a Romanian visa for stays not exceeding 90 days in any 180-day period, while the permit is valid. (Replaces the former 5-day transit-only rule under Decision 896/2006, superseded by Romania's full Schengen membership on 1 January 2025.)",
+   "source_url": "https://igi.mai.gov.ro/en/coming-travelling-to-romania/",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -1042,9 +1016,9 @@
     "subtype": "any valid residence permit issued by Liechtenstein"
    },
    "level": "visa_free",
-   "max_stay_days": 5,
-   "conditions": "Transit only (Type B transit visa exemption). Holder of a valid residence permit issued by Liechtenstein (per EC Decision 896/2006). Transit through Romania must be a logical part of a coherent itinerary. Permit must cover the transit period.",
-   "source_url": "https://toronto.mae.ro/en/node/427",
+   "max_stay_days": 90,
+   "conditions": "Liechtenstein is a Schengen state; its residence permits are Schengen residence permits. Under IGI rules, holders of a valid residence permit issued by a Schengen state may enter Romania without a Romanian visa for stays not exceeding 90 days in any 180-day period, while the permit is valid. (Replaces the former 5-day transit-only rule under Decision 896/2006, superseded by Romania's full Schengen membership on 1 January 2025.)",
+   "source_url": "https://igi.mai.gov.ro/en/coming-travelling-to-romania/",
    "source_official": true
   },
   {

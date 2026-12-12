@@ -503,6 +503,7 @@
  "conditional_access": [
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "Guatemala"
    ],
@@ -522,6 +523,7 @@
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "Guatemala"
    ],
@@ -541,6 +543,7 @@
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "Guatemala"
    ],
@@ -560,6 +563,7 @@
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": [
     "Guatemala"
    ],
@@ -575,158 +579,6 @@
    "max_stay_days": 90,
    "conditions": "Guatemalan nationals holding a valid Schengen visa may enter Guyana visa-free for up to 90 days. MFA verbatim: 'Guatemala for 90 days for holders of Diplomatic/Official Passports and holders of an US Permanent Resident Card or a valid US/Canadian/Schengen Visa'.",
    "source_url": "https://minfor.gov.gy/visa-information",
-   "source_official": true
-  },
-  {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Honduras"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "US",
-    "type": "permanent_resident",
-    "subtype": "US Permanent Resident Card"
-   },
-   "level": "visa_free",
-   "max_stay_days": 90,
-   "conditions": "Honduran nationals holding a US Permanent Resident Card may enter Guyana visa-free for up to 90 days. Source: Embassy of Guyana Belgium and ISS eligible-countries page verbatim: '90 days holders of a US Permanent Resident Card or a valid US/Canadian/Schengen Visa'. NOT independently confirmed on minfor.gov.gy - Honduras does not appear in the enumerated MFA list.",
-   "source_url": "https://eservices.iss.gov.gy/eligible-countries-landing-permit",
-   "source_official": true
-  },
-  {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Honduras"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "US",
-    "type": "visa",
-    "subtype": "any valid US visa"
-   },
-   "level": "visa_free",
-   "max_stay_days": 90,
-   "conditions": "Honduran nationals holding a valid US visa may enter Guyana visa-free for up to 90 days. Source: Embassy of Guyana Belgium and ISS eligible-countries page. NOT independently confirmed on minfor.gov.gy.",
-   "source_url": "https://eservices.iss.gov.gy/eligible-countries-landing-permit",
-   "source_official": true
-  },
-  {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Honduras"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Canada",
-    "type": "visa",
-    "subtype": "any valid Canadian visa"
-   },
-   "level": "visa_free",
-   "max_stay_days": 90,
-   "conditions": "Honduran nationals holding a valid Canadian visa may enter Guyana visa-free for up to 90 days. Source: Embassy of Guyana Belgium and ISS eligible-countries page. NOT independently confirmed on minfor.gov.gy.",
-   "source_url": "https://eservices.iss.gov.gy/eligible-countries-landing-permit",
-   "source_official": true
-  },
-  {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Honduras"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Schengen",
-    "type": "visa",
-    "subtype": "any valid Schengen visa"
-   },
-   "level": "visa_free",
-   "max_stay_days": 90,
-   "conditions": "Honduran nationals holding a valid Schengen visa may enter Guyana visa-free for up to 90 days. Source: Embassy of Guyana Belgium and ISS eligible-countries page. NOT independently confirmed on minfor.gov.gy.",
-   "source_url": "https://eservices.iss.gov.gy/eligible-countries-landing-permit",
-   "source_official": true
-  },
-  {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Mexico"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "US",
-    "type": "permanent_resident",
-    "subtype": "US Permanent Resident Card"
-   },
-   "level": "visa_free",
-   "max_stay_days": 90,
-   "conditions": "Mexican ordinary passport holders with a US Permanent Resident Card may enter visa-free for up to 90 days. Source: Embassy of Guyana Belgium and ISS eligible-countries page. Note: minfor.gov.gy lists Mexico only for diplomatic/official/service passport holders - ordinary-passport credential access is NOT confirmed on the primary MFA source.",
-   "source_url": "https://eservices.iss.gov.gy/eligible-countries-landing-permit",
-   "source_official": true
-  },
-  {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Mexico"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "US",
-    "type": "visa",
-    "subtype": "any valid US visa"
-   },
-   "level": "visa_free",
-   "max_stay_days": 90,
-   "conditions": "Mexican ordinary passport holders with a valid US visa may enter visa-free for up to 90 days. Source: Embassy of Guyana Belgium and ISS eligible-countries page. NOT confirmed on minfor.gov.gy.",
-   "source_url": "https://eservices.iss.gov.gy/eligible-countries-landing-permit",
-   "source_official": true
-  },
-  {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Mexico"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Canada",
-    "type": "visa",
-    "subtype": "any valid Canadian visa"
-   },
-   "level": "visa_free",
-   "max_stay_days": 90,
-   "conditions": "Mexican ordinary passport holders with a valid Canadian visa may enter visa-free for up to 90 days. Source: Embassy of Guyana Belgium and ISS eligible-countries page. NOT confirmed on minfor.gov.gy.",
-   "source_url": "https://eservices.iss.gov.gy/eligible-countries-landing-permit",
-   "source_official": true
-  },
-  {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "Mexico"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "Schengen",
-    "type": "visa",
-    "subtype": "any valid Schengen visa"
-   },
-   "level": "visa_free",
-   "max_stay_days": 90,
-   "conditions": "Mexican ordinary passport holders with a valid Schengen visa may enter visa-free for up to 90 days. Source: Embassy of Guyana Belgium and ISS eligible-countries page. NOT confirmed on minfor.gov.gy.",
-   "source_url": "https://eservices.iss.gov.gy/eligible-countries-landing-permit",
    "source_official": true
   },
   {

@@ -792,6 +792,7 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -807,6 +808,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -817,6 +819,22 @@
       "level": "visa_free",
       "max_stay_days": 90,
       "conditions": "Foreign nationals holding a valid long-stay (D-type) visa issued by another Schengen Member State are entitled to stay in Schengen Member States other than the one which issued the visa (including Poland) during the validity of that visa for a period not exceeding 90 days in any 180-day period. Traveller must carry the D-type visa and a valid travel document.",
+      "source_url": "https://www.gov.pl/web/mswia-en/entry-and-residence-conditions-for-foreign-nationals-in-poland",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "visa",
+        "subtype": "valid uniform Schengen visa (Type C) issued by any Schengen state"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "A valid uniform short-stay Schengen visa issued by any Schengen state is generally valid for travel to Poland (unless issued with limited territorial validity excluding Poland). Stay limited to the visa's validity and number of entries, and to 90 days in any 180-day period across the Schengen area. Standard Schengen entry conditions (purpose, means, no SIS alert) apply. Polish MSWiA: the Schengen C visa entitles the holder to enter the Schengen territory as many times as specified on the visa sticker, for the period specified in the visa.",
       "source_url": "https://www.gov.pl/web/mswia-en/entry-and-residence-conditions-for-foreign-nationals-in-poland",
       "source_official": true
     }

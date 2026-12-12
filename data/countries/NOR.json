@@ -669,6 +669,7 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -684,6 +685,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -978,6 +980,22 @@
       "max_stay_days": 90,
       "conditions": "United Arab Emirates diplomatic and special passports.",
       "source_url": "https://www.udi.no/en/word-definitions/persons-who-do-not-need-a-visa-to-visit-norway-/",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "visa",
+        "subtype": "valid uniform Schengen visa (Type C) issued by any Schengen state"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "A valid uniform short-stay Schengen visa issued by any Schengen state is generally valid for travel to Norway (unless issued with limited territorial validity excluding Norway). Stay limited to the visa's validity and number of entries, and to 90 days in any 180-day period across the Schengen area. Standard Schengen entry conditions (purpose, means, no SIS alert) apply.",
+      "source_url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
       "source_official": true
     }
   ],

@@ -1770,6 +1770,7 @@
   "conditional_access": [
     {
       "basis": "special_status",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": "any",
       "credential": {
@@ -1785,6 +1786,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": [
         "UAE"
       ],

@@ -26,7 +26,7 @@ import {
 } from "@/lib/explorer-data";
 import { useDetectedPassport } from "@/lib/geo";
 import WorldDotMap from "@/components/WorldDotMap";
-import { computeWith, type CombinedEdge } from "@/lib/compute-core";
+import { computeWith, parseCred, EXPIRED_SUFFIX, type CombinedEdge } from "@/lib/compute-core";
 import type { Credential, PassportType } from "@/lib/types";
 
 const PASSPORT_TYPES: { id: PassportType; label: string }[] = [
@@ -54,6 +54,7 @@ const GROUP_ISO3: Record<string, string> = {
   "Australia": "AUS",
   "Schengen / EU": "DEU",
   "Japan": "JPN",
+  "Ireland": "IRL",
   "New Zealand": "NZL",
   "South Korea": "KOR",
   "Singapore": "SGP",
@@ -322,7 +323,7 @@ export default function PassportExplorer() {
         setPtypes(Object.fromEntries(passports.map((p) => [p, "ordinary" as PassportType])));
       }
       const credParam = (sp.get("cred") ?? "")
-        .split(",").map((s) => s.trim()).filter((id) => core.credentials.some((c) => c.id === id));
+        .split(",").map((s) => s.trim()).filter((id) => core.credentials.some((c) => c.id === parseCred(id).base));
       if (credParam.length) setCreds(credParam);
     }, 0);
     return () => clearTimeout(t);
@@ -506,8 +507,14 @@ export default function PassportExplorer() {
     setPtypes((p) => { const n = { ...p }; delete n[iso3]; return n; });
     if (autoDetected === iso3) setAutoDetected(null);
   }
+  // Held credentials are stored as "JP_VISA" (valid) or "JP_VISA.x" (expired).
   function toggleCred(id: string) {
-    setCreds((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
+    const base = parseCred(id).base;
+    setCreds((c) => (c.some((x) => parseCred(x).base === base) ? c.filter((x) => parseCred(x).base !== base) : [...c, base]));
+  }
+  function toggleExpired(id: string) {
+    const { base, expired } = parseCred(id);
+    setCreds((c) => c.map((x) => (x === id ? (expired ? base : base + EXPIRED_SUFFIX) : x)));
   }
 
   // ── Empty state: the question, the input, one Try line. Nothing else. ──
@@ -606,12 +613,24 @@ export default function PassportExplorer() {
         })}
 
         {creds.map((id) => {
-          const c = core?.credentials.find((x) => x.id === id);
+          const { base, expired } = parseCred(id);
+          const c = core?.credentials.find((x) => x.id === base);
           if (!c) return null;
           return (
             <span key={id} className="chip py-1 pl-3 pr-1.5 !text-accent" style={{ borderColor: "color-mix(in srgb, var(--stamp) 35%, transparent)" }}>
               {GROUP_ISO3[c.group] && <span aria-hidden="true" className="text-[15px] leading-none">{flagFor(GROUP_ISO3[c.group])}</span>}
               <span className="font-medium">{c.short}</span>
+              {/* valid / expired: some countries (e.g. Taiwan) also accept expired visas */}
+              <button
+                onClick={() => toggleExpired(id)}
+                aria-pressed={expired}
+                title={expired ? "Marked expired - tap if it is still valid" : "Still valid - tap if it has expired"}
+                className={`ml-1 rounded-full border px-2 py-0.5 text-[11.5px] font-medium transition ${
+                  expired ? "border-change/50 text-change" : "border-hair-strong text-ink-3 hover:text-ink"
+                }`}
+              >
+                {expired ? "expired" : "valid"}
+              </button>
               <button
                 onClick={() => toggleCred(id)}
                 aria-label={`Remove ${c.short}`}
@@ -656,7 +675,7 @@ export default function PassportExplorer() {
           {credOpen && (
             <div className="float-panel absolute left-0 top-full z-40 mt-2 max-h-[24rem] w-[21rem] overflow-auto py-2 max-sm:-left-24">
               <p className="px-4 pb-2 pt-1 text-[13px] text-ink-2">
-                A US, UK, Schengen or Japan visa or residency unlocks extra countries.
+                A US, UK, Schengen or Japan visa or residency unlocks extra countries. Expired ones count in a few places too - mark it after adding.
               </p>
               {credentialGroups.map(({ name, items }) => (
                 <div key={name} className="border-t border-hair px-4 py-2.5">
@@ -666,7 +685,7 @@ export default function PassportExplorer() {
                   </p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {items.map((c) => {
-                      const on = creds.includes(c.id);
+                      const on = creds.some((x) => parseCred(x).base === c.id);
                       return (
                         <button
                           key={c.id}

@@ -1201,6 +1201,7 @@
  "conditional_access": [
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -1218,6 +1219,7 @@
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -1227,14 +1229,15 @@
     "type": "visa",
     "subtype": "any valid US visa or US residency permit/Green Card"
    },
-   "level": "eta",
+   "level": "e_visa",
    "max_stay_days": 30,
-   "conditions": "Holder must have a valid US visa or US residency at the time of Hayya e-visa issuance (not merely at time of travel). Passport must be valid for at least 3 months from date of arrival. Return flight ticket required. Fee QAR 100. Single entry. Hayya A3 (Visa with ETA) applies. Credential must be valid when e-visa is received, not only at travel date. This applies to nationalities that do NOT otherwise qualify for unconditional visa-free or visa-on-arrival entry.",
+   "conditions": "Holder must have a valid US visa or US residency at the time of Hayya e-visa issuance (not merely at time of travel). Passport must be valid for at least 3 months from date of arrival. Return flight ticket required. Fee QAR 100. Single entry. Hayya A3 (Visa with ETA) applies. Credential must be valid when e-visa is received, not only at travel date. This applies to nationalities that do NOT otherwise qualify for unconditional visa-free or visa-on-arrival entry. Level set to e_visa because the Hayya A3 'Visa with ETA' is a paid (QAR 100) online application. NOTE: the cited hayya.qa FAQ page no longer states the A3 rules and no official page could be fetched to re-verify them on 2026-12-12.",
    "source_url": "https://hayya.qa/en/faq",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -1244,14 +1247,15 @@
     "type": "visa",
     "subtype": "any valid UK visa or UK residency"
    },
-   "level": "eta",
+   "level": "e_visa",
    "max_stay_days": 30,
-   "conditions": "Holder must have a valid UK visa or UK residency at the time of Hayya e-visa issuance. Passport must be valid for at least 3 months from date of arrival. Return flight ticket required. Fee QAR 100. Single entry. Hayya A3 (Visa with ETA) applies. Credential must be valid when e-visa is received, not only at travel date.",
+   "conditions": "Holder must have a valid UK visa or UK residency at the time of Hayya e-visa issuance. Passport must be valid for at least 3 months from date of arrival. Return flight ticket required. Fee QAR 100. Single entry. Hayya A3 (Visa with ETA) applies. Credential must be valid when e-visa is received, not only at travel date. Level set to e_visa because the Hayya A3 'Visa with ETA' is a paid (QAR 100) online application. NOTE: the cited hayya.qa FAQ page no longer states the A3 rules and no official page could be fetched to re-verify them on 2026-12-12.",
    "source_url": "https://hayya.qa/en/faq",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -1261,14 +1265,15 @@
     "type": "visa",
     "subtype": "any valid Canadian visa or Canadian residency"
    },
-   "level": "eta",
+   "level": "e_visa",
    "max_stay_days": 30,
-   "conditions": "Holder must have a valid Canadian visa or Canadian residency at the time of Hayya e-visa issuance. Passport must be valid for at least 3 months from date of arrival. Return flight ticket required. Fee QAR 100. Single entry. Hayya A3 (Visa with ETA) applies. Credential must be valid when e-visa is received, not only at travel date.",
+   "conditions": "Holder must have a valid Canadian visa or Canadian residency at the time of Hayya e-visa issuance. Passport must be valid for at least 3 months from date of arrival. Return flight ticket required. Fee QAR 100. Single entry. Hayya A3 (Visa with ETA) applies. Credential must be valid when e-visa is received, not only at travel date. Level set to e_visa because the Hayya A3 'Visa with ETA' is a paid (QAR 100) online application. NOTE: the cited hayya.qa FAQ page no longer states the A3 rules and no official page could be fetched to re-verify them on 2026-12-12.",
    "source_url": "https://hayya.qa/en/faq",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -1278,14 +1283,15 @@
     "type": "visa",
     "subtype": "any valid Schengen visa or Schengen area residency permit"
    },
-   "level": "eta",
+   "level": "e_visa",
    "max_stay_days": 30,
-   "conditions": "Holder must have a valid Schengen visa or Schengen area residency at the time of Hayya e-visa issuance. Passport must be valid for at least 3 months from date of arrival. Return flight ticket required. Fee QAR 100. Single entry. Hayya A3 (Visa with ETA) applies. Credential must be valid when e-visa is received, not only at travel date.",
+   "conditions": "Holder must have a valid Schengen visa or Schengen area residency at the time of Hayya e-visa issuance. Passport must be valid for at least 3 months from date of arrival. Return flight ticket required. Fee QAR 100. Single entry. Hayya A3 (Visa with ETA) applies. Credential must be valid when e-visa is received, not only at travel date. Level set to e_visa because the Hayya A3 'Visa with ETA' is a paid (QAR 100) online application. NOTE: the cited hayya.qa FAQ page no longer states the A3 rules and no official page could be fetched to re-verify them on 2026-12-12.",
    "source_url": "https://hayya.qa/en/faq",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -1295,14 +1301,15 @@
     "type": "visa",
     "subtype": "any valid Australian visa or Australian residency"
    },
-   "level": "eta",
+   "level": "e_visa",
    "max_stay_days": 30,
-   "conditions": "Holder must have a valid Australian visa or Australian residency at the time of Hayya e-visa issuance. Passport must be valid for at least 3 months from date of arrival. Return flight ticket required. Fee QAR 100. Single entry. Hayya A3 (Visa with ETA) applies. Credential must be valid when e-visa is received, not only at travel date.",
+   "conditions": "Holder must have a valid Australian visa or Australian residency at the time of Hayya e-visa issuance. Passport must be valid for at least 3 months from date of arrival. Return flight ticket required. Fee QAR 100. Single entry. Hayya A3 (Visa with ETA) applies. Credential must be valid when e-visa is received, not only at travel date. Level set to e_visa because the Hayya A3 'Visa with ETA' is a paid (QAR 100) online application. NOTE: the cited hayya.qa FAQ page no longer states the A3 rules and no official page could be fetched to re-verify them on 2026-12-12.",
    "source_url": "https://hayya.qa/en/faq",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -1312,9 +1319,9 @@
     "type": "visa",
     "subtype": "any valid New Zealand visa or New Zealand residency"
    },
-   "level": "eta",
+   "level": "e_visa",
    "max_stay_days": 30,
-   "conditions": "Holder must have a valid New Zealand visa or New Zealand residency at the time of Hayya e-visa issuance. Passport must be valid for at least 3 months from date of arrival. Return flight ticket required. Fee QAR 100. Single entry. Hayya A3 (Visa with ETA) applies. Credential must be valid when e-visa is received, not only at travel date.",
+   "conditions": "Holder must have a valid New Zealand visa or New Zealand residency at the time of Hayya e-visa issuance. Passport must be valid for at least 3 months from date of arrival. Return flight ticket required. Fee QAR 100. Single entry. Hayya A3 (Visa with ETA) applies. Credential must be valid when e-visa is received, not only at travel date. Level set to e_visa because the Hayya A3 'Visa with ETA' is a paid (QAR 100) online application. NOTE: the cited hayya.qa FAQ page no longer states the A3 rules and no official page could be fetched to re-verify them on 2026-12-12.",
    "source_url": "https://hayya.qa/en/faq",
    "source_official": true
   },

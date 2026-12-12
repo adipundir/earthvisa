@@ -533,6 +533,7 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -548,6 +549,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["ATG", "ARG", "BRA", "CRI", "IDN", "MYS", "MEX", "MAR", "PAN", "PHL", "KNA", "LCA", "VCT", "SYC", "THA", "TTO", "URY"],
       "passport_types": ["ordinary"],
       "credential": {
@@ -563,12 +565,15 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["ATG", "ARG", "BRA", "CRI", "IDN", "MYS", "MEX", "MAR", "PAN", "PHL", "KNA", "LCA", "VCT", "SYC", "THA", "TTO", "URY"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Canada",
         "type": "visa",
-        "subtype": "Canadian visitor visa (temporary resident visa) held in the past 10 years (even if expired)"
+        "subtype": "Canadian visitor visa (temporary resident visa) held in the past 10 years (even if expired)",
+        "accepts_expired": true,
+        "expired_within_years": 10
       },
       "level": "eta",
       "max_stay_days": 180,
@@ -578,6 +583,7 @@
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": ["IDN", "PHL", "THA", "TWN"],
       "passport_types": ["ordinary"],
       "credential": {
@@ -585,10 +591,26 @@
         "type": "visa",
         "subtype": "valid US visa"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
       "conditions": "Transit Without Visa (TWOV) Program: Citizens of Indonesia, Philippines, Thailand, and Taiwan (holding a passport without a personal identification number) may transit through Canada without a Canadian visa if they hold a valid US visa and are travelling to/from the United States. Requirements: (1) hold a valid US visa; (2) have a confirmed airline ticket for a flight to/from the US that leaves Canada within 24 hours of arrival; (3) travel with a participating airline (Air Canada, Air Canada Rouge, Air China, Cathay Pacific, China Airlines, China Eastern, China Southern, Hainan Airlines, Jazz Air, Philippines Airlines, WestJet, Xiamen Airlines); (4) transit through specific Canadian airports only (Toronto Pearson Terminal 1 only, Vancouver, Calgary, or Winnipeg); (5) must remain in the international sterile transit area and not leave the airport; (6) depart Canada within 24 hours. For travel FROM the US through Canada, traveller must also meet US immigration conditions (entered US with valid visa, no removal/deportation order). This is a transit-only exemption - no entry into Canada permitted. Note: Indonesia nationals who do not meet TWOV requirements must apply for a transit visa (unlike PHL/THA/TWN who in some cases may apply for an eTA).",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit/without-visa/eligibility.html",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": ["China"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "US",
+        "type": "visa",
+        "subtype": "valid US visa"
+      },
+      "level": "visa_free_transit",
+      "max_stay_days": null,
+      "conditions": "China Transit Program (CTP): citizens of the People's Republic of China (passport not issued by Hong Kong or Macao SAR) may transit Canada without a Canadian visa when flying to or from the US. Must hold a valid US visa (or, when connecting from the US, have entered the US on a valid visa without overstaying and not be under a removal order); travel with a participating airline (Air Canada, Air Canada Rouge, Air China, Cathay Pacific, China Airlines, China Eastern, China Southern, Hainan Airlines, Jazz, Philippine Airlines, WestJet, Xiamen Airlines); transit only via Calgary, Montreal (Air Canada flights only), Toronto Pearson Terminal 1, Vancouver or Winnipeg; remain in the international transit area and depart within 24 hours. Transit only - no entry into Canada.",
+      "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit/without-visa/china-transit-eligibility.html",
       "source_official": true
     }
   ],

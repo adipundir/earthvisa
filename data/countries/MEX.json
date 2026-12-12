@@ -559,6 +559,7 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -568,12 +569,13 @@
       },
       "level": "visa_free",
       "max_stay_days": 180,
-      "conditions": "Visa must be valid, multiple-entry, and stamped in passport. Applies to non-lucrative visits (tourism, business, transit, studies, medical treatment). Does NOT apply to temporary residents holding work, student, or family visas who need a Mexican visitor visa.",
+      "conditions": "Visa must be valid, multiple-entry, and stamped in passport. Applies to non-lucrative visits (tourism, business, transit, studies, medical treatment). Does NOT apply to temporary residents holding work, student, or family visas who need a Mexican visitor visa. INM traveller guide: visa must be 'valida y vigente'; 'No se acepta una visa de entrada unica usada' (a used single-entry visa is not accepted).",
       "source_url": "https://consulmex.sre.gob.mx/reinounido/index.php/es/contenido/92-tourist-visa",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -583,12 +585,13 @@
       },
       "level": "visa_free",
       "max_stay_days": 180,
-      "conditions": "Visa must be valid, multiple-entry, and stamped in passport. Applies to non-lucrative visits. Does NOT apply to Tier 4 student, Tier 5, Skilled Worker, Spouse, Family, Investor, Global Talent, Partner, Ancestry, or similar temporary resident visas - those require a separate Mexican visitor visa.",
+      "conditions": "Visa must be valid, multiple-entry, and stamped in passport. Applies to non-lucrative visits. Does NOT apply to Tier 4 student, Tier 5, Skilled Worker, Spouse, Family, Investor, Global Talent, Partner, Ancestry, or similar temporary resident visas - those require a separate Mexican visitor visa. INM traveller guide: visa must be 'valida y vigente'; 'No se acepta una visa de entrada unica usada' (a used single-entry visa is not accepted).",
       "source_url": "https://consulmex.sre.gob.mx/reinounido/index.php/es/contenido/92-tourist-visa",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -598,12 +601,13 @@
       },
       "level": "visa_free",
       "max_stay_days": 180,
-      "conditions": "Visa must be valid, multiple-entry, and stamped in passport. Applies to non-lucrative visits (tourism, business, transit, studies, medical treatment).",
+      "conditions": "Visa must be valid, multiple-entry, and stamped in passport. Applies to non-lucrative visits (tourism, business, transit, studies, medical treatment). INM traveller guide: visa must be 'valida y vigente'; 'No se acepta una visa de entrada unica usada' (a used single-entry visa is not accepted).",
       "source_url": "https://consulmex.sre.gob.mx/reinounido/index.php/es/contenido/92-tourist-visa",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -613,12 +617,13 @@
       },
       "level": "visa_free",
       "max_stay_days": 180,
-      "conditions": "Visa must be valid, multiple-entry, and stamped in passport. Applies to non-lucrative visits (tourism, business, transit, studies, medical treatment).",
+      "conditions": "Visa must be valid, multiple-entry, and stamped in passport. Applies to non-lucrative visits (tourism, business, transit, studies, medical treatment). INM traveller guide: visa must be 'valida y vigente'; 'No se acepta una visa de entrada unica usada' (a used single-entry visa is not accepted).",
       "source_url": "https://consulmex.sre.gob.mx/reinounido/index.php/es/contenido/92-tourist-visa",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -628,12 +633,13 @@
       },
       "level": "visa_free",
       "max_stay_days": 180,
-      "conditions": "Visa must be valid, multiple-entry, and stamped in passport. Applies to non-lucrative visits (tourism, business, transit, studies, medical treatment). Type D (long-stay national visa) is not listed and is NOT included.",
+      "conditions": "Visa must be valid, multiple-entry, and stamped in passport. Applies to non-lucrative visits (tourism, business, transit, studies, medical treatment). Type D (long-stay national visa) is not listed and is NOT included. INM traveller guide: visa must be 'valida y vigente'; 'No se acepta una visa de entrada unica usada' (a used single-entry visa is not accepted).",
       "source_url": "https://consulmex.sre.gob.mx/reinounido/index.php/es/contenido/92-tourist-visa",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -643,12 +649,13 @@
       },
       "level": "visa_free",
       "max_stay_days": 180,
-      "conditions": "Permanent residents of the USA of any nationality do not require a Mexican visa for tourism, business, or transit. Valid PR card must be presented.",
-      "source_url": "https://consulmex.sre.gob.mx/reinounido/index.php/es/contenido/92-tourist-visa",
+      "conditions": "Permanent residents of the USA of any nationality do not require a Mexican visa for tourism, business, or transit. Valid PR card must be presented. INM (gob.mx/inm) traveller guide: exempt from the Mexican visa are 'Personas con residencia permanente en Canada, Estados Unidos de America, Japon, Reino Unido..., cualquiera de los paises que integran el espacio Schengen, asi como, los paises miembros de la Alianza del Pacifico' (Art. 37 Ley de Migracion).",
+      "source_url": "https://www.gob.mx/cms/uploads/attachment/file/863649/OCTUBRE_GUIA_DEL_VIAJERO.pdf",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -658,12 +665,13 @@
       },
       "level": "visa_free",
       "max_stay_days": 180,
-      "conditions": "Permanent residents of Canada of any nationality do not require a Mexican visa for tourism, business, or transit. Valid PR card must be presented.",
-      "source_url": "https://consulmex.sre.gob.mx/reinounido/index.php/es/contenido/92-tourist-visa",
+      "conditions": "Permanent residents of Canada of any nationality do not require a Mexican visa for tourism, business, or transit. Valid PR card must be presented. INM (gob.mx/inm) traveller guide: exempt from the Mexican visa are 'Personas con residencia permanente en Canada, Estados Unidos de America, Japon, Reino Unido..., cualquiera de los paises que integran el espacio Schengen, asi como, los paises miembros de la Alianza del Pacifico' (Art. 37 Ley de Migracion).",
+      "source_url": "https://www.gob.mx/cms/uploads/attachment/file/863649/OCTUBRE_GUIA_DEL_VIAJERO.pdf",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -673,12 +681,13 @@
       },
       "level": "visa_free",
       "max_stay_days": 180,
-      "conditions": "Permanent residents of Japan of any nationality do not require a Mexican visa for tourism, business, or transit.",
-      "source_url": "https://consulmex.sre.gob.mx/reinounido/index.php/es/contenido/92-tourist-visa",
+      "conditions": "Permanent residents of Japan of any nationality do not require a Mexican visa for tourism, business, or transit. INM (gob.mx/inm) traveller guide: exempt from the Mexican visa are 'Personas con residencia permanente en Canada, Estados Unidos de America, Japon, Reino Unido..., cualquiera de los paises que integran el espacio Schengen, asi como, los paises miembros de la Alianza del Pacifico' (Art. 37 Ley de Migracion).",
+      "source_url": "https://www.gob.mx/cms/uploads/attachment/file/863649/OCTUBRE_GUIA_DEL_VIAJERO.pdf",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -688,12 +697,13 @@
       },
       "level": "visa_free",
       "max_stay_days": 180,
-      "conditions": "Permanent residents of the United Kingdom (ILR/ILE) of any nationality do not require a Mexican visa. At Mexican port of entry, immigration authorities will request the Share code and printed Immigration Status document; a mobile phone with internet access is strongly advised.",
-      "source_url": "https://consulmex.sre.gob.mx/reinounido/index.php/es/contenido/92-tourist-visa",
+      "conditions": "Permanent residents of the United Kingdom (ILR/ILE) of any nationality do not require a Mexican visa. At Mexican port of entry, immigration authorities will request the Share code and printed Immigration Status document; a mobile phone with internet access is strongly advised. INM (gob.mx/inm) traveller guide: exempt from the Mexican visa are 'Personas con residencia permanente en Canada, Estados Unidos de America, Japon, Reino Unido..., cualquiera de los paises que integran el espacio Schengen, asi como, los paises miembros de la Alianza del Pacifico' (Art. 37 Ley de Migracion).",
+      "source_url": "https://www.gob.mx/cms/uploads/attachment/file/863649/OCTUBRE_GUIA_DEL_VIAJERO.pdf",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -703,12 +713,13 @@
       },
       "level": "visa_free",
       "max_stay_days": 180,
-      "conditions": "Permanent residents of any Schengen Area country of any nationality do not require a Mexican visa for tourism, business, or transit.",
-      "source_url": "https://consulmex.sre.gob.mx/reinounido/index.php/es/contenido/92-tourist-visa",
+      "conditions": "Permanent residents of any Schengen Area country of any nationality do not require a Mexican visa for tourism, business, or transit. INM (gob.mx/inm) traveller guide: exempt from the Mexican visa are 'Personas con residencia permanente en Canada, Estados Unidos de America, Japon, Reino Unido..., cualquiera de los paises que integran el espacio Schengen, asi como, los paises miembros de la Alianza del Pacifico' (Art. 37 Ley de Migracion).",
+      "source_url": "https://www.gob.mx/cms/uploads/attachment/file/863649/OCTUBRE_GUIA_DEL_VIAJERO.pdf",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -718,12 +729,13 @@
       },
       "level": "visa_free",
       "max_stay_days": 180,
-      "conditions": "Permanent residents of Chile (Pacific Alliance member) of any nationality do not require a Mexican visa for tourism, business, or transit.",
-      "source_url": "https://consulmex.sre.gob.mx/reinounido/index.php/es/contenido/92-tourist-visa",
+      "conditions": "Permanent residents of Chile (Pacific Alliance member) of any nationality do not require a Mexican visa for tourism, business, or transit. INM (gob.mx/inm) traveller guide: exempt from the Mexican visa are 'Personas con residencia permanente en Canada, Estados Unidos de America, Japon, Reino Unido..., cualquiera de los paises que integran el espacio Schengen, asi como, los paises miembros de la Alianza del Pacifico' (Art. 37 Ley de Migracion).",
+      "source_url": "https://www.gob.mx/cms/uploads/attachment/file/863649/OCTUBRE_GUIA_DEL_VIAJERO.pdf",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -733,12 +745,13 @@
       },
       "level": "visa_free",
       "max_stay_days": 180,
-      "conditions": "Permanent residents of Colombia (Pacific Alliance member) of any nationality do not require a Mexican visa for tourism, business, or transit.",
-      "source_url": "https://consulmex.sre.gob.mx/reinounido/index.php/es/contenido/92-tourist-visa",
+      "conditions": "Permanent residents of Colombia (Pacific Alliance member) of any nationality do not require a Mexican visa for tourism, business, or transit. INM (gob.mx/inm) traveller guide: exempt from the Mexican visa are 'Personas con residencia permanente en Canada, Estados Unidos de America, Japon, Reino Unido..., cualquiera de los paises que integran el espacio Schengen, asi como, los paises miembros de la Alianza del Pacifico' (Art. 37 Ley de Migracion).",
+      "source_url": "https://www.gob.mx/cms/uploads/attachment/file/863649/OCTUBRE_GUIA_DEL_VIAJERO.pdf",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -748,8 +761,8 @@
       },
       "level": "visa_free",
       "max_stay_days": 180,
-      "conditions": "Permanent residents of Peru (Pacific Alliance member) of any nationality do not require a Mexican visa for tourism, business, or transit. Note: Peru's own nationals had visa-free access suspended April 20, 2024 - this PR-holder exemption for third-country nationals is listed in the official SAE page.",
-      "source_url": "https://www.gob.mx/inm/acciones-y-programas/sistema-de-autorizacion-electronica-sae",
+      "conditions": "Permanent residents of Peru (Pacific Alliance member) of any nationality do not require a Mexican visa for tourism, business, or transit. Note: Peru's own nationals had visa-free access suspended April 20, 2024 - this PR-holder exemption for third-country nationals is listed in the official SAE page. INM (gob.mx/inm) traveller guide: exempt from the Mexican visa are 'Personas con residencia permanente en Canada, Estados Unidos de America, Japon, Reino Unido..., cualquiera de los paises que integran el espacio Schengen, asi como, los paises miembros de la Alianza del Pacifico' (Art. 37 Ley de Migracion).",
+      "source_url": "https://www.gob.mx/cms/uploads/attachment/file/863649/OCTUBRE_GUIA_DEL_VIAJERO.pdf",
       "source_official": true
     },
     {

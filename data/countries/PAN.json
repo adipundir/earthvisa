@@ -1322,6 +1322,7 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -1337,6 +1338,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -1352,6 +1354,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -1367,6 +1370,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -1382,6 +1386,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -1397,6 +1402,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -1412,6 +1418,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -1427,6 +1434,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -1442,6 +1450,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -1452,6 +1461,118 @@
       "level": "visa_free",
       "max_stay_days": 30,
       "conditions": "Traveller must hold a valid visa issued by the Republic of Singapore. As of Executive Decree 196 of October 28, 2024 (modifying Executive Decree 521 of August 6, 2018), prior-use, multiple-entry, and 6-month validity requirements are removed; any valid visa is sufficient. Passport must have minimum 3 months validity. Proof of economic solvency of at least USD 500 required. Round-trip ticket required.",
+      "source_url": "https://www.embassyofpanama.org/visas-1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Canada",
+        "type": "residence_permit",
+        "subtype": "valid Canadian residence (incl. PR card)"
+      },
+      "level": "visa_free",
+      "max_stay_days": 30,
+      "conditions": "Executive Decree 521 of 6 August 2018, Art. 1: any national who requires a visa for Panama and holds a valid visa or residence duly issued by Canada, the US, Australia, the Republic of Korea, Japan, the UK, Singapore or any EU member state may enter Panama. Passport valid at least 3 months, proof of economic solvency of at least USD 500, round-trip ticket. Maximum stay 30 days.",
+      "source_url": "https://www.embassyofpanama.org/visas-1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "UK",
+        "type": "residence_permit",
+        "subtype": "valid UK residence permit"
+      },
+      "level": "visa_free",
+      "max_stay_days": 30,
+      "conditions": "Executive Decree 521 of 6 August 2018, Art. 1: any national who requires a visa for Panama and holds a valid visa or residence duly issued by Canada, the US, Australia, the Republic of Korea, Japan, the UK, Singapore or any EU member state may enter Panama. Passport valid at least 3 months, proof of economic solvency of at least USD 500, round-trip ticket. Maximum stay 30 days.",
+      "source_url": "https://www.embassyofpanama.org/visas-1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "EU",
+        "type": "residence_permit",
+        "subtype": "valid residence permit of an EU member state"
+      },
+      "level": "visa_free",
+      "max_stay_days": 30,
+      "conditions": "Executive Decree 521 of 6 August 2018, Art. 1: any national who requires a visa for Panama and holds a valid visa or residence duly issued by Canada, the US, Australia, the Republic of Korea, Japan, the UK, Singapore or any EU member state may enter Panama. Passport valid at least 3 months, proof of economic solvency of at least USD 500, round-trip ticket. Maximum stay 30 days.",
+      "source_url": "https://www.embassyofpanama.org/visas-1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Australia",
+        "type": "residence_permit",
+        "subtype": "valid Australian residence"
+      },
+      "level": "visa_free",
+      "max_stay_days": 30,
+      "conditions": "Executive Decree 521 of 6 August 2018, Art. 1: any national who requires a visa for Panama and holds a valid visa or residence duly issued by Canada, the US, Australia, the Republic of Korea, Japan, the UK, Singapore or any EU member state may enter Panama. Passport valid at least 3 months, proof of economic solvency of at least USD 500, round-trip ticket. Maximum stay 30 days.",
+      "source_url": "https://www.embassyofpanama.org/visas-1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Japan",
+        "type": "residence_permit",
+        "subtype": "valid Japanese residence card"
+      },
+      "level": "visa_free",
+      "max_stay_days": 30,
+      "conditions": "Executive Decree 521 of 6 August 2018, Art. 1: any national who requires a visa for Panama and holds a valid visa or residence duly issued by Canada, the US, Australia, the Republic of Korea, Japan, the UK, Singapore or any EU member state may enter Panama. Passport valid at least 3 months, proof of economic solvency of at least USD 500, round-trip ticket. Maximum stay 30 days.",
+      "source_url": "https://www.embassyofpanama.org/visas-1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "South Korea",
+        "type": "residence_permit",
+        "subtype": "valid Korean residence card"
+      },
+      "level": "visa_free",
+      "max_stay_days": 30,
+      "conditions": "Executive Decree 521 of 6 August 2018, Art. 1: any national who requires a visa for Panama and holds a valid visa or residence duly issued by Canada, the US, Australia, the Republic of Korea, Japan, the UK, Singapore or any EU member state may enter Panama. Passport valid at least 3 months, proof of economic solvency of at least USD 500, round-trip ticket. Maximum stay 30 days.",
+      "source_url": "https://www.embassyofpanama.org/visas-1",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Singapore",
+        "type": "residence_permit",
+        "subtype": "valid Singapore residence pass"
+      },
+      "level": "visa_free",
+      "max_stay_days": 30,
+      "conditions": "Executive Decree 521 of 6 August 2018, Art. 1: any national who requires a visa for Panama and holds a valid visa or residence duly issued by Canada, the US, Australia, the Republic of Korea, Japan, the UK, Singapore or any EU member state may enter Panama. Passport valid at least 3 months, proof of economic solvency of at least USD 500, round-trip ticket. Maximum stay 30 days.",
       "source_url": "https://www.embassyofpanama.org/visas-1",
       "source_official": true
     },

@@ -406,40 +406,41 @@
  ],
  "conditional_access": [
   {
-   "basis": "special_status",
-   "eligible_nationalities": [
-    "any"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": null,
-   "level": "visa_free",
-   "max_stay_days": null,
-   "conditions": "Entry Permit (visa-free) granted to foreign nationals of Afghan origin under specific conditions: (1) birthplace listed as Afghanistan on passport, or (2) birthplace not listed as Afghanistan but holder of Afghan identification card (Tazkira), Afghan passport, or certificate of identity from Afghan diplomatic/consular missions abroad. Afghan nationals who have relinquished citizenship are treated as foreign nationals for visa purposes and do not qualify.",
-   "source_url": "https://mfa.gov.af/en/page/38993",
-   "source_official": true
+    "basis": "special_status",
+    "eligible_nationalities": [
+      "any"
+    ],
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": null,
+    "level": "visa_free",
+    "max_stay_days": null,
+    "conditions": "Entry Permit (visa-free) granted to foreign nationals of Afghan origin under specific conditions: (1) birthplace listed as Afghanistan on passport, or (2) birthplace not listed as Afghanistan but holder of Afghan identification card (Tazkira), Afghan passport, or certificate of identity from Afghan diplomatic/consular missions abroad. Afghan nationals who have relinquished citizenship are treated as foreign nationals for visa purposes and do not qualify.",
+    "source_url": "https://mfa.gov.af/en/page/38993",
+    "source_official": true
   },
   {
-   "basis": "credential",
-   "eligible_nationalities": [
-    "any"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "domestic organization or international organization operating in Afghanistan",
-    "type": "visa",
-    "subtype": "official letter from a domestic organization or official invitation from an international organization operating in Afghanistan"
-   },
-   "level": "visa_on_arrival",
-   "max_stay_days": 30,
-   "conditions": "Arrival Visa (visa on arrival) is issued based on an official letter from a domestic organization or an official invitation from an international organization operating in Afghanistan. Granted with approval of the Ministry of Foreign Affairs at Kabul International Airport only. Validity: one month. Fee: USD 200.",
-   "source_url": "https://mfa.gov.af/en/page/38942",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": [
+      "any"
+    ],
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "domestic organization or international organization operating in Afghanistan",
+      "type": "visa",
+      "subtype": "official letter from a domestic organization or official invitation from an international organization operating in Afghanistan"
+    },
+    "level": "visa_on_arrival",
+    "max_stay_days": 30,
+    "conditions": "Arrival Visa (visa on arrival) is issued based on an official letter from a domestic organization or an official invitation from an international organization operating in Afghanistan. Granted with approval of the Ministry of Foreign Affairs at Kabul International Airport only. Validity: one month. Fee: USD 200.",
+    "source_url": "https://mfa.gov.af/en/page/38942",
+    "source_official": true
   }
- ],
+],
  "cbi": {
   "has_program": false,
   "program_name": "",

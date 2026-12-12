@@ -710,6 +710,7 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -717,14 +718,15 @@
         "type": "visa",
         "subtype": "any valid visa"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": 2,
-      "conditions": "TWOV (Transit Without Visa) scheme - landside transit only. Applicant must: (a) arrive and depart by air; (b) be genuinely in transit to another country on a reasonable transit route; (c) not access public funds/medical treatment/work/study in the UK; (d) intend and be able to leave the UK before 23:59 on the day after arrival; (e) have a confirmed onward flight departing before 23:59 the next day; (f) be assured entry to their destination. Must be travelling to or from (or on part of a reasonable journey to or from) the USA. Physical visa only - electronic visas (including printed versions) not accepted. Note: Syrian nationals holding a B1 or B2 US visa are EXCLUDED from this rule (TWOV 4). Source: Annex A, Home Office Transit Guidance v9, 25 March 2026.",
-      "source_url": "https://assets.publishing.service.gov.uk/media/68ee287d2adc28a81b4ad04a/Transit.pdf",
+      "conditions": "TRANSIT ONLY - does NOT allow a visit to the UK. Exempts visa nationals from the Direct Airside Transit Visa (airside, same-day onward flight) and, under the Transit Without Visa concession, from the Visitor in Transit visa (landside, must leave before 23:59 the day after arrival, onward flight booked). TWOV (Transit Without Visa) scheme - landside transit only. Applicant must: (a) arrive and depart by air; (b) be genuinely in transit to another country on a reasonable transit route; (c) not access public funds/medical treatment/work/study in the UK; (d) intend and be able to leave the UK before 23:59 on the day after arrival; (e) have a confirmed onward flight departing before 23:59 the next day; (f) be assured entry to their destination. Must be travelling to or from (or on part of a reasonable journey to or from) the USA. Physical visa only - electronic visas (including printed versions) not accepted. Note: Syrian nationals holding a B1 or B2 US visa are EXCLUDED from this rule (TWOV 4). Source: Annex A, Home Office Transit Guidance v9, 25 March 2026.",
+      "source_url": "https://www.gov.uk/government/publications/uk-visa-requirements-list-for-carriers/uk-visa-requirements-for-international-carriers",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -732,14 +734,15 @@
         "type": "visa",
         "subtype": "any valid visa"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": 2,
-      "conditions": "TWOV (Transit Without Visa) scheme - landside transit only. Must be travelling to or from (or on part of a reasonable journey to or from) Canada. All TWOV 2 base requirements apply: arrive/depart by air, genuinely in transit, no work/study/public funds, leave before 23:59 next day, confirmed onward flight, assured entry to destination. Physical visa only - electronic visas not accepted. Source: TWOV 3(a)/(b), Home Office Transit Guidance v9, 25 March 2026.",
-      "source_url": "https://assets.publishing.service.gov.uk/media/68ee287d2adc28a81b4ad04a/Transit.pdf",
+      "conditions": "TRANSIT ONLY - does NOT allow a visit to the UK. Exempts visa nationals from the Direct Airside Transit Visa (airside, same-day onward flight) and, under the Transit Without Visa concession, from the Visitor in Transit visa (landside, must leave before 23:59 the day after arrival, onward flight booked). TWOV (Transit Without Visa) scheme - landside transit only. Must be travelling to or from (or on part of a reasonable journey to or from) Canada. All TWOV 2 base requirements apply: arrive/depart by air, genuinely in transit, no work/study/public funds, leave before 23:59 next day, confirmed onward flight, assured entry to destination. Physical visa only - electronic visas not accepted. Source: TWOV 3(a)/(b), Home Office Transit Guidance v9, 25 March 2026.",
+      "source_url": "https://www.gov.uk/government/publications/uk-visa-requirements-list-for-carriers/uk-visa-requirements-for-international-carriers",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -747,14 +750,15 @@
         "type": "visa",
         "subtype": "any valid visa"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": 2,
-      "conditions": "TWOV (Transit Without Visa) scheme - landside transit only. Must be travelling to or from (or on part of a reasonable journey to or from) Australia. All TWOV 2 base requirements apply: arrive/depart by air, genuinely in transit, no work/study/public funds, leave before 23:59 next day, confirmed onward flight, assured entry to destination. Physical visa only - electronic visas not accepted. Source: TWOV 3(a)/(b), Home Office Transit Guidance v9, 25 March 2026.",
-      "source_url": "https://assets.publishing.service.gov.uk/media/68ee287d2adc28a81b4ad04a/Transit.pdf",
+      "conditions": "TRANSIT ONLY - does NOT allow a visit to the UK. Exempts visa nationals from the Direct Airside Transit Visa (airside, same-day onward flight) and, under the Transit Without Visa concession, from the Visitor in Transit visa (landside, must leave before 23:59 the day after arrival, onward flight booked). TWOV (Transit Without Visa) scheme - landside transit only. Must be travelling to or from (or on part of a reasonable journey to or from) Australia. All TWOV 2 base requirements apply: arrive/depart by air, genuinely in transit, no work/study/public funds, leave before 23:59 next day, confirmed onward flight, assured entry to destination. Physical visa only - electronic visas not accepted. Source: TWOV 3(a)/(b), Home Office Transit Guidance v9, 25 March 2026.",
+      "source_url": "https://www.gov.uk/government/publications/uk-visa-requirements-list-for-carriers/uk-visa-requirements-for-international-carriers",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -762,14 +766,15 @@
         "type": "visa",
         "subtype": "any valid visa"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": 2,
-      "conditions": "TWOV (Transit Without Visa) scheme - landside transit only. Must be travelling to or from (or on part of a reasonable journey to or from) New Zealand. All TWOV 2 base requirements apply: arrive/depart by air, genuinely in transit, no work/study/public funds, leave before 23:59 next day, confirmed onward flight, assured entry to destination. Physical visa only - electronic visas not accepted. Source: TWOV 3(a)/(b), Home Office Transit Guidance v9, 25 March 2026.",
-      "source_url": "https://assets.publishing.service.gov.uk/media/68ee287d2adc28a81b4ad04a/Transit.pdf",
+      "conditions": "TRANSIT ONLY - does NOT allow a visit to the UK. Exempts visa nationals from the Direct Airside Transit Visa (airside, same-day onward flight) and, under the Transit Without Visa concession, from the Visitor in Transit visa (landside, must leave before 23:59 the day after arrival, onward flight booked). TWOV (Transit Without Visa) scheme - landside transit only. Must be travelling to or from (or on part of a reasonable journey to or from) New Zealand. All TWOV 2 base requirements apply: arrive/depart by air, genuinely in transit, no work/study/public funds, leave before 23:59 next day, confirmed onward flight, assured entry to destination. Physical visa only - electronic visas not accepted. Source: TWOV 3(a)/(b), Home Office Transit Guidance v9, 25 March 2026.",
+      "source_url": "https://www.gov.uk/government/publications/uk-visa-requirements-list-for-carriers/uk-visa-requirements-for-international-carriers",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -777,14 +782,15 @@
         "type": "permanent_resident",
         "subtype": "I-551 Green Card (issued on or after 21 April 1998)"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": 2,
-      "conditions": "TWOV scheme - landside transit only. Holder must present: a valid USA I-551 Permanent Resident Card issued on or after 21 April 1998; OR a valid USA I-551 temporary immigrant visa (wet-ink stamp version NOT accepted); OR an expired I-551 card (issued on/after 21 April 1998) accompanied by a valid I-797 letter authorising extension of permanent residency; OR a valid standalone US immigration Form 155A/155B attached to a sealed brown envelope. All TWOV 2 base requirements apply. Physical documents only - electronic versions not accepted. Source: TWOV 3(d)/(e)/(f)/(g), Home Office Transit Guidance v9, 25 March 2026.",
-      "source_url": "https://assets.publishing.service.gov.uk/media/68ee287d2adc28a81b4ad04a/Transit.pdf",
+      "conditions": "TRANSIT ONLY - does NOT allow a visit to the UK. Exempts visa nationals from the Direct Airside Transit Visa (airside, same-day onward flight) and, under the Transit Without Visa concession, from the Visitor in Transit visa (landside, must leave before 23:59 the day after arrival, onward flight booked). TWOV scheme - landside transit only. Holder must present: a valid USA I-551 Permanent Resident Card issued on or after 21 April 1998; OR a valid USA I-551 temporary immigrant visa (wet-ink stamp version NOT accepted); OR an expired I-551 card (issued on/after 21 April 1998) accompanied by a valid I-797 letter authorising extension of permanent residency; OR a valid standalone US immigration Form 155A/155B attached to a sealed brown envelope. All TWOV 2 base requirements apply. Physical documents only - electronic versions not accepted. Source: TWOV 3(d)/(e)/(f)/(g), Home Office Transit Guidance v9, 25 March 2026.",
+      "source_url": "https://www.gov.uk/government/publications/uk-visa-requirements-list-for-carriers/uk-visa-requirements-for-international-carriers",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -792,14 +798,15 @@
         "type": "permanent_resident",
         "subtype": "Permanent Resident Card (issued after 28 June 2002)"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": 2,
-      "conditions": "TWOV scheme - landside transit only. Must hold a valid Canadian Permanent Resident Card issued after 28 June 2002 (citizenship cards not accepted). No requirement to travel to/from Canada for PR card holders (unlike visa holders). All TWOV 2 base requirements apply. Physical documents only - electronic versions not accepted. Source: TWOV 3(c)(ii), Home Office Transit Guidance v9, 25 March 2026.",
-      "source_url": "https://assets.publishing.service.gov.uk/media/68ee287d2adc28a81b4ad04a/Transit.pdf",
+      "conditions": "TRANSIT ONLY - does NOT allow a visit to the UK. Exempts visa nationals from the Direct Airside Transit Visa (airside, same-day onward flight) and, under the Transit Without Visa concession, from the Visitor in Transit visa (landside, must leave before 23:59 the day after arrival, onward flight booked). TWOV scheme - landside transit only. Must hold a valid Canadian Permanent Resident Card issued after 28 June 2002 (citizenship cards not accepted). No requirement to travel to/from Canada for PR card holders (unlike visa holders). All TWOV 2 base requirements apply. Physical documents only - electronic versions not accepted. Source: TWOV 3(c)(ii), Home Office Transit Guidance v9, 25 March 2026.",
+      "source_url": "https://www.gov.uk/government/publications/uk-visa-requirements-list-for-carriers/uk-visa-requirements-for-international-carriers",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -807,14 +814,15 @@
         "type": "permanent_resident",
         "subtype": "Permanent Resident Visa"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": 2,
-      "conditions": "TWOV scheme - landside transit only. Must hold a valid Australian Permanent Resident Visa. No requirement to travel to/from Australia for PR holders (unlike visa holders). All TWOV 2 base requirements apply. Physical documents only - electronic versions not accepted. Source: TWOV 3(c)(i), Home Office Transit Guidance v9, 25 March 2026.",
-      "source_url": "https://assets.publishing.service.gov.uk/media/68ee287d2adc28a81b4ad04a/Transit.pdf",
+      "conditions": "TRANSIT ONLY - does NOT allow a visit to the UK. Exempts visa nationals from the Direct Airside Transit Visa (airside, same-day onward flight) and, under the Transit Without Visa concession, from the Visitor in Transit visa (landside, must leave before 23:59 the day after arrival, onward flight booked). TWOV scheme - landside transit only. Must hold a valid Australian Permanent Resident Visa. No requirement to travel to/from Australia for PR holders (unlike visa holders). All TWOV 2 base requirements apply. Physical documents only - electronic versions not accepted. Source: TWOV 3(c)(i), Home Office Transit Guidance v9, 25 March 2026.",
+      "source_url": "https://www.gov.uk/government/publications/uk-visa-requirements-list-for-carriers/uk-visa-requirements-for-international-carriers",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -822,14 +830,15 @@
         "type": "permanent_resident",
         "subtype": "Permanent Resident Visa"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": 2,
-      "conditions": "TWOV scheme - landside transit only. Must hold a valid New Zealand Permanent Resident Visa. No requirement to travel to/from New Zealand for PR holders (unlike visa holders). All TWOV 2 base requirements apply. Physical documents only - electronic versions not accepted. Source: TWOV 3(c)(iii), Home Office Transit Guidance v9, 25 March 2026.",
-      "source_url": "https://assets.publishing.service.gov.uk/media/68ee287d2adc28a81b4ad04a/Transit.pdf",
+      "conditions": "TRANSIT ONLY - does NOT allow a visit to the UK. Exempts visa nationals from the Direct Airside Transit Visa (airside, same-day onward flight) and, under the Transit Without Visa concession, from the Visitor in Transit visa (landside, must leave before 23:59 the day after arrival, onward flight booked). TWOV scheme - landside transit only. Must hold a valid New Zealand Permanent Resident Visa. No requirement to travel to/from New Zealand for PR holders (unlike visa holders). All TWOV 2 base requirements apply. Physical documents only - electronic versions not accepted. Source: TWOV 3(c)(iii), Home Office Transit Guidance v9, 25 March 2026.",
+      "source_url": "https://www.gov.uk/government/publications/uk-visa-requirements-list-for-carriers/uk-visa-requirements-for-international-carriers",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -837,14 +846,15 @@
         "type": "residence_permit",
         "subtype": "valid common format residence permit (EEA state or Switzerland, pursuant to Council Regulation (EC) No. 1030/2002)"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": 2,
-      "conditions": "TWOV scheme - landside transit only. Must hold a valid common format residence permit issued by an EEA state or Switzerland pursuant to Council Regulation (EC) No. 1030/2002. All TWOV 2 base requirements apply. Physical documents only - electronic versions not accepted. Source: TWOV 3(h), Home Office Transit Guidance v9, 25 March 2026.",
-      "source_url": "https://assets.publishing.service.gov.uk/media/68ee287d2adc28a81b4ad04a/Transit.pdf",
+      "conditions": "TRANSIT ONLY - does NOT allow a visit to the UK. Exempts visa nationals from the Direct Airside Transit Visa (airside, same-day onward flight) and, under the Transit Without Visa concession, from the Visitor in Transit visa (landside, must leave before 23:59 the day after arrival, onward flight booked). TWOV scheme - landside transit only. Must hold a valid common format residence permit issued by an EEA state or Switzerland pursuant to Council Regulation (EC) No. 1030/2002. All TWOV 2 base requirements apply. Physical documents only - electronic versions not accepted. Source: TWOV 3(h), Home Office Transit Guidance v9, 25 March 2026.",
+      "source_url": "https://www.gov.uk/government/publications/uk-visa-requirements-list-for-carriers/uk-visa-requirements-for-international-carriers",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -852,10 +862,10 @@
         "type": "visa",
         "subtype": "valid uniform format category D visa (EEA state or Switzerland)"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": 2,
-      "conditions": "TWOV scheme - landside transit only. Must hold a valid uniform format Category D (national/long-stay) visa for entry to an EEA state or Switzerland. All TWOV 2 base requirements apply. Physical documents only - electronic versions not accepted. Source: TWOV 3(i), Home Office Transit Guidance v9, 25 March 2026.",
-      "source_url": "https://assets.publishing.service.gov.uk/media/68ee287d2adc28a81b4ad04a/Transit.pdf",
+      "conditions": "TRANSIT ONLY - does NOT allow a visit to the UK. Exempts visa nationals from the Direct Airside Transit Visa (airside, same-day onward flight) and, under the Transit Without Visa concession, from the Visitor in Transit visa (landside, must leave before 23:59 the day after arrival, onward flight booked). TWOV scheme - landside transit only. Must hold a valid uniform format Category D (national/long-stay) visa for entry to an EEA state or Switzerland. All TWOV 2 base requirements apply. Physical documents only - electronic versions not accepted. Source: TWOV 3(i), Home Office Transit Guidance v9, 25 March 2026.",
+      "source_url": "https://www.gov.uk/government/publications/uk-visa-requirements-list-for-carriers/uk-visa-requirements-for-international-carriers",
       "source_official": true
     },
     {
@@ -922,6 +932,22 @@
       "max_stay_days": 180,
       "conditions": "Full visitor entry without a visa (not transit-only). Immigration Rules Appendix Visitor: Visa National List VN 2.2(d): 'people who hold a Service, Temporary Service or Diplomatic passport issued by the Holy See' do not need a visit visa before travelling to the UK as a Visitor. Standard 6-month visitor conditions apply.",
       "source_url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Ireland",
+        "type": "visa",
+        "subtype": "valid Irish biometric visa endorsed BC or BC BIVS"
+      },
+      "level": "visa_free_transit",
+      "max_stay_days": null,
+      "conditions": "TRANSIT ONLY - does NOT allow a visit to the UK. A valid Irish biometric visa endorsed BC or BC BIVS exempts the holder from the UK Direct Airside Transit Visa when transiting to a destination other than Ireland or the Common Travel Area (airside, confirmed onward flight the same day from the same airport).",
+      "source_url": "https://www.gov.uk/government/publications/uk-visa-requirements-list-for-carriers/uk-visa-requirements-for-international-carriers",
       "source_official": true
     }
   ],

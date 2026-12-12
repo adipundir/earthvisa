@@ -133,36 +133,7 @@
   "conditional_access": [
     {
       "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary", "diplomatic", "service"],
-      "credential": {
-        "issuer": "any",
-        "type": "visa",
-        "subtype": "multiple-entry visa"
-      },
-      "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Traveler must hold a valid multiple-entry visa issued by any country. Exempt from eTAS (Electronic Travel Authorisation for Somalia) requirement per ICA/SCAA AIC A 10/2025, effective 3 September 2025. Issuer country and visa class not restricted by official text.",
-      "source_url": "https://aip.scaa.gov.so/eAIC/HC-eAIC-2025-10-A-en-GB.html",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary", "diplomatic", "service"],
-      "credential": {
-        "issuer": "any",
-        "type": "residence_permit",
-        "subtype": "any valid residence permit"
-      },
-      "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Traveler must hold a valid residence permit issued by any country. Exempt from eTAS (Electronic Travel Authorisation for Somalia) requirement per ICA/SCAA AIC A 10/2025, effective 3 September 2025. Issuer country not restricted by official text.",
-      "source_url": "https://aip.scaa.gov.so/eAIC/HC-eAIC-2025-10-A-en-GB.html",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary", "diplomatic", "service"],
       "credential": {

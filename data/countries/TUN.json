@@ -539,8 +539,13 @@
   "conditional_access": [
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["China"],
-      "passport_types": ["diplomatic", "service"],
+      "eligible_nationalities": [
+        "China"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "service"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 30,
@@ -550,29 +555,19 @@
     },
     {
       "basis": "passport_type",
-      "eligible_nationalities": ["India"],
-      "passport_types": ["diplomatic", "official"],
+      "eligible_nationalities": [
+        "India"
+      ],
+      "passport_types": [
+        "diplomatic",
+        "official"
+      ],
       "credential": null,
       "level": "visa_free",
       "max_stay_days": 90,
       "conditions": "Holders of diplomatic and official/special passports issued to Indian nationals may enter Tunisia visa-free for up to 90 days. Bilateral agreement signed 30 April 2015, effective 2 May 2016. Does not apply to ordinary passport holders - Indian citizens with ordinary passports require a visa for Tunisia.",
       "source_url": "https://www.mea.gov.in/bvwa-passport",
       "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "GCC member state (Bahrain, Kuwait, Oman, Qatar, Saudi Arabia, UAE)",
-        "type": "residence_permit",
-        "subtype": "GCC residence permit valid at least 6 months from date of arrival"
-      },
-      "level": "visa_on_arrival",
-      "max_stay_days": 15,
-      "conditions": "Holders of a valid GCC-state residence permit (valid for at least 6 months from arrival date) may obtain a visa on arrival in Tunisia for up to 15 days. Must also have sufficient funds and a confirmed hotel reservation. Announced by Tunisia's tourism minister Selma Elloumi in October 2017/2018. Note: this rule has not been confirmed against an official Tunisian government decree URL (ministry of interior or MFA); the source is a ministerial announcement as reported by Gulf News.",
-      "source_url": "https://gulfnews.com/world/mena/visa-on-arrival-for-gcc-residents-in-tunisia-1.2110258",
-      "source_official": false
     }
   ],
   "cbi": {

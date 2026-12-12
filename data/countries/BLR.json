@@ -831,6 +831,7 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["Egypt", "Gambia", "Haiti", "India", "Iran", "Jordan", "Lebanon", "Namibia", "Pakistan", "Samoa", "South Africa", "Vietnam"],
       "passport_types": ["ordinary"],
       "credential": {
@@ -846,171 +847,7 @@
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["El Salvador"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Russia",
-        "type": "residence_permit",
-        "subtype": "permanent and temporary residence permit in Russia"
-      },
-      "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Holders of a permanent or temporary residence permit issued by Russia may enter Belarus visa-free. Alternatively, a valid US, Canada or Schengen visa also qualifies. Duration not explicitly specified on official page. Note: El Salvador has no unconditional bilateral visa-free agreement with Belarus; access is credential-based only.",
-      "source_url": "https://mfa.gov.by/en/visa/freemove/general/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["El Salvador"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "US",
-        "type": "visa",
-        "subtype": "any valid US visa"
-      },
-      "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Holders of a valid US visa may enter Belarus visa-free. A valid Canada or Schengen visa also qualifies, as does a Russian residence permit (permanent or temporary). Duration not explicitly specified on official page.",
-      "source_url": "https://mfa.gov.by/en/visa/freemove/general/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["El Salvador"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Canada",
-        "type": "visa",
-        "subtype": "any valid Canada visa"
-      },
-      "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Holders of a valid Canadian visa may enter Belarus visa-free. A valid US or Schengen visa also qualifies, as does a Russian residence permit (permanent or temporary). Duration not explicitly specified on official page.",
-      "source_url": "https://mfa.gov.by/en/visa/freemove/general/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["El Salvador"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Schengen",
-        "type": "visa",
-        "subtype": "any valid Schengen visa"
-      },
-      "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Holders of a valid Schengen visa may enter Belarus visa-free. A valid US or Canada visa also qualifies, as does a Russian residence permit (permanent or temporary). Duration not explicitly specified on official page.",
-      "source_url": "https://mfa.gov.by/en/visa/freemove/general/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["Mexico"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "US",
-        "type": "visa",
-        "subtype": "any valid US visa"
-      },
-      "level": "visa_free",
-      "max_stay_days": 180,
-      "conditions": "For tourism, business, cultural or sporting events (non-remunerated activities). Holders of a valid US visa may enter visa-free for up to 180 days. Also qualifies: valid Canada, Japan, UK, or Schengen visa; OR permanent residence document from US, Canada, Japan, UK, Schengen countries, or Pacific Alliance countries (Chile, Colombia, Mexico, Peru).",
-      "source_url": "https://mfa.gov.by/en/visa/freemove/general/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["Mexico"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Canada",
-        "type": "visa",
-        "subtype": "any valid Canada visa"
-      },
-      "level": "visa_free",
-      "max_stay_days": 180,
-      "conditions": "For tourism, business, cultural or sporting events (non-remunerated activities). Holders of a valid Canadian visa may enter visa-free for up to 180 days. Also qualifies: valid US, Japan, UK, or Schengen visa; OR permanent residence from those countries or Pacific Alliance countries.",
-      "source_url": "https://mfa.gov.by/en/visa/freemove/general/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["Mexico"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Japan",
-        "type": "visa",
-        "subtype": "any valid Japan visa"
-      },
-      "level": "visa_free",
-      "max_stay_days": 180,
-      "conditions": "For tourism, business, cultural or sporting events (non-remunerated activities). Holders of a valid Japan visa may enter visa-free for up to 180 days. Also qualifies: valid US, Canada, UK, or Schengen visa; OR permanent residence from those countries or Pacific Alliance countries.",
-      "source_url": "https://mfa.gov.by/en/visa/freemove/general/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["Mexico"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "UK",
-        "type": "visa",
-        "subtype": "any valid UK visa"
-      },
-      "level": "visa_free",
-      "max_stay_days": 180,
-      "conditions": "For tourism, business, cultural or sporting events (non-remunerated activities). Holders of a valid UK visa may enter visa-free for up to 180 days. Also qualifies: valid US, Canada, Japan, or Schengen visa; OR permanent residence from those countries or Pacific Alliance countries.",
-      "source_url": "https://mfa.gov.by/en/visa/freemove/general/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["Mexico"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Schengen",
-        "type": "visa",
-        "subtype": "any valid Schengen visa"
-      },
-      "level": "visa_free",
-      "max_stay_days": 180,
-      "conditions": "For tourism, business, cultural or sporting events (non-remunerated activities). Holders of a valid Schengen visa may enter visa-free for up to 180 days. Also qualifies: valid US, Canada, Japan, or UK visa; OR permanent residence from those countries or Pacific Alliance countries.",
-      "source_url": "https://mfa.gov.by/en/visa/freemove/general/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["Mexico"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "US",
-        "type": "permanent_resident",
-        "subtype": "valid document confirming permanent residence in the US, Canada, Japan, UK, or Schengen State"
-      },
-      "level": "visa_free",
-      "max_stay_days": 180,
-      "conditions": "For tourism, business, cultural or sporting events (non-remunerated activities). Holders of a valid permanent residence document from the US, Canada, Japan, UK, or any Schengen country may enter visa-free for up to 180 days. Also qualifies: valid permanent residence from a Pacific Alliance country (Chile, Colombia, Mexico, Peru); or a valid visa from those countries.",
-      "source_url": "https://mfa.gov.by/en/visa/freemove/general/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["North Macedonia"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Schengen",
-        "type": "visa",
-        "subtype": "valid multiple entry short-term Schengen visa type C"
-      },
-      "level": "visa_free",
-      "max_stay_days": 15,
-      "conditions": "Under the bilateral agreement (general page), holders of a valid multiple-entry short-term Schengen visa (Type C) may enter Belarus visa-free for up to 15 days. North Macedonia citizens can also enter without any credential for 30 days under the 38-country European road/rail scheme (valid to Dec 31 2027).",
-      "source_url": "https://mfa.gov.by/en/visa/freemove/general/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -1026,6 +863,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {

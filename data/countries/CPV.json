@@ -568,6 +568,7 @@
  "conditional_access": [
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -575,16 +576,107 @@
    "credential": {
     "issuer": "EU",
     "type": "residence_permit",
-    "subtype": "any valid residence authorization"
+    "subtype": "valid residence authorisation issued by an EU Member State guaranteeing unconditional readmission"
    },
    "level": "visa_free",
    "max_stay_days": null,
-   "conditions": "Nationals of countries on the prior-visa-required list (91 countries per corrected Despacho n.º 244/GMAI/2026, published 23 Jan 2026, correcting the original 96-country Despacho n.º 244/GMAI/2025 of Nov 2025) are exempt from the prior visa requirement if they hold a valid residence authorization (autorização de residência válida) issued by an EU Member State, Iceland, Liechtenstein, San Marino, Switzerland, or Vatican. Verbatim: 'titulares de autorizações de residência válidas emitidas por Estados-Membros da União Europeia, Islândia, Liechtenstein, Reino Unido, San Marino, Suíça e Vaticano'. No max stay stated in the exemption clause; traveller enters without needing a prior visa.",
-   "source_url": "https://boe.incv.cv/Bulletins/View/88471",
+   "conditions": "Nationals of the 91 countries on Cabo Verde's prior-visa list are exempt from the prior entry (and airport transit) visa if they hold a valid residence authorisation issued by an EU Member State that guarantees unconditional readmission. Only relevant to nationals on that list (others do not need a prior visa anyway). No maximum stay is set by the exemption; normal Cabo Verde entry formalities (EASE pre-registration / airport security fee) still apply. Verbatim (Extrato do Despacho n.º 244/GMAI/2026, BO II Série n.º 14, 23 Jan 2026, rectifying Despacho 244/GMAI/2025; in force from 1 Jan 2026), point III.3.b: the prior-visa requirement does not apply to listed nationals who are 'Titulares de autorização de residência válida, emitida pelas autoridades oficiais de um Estado-Parte da União Europeia, da Islândia, Liechtenstein, Reino Unido, San Marino, Suíça e Vaticano, bem assim do Brasil, Canadá e Estados Unidos da América, que garanta a readmissão incondicional do seu titular'.",
+   "source_url": "https://boe.incv.cv/Bulletins/DownloadAct?id=89461",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "entry",
+   "eligible_nationalities": "any",
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "Iceland",
+    "type": "residence_permit",
+    "subtype": "valid residence authorisation issued by Iceland guaranteeing unconditional readmission"
+   },
+   "level": "visa_free",
+   "max_stay_days": null,
+   "conditions": "Nationals of the 91 countries on Cabo Verde's prior-visa list are exempt from the prior entry (and airport transit) visa if they hold a valid residence authorisation issued by Iceland that guarantees unconditional readmission. Only relevant to nationals on that list (others do not need a prior visa anyway). No maximum stay is set by the exemption; normal Cabo Verde entry formalities (EASE pre-registration / airport security fee) still apply. Verbatim (Extrato do Despacho n.º 244/GMAI/2026, BO II Série n.º 14, 23 Jan 2026, rectifying Despacho 244/GMAI/2025; in force from 1 Jan 2026), point III.3.b: the prior-visa requirement does not apply to listed nationals who are 'Titulares de autorização de residência válida, emitida pelas autoridades oficiais de um Estado-Parte da União Europeia, da Islândia, Liechtenstein, Reino Unido, San Marino, Suíça e Vaticano, bem assim do Brasil, Canadá e Estados Unidos da América, que garanta a readmissão incondicional do seu titular'.",
+   "source_url": "https://boe.incv.cv/Bulletins/DownloadAct?id=89461",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "entry",
+   "eligible_nationalities": "any",
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "Liechtenstein",
+    "type": "residence_permit",
+    "subtype": "valid residence authorisation issued by Liechtenstein guaranteeing unconditional readmission"
+   },
+   "level": "visa_free",
+   "max_stay_days": null,
+   "conditions": "Nationals of the 91 countries on Cabo Verde's prior-visa list are exempt from the prior entry (and airport transit) visa if they hold a valid residence authorisation issued by Liechtenstein that guarantees unconditional readmission. Only relevant to nationals on that list (others do not need a prior visa anyway). No maximum stay is set by the exemption; normal Cabo Verde entry formalities (EASE pre-registration / airport security fee) still apply. Verbatim (Extrato do Despacho n.º 244/GMAI/2026, BO II Série n.º 14, 23 Jan 2026, rectifying Despacho 244/GMAI/2025; in force from 1 Jan 2026), point III.3.b: the prior-visa requirement does not apply to listed nationals who are 'Titulares de autorização de residência válida, emitida pelas autoridades oficiais de um Estado-Parte da União Europeia, da Islândia, Liechtenstein, Reino Unido, San Marino, Suíça e Vaticano, bem assim do Brasil, Canadá e Estados Unidos da América, que garanta a readmissão incondicional do seu titular'.",
+   "source_url": "https://boe.incv.cv/Bulletins/DownloadAct?id=89461",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "entry",
+   "eligible_nationalities": "any",
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "Switzerland",
+    "type": "residence_permit",
+    "subtype": "valid residence authorisation issued by Switzerland guaranteeing unconditional readmission"
+   },
+   "level": "visa_free",
+   "max_stay_days": null,
+   "conditions": "Nationals of the 91 countries on Cabo Verde's prior-visa list are exempt from the prior entry (and airport transit) visa if they hold a valid residence authorisation issued by Switzerland that guarantees unconditional readmission. Only relevant to nationals on that list (others do not need a prior visa anyway). No maximum stay is set by the exemption; normal Cabo Verde entry formalities (EASE pre-registration / airport security fee) still apply. Verbatim (Extrato do Despacho n.º 244/GMAI/2026, BO II Série n.º 14, 23 Jan 2026, rectifying Despacho 244/GMAI/2025; in force from 1 Jan 2026), point III.3.b: the prior-visa requirement does not apply to listed nationals who are 'Titulares de autorização de residência válida, emitida pelas autoridades oficiais de um Estado-Parte da União Europeia, da Islândia, Liechtenstein, Reino Unido, San Marino, Suíça e Vaticano, bem assim do Brasil, Canadá e Estados Unidos da América, que garanta a readmissão incondicional do seu titular'.",
+   "source_url": "https://boe.incv.cv/Bulletins/DownloadAct?id=89461",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "entry",
+   "eligible_nationalities": "any",
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "San Marino",
+    "type": "residence_permit",
+    "subtype": "valid residence authorisation issued by San Marino guaranteeing unconditional readmission"
+   },
+   "level": "visa_free",
+   "max_stay_days": null,
+   "conditions": "Nationals of the 91 countries on Cabo Verde's prior-visa list are exempt from the prior entry (and airport transit) visa if they hold a valid residence authorisation issued by San Marino that guarantees unconditional readmission. Only relevant to nationals on that list (others do not need a prior visa anyway). No maximum stay is set by the exemption; normal Cabo Verde entry formalities (EASE pre-registration / airport security fee) still apply. Verbatim (Extrato do Despacho n.º 244/GMAI/2026, BO II Série n.º 14, 23 Jan 2026, rectifying Despacho 244/GMAI/2025; in force from 1 Jan 2026), point III.3.b: the prior-visa requirement does not apply to listed nationals who are 'Titulares de autorização de residência válida, emitida pelas autoridades oficiais de um Estado-Parte da União Europeia, da Islândia, Liechtenstein, Reino Unido, San Marino, Suíça e Vaticano, bem assim do Brasil, Canadá e Estados Unidos da América, que garanta a readmissão incondicional do seu titular'.",
+   "source_url": "https://boe.incv.cv/Bulletins/DownloadAct?id=89461",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "entry",
+   "eligible_nationalities": "any",
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "Vatican City",
+    "type": "residence_permit",
+    "subtype": "valid residence authorisation issued by Vatican City guaranteeing unconditional readmission"
+   },
+   "level": "visa_free",
+   "max_stay_days": null,
+   "conditions": "Nationals of the 91 countries on Cabo Verde's prior-visa list are exempt from the prior entry (and airport transit) visa if they hold a valid residence authorisation issued by Vatican City that guarantees unconditional readmission. Only relevant to nationals on that list (others do not need a prior visa anyway). No maximum stay is set by the exemption; normal Cabo Verde entry formalities (EASE pre-registration / airport security fee) still apply. Verbatim (Extrato do Despacho n.º 244/GMAI/2026, BO II Série n.º 14, 23 Jan 2026, rectifying Despacho 244/GMAI/2025; in force from 1 Jan 2026), point III.3.b: the prior-visa requirement does not apply to listed nationals who are 'Titulares de autorização de residência válida, emitida pelas autoridades oficiais de um Estado-Parte da União Europeia, da Islândia, Liechtenstein, Reino Unido, San Marino, Suíça e Vaticano, bem assim do Brasil, Canadá e Estados Unidos da América, que garanta a readmissão incondicional do seu titular'.",
+   "source_url": "https://boe.incv.cv/Bulletins/DownloadAct?id=89461",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -592,16 +684,17 @@
    "credential": {
     "issuer": "UK",
     "type": "residence_permit",
-    "subtype": "any valid residence authorization"
+    "subtype": "valid residence authorisation issued by the United Kingdom guaranteeing unconditional readmission"
    },
    "level": "visa_free",
    "max_stay_days": null,
-   "conditions": "Nationals of countries on the prior-visa-required list (91 countries per corrected Despacho n.º 244/GMAI/2026, published 23 Jan 2026) are exempt from the prior visa requirement if they hold a valid residence authorization (autorização de residência válida) issued by the United Kingdom. Verbatim Portuguese: 'titulares de autorizações de residência válidas emitidas por ... Reino Unido'. No max stay stated in the exemption clause.",
-   "source_url": "https://boe.incv.cv/Bulletins/View/88471",
+   "conditions": "Nationals of the 91 countries on Cabo Verde's prior-visa list are exempt from the prior entry (and airport transit) visa if they hold a valid residence authorisation issued by the United Kingdom that guarantees unconditional readmission. Only relevant to nationals on that list (others do not need a prior visa anyway). No maximum stay is set by the exemption; normal Cabo Verde entry formalities (EASE pre-registration / airport security fee) still apply. Verbatim (Extrato do Despacho n.º 244/GMAI/2026, BO II Série n.º 14, 23 Jan 2026, rectifying Despacho 244/GMAI/2025; in force from 1 Jan 2026), point III.3.b: the prior-visa requirement does not apply to listed nationals who are 'Titulares de autorização de residência válida, emitida pelas autoridades oficiais de um Estado-Parte da União Europeia, da Islândia, Liechtenstein, Reino Unido, San Marino, Suíça e Vaticano, bem assim do Brasil, Canadá e Estados Unidos da América, que garanta a readmissão incondicional do seu titular'.",
+   "source_url": "https://boe.incv.cv/Bulletins/DownloadAct?id=89461",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -609,16 +702,17 @@
    "credential": {
     "issuer": "US",
     "type": "residence_permit",
-    "subtype": "any valid residence document guaranteeing unconditional readmission"
+    "subtype": "valid residence authorisation issued by the United States guaranteeing unconditional readmission"
    },
    "level": "visa_free",
    "max_stay_days": null,
-   "conditions": "Nationals of countries on the prior-visa-required list (91 countries per corrected Despacho n.º 244/GMAI/2026, published 23 Jan 2026) are exempt from the prior visa requirement if they are legal residents in the United States, provided the document guarantees unconditional readmission. Verbatim: 'residentes legais no Brasil, Canadá e Estados Unidos da América, desde que o documento garanta a readmissão incondicional do titular nesses países'. This covers US permanent residents (Green Card holders) and other legal resident categories. No max stay stated in the exemption clause.",
-   "source_url": "https://boe.incv.cv/Bulletins/View/88471",
+   "conditions": "Nationals of the 91 countries on Cabo Verde's prior-visa list are exempt from the prior entry (and airport transit) visa if they hold a valid residence authorisation issued by the United States that guarantees unconditional readmission. Only relevant to nationals on that list (others do not need a prior visa anyway). No maximum stay is set by the exemption; normal Cabo Verde entry formalities (EASE pre-registration / airport security fee) still apply. Verbatim (Extrato do Despacho n.º 244/GMAI/2026, BO II Série n.º 14, 23 Jan 2026, rectifying Despacho 244/GMAI/2025; in force from 1 Jan 2026), point III.3.b: the prior-visa requirement does not apply to listed nationals who are 'Titulares de autorização de residência válida, emitida pelas autoridades oficiais de um Estado-Parte da União Europeia, da Islândia, Liechtenstein, Reino Unido, San Marino, Suíça e Vaticano, bem assim do Brasil, Canadá e Estados Unidos da América, que garanta a readmissão incondicional do seu titular'.",
+   "source_url": "https://boe.incv.cv/Bulletins/DownloadAct?id=89461",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -626,16 +720,17 @@
    "credential": {
     "issuer": "Canada",
     "type": "residence_permit",
-    "subtype": "any valid residence document guaranteeing unconditional readmission"
+    "subtype": "valid residence authorisation issued by Canada guaranteeing unconditional readmission"
    },
    "level": "visa_free",
    "max_stay_days": null,
-   "conditions": "Nationals of countries on the prior-visa-required list (91 countries per corrected Despacho n.º 244/GMAI/2026, published 23 Jan 2026) are exempt from the prior visa requirement if they are legal residents in Canada, provided the document guarantees unconditional readmission. Verbatim: 'residentes legais no Brasil, Canadá e Estados Unidos da América, desde que o documento garanta a readmissão incondicional do titular nesses países'. No max stay stated in the exemption clause.",
-   "source_url": "https://boe.incv.cv/Bulletins/View/88471",
+   "conditions": "Nationals of the 91 countries on Cabo Verde's prior-visa list are exempt from the prior entry (and airport transit) visa if they hold a valid residence authorisation issued by Canada that guarantees unconditional readmission. Only relevant to nationals on that list (others do not need a prior visa anyway). No maximum stay is set by the exemption; normal Cabo Verde entry formalities (EASE pre-registration / airport security fee) still apply. Verbatim (Extrato do Despacho n.º 244/GMAI/2026, BO II Série n.º 14, 23 Jan 2026, rectifying Despacho 244/GMAI/2025; in force from 1 Jan 2026), point III.3.b: the prior-visa requirement does not apply to listed nationals who are 'Titulares de autorização de residência válida, emitida pelas autoridades oficiais de um Estado-Parte da União Europeia, da Islândia, Liechtenstein, Reino Unido, San Marino, Suíça e Vaticano, bem assim do Brasil, Canadá e Estados Unidos da América, que garanta a readmissão incondicional do seu titular'.",
+   "source_url": "https://boe.incv.cv/Bulletins/DownloadAct?id=89461",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "entry",
    "eligible_nationalities": "any",
    "passport_types": [
     "ordinary"
@@ -643,12 +738,12 @@
    "credential": {
     "issuer": "Brazil",
     "type": "residence_permit",
-    "subtype": "any valid residence document guaranteeing unconditional readmission"
+    "subtype": "valid residence authorisation issued by Brazil guaranteeing unconditional readmission"
    },
    "level": "visa_free",
    "max_stay_days": null,
-   "conditions": "Nationals of countries on the prior-visa-required list (91 countries per corrected Despacho n.º 244/GMAI/2026, published 23 Jan 2026) are exempt from the prior visa requirement if they are legal residents in Brazil, provided the document guarantees unconditional readmission. Verbatim: 'residentes legais no Brasil, Canadá e Estados Unidos da América, desde que o documento garanta a readmissão incondicional do titular nesses países'. No max stay stated in the exemption clause.",
-   "source_url": "https://boe.incv.cv/Bulletins/View/88471",
+   "conditions": "Nationals of the 91 countries on Cabo Verde's prior-visa list are exempt from the prior entry (and airport transit) visa if they hold a valid residence authorisation issued by Brazil that guarantees unconditional readmission. Only relevant to nationals on that list (others do not need a prior visa anyway). No maximum stay is set by the exemption; normal Cabo Verde entry formalities (EASE pre-registration / airport security fee) still apply. Verbatim (Extrato do Despacho n.º 244/GMAI/2026, BO II Série n.º 14, 23 Jan 2026, rectifying Despacho 244/GMAI/2025; in force from 1 Jan 2026), point III.3.b: the prior-visa requirement does not apply to listed nationals who are 'Titulares de autorização de residência válida, emitida pelas autoridades oficiais de um Estado-Parte da União Europeia, da Islândia, Liechtenstein, Reino Unido, San Marino, Suíça e Vaticano, bem assim do Brasil, Canadá e Estados Unidos da América, que garanta a readmissão incondicional do seu titular'.",
+   "source_url": "https://boe.incv.cv/Bulletins/DownloadAct?id=89461",
    "source_official": true
   },
   {

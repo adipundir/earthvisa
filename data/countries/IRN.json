@@ -808,36 +808,36 @@
  },
  "conditional_access": [
   {
-   "basis": "passport_type",
-   "eligible_nationalities": "any",
-   "passport_types": [
-    "diplomatic",
-    "service",
-    "official"
-   ],
-   "credential": null,
-   "level": "visa_free",
-   "max_stay_days": null,
-   "conditions": "Diplomatic, service, and official passport holders from most countries benefit from additional visa suppression agreements beyond what ordinary passport holders receive. Specific duration depends on bilateral agreement.",
-   "source_url": "https://evisa.mfa.ir/en/",
-   "source_official": true
+    "basis": "passport_type",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "diplomatic",
+      "service",
+      "official"
+    ],
+    "credential": null,
+    "level": "visa_free",
+    "max_stay_days": null,
+    "conditions": "Diplomatic, service, and official passport holders from most countries benefit from additional visa suppression agreements beyond what ordinary passport holders receive. Specific duration depends on bilateral agreement.",
+    "source_url": "https://evisa.mfa.ir/en/",
+    "source_official": true
   },
   {
-   "basis": "special_status",
-   "eligible_nationalities": [
-    "IND"
-   ],
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": null,
-   "level": "visa_required",
-   "max_stay_days": null,
-   "conditions": "India's visa-free entry suspended effective November 22, 2025 due to fraud, human trafficking, and kidnapping incidents. Indian nationals now require a visa obtained in advance from an Iranian embassy or consulate. Iran's official MFA e-visa portal (evisa.mfa.ir) lists 27 countries eligible for the 15-day tourism visa waiver and India is not among them. Iranian embassy in New Delhi officially announced via X that ordinary Indian passport holders must obtain a visa to enter or transit Iran.",
-   "source_url": "https://evisa.mfa.ir/en/",
-   "source_official": true
+    "basis": "special_status",
+    "eligible_nationalities": [
+      "IND"
+    ],
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": null,
+    "level": "visa_required",
+    "max_stay_days": null,
+    "conditions": "India's visa-free entry suspended effective November 22, 2025 due to fraud, human trafficking, and kidnapping incidents. Indian nationals now require a visa obtained in advance from an Iranian embassy or consulate. Iran's official MFA e-visa portal (evisa.mfa.ir) lists 27 countries eligible for the 15-day tourism visa waiver and India is not among them. Iranian embassy in New Delhi officially announced via X that ordinary Indian passport holders must obtain a visa to enter or transit Iran.",
+    "source_url": "https://evisa.mfa.ir/en/",
+    "source_official": true
   }
- ],
+],
  "cbi": {
   "has_program": false,
   "program_name": "",

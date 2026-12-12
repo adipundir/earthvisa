@@ -905,6 +905,7 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["Bosnia and Herzegovina", "Kosovo", "Montenegro", "Republic of North Macedonia", "Serbia", "Türkiye", "Bahrain", "Kuwait", "Oman", "Qatar", "Saudi Arabia", "India", "Indonesia", "Kazakhstan", "People's Republic of China", "Philippines", "Thailand", "Uzbekistan", "Vietnam", "Colombia", "Peru"],
       "passport_types": ["ordinary"],
       "credential": {
@@ -914,12 +915,13 @@
       },
       "level": "visa_free",
       "max_stay_days": 90,
-      "conditions": "Short-Stay Visa Waiver Programme (SSVWP). Must hold a valid UK short-stay ('C') visa (not an ETA, not a long-stay 'D' visa, not a BRP card). Traveller must have already landed and gained lawful entry into the UK on foot of the current UK visa before travelling to Ireland. Each distinct period of leave to remain in the UK (up to max 180 days) requires a prior legal entry into the UK. Maximum stay in Ireland is 90 days or the remaining time on UK permission, whichever is less. Note: for Saudi Arabia, Bahrain, Kuwait, Oman, Qatar and Peru nationals, a UK ETA cannot be used - only a pre-1 February 2024 short-stay UK visa qualifies. Ukraine nationals are covered but are also now unconditionally visa-free as of 25 February 2022. Belarus and Russia were removed from the SSVWP. Ecuador was never confirmed on the current official SSVWP list. Programme not reciprocal. Time-limited: extended from 31 October 2026 to 31 December 2026 by S.I. No. 541/2026 (in force 29 October 2026); the programme is due to conclude on 31 December 2026. SSVWP page last updated 20 November 2026.",
-      "source_url": "https://www.irishimmigration.ie/coming-to-visit-ireland/short-stay-visa-waiver-programme/",
+      "conditions": "Short-Stay Visa Waiver Programme (SSVWP), official programme document October 2026: the Programme 'is to continue until 31 December 2026 and may be amended at any time' - treat as ENDING 31 Dec 2026 unless renewed. Requires: a valid UK short-stay visit/business visa (not visitor-in-transit, not marriage/civil partnership visitor; not a UK ETA, not a BRP / long-stay leave over 180 days); traveller must have landed in and been granted leave to enter the UK on that visa BEFORE travelling to Ireland (each distinct period of UK leave needs a prior UK entry); the Ireland visit must end before the UK leave ends. Maximum stay: the shorter of 90 days or the end of UK leave; entry decided by Irish immigration officer. Only nationals of the listed countries; residents of a covered country who are not nationals cannot use it. Gulf nationals (Saudi Arabia, Bahrain, Kuwait, Oman, Qatar) holding a UK Electronic Visa Waiver/ETA are covered only under the separate paragraph of the programme document; a UK visa issued before the ETA (1 Feb 2024) qualifies.",
+      "source_url": "https://www.irishimmigration.ie/wp-content/uploads/2026/10/Irish-Short-Stay-Visa-Waiver-Programme-October-2026.pdf",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["People's Republic of China", "India"],
       "passport_types": ["ordinary"],
       "credential": {
@@ -935,6 +937,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": ["People's Republic of China", "India"],
       "passport_types": ["ordinary"],
       "credential": {
@@ -950,6 +953,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -965,6 +969,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {

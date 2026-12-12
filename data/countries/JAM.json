@@ -895,6 +895,7 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": [
         "Honduras"
       ],
@@ -914,6 +915,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": [
         "Honduras"
       ],
@@ -933,6 +935,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": [
         "Honduras"
       ],
@@ -952,6 +955,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": [
         "Honduras"
       ],
@@ -971,6 +975,87 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": [
+        "Dominican Republic"
+      ],
+      "passport_types": [
+        "ordinary"
+      ],
+      "credential": {
+        "issuer": "US",
+        "type": "visa",
+        "subtype": "any valid visa"
+      },
+      "level": "visa_free",
+      "max_stay_days": 30,
+      "conditions": "Embassy of Jamaica (Brussels) visa-requirements table: Dominican Republic - 'NONE- 30 days (with valid US, UK, Canadian or Schengen visa)'. Without one of these visas a Jamaican visa is required.",
+      "source_url": "https://jamaica-brussels.be/entry-into-jamaica/",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": [
+        "Dominican Republic"
+      ],
+      "passport_types": [
+        "ordinary"
+      ],
+      "credential": {
+        "issuer": "UK",
+        "type": "visa",
+        "subtype": "any valid visa"
+      },
+      "level": "visa_free",
+      "max_stay_days": 30,
+      "conditions": "Embassy of Jamaica (Brussels) visa-requirements table: Dominican Republic - 'NONE- 30 days (with valid US, UK, Canadian or Schengen visa)'. Without one of these visas a Jamaican visa is required.",
+      "source_url": "https://jamaica-brussels.be/entry-into-jamaica/",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": [
+        "Dominican Republic"
+      ],
+      "passport_types": [
+        "ordinary"
+      ],
+      "credential": {
+        "issuer": "Canada",
+        "type": "visa",
+        "subtype": "any valid visa"
+      },
+      "level": "visa_free",
+      "max_stay_days": 30,
+      "conditions": "Embassy of Jamaica (Brussels) visa-requirements table: Dominican Republic - 'NONE- 30 days (with valid US, UK, Canadian or Schengen visa)'. Without one of these visas a Jamaican visa is required.",
+      "source_url": "https://jamaica-brussels.be/entry-into-jamaica/",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": [
+        "Dominican Republic"
+      ],
+      "passport_types": [
+        "ordinary"
+      ],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "visa",
+        "subtype": "any valid visa"
+      },
+      "level": "visa_free",
+      "max_stay_days": 30,
+      "conditions": "Embassy of Jamaica (Brussels) visa-requirements table: Dominican Republic - 'NONE- 30 days (with valid US, UK, Canadian or Schengen visa)'. Without one of these visas a Jamaican visa is required.",
+      "source_url": "https://jamaica-brussels.be/entry-into-jamaica/",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": [
         "Albania",
         "Belarus",
@@ -1004,6 +1089,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": [
         "Albania",
         "Belarus",
@@ -1037,6 +1123,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": [
         "Albania",
         "Belarus",
@@ -1070,6 +1157,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": [
         "Albania",
         "Belarus",
@@ -1103,6 +1191,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": [
         "ordinary"
@@ -1113,8 +1202,8 @@
         "subtype": "Green Card"
       },
       "level": "visa_free",
-      "max_stay_days": 90,
-      "conditions": "Nationals of any country (except Taiwan) who hold a valid United States Permanent Resident Card (Green Card / Alien Registration Card) do not require a visa to visit Jamaica, provided travel is being done directly between the USA and Jamaica. Must travel with a valid passport or travel document for the duration of stay. Taiwan nationals are explicitly excluded. Source verbatim: 'applicants who possess a valid United States Permanent Resident Card (Green Card), regardless of nationality do not require a visa to visit Jamaica, if travel is being done directly between the USA and Jamaica.'",
+      "max_stay_days": null,
+      "conditions": "Nationals of any country (except Taiwan) who hold a valid United States Permanent Resident Card (Green Card / Alien Registration Card) do not require a visa to visit Jamaica, provided travel is being done directly between the USA and Jamaica. Must travel with a valid passport or travel document for the duration of stay. Taiwan nationals are explicitly excluded. Source verbatim: 'applicants who possess a valid United States Permanent Resident Card (Green Card), regardless of nationality do not require a visa to visit Jamaica, if travel is being done directly between the USA and Jamaica.' Length of stay is not stated on the source page; it is set by the immigration officer at the port of entry.",
       "source_url": "https://congenjamaica-ny.org/requirements-for-entry-into-jamaica/",
       "source_official": true,
       "excluded_nationalities": [

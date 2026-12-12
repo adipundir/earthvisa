@@ -859,6 +859,7 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -874,6 +875,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -889,6 +891,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -904,6 +907,7 @@
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -911,14 +915,15 @@
         "type": "visa",
         "subtype": "any valid visa or national residence permit of EU/EEA/Schengen states"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holders of valid visas and national residence permits of EU and Schengen states (including EEA states) are exempt from the airport transit visa (Type A) requirement at German international airports (Frankfurt, Munich, Hamburg, Duesseldorf, Berlin-Brandenburg). This is an airside transit exemption only - travellers remain in the international transit area without entering Schengen territory.",
+      "conditions": "AIRPORT TRANSIT ONLY - does NOT permit entry into Germany. Holders of valid visas and national residence permits of EU and Schengen states (including EEA states) are exempt from the airport transit visa (Type A) requirement at German international airports (Frankfurt, Munich, Hamburg, Duesseldorf, Berlin-Brandenburg). This is an airside transit exemption only - travellers remain in the international transit area without entering Schengen territory. Only relevant to nationals who need an airport transit visa (Type A) for Germany (e.g. Afghanistan, Bangladesh, Cuba, DR Congo, Eritrea, Ethiopia, Ghana, Iran, Iraq, Jordan, Lebanon, Mali, Nigeria, Pakistan, Somalia, South Sudan, Sri Lanka, Sudan, Syria, Turkey); most other nationalities need no transit visa at all.",
       "source_url": "https://www.auswaertiges-amt.de/en/visa-service/buergerservice/faq/33-transit/606710",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -926,14 +931,15 @@
         "type": "visa",
         "subtype": "any valid US visa"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holders of a valid visa issued by the United States of America are exempt from the airport transit visa (Type A) requirement at German international airports (Frankfurt, Munich, Hamburg, Duesseldorf, Berlin-Brandenburg). This is an airside transit exemption only - travellers remain in the international transit area without entering Schengen territory.",
+      "conditions": "AIRPORT TRANSIT ONLY - does NOT permit entry into Germany. Holders of a valid visa issued by the United States of America are exempt from the airport transit visa (Type A) requirement at German international airports (Frankfurt, Munich, Hamburg, Duesseldorf, Berlin-Brandenburg). This is an airside transit exemption only - travellers remain in the international transit area without entering Schengen territory. Only relevant to nationals who need an airport transit visa (Type A) for Germany (e.g. Afghanistan, Bangladesh, Cuba, DR Congo, Eritrea, Ethiopia, Ghana, Iran, Iraq, Jordan, Lebanon, Mali, Nigeria, Pakistan, Somalia, South Sudan, Sri Lanka, Sudan, Syria, Turkey); most other nationalities need no transit visa at all.",
       "source_url": "https://www.auswaertiges-amt.de/en/visa-service/buergerservice/faq/33-transit/606710",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -941,14 +947,15 @@
         "type": "visa",
         "subtype": "any valid Canadian visa"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holders of a valid visa issued by Canada are exempt from the airport transit visa (Type A) requirement at German international airports (Frankfurt, Munich, Hamburg, Duesseldorf, Berlin-Brandenburg). This is an airside transit exemption only - travellers remain in the international transit area without entering Schengen territory.",
+      "conditions": "AIRPORT TRANSIT ONLY - does NOT permit entry into Germany. Holders of a valid visa issued by Canada are exempt from the airport transit visa (Type A) requirement at German international airports (Frankfurt, Munich, Hamburg, Duesseldorf, Berlin-Brandenburg). This is an airside transit exemption only - travellers remain in the international transit area without entering Schengen territory. Only relevant to nationals who need an airport transit visa (Type A) for Germany (e.g. Afghanistan, Bangladesh, Cuba, DR Congo, Eritrea, Ethiopia, Ghana, Iran, Iraq, Jordan, Lebanon, Mali, Nigeria, Pakistan, Somalia, South Sudan, Sri Lanka, Sudan, Syria, Turkey); most other nationalities need no transit visa at all.",
       "source_url": "https://www.auswaertiges-amt.de/en/visa-service/buergerservice/faq/33-transit/606710",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -956,14 +963,15 @@
         "type": "visa",
         "subtype": "any valid Japanese visa"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holders of a valid visa issued by Japan are exempt from the airport transit visa (Type A) requirement at German international airports (Frankfurt, Munich, Hamburg, Duesseldorf, Berlin-Brandenburg). This is an airside transit exemption only - travellers remain in the international transit area without entering Schengen territory.",
+      "conditions": "AIRPORT TRANSIT ONLY - does NOT permit entry into Germany. Holders of a valid visa issued by Japan are exempt from the airport transit visa (Type A) requirement at German international airports (Frankfurt, Munich, Hamburg, Duesseldorf, Berlin-Brandenburg). This is an airside transit exemption only - travellers remain in the international transit area without entering Schengen territory. Only relevant to nationals who need an airport transit visa (Type A) for Germany (e.g. Afghanistan, Bangladesh, Cuba, DR Congo, Eritrea, Ethiopia, Ghana, Iran, Iraq, Jordan, Lebanon, Mali, Nigeria, Pakistan, Somalia, South Sudan, Sri Lanka, Sudan, Syria, Turkey); most other nationalities need no transit visa at all.",
       "source_url": "https://www.auswaertiges-amt.de/en/visa-service/buergerservice/faq/33-transit/606710",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -971,14 +979,15 @@
         "type": "residence_permit",
         "subtype": "any valid US national residence permit"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holders of a valid national residence permit issued by the United States of America are exempt from the airport transit visa (Type A) requirement at German international airports (Frankfurt, Munich, Hamburg, Duesseldorf, Berlin-Brandenburg). This is an airside transit exemption only - travellers remain in the international transit area without entering Schengen territory.",
+      "conditions": "AIRPORT TRANSIT ONLY - does NOT permit entry into Germany. Holders of a valid national residence permit issued by the United States of America are exempt from the airport transit visa (Type A) requirement at German international airports (Frankfurt, Munich, Hamburg, Duesseldorf, Berlin-Brandenburg). This is an airside transit exemption only - travellers remain in the international transit area without entering Schengen territory. Only relevant to nationals who need an airport transit visa (Type A) for Germany (e.g. Afghanistan, Bangladesh, Cuba, DR Congo, Eritrea, Ethiopia, Ghana, Iran, Iraq, Jordan, Lebanon, Mali, Nigeria, Pakistan, Somalia, South Sudan, Sri Lanka, Sudan, Syria, Turkey); most other nationalities need no transit visa at all.",
       "source_url": "https://www.auswaertiges-amt.de/en/visa-service/buergerservice/faq/33-transit/606710",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -986,14 +995,15 @@
         "type": "residence_permit",
         "subtype": "any valid Canadian national residence permit"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holders of a valid national residence permit issued by Canada are exempt from the airport transit visa (Type A) requirement at German international airports (Frankfurt, Munich, Hamburg, Duesseldorf, Berlin-Brandenburg). This is an airside transit exemption only - travellers remain in the international transit area without entering Schengen territory.",
+      "conditions": "AIRPORT TRANSIT ONLY - does NOT permit entry into Germany. Holders of a valid national residence permit issued by Canada are exempt from the airport transit visa (Type A) requirement at German international airports (Frankfurt, Munich, Hamburg, Duesseldorf, Berlin-Brandenburg). This is an airside transit exemption only - travellers remain in the international transit area without entering Schengen territory. Only relevant to nationals who need an airport transit visa (Type A) for Germany (e.g. Afghanistan, Bangladesh, Cuba, DR Congo, Eritrea, Ethiopia, Ghana, Iran, Iraq, Jordan, Lebanon, Mali, Nigeria, Pakistan, Somalia, South Sudan, Sri Lanka, Sudan, Syria, Turkey); most other nationalities need no transit visa at all.",
       "source_url": "https://www.auswaertiges-amt.de/en/visa-service/buergerservice/faq/33-transit/606710",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -1001,14 +1011,15 @@
         "type": "residence_permit",
         "subtype": "any valid Japanese national residence permit"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holders of a valid national residence permit issued by Japan are exempt from the airport transit visa (Type A) requirement at German international airports (Frankfurt, Munich, Hamburg, Duesseldorf, Berlin-Brandenburg). This is an airside transit exemption only - travellers remain in the international transit area without entering Schengen territory.",
+      "conditions": "AIRPORT TRANSIT ONLY - does NOT permit entry into Germany. Holders of a valid national residence permit issued by Japan are exempt from the airport transit visa (Type A) requirement at German international airports (Frankfurt, Munich, Hamburg, Duesseldorf, Berlin-Brandenburg). This is an airside transit exemption only - travellers remain in the international transit area without entering Schengen territory. Only relevant to nationals who need an airport transit visa (Type A) for Germany (e.g. Afghanistan, Bangladesh, Cuba, DR Congo, Eritrea, Ethiopia, Ghana, Iran, Iraq, Jordan, Lebanon, Mali, Nigeria, Pakistan, Somalia, South Sudan, Sri Lanka, Sudan, Syria, Turkey); most other nationalities need no transit visa at all.",
       "source_url": "https://www.auswaertiges-amt.de/en/visa-service/buergerservice/faq/33-transit/606710",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -1016,14 +1027,15 @@
         "type": "residence_permit",
         "subtype": "any valid Andorran national residence permit"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holders of a valid national residence permit issued by Andorra are exempt from the airport transit visa (Type A) requirement at German international airports (Frankfurt, Munich, Hamburg, Duesseldorf, Berlin-Brandenburg). This is an airside transit exemption only - travellers remain in the international transit area without entering Schengen territory.",
+      "conditions": "AIRPORT TRANSIT ONLY - does NOT permit entry into Germany. Holders of a valid national residence permit issued by Andorra are exempt from the airport transit visa (Type A) requirement at German international airports (Frankfurt, Munich, Hamburg, Duesseldorf, Berlin-Brandenburg). This is an airside transit exemption only - travellers remain in the international transit area without entering Schengen territory. Only relevant to nationals who need an airport transit visa (Type A) for Germany (e.g. Afghanistan, Bangladesh, Cuba, DR Congo, Eritrea, Ethiopia, Ghana, Iran, Iraq, Jordan, Lebanon, Mali, Nigeria, Pakistan, Somalia, South Sudan, Sri Lanka, Sudan, Syria, Turkey); most other nationalities need no transit visa at all.",
       "source_url": "https://www.auswaertiges-amt.de/en/visa-service/buergerservice/faq/33-transit/606710",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "transit",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -1031,9 +1043,9 @@
         "type": "residence_permit",
         "subtype": "any valid San Marinese national residence permit"
       },
-      "level": "visa_free",
+      "level": "visa_free_transit",
       "max_stay_days": null,
-      "conditions": "Holders of a valid national residence permit issued by San Marino are exempt from the airport transit visa (Type A) requirement at German international airports (Frankfurt, Munich, Hamburg, Duesseldorf, Berlin-Brandenburg). This is an airside transit exemption only - travellers remain in the international transit area without entering Schengen territory.",
+      "conditions": "AIRPORT TRANSIT ONLY - does NOT permit entry into Germany. Holders of a valid national residence permit issued by San Marino are exempt from the airport transit visa (Type A) requirement at German international airports (Frankfurt, Munich, Hamburg, Duesseldorf, Berlin-Brandenburg). This is an airside transit exemption only - travellers remain in the international transit area without entering Schengen territory. Only relevant to nationals who need an airport transit visa (Type A) for Germany (e.g. Afghanistan, Bangladesh, Cuba, DR Congo, Eritrea, Ethiopia, Ghana, Iran, Iraq, Jordan, Lebanon, Mali, Nigeria, Pakistan, Somalia, South Sudan, Sri Lanka, Sudan, Syria, Turkey); most other nationalities need no transit visa at all.",
       "source_url": "https://www.auswaertiges-amt.de/en/visa-service/buergerservice/faq/33-transit/606710",
       "source_official": true
     },

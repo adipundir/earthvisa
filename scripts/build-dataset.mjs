@@ -259,6 +259,8 @@ const CRED_CATALOG = [
   { id: "UK_PR", group: "United Kingdom", short: "UK PR", label: "UK ILR / settled status" },
   { id: "SCHENGEN_VISA", group: "Schengen / EU", short: "Schengen visa", label: "Schengen visa (any member state)" },
   { id: "EU_RESIDENCE", group: "Schengen / EU", short: "EU residence", label: "EU / Schengen residence permit or PR" },
+  { id: "IE_VISA", group: "Ireland", short: "Ireland visa", label: "Ireland visa" },
+  { id: "IE_PR", group: "Ireland", short: "Ireland residence", label: "Ireland residence permit (IRP) / Stamp 4" },
   { id: "AU_VISA", group: "Australia", short: "Australia visa", label: "Australia visa" },
   { id: "AU_PR", group: "Australia", short: "Australia PR", label: "Australia permanent resident" },
   { id: "NZ_VISA", group: "New Zealand", short: "NZ visa", label: "New Zealand visa or residence" },
@@ -287,6 +289,11 @@ function credId(cr) {
   const isPR = type === "permanent_resident" || type === "residence_permit" ||
     /green card|permanent resident|residence permit|residence card|long-term resident|\bilr\b|settle|residency|\bpr\b/.test(sub);
   if (type === "oci" || /\boci\b|overseas citizen of india/.test(iss + " " + sub)) return "OCI";
+  // A refugee/stateless travel document, laissez-passer or EU-family-member card is
+  // not a VISA, even when the issuer is the US or the EU: mapping it to US_VISA /
+  // SCHENGEN_VISA told every US-visa holder Belgium was visa-free (it only waives
+  // US-issued refugee travel documents). Keep these off the visa chips entirely.
+  if (/refugee|stateless|travel document|laissez|passport|family member of an? (eu|union)/.test(type + " " + sub)) return "OTHER_CRED";
   // The leading \b is load-bearing. Without it, `u\.?s\.?\b` matches the TAIL of
   // "cyprus", "belarus" and "mauritius" - and because this test runs before the
   // EU branch below, seven Cyprus-issued permits and two Belarusian ones were
@@ -306,7 +313,12 @@ function credId(cr) {
   if (/gcc|gulf|uae|united arab emirates|saudi|qatar|bahrain|kuwait|\boman\b/.test(iss)) return "GCC_RESIDENCE";
   if (/south korea|republic of korea|\bkorea\b|\bkor\b/.test(iss)) return "KR_VISA";
   if (/singapore|\bsgp\b/.test(iss)) return "SGP_VISA";
-  if (/schengen|european union|\beu\b|eea|efta|ireland|switzerland|swiss|cyprus|romania|bulgaria|germany|croatia|france|spain|italy|portugal|netherland|belgium|austria|sweden|denmark|finland|norway|iceland|liechtenstein|poland|czech|hungary|greece|slovak|sloven|estonia|latvia|lithuania|luxembourg|malta|andorra|san marino|monaco/.test(iss)) return isPR ? "EU_RESIDENCE" : "SCHENGEN_VISA";
+  // Ireland and Cyprus are EU but NOT Schengen: an Irish or Cypriot national visa
+  // must never surface under the "Schengen visa" chip (a Schengen-visa holder would
+  // be shown rules that only an Irish visa opens). Permits still roll up to EU residence.
+  if (/ireland|irish/.test(iss)) return isPR ? "IE_PR" : "IE_VISA";
+  if (/cyprus/.test(iss) && !isPR) return "OTHER_CRED";
+  if (/schengen|european union|\beu\b|eea|efta|switzerland|swiss|cyprus|romania|bulgaria|germany|croatia|france|spain|italy|portugal|netherland|belgium|austria|sweden|denmark|finland|norway|iceland|liechtenstein|poland|czech|hungary|greece|slovak|sloven|estonia|latvia|lithuania|luxembourg|malta|andorra|san marino|monaco/.test(iss)) return isPR ? "EU_RESIDENCE" : "SCHENGEN_VISA";
   // Pacific Alliance member credentials
   if (/\bmexico\b|\bmex\b/.test(iss)) return isPR ? "MX_PR" : "MX_VISA";
   if (/\bchile\b|\bchl\b/.test(iss)) return "CHL_PR";
@@ -460,6 +472,12 @@ function addEdge(origin, dest, level, edge) {
 
 function isTransitOnly(conditions) {
   const s = (conditions || "").toLowerCase();
+  // Airport-transit-visa (ATV) exemptions are phrased many ways ("exempt from the
+  // airport transit visa (Category A) requirement", "airside transit exemption
+  // only"). Missing one publishes a TRANSIT waiver as tourist entry - Austria and
+  // Germany showed "Visa-free via Japan visa" that way. Records now carry an
+  // explicit scope:"transit"; this text test is the safety net for any that don't.
+  if (/exempt(ed|ion)?\s+from\s+(the\s+)?(requirement\s+(of|for)\s+)?(an?\s+)?airport[\s-]+transit\s+visa|airport[\s-]+transit\s+visa\s+\((type|category)\s+a\)|\batv\b\s+(exempt|requirement)|airside\s+transit\s+exemption|does\s+not\s+grant\s+entry/.test(s)) return true;
   return /\btransit[\s-]?only\b|airport\s+transit\s+visa[\s-]?exempt|airside\s+transit\s+only|landside\s+transit\s+only|\btwov\b|transit\s+without\s+visa\s+\(twov\)|type\s+[ab]\s+transit\s+visa\s+exempt/.test(s);
 }
 
@@ -480,9 +498,16 @@ function addCredEdge(credId, dest, level, scope, edge) {
     scope = ABTC_ISO3.filter((x) => x !== dest);
   }
   const scopeKey = scope ? [...scope].sort().join(",") : "*";
-  if (list.some((e) => e.dest === dest && e.level === level && (e.nationalityScope ? [...e.nationalityScope].sort().join(",") : "*") === scopeKey)) return;
-  const transit = isTransitOnly(edge.conditions);
-  list.push({ dest, level, maxStayDays: edge.maxStayDays, sourceUrl: edge.sourceUrl, sourceOfficial: edge.sourceOfficial, notes: edge.notes, nationalityScope: scope, conditions: edge.conditions || "", transit, ...(edge.docLabel ? { docLabel: edge.docLabel } : {}) });
+  // Explicit record scope wins; "entry" is a positive assertion that overrides the text heuristic.
+  const transit = edge.scope === "transit" || (edge.scope !== "entry" && isTransitOnly(edge.conditions));
+  const acceptsExpired = !!edge.acceptsExpired;
+  // Dedupe exact repeats only - a transit waiver must never shadow an entry grant
+  // (or vice versa), nor a valid-only grant an expired-accepting one.
+  const prevIdx = list.findIndex((e) => e.dest === dest && e.level === level && !!e.transit === transit && (e.nationalityScope ? [...e.nationalityScope].sort().join(",") : "*") === scopeKey);
+  if (prevIdx >= 0) {
+    if (acceptsExpired && !list[prevIdx].acceptsExpired) list.splice(prevIdx, 1); else return;
+  }
+  list.push({ dest, level, maxStayDays: edge.maxStayDays, sourceUrl: edge.sourceUrl, sourceOfficial: edge.sourceOfficial, notes: edge.notes, nationalityScope: scope, conditions: edge.conditions || "", transit, ...(acceptsExpired ? { acceptsExpired: true, expiredWithinYears: edge.expiredWithinYears ?? null } : {}), ...(edge.docLabel ? { docLabel: edge.docLabel } : {}) });
 }
 
 function addDiploEdge(origin, dest, level, passportTypes, edge) {
@@ -651,8 +676,10 @@ for (const f of files) {
   if (anyVp) destinationsWithVisaPolicy += 1;
 
   // ---- structured conditional_access (authoritative when present) ----
-  for (const ca of (Array.isArray(d.conditional_access) ? d.conditional_access : [])) {
-    const level = ca.level;
+  for (let ca of (Array.isArray(d.conditional_access) ? d.conditional_access : [])) {
+    // "visa_free_transit" is a transit-only waiver: rank it as visa_free but force scope transit.
+    const level = ca.level === "visa_free_transit" ? "visa_free" : ca.level;
+    if (ca.level === "visa_free_transit") ca = { ...ca, scope: "transit" };
     if (!LEVEL_RANK[level]) continue;
     const conditions = ca.conditions || "";
     let scope = resolveNatList(ca.eligible_nationalities);
@@ -699,7 +726,9 @@ for (const f of files) {
       // that already live in conditions.
       const type = ca.credential && ca.credential.type ? String(ca.credential.type).replace(/_/g, " ") : "";
       const docLabel = (subtype.replace(/\s*\(.*$/, "").trim() || [issuer, type].filter(Boolean).join(" ")).trim();
-      const edge = { maxStayDays: typeof ca.max_stay_days === "number" ? ca.max_stay_days : null, sourceUrl: ca.source_url || "", sourceOfficial: ca.source_official !== false, notes: accepts, conditions, docLabel };
+      const acceptsExpired = !!(ca.credential && ca.credential.accepts_expired === true);
+      const expiredWithinYears = acceptsExpired && typeof ca.credential.expired_within_years === "number" ? ca.credential.expired_within_years : null;
+      const edge = { maxStayDays: typeof ca.max_stay_days === "number" ? ca.max_stay_days : null, sourceUrl: ca.source_url || "", sourceOfficial: ca.source_official !== false, notes: accepts, conditions, docLabel, scope: ca.scope, acceptsExpired, expiredWithinYears };
       addCredEdge(cid, iso3, level, scope, edge);
     }
   }

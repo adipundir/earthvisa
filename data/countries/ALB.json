@@ -834,7 +834,9 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
+      "excluded_nationalities": ["Iran"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Schengen",
@@ -842,15 +844,16 @@
         "subtype": "multiple-entry visa, previously used in a Schengen state"
       },
       "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Visa must be valid, multiple-entry type, and must have been previously used in one of the Schengen states. Traveller must leave Albania no later than 3 days before the expiry date of the visa. This exemption does not apply to Iranian nationals, who are required to obtain a visa in all cases.",
-      "excluded_nationalities": ["Iran"],
-      "source_url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/",
+      "max_stay_days": 90,
+      "conditions": "Valid multiple-entry Schengen visa that has already been used in one of the Schengen states. Legal basis: Council of Ministers Decision (VKM) no. 858 of 29.12.2021 (consolidated, amended to 2024), point II.A.3: exemption covers entry and stay up to 90 days in 180 days for purposes equivalent to a Type C visa. Point 3.1: nationals of Iran are excluded.",
+      "source_url": "https://punetejashtme.gov.al/wp-content/uploads/2024/09/II-NR.3-REGJIMI-I-VIZAVE-PER-TE-HUAJT-INFO-PER-TE-HUAJT.pdf",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
+      "excluded_nationalities": ["Iran"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Schengen",
@@ -858,47 +861,16 @@
         "subtype": "valid permit of stay in one of the Schengen states"
       },
       "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Permit must be valid. Traveller must leave Albania no later than 3 days before the expiry date of the permit. This exemption does not apply to Iranian nationals, who are required to obtain a visa in all cases.",
-      "excluded_nationalities": ["Iran"],
-      "source_url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/",
+      "max_stay_days": 90,
+      "conditions": "Valid residence permit of one of the Schengen states. Legal basis: Council of Ministers Decision (VKM) no. 858 of 29.12.2021 (consolidated, amended to 2024), point II.A.3: exemption covers entry and stay up to 90 days in 180 days for purposes equivalent to a Type C visa. Point 3.1: nationals of Iran are excluded.",
+      "source_url": "https://punetejashtme.gov.al/wp-content/uploads/2024/09/II-NR.3-REGJIMI-I-VIZAVE-PER-TE-HUAJT-INFO-PER-TE-HUAJT.pdf",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "EU",
-        "type": "visa",
-        "subtype": "multiple-entry visa, previously used in the issuing EU member state"
-      },
-      "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Visa must be valid, multiple-entry type, and must have been previously used in the country of issuance (EU member state, including Cyprus and Ireland). Traveller must leave Albania no later than 3 days before the expiry date of the visa. This exemption does not apply to Iranian nationals, who are required to obtain a visa in all cases.",
       "excluded_nationalities": ["Iran"],
-      "source_url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "EU",
-        "type": "residence_permit",
-        "subtype": "valid residence permit issued by an EU member state"
-      },
-      "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Permit must be valid. Traveller must leave Albania no later than 3 days before the expiry date of the permit. This exemption does not apply to Iranian nationals, who are required to obtain a visa in all cases.",
-      "excluded_nationalities": ["Iran"],
-      "source_url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "US",
@@ -906,15 +878,16 @@
         "subtype": "multiple-entry visa, previously used in the United States"
       },
       "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Visa must be valid, multiple-entry type, and must have been previously used in the United States. Traveller must leave Albania no later than 3 days before the expiry date of the visa. This exemption does not apply to Iranian nationals, who are required to obtain a visa in all cases.",
-      "excluded_nationalities": ["Iran"],
-      "source_url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/",
+      "max_stay_days": 90,
+      "conditions": "Valid multiple-entry visa issued by the United States that has already been used in that country. Legal basis: Council of Ministers Decision (VKM) no. 858 of 29.12.2021 (consolidated, amended to 2024), point II.A.3: exemption covers entry and stay up to 90 days in 180 days for purposes equivalent to a Type C visa. Point 3.1: nationals of Iran are excluded.",
+      "source_url": "https://punetejashtme.gov.al/wp-content/uploads/2024/09/II-NR.3-REGJIMI-I-VIZAVE-PER-TE-HUAJT-INFO-PER-TE-HUAJT.pdf",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
+      "excluded_nationalities": ["Iran"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "US",
@@ -922,15 +895,16 @@
         "subtype": "Green Card (Permanent Resident Card)"
       },
       "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Permit/Green Card must be valid. Traveller must leave Albania no later than 3 days before the expiry date of the document. This exemption does not apply to Iranian nationals, who are required to obtain a visa in all cases.",
-      "excluded_nationalities": ["Iran"],
-      "source_url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/",
+      "max_stay_days": 90,
+      "conditions": "Valid residence permit issued by the United States. Legal basis: Council of Ministers Decision (VKM) no. 858 of 29.12.2021 (consolidated, amended to 2024), point II.A.3: exemption covers entry and stay up to 90 days in 180 days for purposes equivalent to a Type C visa. Point 3.1: nationals of Iran are excluded.",
+      "source_url": "https://punetejashtme.gov.al/wp-content/uploads/2024/09/II-NR.3-REGJIMI-I-VIZAVE-PER-TE-HUAJT-INFO-PER-TE-HUAJT.pdf",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
+      "excluded_nationalities": ["Iran"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "UK",
@@ -938,15 +912,16 @@
         "subtype": "multiple-entry visa, previously used in the United Kingdom"
       },
       "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Visa must be valid, multiple-entry type, and must have been previously used in the United Kingdom. Traveller must leave Albania no later than 3 days before the expiry date of the visa. This exemption does not apply to Iranian nationals, who are required to obtain a visa in all cases.",
-      "excluded_nationalities": ["Iran"],
-      "source_url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/",
+      "max_stay_days": 90,
+      "conditions": "Valid multiple-entry visa issued by the United Kingdom that has already been used in that country. Legal basis: Council of Ministers Decision (VKM) no. 858 of 29.12.2021 (consolidated, amended to 2024), point II.A.3: exemption covers entry and stay up to 90 days in 180 days for purposes equivalent to a Type C visa. Point 3.1: nationals of Iran are excluded.",
+      "source_url": "https://punetejashtme.gov.al/wp-content/uploads/2024/09/II-NR.3-REGJIMI-I-VIZAVE-PER-TE-HUAJT-INFO-PER-TE-HUAJT.pdf",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
+      "excluded_nationalities": ["Iran"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "UK",
@@ -954,15 +929,16 @@
         "subtype": "valid residence permit issued by the United Kingdom (including ILR / settlement)"
       },
       "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Permit must be valid. Traveller must leave Albania no later than 3 days before the expiry date of the permit. This exemption does not apply to Iranian nationals, who are required to obtain a visa in all cases.",
-      "excluded_nationalities": ["Iran"],
-      "source_url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/",
+      "max_stay_days": 90,
+      "conditions": "Valid residence permit issued by the United Kingdom. Legal basis: Council of Ministers Decision (VKM) no. 858 of 29.12.2021 (consolidated, amended to 2024), point II.A.3: exemption covers entry and stay up to 90 days in 180 days for purposes equivalent to a Type C visa. Point 3.1: nationals of Iran are excluded.",
+      "source_url": "https://punetejashtme.gov.al/wp-content/uploads/2024/09/II-NR.3-REGJIMI-I-VIZAVE-PER-TE-HUAJT-INFO-PER-TE-HUAJT.pdf",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
+      "excluded_nationalities": ["Iran"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "UAE",
@@ -970,13 +946,14 @@
         "subtype": "10-year residence permit (Golden Visa)"
       },
       "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Permit must be a 10-year residence permit issued by the competent authority of the United Arab Emirates, valid for not less than 1 year from the moment of entry into Albania.",
-      "source_url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/",
+      "max_stay_days": 90,
+      "conditions": "10-year residence permit issued by the authorities of the United Arab Emirates, valid for at least one more year from the date of entry into Albania. Legal basis: Council of Ministers Decision (VKM) no. 858 of 29.12.2021 (consolidated, amended to 2024), point II.A.3: exemption covers entry and stay up to 90 days in 180 days for purposes equivalent to a Type C visa. Point 3.1: nationals of Iran are excluded.",
+      "source_url": "https://punetejashtme.gov.al/wp-content/uploads/2024/09/II-NR.3-REGJIMI-I-VIZAVE-PER-TE-HUAJT-INFO-PER-TE-HUAJT.pdf",
       "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -987,7 +964,7 @@
       "level": "visa_free",
       "max_stay_days": null,
       "conditions": "Document must be valid and issued by an EU member state (alien travel document, refugee travel document, stateless person document, or subsidiary protection document).",
-      "source_url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/",
+      "source_url": "https://punetejashtme.gov.al/wp-content/uploads/2024/09/II-NR.3-REGJIMI-I-VIZAVE-PER-TE-HUAJT-INFO-PER-TE-HUAJT.pdf",
       "source_official": true
     },
     {

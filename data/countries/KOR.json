@@ -930,8 +930,9 @@
  "conditional_access": [
   {
    "basis": "credential",
+   "scope": "transit",
    "eligible_nationalities": "any",
-   "ineligible_nationalities": [
+   "excluded_nationalities": [
     "Syria",
     "Sudan",
     "Iran",
@@ -962,18 +963,62 @@
    "credential": {
     "issuer": "US",
     "type": "visa",
-    "subtype": "any valid visa (including permanent residency; Guam and Saipan included)"
+    "subtype": "valid US visa (Guam and Saipan included), sticker"
    },
-   "level": "visa_free",
+   "level": "visa_free_transit",
    "max_stay_days": 30,
-   "conditions": "B-2 Tourist in Transit status. Applies to nationals of countries that require a visa to enter Korea. Traveller must be transiting through Korea en route to or from the US (including Guam and Saipan), Canada, Australia, or New Zealand, or a third country. Must hold confirmed onward flight departing within 30 days. Visa must be affixed as a sticker on the passport (Australia exception: validity confirmed via VEVO system). Must not have been denied entry to Korea within past 3 years; must not have received fine of KRW 5 million+ or deportation order; must have stayed no more than 3 days in any prior transit country. Cannot enter Korea and return to the same departure country without proceeding to a different destination. Resumed April 30, 2023.",
+   "conditions": "B-2 'Tourist in Transit' visa-free entry (transit only), up to 30 days. Only for travellers going between the credential-issuing country and their home country or a third country via Korea (e.g. USA -> Korea -> home); NOT for a round trip back to the departure country. Requires a valid visa (including permanent residency) of the US (incl. Guam/Saipan), Canada, Australia, New Zealand or one of 32 European countries (Schengen states, UK, Ireland, Romania, Bulgaria, Cyprus); the visa must be a sticker in the passport (Australian visas may be verified electronically). Onward flight within 30 days; no refusal of entry to Korea in the last 3 years; no fine of KRW 5 million+ or deportation; stay in any prior transit country max 3 days. Not available to nationals of Syria, Sudan, Iran, Cuba, Kosovo, Palestine, Afghanistan, Iraq, Nigeria, Ghana, Yemen, Gambia, Senegal, Bangladesh, Kyrgyzstan, Pakistan, Somalia, Uzbekistan, Nepal, Cameroon, Sri Lanka, Myanmar, Egypt. Resumed 30 April 2023.",
    "source_url": "https://overseas.mofa.go.kr/us-newyork-en/brd/m_25545/view.do?seq=12&page=1",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "transit",
    "eligible_nationalities": "any",
-   "ineligible_nationalities": [
+   "excluded_nationalities": [
+    "Syria",
+    "Sudan",
+    "Iran",
+    "Cuba",
+    "Kosovo",
+    "Palestine",
+    "Afghanistan",
+    "Iraq",
+    "Nigeria",
+    "Ghana",
+    "Yemen",
+    "Gambia",
+    "Senegal",
+    "Bangladesh",
+    "Kyrgyzstan",
+    "Pakistan",
+    "Somalia",
+    "Uzbekistan",
+    "Nepal",
+    "Cameroon",
+    "Sri Lanka",
+    "Myanmar",
+    "Egypt"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "US",
+    "type": "permanent_resident",
+    "subtype": "US permanent residency (Green Card)"
+   },
+   "level": "visa_free_transit",
+   "max_stay_days": 30,
+   "conditions": "B-2 'Tourist in Transit' visa-free entry (transit only), up to 30 days. Only for travellers going between the credential-issuing country and their home country or a third country via Korea (e.g. USA -> Korea -> home); NOT for a round trip back to the departure country. Requires a valid visa (including permanent residency) of the US (incl. Guam/Saipan), Canada, Australia, New Zealand or one of 32 European countries (Schengen states, UK, Ireland, Romania, Bulgaria, Cyprus); the visa must be a sticker in the passport (Australian visas may be verified electronically). Onward flight within 30 days; no refusal of entry to Korea in the last 3 years; no fine of KRW 5 million+ or deportation; stay in any prior transit country max 3 days. Not available to nationals of Syria, Sudan, Iran, Cuba, Kosovo, Palestine, Afghanistan, Iraq, Nigeria, Ghana, Yemen, Gambia, Senegal, Bangladesh, Kyrgyzstan, Pakistan, Somalia, Uzbekistan, Nepal, Cameroon, Sri Lanka, Myanmar, Egypt. Resumed 30 April 2023.",
+   "source_url": "https://overseas.mofa.go.kr/us-newyork-en/brd/m_25545/view.do?seq=12&page=1",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "transit",
+   "eligible_nationalities": "any",
+   "excluded_nationalities": [
     "Syria",
     "Sudan",
     "Iran",
@@ -1004,18 +1049,62 @@
    "credential": {
     "issuer": "Canada",
     "type": "visa",
-    "subtype": "any valid visa (including permanent residency)"
+    "subtype": "valid Canadian visa, sticker"
    },
-   "level": "visa_free",
+   "level": "visa_free_transit",
    "max_stay_days": 30,
-   "conditions": "B-2 Tourist in Transit status. Applies to nationals of countries that require a visa to enter Korea. Traveller must be transiting through Korea en route to or from the US (including Guam and Saipan), Canada, Australia, or New Zealand, or a third country. Must hold confirmed onward flight departing within 30 days. Visa must be affixed as a sticker on the passport. Must not have been denied entry to Korea within past 3 years; must not have received fine of KRW 5 million+ or deportation order; must have stayed no more than 3 days in any prior transit country. Cannot enter Korea and return to the same departure country without proceeding to a different destination. Resumed April 30, 2023.",
+   "conditions": "B-2 'Tourist in Transit' visa-free entry (transit only), up to 30 days. Only for travellers going between the credential-issuing country and their home country or a third country via Korea (e.g. USA -> Korea -> home); NOT for a round trip back to the departure country. Requires a valid visa (including permanent residency) of the US (incl. Guam/Saipan), Canada, Australia, New Zealand or one of 32 European countries (Schengen states, UK, Ireland, Romania, Bulgaria, Cyprus); the visa must be a sticker in the passport (Australian visas may be verified electronically). Onward flight within 30 days; no refusal of entry to Korea in the last 3 years; no fine of KRW 5 million+ or deportation; stay in any prior transit country max 3 days. Not available to nationals of Syria, Sudan, Iran, Cuba, Kosovo, Palestine, Afghanistan, Iraq, Nigeria, Ghana, Yemen, Gambia, Senegal, Bangladesh, Kyrgyzstan, Pakistan, Somalia, Uzbekistan, Nepal, Cameroon, Sri Lanka, Myanmar, Egypt. Resumed 30 April 2023.",
    "source_url": "https://overseas.mofa.go.kr/us-newyork-en/brd/m_25545/view.do?seq=12&page=1",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "transit",
    "eligible_nationalities": "any",
-   "ineligible_nationalities": [
+   "excluded_nationalities": [
+    "Syria",
+    "Sudan",
+    "Iran",
+    "Cuba",
+    "Kosovo",
+    "Palestine",
+    "Afghanistan",
+    "Iraq",
+    "Nigeria",
+    "Ghana",
+    "Yemen",
+    "Gambia",
+    "Senegal",
+    "Bangladesh",
+    "Kyrgyzstan",
+    "Pakistan",
+    "Somalia",
+    "Uzbekistan",
+    "Nepal",
+    "Cameroon",
+    "Sri Lanka",
+    "Myanmar",
+    "Egypt"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "Canada",
+    "type": "permanent_resident",
+    "subtype": "Canadian permanent residency"
+   },
+   "level": "visa_free_transit",
+   "max_stay_days": 30,
+   "conditions": "B-2 'Tourist in Transit' visa-free entry (transit only), up to 30 days. Only for travellers going between the credential-issuing country and their home country or a third country via Korea (e.g. USA -> Korea -> home); NOT for a round trip back to the departure country. Requires a valid visa (including permanent residency) of the US (incl. Guam/Saipan), Canada, Australia, New Zealand or one of 32 European countries (Schengen states, UK, Ireland, Romania, Bulgaria, Cyprus); the visa must be a sticker in the passport (Australian visas may be verified electronically). Onward flight within 30 days; no refusal of entry to Korea in the last 3 years; no fine of KRW 5 million+ or deportation; stay in any prior transit country max 3 days. Not available to nationals of Syria, Sudan, Iran, Cuba, Kosovo, Palestine, Afghanistan, Iraq, Nigeria, Ghana, Yemen, Gambia, Senegal, Bangladesh, Kyrgyzstan, Pakistan, Somalia, Uzbekistan, Nepal, Cameroon, Sri Lanka, Myanmar, Egypt. Resumed 30 April 2023.",
+   "source_url": "https://overseas.mofa.go.kr/us-newyork-en/brd/m_25545/view.do?seq=12&page=1",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "transit",
+   "eligible_nationalities": "any",
+   "excluded_nationalities": [
     "Syria",
     "Sudan",
     "Iran",
@@ -1046,18 +1135,62 @@
    "credential": {
     "issuer": "Australia",
     "type": "visa",
-    "subtype": "any valid visa (including permanent residency; validity confirmable via VEVO system even if not sticker)"
+    "subtype": "valid Australian visa (VEVO-verified accepted)"
    },
-   "level": "visa_free",
+   "level": "visa_free_transit",
    "max_stay_days": 30,
-   "conditions": "B-2 Tourist in Transit status. Applies to nationals of countries that require a visa to enter Korea. Traveller must be transiting through Korea en route to or from the US, Canada, Australia, or New Zealand, or a third country. Must hold confirmed onward flight departing within 30 days. For Australia: visa validity confirmed via Australian VEVO system (online.immi.gov.au); sticker form not required. Must not have been denied entry to Korea within past 3 years; must not have received fine of KRW 5 million+ or deportation order; must have stayed no more than 3 days in any prior transit country. Resumed April 30, 2023.",
+   "conditions": "B-2 'Tourist in Transit' visa-free entry (transit only), up to 30 days. Only for travellers going between the credential-issuing country and their home country or a third country via Korea (e.g. USA -> Korea -> home); NOT for a round trip back to the departure country. Requires a valid visa (including permanent residency) of the US (incl. Guam/Saipan), Canada, Australia, New Zealand or one of 32 European countries (Schengen states, UK, Ireland, Romania, Bulgaria, Cyprus); the visa must be a sticker in the passport (Australian visas may be verified electronically). Onward flight within 30 days; no refusal of entry to Korea in the last 3 years; no fine of KRW 5 million+ or deportation; stay in any prior transit country max 3 days. Not available to nationals of Syria, Sudan, Iran, Cuba, Kosovo, Palestine, Afghanistan, Iraq, Nigeria, Ghana, Yemen, Gambia, Senegal, Bangladesh, Kyrgyzstan, Pakistan, Somalia, Uzbekistan, Nepal, Cameroon, Sri Lanka, Myanmar, Egypt. Resumed 30 April 2023.",
    "source_url": "https://overseas.mofa.go.kr/us-newyork-en/brd/m_25545/view.do?seq=12&page=1",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "transit",
    "eligible_nationalities": "any",
-   "ineligible_nationalities": [
+   "excluded_nationalities": [
+    "Syria",
+    "Sudan",
+    "Iran",
+    "Cuba",
+    "Kosovo",
+    "Palestine",
+    "Afghanistan",
+    "Iraq",
+    "Nigeria",
+    "Ghana",
+    "Yemen",
+    "Gambia",
+    "Senegal",
+    "Bangladesh",
+    "Kyrgyzstan",
+    "Pakistan",
+    "Somalia",
+    "Uzbekistan",
+    "Nepal",
+    "Cameroon",
+    "Sri Lanka",
+    "Myanmar",
+    "Egypt"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "Australia",
+    "type": "permanent_resident",
+    "subtype": "Australian permanent residency"
+   },
+   "level": "visa_free_transit",
+   "max_stay_days": 30,
+   "conditions": "B-2 'Tourist in Transit' visa-free entry (transit only), up to 30 days. Only for travellers going between the credential-issuing country and their home country or a third country via Korea (e.g. USA -> Korea -> home); NOT for a round trip back to the departure country. Requires a valid visa (including permanent residency) of the US (incl. Guam/Saipan), Canada, Australia, New Zealand or one of 32 European countries (Schengen states, UK, Ireland, Romania, Bulgaria, Cyprus); the visa must be a sticker in the passport (Australian visas may be verified electronically). Onward flight within 30 days; no refusal of entry to Korea in the last 3 years; no fine of KRW 5 million+ or deportation; stay in any prior transit country max 3 days. Not available to nationals of Syria, Sudan, Iran, Cuba, Kosovo, Palestine, Afghanistan, Iraq, Nigeria, Ghana, Yemen, Gambia, Senegal, Bangladesh, Kyrgyzstan, Pakistan, Somalia, Uzbekistan, Nepal, Cameroon, Sri Lanka, Myanmar, Egypt. Resumed 30 April 2023.",
+   "source_url": "https://overseas.mofa.go.kr/us-newyork-en/brd/m_25545/view.do?seq=12&page=1",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "transit",
+   "eligible_nationalities": "any",
+   "excluded_nationalities": [
     "Syria",
     "Sudan",
     "Iran",
@@ -1088,18 +1221,19 @@
    "credential": {
     "issuer": "New Zealand",
     "type": "visa",
-    "subtype": "any valid visa (including permanent residency)"
+    "subtype": "valid New Zealand visa or permanent residency, sticker"
    },
-   "level": "visa_free",
+   "level": "visa_free_transit",
    "max_stay_days": 30,
-   "conditions": "B-2 Tourist in Transit status. Applies to nationals of countries that require a visa to enter Korea. Traveller must be transiting through Korea en route to or from the US, Canada, Australia, or New Zealand, or a third country. Must hold confirmed onward flight departing within 30 days. Visa must be affixed as a sticker on the passport. Must not have been denied entry to Korea within past 3 years; must not have received fine of KRW 5 million+ or deportation order; must have stayed no more than 3 days in any prior transit country. Resumed April 30, 2023.",
+   "conditions": "B-2 'Tourist in Transit' visa-free entry (transit only), up to 30 days. Only for travellers going between the credential-issuing country and their home country or a third country via Korea (e.g. USA -> Korea -> home); NOT for a round trip back to the departure country. Requires a valid visa (including permanent residency) of the US (incl. Guam/Saipan), Canada, Australia, New Zealand or one of 32 European countries (Schengen states, UK, Ireland, Romania, Bulgaria, Cyprus); the visa must be a sticker in the passport (Australian visas may be verified electronically). Onward flight within 30 days; no refusal of entry to Korea in the last 3 years; no fine of KRW 5 million+ or deportation; stay in any prior transit country max 3 days. Not available to nationals of Syria, Sudan, Iran, Cuba, Kosovo, Palestine, Afghanistan, Iraq, Nigeria, Ghana, Yemen, Gambia, Senegal, Bangladesh, Kyrgyzstan, Pakistan, Somalia, Uzbekistan, Nepal, Cameroon, Sri Lanka, Myanmar, Egypt. Resumed 30 April 2023.",
    "source_url": "https://overseas.mofa.go.kr/us-newyork-en/brd/m_25545/view.do?seq=12&page=1",
    "source_official": true
   },
   {
    "basis": "credential",
+   "scope": "transit",
    "eligible_nationalities": "any",
-   "ineligible_nationalities": [
+   "excluded_nationalities": [
     "Syria",
     "Sudan",
     "Iran",
@@ -1130,12 +1264,227 @@
    "credential": {
     "issuer": "Schengen",
     "type": "visa",
-    "subtype": "any valid visa (including permanent residency) of any of 32 European countries: Greece, Netherlands, Norway, Denmark, Germany, Latvia, Romania, Luxembourg, Lithuania, Liechtenstein, Malta, Belgium, Bulgaria, Cyprus, Sweden, Switzerland, Spain, Slovakia, Slovenia, Iceland, Ireland, Estonia, United Kingdom, Austria, Italy, Czech Republic, Croatia, Portugal, Poland, France, Finland, Hungary"
+    "subtype": "valid visa of a Schengen state, sticker"
    },
-   "level": "visa_free",
+   "level": "visa_free_transit",
    "max_stay_days": 30,
-   "conditions": "B-2 Tourist in Transit status. Applies to nationals of countries that require a visa to enter Korea. Traveller must be transiting through Korea en route to or from one of the 32 European countries, or has departed from one of those countries and transits through Korea bound for country of origin or a third country. Must hold confirmed onward flight departing within 30 days. Visa must be affixed as a sticker on the passport. Must not have been denied entry to Korea within past 3 years; must not have received fine of KRW 5 million+ or deportation order; must have stayed no more than 3 days in any prior transit country. Resumed April 30, 2023. The 32 qualifying European countries are: Greece, Netherlands, Norway, Denmark, Germany, Latvia, Romania, Luxembourg, Lithuania, Liechtenstein, Malta, Belgium, Bulgaria, Cyprus, Sweden, Switzerland, Spain, Slovakia, Slovenia, Iceland, Ireland, Estonia, United Kingdom, Austria, Italy, Czech Republic, Croatia, Portugal, Poland, France, Finland, Hungary.",
-   "source_url": "https://www.mofa.go.kr/be-en/brd/m_7440/view.do?seq=748988",
+   "conditions": "B-2 'Tourist in Transit' visa-free entry (transit only), up to 30 days. Only for travellers going between the credential-issuing country and their home country or a third country via Korea (e.g. USA -> Korea -> home); NOT for a round trip back to the departure country. Requires a valid visa (including permanent residency) of the US (incl. Guam/Saipan), Canada, Australia, New Zealand or one of 32 European countries (Schengen states, UK, Ireland, Romania, Bulgaria, Cyprus); the visa must be a sticker in the passport (Australian visas may be verified electronically). Onward flight within 30 days; no refusal of entry to Korea in the last 3 years; no fine of KRW 5 million+ or deportation; stay in any prior transit country max 3 days. Not available to nationals of Syria, Sudan, Iran, Cuba, Kosovo, Palestine, Afghanistan, Iraq, Nigeria, Ghana, Yemen, Gambia, Senegal, Bangladesh, Kyrgyzstan, Pakistan, Somalia, Uzbekistan, Nepal, Cameroon, Sri Lanka, Myanmar, Egypt. Resumed 30 April 2023.",
+   "source_url": "https://overseas.mofa.go.kr/us-newyork-en/brd/m_25545/view.do?seq=12&page=1",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "transit",
+   "eligible_nationalities": "any",
+   "excluded_nationalities": [
+    "Syria",
+    "Sudan",
+    "Iran",
+    "Cuba",
+    "Kosovo",
+    "Palestine",
+    "Afghanistan",
+    "Iraq",
+    "Nigeria",
+    "Ghana",
+    "Yemen",
+    "Gambia",
+    "Senegal",
+    "Bangladesh",
+    "Kyrgyzstan",
+    "Pakistan",
+    "Somalia",
+    "Uzbekistan",
+    "Nepal",
+    "Cameroon",
+    "Sri Lanka",
+    "Myanmar",
+    "Egypt"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "EU",
+    "type": "permanent_resident",
+    "subtype": "permanent residency of one of the 32 listed European countries"
+   },
+   "level": "visa_free_transit",
+   "max_stay_days": 30,
+   "conditions": "B-2 'Tourist in Transit' visa-free entry (transit only), up to 30 days. Only for travellers going between the credential-issuing country and their home country or a third country via Korea (e.g. USA -> Korea -> home); NOT for a round trip back to the departure country. Requires a valid visa (including permanent residency) of the US (incl. Guam/Saipan), Canada, Australia, New Zealand or one of 32 European countries (Schengen states, UK, Ireland, Romania, Bulgaria, Cyprus); the visa must be a sticker in the passport (Australian visas may be verified electronically). Onward flight within 30 days; no refusal of entry to Korea in the last 3 years; no fine of KRW 5 million+ or deportation; stay in any prior transit country max 3 days. Not available to nationals of Syria, Sudan, Iran, Cuba, Kosovo, Palestine, Afghanistan, Iraq, Nigeria, Ghana, Yemen, Gambia, Senegal, Bangladesh, Kyrgyzstan, Pakistan, Somalia, Uzbekistan, Nepal, Cameroon, Sri Lanka, Myanmar, Egypt. Resumed 30 April 2023.",
+   "source_url": "https://overseas.mofa.go.kr/us-newyork-en/brd/m_25545/view.do?seq=12&page=1",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "transit",
+   "eligible_nationalities": "any",
+   "excluded_nationalities": [
+    "Syria",
+    "Sudan",
+    "Iran",
+    "Cuba",
+    "Kosovo",
+    "Palestine",
+    "Afghanistan",
+    "Iraq",
+    "Nigeria",
+    "Ghana",
+    "Yemen",
+    "Gambia",
+    "Senegal",
+    "Bangladesh",
+    "Kyrgyzstan",
+    "Pakistan",
+    "Somalia",
+    "Uzbekistan",
+    "Nepal",
+    "Cameroon",
+    "Sri Lanka",
+    "Myanmar",
+    "Egypt"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "UK",
+    "type": "visa",
+    "subtype": "valid UK visa, sticker"
+   },
+   "level": "visa_free_transit",
+   "max_stay_days": 30,
+   "conditions": "B-2 'Tourist in Transit' visa-free entry (transit only), up to 30 days. Only for travellers going between the credential-issuing country and their home country or a third country via Korea (e.g. USA -> Korea -> home); NOT for a round trip back to the departure country. Requires a valid visa (including permanent residency) of the US (incl. Guam/Saipan), Canada, Australia, New Zealand or one of 32 European countries (Schengen states, UK, Ireland, Romania, Bulgaria, Cyprus); the visa must be a sticker in the passport (Australian visas may be verified electronically). Onward flight within 30 days; no refusal of entry to Korea in the last 3 years; no fine of KRW 5 million+ or deportation; stay in any prior transit country max 3 days. Not available to nationals of Syria, Sudan, Iran, Cuba, Kosovo, Palestine, Afghanistan, Iraq, Nigeria, Ghana, Yemen, Gambia, Senegal, Bangladesh, Kyrgyzstan, Pakistan, Somalia, Uzbekistan, Nepal, Cameroon, Sri Lanka, Myanmar, Egypt. Resumed 30 April 2023.",
+   "source_url": "https://overseas.mofa.go.kr/us-newyork-en/brd/m_25545/view.do?seq=12&page=1",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "transit",
+   "eligible_nationalities": "any",
+   "excluded_nationalities": [
+    "Syria",
+    "Sudan",
+    "Iran",
+    "Cuba",
+    "Kosovo",
+    "Palestine",
+    "Afghanistan",
+    "Iraq",
+    "Nigeria",
+    "Ghana",
+    "Yemen",
+    "Gambia",
+    "Senegal",
+    "Bangladesh",
+    "Kyrgyzstan",
+    "Pakistan",
+    "Somalia",
+    "Uzbekistan",
+    "Nepal",
+    "Cameroon",
+    "Sri Lanka",
+    "Myanmar",
+    "Egypt"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "UK",
+    "type": "permanent_resident",
+    "subtype": "UK permanent residency"
+   },
+   "level": "visa_free_transit",
+   "max_stay_days": 30,
+   "conditions": "B-2 'Tourist in Transit' visa-free entry (transit only), up to 30 days. Only for travellers going between the credential-issuing country and their home country or a third country via Korea (e.g. USA -> Korea -> home); NOT for a round trip back to the departure country. Requires a valid visa (including permanent residency) of the US (incl. Guam/Saipan), Canada, Australia, New Zealand or one of 32 European countries (Schengen states, UK, Ireland, Romania, Bulgaria, Cyprus); the visa must be a sticker in the passport (Australian visas may be verified electronically). Onward flight within 30 days; no refusal of entry to Korea in the last 3 years; no fine of KRW 5 million+ or deportation; stay in any prior transit country max 3 days. Not available to nationals of Syria, Sudan, Iran, Cuba, Kosovo, Palestine, Afghanistan, Iraq, Nigeria, Ghana, Yemen, Gambia, Senegal, Bangladesh, Kyrgyzstan, Pakistan, Somalia, Uzbekistan, Nepal, Cameroon, Sri Lanka, Myanmar, Egypt. Resumed 30 April 2023.",
+   "source_url": "https://overseas.mofa.go.kr/us-newyork-en/brd/m_25545/view.do?seq=12&page=1",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "transit",
+   "eligible_nationalities": "any",
+   "excluded_nationalities": [
+    "Syria",
+    "Sudan",
+    "Iran",
+    "Cuba",
+    "Kosovo",
+    "Palestine",
+    "Afghanistan",
+    "Iraq",
+    "Nigeria",
+    "Ghana",
+    "Yemen",
+    "Gambia",
+    "Senegal",
+    "Bangladesh",
+    "Kyrgyzstan",
+    "Pakistan",
+    "Somalia",
+    "Uzbekistan",
+    "Nepal",
+    "Cameroon",
+    "Sri Lanka",
+    "Myanmar",
+    "Egypt"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "Ireland",
+    "type": "visa",
+    "subtype": "valid Irish visa, sticker"
+   },
+   "level": "visa_free_transit",
+   "max_stay_days": 30,
+   "conditions": "B-2 'Tourist in Transit' visa-free entry (transit only), up to 30 days. Only for travellers going between the credential-issuing country and their home country or a third country via Korea (e.g. USA -> Korea -> home); NOT for a round trip back to the departure country. Requires a valid visa (including permanent residency) of the US (incl. Guam/Saipan), Canada, Australia, New Zealand or one of 32 European countries (Schengen states, UK, Ireland, Romania, Bulgaria, Cyprus); the visa must be a sticker in the passport (Australian visas may be verified electronically). Onward flight within 30 days; no refusal of entry to Korea in the last 3 years; no fine of KRW 5 million+ or deportation; stay in any prior transit country max 3 days. Not available to nationals of Syria, Sudan, Iran, Cuba, Kosovo, Palestine, Afghanistan, Iraq, Nigeria, Ghana, Yemen, Gambia, Senegal, Bangladesh, Kyrgyzstan, Pakistan, Somalia, Uzbekistan, Nepal, Cameroon, Sri Lanka, Myanmar, Egypt. Resumed 30 April 2023.",
+   "source_url": "https://overseas.mofa.go.kr/us-newyork-en/brd/m_25545/view.do?seq=12&page=1",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "transit",
+   "eligible_nationalities": "any",
+   "excluded_nationalities": [
+    "Syria",
+    "Sudan",
+    "Iran",
+    "Cuba",
+    "Kosovo",
+    "Palestine",
+    "Afghanistan",
+    "Iraq",
+    "Nigeria",
+    "Ghana",
+    "Yemen",
+    "Gambia",
+    "Senegal",
+    "Bangladesh",
+    "Kyrgyzstan",
+    "Pakistan",
+    "Somalia",
+    "Uzbekistan",
+    "Nepal",
+    "Cameroon",
+    "Sri Lanka",
+    "Myanmar",
+    "Egypt"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "Cyprus",
+    "type": "visa",
+    "subtype": "valid Cypriot visa, sticker"
+   },
+   "level": "visa_free_transit",
+   "max_stay_days": 30,
+   "conditions": "B-2 'Tourist in Transit' visa-free entry (transit only), up to 30 days. Only for travellers going between the credential-issuing country and their home country or a third country via Korea (e.g. USA -> Korea -> home); NOT for a round trip back to the departure country. Requires a valid visa (including permanent residency) of the US (incl. Guam/Saipan), Canada, Australia, New Zealand or one of 32 European countries (Schengen states, UK, Ireland, Romania, Bulgaria, Cyprus); the visa must be a sticker in the passport (Australian visas may be verified electronically). Onward flight within 30 days; no refusal of entry to Korea in the last 3 years; no fine of KRW 5 million+ or deportation; stay in any prior transit country max 3 days. Not available to nationals of Syria, Sudan, Iran, Cuba, Kosovo, Palestine, Afghanistan, Iraq, Nigeria, Ghana, Yemen, Gambia, Senegal, Bangladesh, Kyrgyzstan, Pakistan, Somalia, Uzbekistan, Nepal, Cameroon, Sri Lanka, Myanmar, Egypt. Resumed 30 April 2023.",
+   "source_url": "https://overseas.mofa.go.kr/us-newyork-en/brd/m_25545/view.do?seq=12&page=1",
    "source_official": true
   }
  ],

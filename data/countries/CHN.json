@@ -1465,38 +1465,39 @@
  ],
  "conditional_access": [
   {
-   "basis": "credential",
-   "eligible_nationalities": "any",
-   "passport_types": [
-    "ordinary"
-   ],
-   "credential": {
-    "issuer": "APEC",
-    "type": "other",
-    "subtype": "APEC Business Travel Card (with 'CHN' listed on back as visa-free economy)"
-   },
-   "level": "visa_free",
-   "max_stay_days": 60,
-   "conditions": "Holder must present a valid APEC Business Travel Card (ABTC) with 'CHN' printed on the back as one of the visa-free APEC economies, together with a valid passport. Card must be within its 5-year validity period. Entry permitted for business purposes only. If stay needs to exceed 60 days for medical or business emergency, a stay permit extension must be requested from local public security exit-entry department at least 7 days before expiry of 60-day period; extension granted for maximum 30 days if deemed reasonable. Eligible issuing economies: all APEC participating economies whose ABTCs list CHN (excludes US and Canada which are observer members without visa function for China). Access to special APEC border inspection passages at designated ports.",
-   "source_url": "https://en.nia.gov.cn/n147423/n147478/n147725/c158356/content.html",
-   "source_official": true
+    "basis": "credential",
+    "scope": "entry",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "ordinary"
+    ],
+    "credential": {
+      "issuer": "APEC",
+      "type": "other",
+      "subtype": "APEC Business Travel Card (with 'CHN' listed on back as visa-free economy)"
+    },
+    "level": "visa_free",
+    "max_stay_days": 60,
+    "conditions": "Holder must present a valid APEC Business Travel Card (ABTC) with 'CHN' printed on the back as one of the visa-free APEC economies, together with a valid passport. Card must be within its 5-year validity period. Entry permitted for business purposes only. If stay needs to exceed 60 days for medical or business emergency, a stay permit extension must be requested from local public security exit-entry department at least 7 days before expiry of 60-day period; extension granted for maximum 30 days if deemed reasonable. Eligible issuing economies: all APEC participating economies whose ABTCs list CHN (excludes US and Canada which are observer members without visa function for China). Access to special APEC border inspection passages at designated ports.",
+    "source_url": "https://en.nia.gov.cn/n147423/n147478/n147725/c158356/content.html",
+    "source_official": true
   },
   {
-   "basis": "passport_type",
-   "eligible_nationalities": "any",
-   "passport_types": [
-    "diplomatic",
-    "service",
-    "official"
-   ],
-   "credential": null,
-   "level": "visa_free",
-   "max_stay_days": 30,
-   "conditions": "China has bilateral mutual visa exemption agreements with 158 countries/entities covering diplomatic and/or service/official passport holders. Max stay is typically 30 days per entry; some agreements allow 90 days (e.g. Vietnam, Mexico, Mali, Rwanda, Bahrain, Burkina Faso, El Salvador, Madagascar, Lebanon); unlimited stays for specific passport types under agreements with Bolivia, Mongolia, Turkey, Laos, Bangladesh. A small number of agreements also cover ordinary passports (e.g. Mauritius, Seychelles, Fiji, Georgia, Solomon Islands, Antigua and Barbuda, San Marino, UK, Mexico, Vietnam). Exact passport types and stay limits vary by bilateral agreement - full list at cs.mfa.gov.cn.",
-   "source_url": "https://en.nia.gov.cn/n147418/n147463/c181470/content.html",
-   "source_official": true
+    "basis": "passport_type",
+    "eligible_nationalities": "any",
+    "passport_types": [
+      "diplomatic",
+      "service",
+      "official"
+    ],
+    "credential": null,
+    "level": "visa_free",
+    "max_stay_days": 30,
+    "conditions": "China has bilateral mutual visa exemption agreements with 158 countries/entities covering diplomatic and/or service/official passport holders. Max stay is typically 30 days per entry; some agreements allow 90 days (e.g. Vietnam, Mexico, Mali, Rwanda, Bahrain, Burkina Faso, El Salvador, Madagascar, Lebanon); unlimited stays for specific passport types under agreements with Bolivia, Mongolia, Turkey, Laos, Bangladesh. A small number of agreements also cover ordinary passports (e.g. Mauritius, Seychelles, Fiji, Georgia, Solomon Islands, Antigua and Barbuda, San Marino, UK, Mexico, Vietnam). Exact passport types and stay limits vary by bilateral agreement - full list at cs.mfa.gov.cn.",
+    "source_url": "https://en.nia.gov.cn/n147418/n147463/c181470/content.html",
+    "source_official": true
   }
- ],
+],
  "cbi": {
   "has_program": false,
   "program_name": "",

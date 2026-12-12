@@ -593,242 +593,34 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Schengen",
         "type": "residence_permit",
-        "subtype": "valid regular residence permit (non-asylum) of a different Schengen country"
-      },
-      "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Holders of a valid regular (non-asylum) residence permit issued by another Schengen country are exempt from the MVV (Machtiging tot Voorlopig Verblijf / authorisation for temporary stay) requirement to enter the Netherlands for long-stay purposes, provided they have a recognised sponsor in the Netherlands and meet all other requirements. This is an MVV-waiver for long-stay entry, not a Schengen short-stay provision. Source: IND MVV Exemptions page.",
-      "source_url": "https://ind.nl/en/mvv-exemptions",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "EU",
-        "type": "residence_permit",
-        "subtype": "long-term EU resident permit issued by another EU country"
-      },
-      "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Holders of a long-term EU resident permit (issued by another EU member state) are exempt from the MVV requirement to enter the Netherlands for long-stay purposes. Spouse/partner and minor children who lived together in that other EU country are also exempt. This is an MVV-waiver for long-stay entry. Source: IND MVV Exemptions page.",
-      "source_url": "https://ind.nl/en/mvv-exemptions",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "EU",
-        "type": "visa",
-        "subtype": "European Blue Card held in another participating EU/EEA country for at least 12 months"
-      },
-      "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Holders of a valid European Blue Card issued by another EU/EEA country (held for at least 12 months) who are applying for a Blue Card in the Netherlands are exempt from the MVV requirement. Spouse/partner and minor children are also exempt. This is an MVV-waiver for long-stay entry. Source: IND MVV Exemptions page.",
-      "source_url": "https://ind.nl/en/mvv-exemptions",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "EU",
-        "type": "residence_permit",
-        "subtype": "residence permit as researcher under Directive (EU) 2016/801 issued by another EU country"
-      },
-      "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Holders of a researcher permit (issued under Directive 2016/801) in another EU country applying for long-term mobility researcher status in the Netherlands are exempt from the MVV requirement. Spouse/partner and minor children are also exempt. This is an MVV-waiver for long-stay entry. Source: IND MVV Exemptions page.",
-      "source_url": "https://ind.nl/en/mvv-exemptions",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "EU",
-        "type": "residence_permit",
-        "subtype": "residence permit as intra-corporate transferee issued by another EU country for more than 90 days"
-      },
-      "level": "visa_free",
-      "max_stay_days": null,
-      "conditions": "Holders of a residence permit as intra-corporate transferee issued by another EU country (for a stay of more than 90 days) who are being transferred to a Netherlands branch are exempt from the MVV requirement. Spouse/partner and minor children are also exempt. This is an MVV-waiver for long-stay entry. Source: IND MVV Exemptions page.",
-      "source_url": "https://ind.nl/en/mvv-exemptions",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["Bolivia", "China", "Cuba", "Dominican Republic", "Guyana", "Haiti", "India", "Jamaica", "Venezuela"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "US",
-        "type": "visa",
-        "subtype": "multiple-entry visa (not an ESTA) for the United States"
+        "subtype": "valid residence permit issued by the Netherlands or another Schengen country"
       },
       "level": "visa_free",
       "max_stay_days": 90,
-      "conditions": "Nationals of Bolivia, China, Cuba, Dominican Republic, Haiti, India, and Venezuela holding a valid multiple-entry US visa may enter all Caribbean parts of the Kingdom of the Netherlands (Aruba, Curaçao, Sint Maarten, Bonaire, Sint Eustatius, Saba) without a separate Dutch visa for up to 90 days. Jamaica nationals with a valid multiple-entry US visa may enter all Caribbean parts EXCEPT Curaçao (they are already visa-free for Curaçao by nationality). Guyana nationals with a US multiple-entry visa may enter Sint Maarten (they otherwise require a visa only for Sint Maarten). NOTE: This rule applies ONLY to the Caribbean parts of the Kingdom - NOT to European Netherlands (which is Schengen). Source: NetherlandsWorldwide official government website.",
-      "source_url": "https://www.netherlandsworldwide.nl/caribbean-visa/visa-needed-caribbean",
+      "conditions": "Holders of a valid residence permit issued by another Schengen country may travel to and stay in the Netherlands (European part) without a visa for up to 90 days within any 180-day period. Carry the residence permit together with a valid passport. Short stay only; residing/working in the Netherlands requires a Dutch permit (and possibly an MVV).",
+      "source_url": "https://ind.nl/en/travelling-within-the-schengen-area-with-a-residence-permit-or-visa",
       "source_official": true
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["Bolivia", "China", "Cuba", "Dominican Republic", "Guyana", "Haiti", "India", "Jamaica", "Venezuela"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Canada",
-        "type": "visa",
-        "subtype": "multiple-entry visa (not an ESTA equivalent) for Canada"
-      },
-      "level": "visa_free",
-      "max_stay_days": 90,
-      "conditions": "Nationals of Bolivia, China, Cuba, Dominican Republic, Haiti, India, and Venezuela holding a valid multiple-entry Canadian visa may enter all Caribbean parts of the Kingdom of the Netherlands (Aruba, Curaçao, Sint Maarten, Bonaire, Sint Eustatius, Saba) without a separate Dutch visa for up to 90 days. Jamaica nationals with a valid multiple-entry Canadian visa may enter all Caribbean parts EXCEPT Curaçao (they are already visa-free for Curaçao by nationality). Guyana nationals with a Canadian multiple-entry visa may enter Sint Maarten. NOTE: This rule applies ONLY to the Caribbean parts of the Kingdom - NOT to European Netherlands (which is Schengen). Source: NetherlandsWorldwide official government website.",
-      "source_url": "https://www.netherlandsworldwide.nl/caribbean-visa/visa-needed-caribbean",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "US",
-        "type": "residence_permit",
-        "subtype": "residence permit for the United States"
-      },
-      "level": "visa_free",
-      "max_stay_days": 90,
-      "conditions": "Holders of a valid US residence permit (of any nationality) may enter the Caribbean parts of the Kingdom of the Netherlands (Aruba, Curaçao, Sint Maarten, Bonaire, Sint Eustatius, Saba) without a separate Dutch visa for up to 90 days. NOTE: This rule applies ONLY to the Caribbean parts of the Kingdom - NOT to European Netherlands (which is Schengen). Source: NetherlandsWorldwide official government website.",
-      "source_url": "https://www.netherlandsworldwide.nl/caribbean-visa/visa-needed-caribbean",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Canada",
-        "type": "residence_permit",
-        "subtype": "residence permit for Canada"
-      },
-      "level": "visa_free",
-      "max_stay_days": 90,
-      "conditions": "Holders of a valid Canadian residence permit (of any nationality) may enter the Caribbean parts of the Kingdom of the Netherlands (Aruba, Curaçao, Sint Maarten, Bonaire, Sint Eustatius, Saba) without a separate Dutch visa for up to 90 days. NOTE: This rule applies ONLY to the Caribbean parts of the Kingdom - NOT to European Netherlands (which is Schengen). Source: NetherlandsWorldwide official government website.",
-      "source_url": "https://www.netherlandsworldwide.nl/caribbean-visa/visa-needed-caribbean",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "UK",
-        "type": "visa",
-        "subtype": "multiple-entry visa for the United Kingdom"
-      },
-      "level": "visa_free",
-      "max_stay_days": 90,
-      "conditions": "Holders of a valid multiple-entry UK visa (of any nationality) may enter the Caribbean parts of the Kingdom of the Netherlands (Aruba, Curaçao, Sint Maarten, Bonaire, Sint Eustatius, Saba) without a separate Dutch visa for up to 90 days. NOTE: This rule applies ONLY to the Caribbean parts of the Kingdom - NOT to European Netherlands (which is Schengen). Source: NetherlandsWorldwide official government website.",
-      "source_url": "https://www.netherlandsworldwide.nl/caribbean-visa/visa-needed-caribbean",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "UK",
-        "type": "residence_permit",
-        "subtype": "residence permit for the United Kingdom"
-      },
-      "level": "visa_free",
-      "max_stay_days": 90,
-      "conditions": "Holders of a valid UK residence permit (of any nationality) may enter the Caribbean parts of the Kingdom of the Netherlands (Aruba, Curaçao, Sint Maarten, Bonaire, Sint Eustatius, Saba) without a separate Dutch visa for up to 90 days. NOTE: This rule applies ONLY to the Caribbean parts of the Kingdom - NOT to European Netherlands (which is Schengen). Source: NetherlandsWorldwide official government website.",
-      "source_url": "https://www.netherlandsworldwide.nl/caribbean-visa/visa-needed-caribbean",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "other",
-        "type": "visa",
-        "subtype": "multiple-entry short-stay Schengen visa issued by any Schengen country"
-      },
-      "level": "visa_free",
-      "max_stay_days": 90,
-      "conditions": "Holders of a valid multiple-entry short-stay Schengen visa (any nationality) may enter the Caribbean parts of the Kingdom of the Netherlands (Aruba, Curaçao, Sint Maarten, Bonaire, Sint Eustatius, Saba) without a separate Dutch Caribbean visa for up to 90 days. NOTE: This rule applies ONLY to the Caribbean parts of the Kingdom - NOT to European Netherlands (which has its own Schengen short-stay rules). Source: NetherlandsWorldwide official government website.",
-      "source_url": "https://www.netherlandsworldwide.nl/caribbean-visa/visa-needed-caribbean",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Schengen",
-        "type": "residence_permit",
-        "subtype": "residence permit for the Netherlands or another Schengen country"
-      },
-      "level": "visa_free",
-      "max_stay_days": 90,
-      "conditions": "Holders of a valid Schengen residence permit (Netherlands or another Schengen country) of any nationality may enter the Caribbean parts of the Kingdom of the Netherlands (Aruba, Curaçao, Sint Maarten, Bonaire, Sint Eustatius, Saba) without a separate Dutch Caribbean visa for up to 90 days. NOTE: This rule applies ONLY to the Caribbean parts of the Kingdom - NOT to European Netherlands (which has its own Schengen short-stay rules). Source: NetherlandsWorldwide official government website.",
-      "source_url": "https://www.netherlandsworldwide.nl/caribbean-visa/visa-needed-caribbean",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "other",
-        "type": "residence_permit",
-        "subtype": "valid residence permit for French Guiana, Guadeloupe, Martinique, Mayotte, Réunion, Saint Barthélemy, or Saint Martin"
-      },
-      "level": "visa_free",
-      "max_stay_days": 90,
-      "conditions": "Holders of a valid residence permit for a French overseas territory (French Guiana, Guadeloupe, Martinique, Mayotte, Réunion, Saint Barthélemy, or Saint Martin) of any nationality may enter the Caribbean parts of the Kingdom of the Netherlands (Aruba, Curaçao, Sint Maarten, Bonaire, Sint Eustatius, Saba) without a separate Dutch Caribbean visa for up to 90 days. NOTE: This rule applies ONLY to the Caribbean parts of the Kingdom - NOT to European Netherlands. Source: NetherlandsWorldwide official government website.",
-      "source_url": "https://www.netherlandsworldwide.nl/caribbean-visa/visa-needed-caribbean",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "other",
         "type": "visa",
-        "subtype": "multiple-entry visa for Ireland"
+        "subtype": "valid uniform Schengen visa (Type C) issued by any Schengen state"
       },
       "level": "visa_free",
       "max_stay_days": 90,
-      "conditions": "Holders of a valid multiple-entry Irish visa (of any nationality) may enter the Caribbean parts of the Kingdom of the Netherlands (Aruba, Curaçao, Sint Maarten, Bonaire, Sint Eustatius, Saba) without a separate Dutch Caribbean visa for up to 90 days. NOTE: This rule applies ONLY to the Caribbean parts of the Kingdom - NOT to European Netherlands. Source: NetherlandsWorldwide official government website.",
-      "source_url": "https://www.netherlandsworldwide.nl/caribbean-visa/visa-needed-caribbean",
-      "source_official": true
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "other",
-        "type": "residence_permit",
-        "subtype": "residence permit for Ireland"
-      },
-      "level": "visa_free",
-      "max_stay_days": 90,
-      "conditions": "Holders of a valid Irish residence permit (of any nationality) may enter the Caribbean parts of the Kingdom of the Netherlands (Aruba, Curaçao, Sint Maarten, Bonaire, Sint Eustatius, Saba) without a separate Dutch Caribbean visa for up to 90 days. NOTE: This rule applies ONLY to the Caribbean parts of the Kingdom - NOT to European Netherlands. Source: NetherlandsWorldwide official government website.",
-      "source_url": "https://www.netherlandsworldwide.nl/caribbean-visa/visa-needed-caribbean",
+      "conditions": "A valid uniform short-stay Schengen visa issued by any Schengen state is generally valid for travel to the Netherlands (unless issued with limited territorial validity excluding the Netherlands). Stay limited to the visa's validity and number of entries, and to 90 days in any 180-day period across the Schengen area. Standard Schengen entry conditions (purpose, means, no SIS alert) apply. IND: with a Schengen visa you may be in the Schengen Area for up to 90 days within a 180-day period.",
+      "source_url": "https://ind.nl/en/travelling-within-the-schengen-area-with-a-residence-permit-or-visa",
       "source_official": true
     }
   ],

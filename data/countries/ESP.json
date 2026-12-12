@@ -557,6 +557,7 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": [
         "ordinary"
@@ -574,6 +575,7 @@
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": [
         "ordinary"
@@ -1379,6 +1381,24 @@
       "max_stay_days": 90,
       "conditions": "Holders of diplomatic passports issued by Uzbekistan are exempt from visa requirements for Spain (diplomatic passports only; service passports NOT included per the Council of Ministers authorization text of February 2025). Spain's Council of Ministers authorized signing of the reciprocal exemption agreement in February 2025 - see thediplomatinspain.com report. Formal BOE publication pending ratification; BOE entry not confirmed as of June 2026. Retain with caution pending BOE publication.",
       "source_url": "https://www.exteriores.gob.es",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": [
+        "ordinary"
+      ],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "visa",
+        "subtype": "valid uniform Schengen visa (Type C) issued by any Schengen state"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "A valid uniform short-stay Schengen visa issued by any Schengen state is generally valid for travel to Spain (unless issued with limited territorial validity excluding Spain). Stay limited to the visa's validity and number of entries, and to 90 days in any 180-day period across the Schengen area. Standard Schengen entry conditions (purpose, means, no SIS alert) apply.",
+      "source_url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
       "source_official": true
     }
   ],

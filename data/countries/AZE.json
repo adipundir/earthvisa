@@ -1057,6 +1057,7 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -1066,7 +1067,7 @@
       },
       "level": "visa_on_arrival",
       "max_stay_days": 30,
-      "conditions": "Holders of a resident visa (residence permit) of the United Arab Emirates can be issued a visa at the international airports of the Republic of Azerbaijan. UAE resident visa must have at least 6 months validity remaining. Traveller must hold a passport (not a travel document) valid for at least 4 months. Excludes nationals of Syria, Iraq, and Afghanistan.",
+      "conditions": "Official SMS page: 'Holders of resident visa of the United Arab Emirates can be issued visa at the international airports of the Republic of Azerbaijan' (30-day airport visa). The page does not state further conditions; the previously recorded conditions (UAE residence valid 6+ months, passport valid 4+ months, nationals of Syria, Iraq and Afghanistan excluded) are not on the official page and were not re-verified.",
       "source_url": "https://migration.gov.az/en/page/49",
       "source_official": true
     },

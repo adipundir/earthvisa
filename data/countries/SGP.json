@@ -201,6 +201,7 @@
  "conditional_access": [
   {
    "basis": "credential",
+   "scope": "transit",
    "eligible_nationalities": [
     "India"
    ],
@@ -208,13 +209,133 @@
     "ordinary"
    ],
    "credential": {
-    "issuer": "Australia, Canada, Germany, Japan, New Zealand, Switzerland, United Kingdom, or United States of America",
-    "type": "visa_or_long_term_pass",
-    "subtype": "any valid visa or long-term pass with at least 1 month remaining validity"
+    "issuer": "Australia",
+    "type": "visa",
+    "subtype": "valid Australian visa or long-term pass"
    },
    "level": "visa_free_transit",
    "max_stay_days": 4,
-   "conditions": "96-hour Visa-Free Transit Facility (VFTF). Must hold a valid visa or long-term pass issued by and/or good for entry into Australia, Canada, Germany, Japan, New Zealand, Switzerland, United Kingdom, or United States of America, with validity of at least one month from date of entry into Singapore under VFTF. Must have valid onward air ticket departing within 96 hours. Must enter Singapore in transit to/from a third country. May enter by any mode but must depart by air or sea. Extension of stay strictly not allowed.",
+   "conditions": "96-hour Visa-Free Transit Facility (VFTF), transit only. Indian nationals must hold a visa or long-term pass issued by and/or good for entry into Australia, Canada, Germany, Japan, New Zealand, Switzerland, the UK or the USA, valid at least 1 month from the date of entry into Singapore. Must be travelling to/from a third country, with an onward ticket departing within 96 hours; may depart by air or sea. Extension not allowed; meeting criteria does not guarantee entry. (Only exception for a no-longer-valid visa: a used Single Journey Visa when travelling directly from the issuing country back home.) ICA page last updated 25 Nov 2026.",
+   "source_url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa-free-transit-facility",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "transit",
+   "eligible_nationalities": [
+    "India"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "Canada",
+    "type": "visa",
+    "subtype": "valid Canadian visa or long-term pass"
+   },
+   "level": "visa_free_transit",
+   "max_stay_days": 4,
+   "conditions": "96-hour Visa-Free Transit Facility (VFTF), transit only. Indian nationals must hold a visa or long-term pass issued by and/or good for entry into Australia, Canada, Germany, Japan, New Zealand, Switzerland, the UK or the USA, valid at least 1 month from the date of entry into Singapore. Must be travelling to/from a third country, with an onward ticket departing within 96 hours; may depart by air or sea. Extension not allowed; meeting criteria does not guarantee entry. (Only exception for a no-longer-valid visa: a used Single Journey Visa when travelling directly from the issuing country back home.) ICA page last updated 25 Nov 2026.",
+   "source_url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa-free-transit-facility",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "transit",
+   "eligible_nationalities": [
+    "India"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "Schengen",
+    "type": "visa",
+    "subtype": "valid visa or long-term pass issued by and/or good for entry into Germany or Switzerland (e.g. a Schengen visa)"
+   },
+   "level": "visa_free_transit",
+   "max_stay_days": 4,
+   "conditions": "96-hour Visa-Free Transit Facility (VFTF), transit only. Indian nationals must hold a visa or long-term pass issued by and/or good for entry into Australia, Canada, Germany, Japan, New Zealand, Switzerland, the UK or the USA, valid at least 1 month from the date of entry into Singapore. Must be travelling to/from a third country, with an onward ticket departing within 96 hours; may depart by air or sea. Extension not allowed; meeting criteria does not guarantee entry. (Only exception for a no-longer-valid visa: a used Single Journey Visa when travelling directly from the issuing country back home.) ICA page last updated 25 Nov 2026.",
+   "source_url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa-free-transit-facility",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "transit",
+   "eligible_nationalities": [
+    "India"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "Japan",
+    "type": "visa",
+    "subtype": "valid Japanese visa or long-term pass"
+   },
+   "level": "visa_free_transit",
+   "max_stay_days": 4,
+   "conditions": "96-hour Visa-Free Transit Facility (VFTF), transit only. Indian nationals must hold a visa or long-term pass issued by and/or good for entry into Australia, Canada, Germany, Japan, New Zealand, Switzerland, the UK or the USA, valid at least 1 month from the date of entry into Singapore. Must be travelling to/from a third country, with an onward ticket departing within 96 hours; may depart by air or sea. Extension not allowed; meeting criteria does not guarantee entry. (Only exception for a no-longer-valid visa: a used Single Journey Visa when travelling directly from the issuing country back home.) ICA page last updated 25 Nov 2026.",
+   "source_url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa-free-transit-facility",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "transit",
+   "eligible_nationalities": [
+    "India"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "New Zealand",
+    "type": "visa",
+    "subtype": "valid New Zealand visa or long-term pass"
+   },
+   "level": "visa_free_transit",
+   "max_stay_days": 4,
+   "conditions": "96-hour Visa-Free Transit Facility (VFTF), transit only. Indian nationals must hold a visa or long-term pass issued by and/or good for entry into Australia, Canada, Germany, Japan, New Zealand, Switzerland, the UK or the USA, valid at least 1 month from the date of entry into Singapore. Must be travelling to/from a third country, with an onward ticket departing within 96 hours; may depart by air or sea. Extension not allowed; meeting criteria does not guarantee entry. (Only exception for a no-longer-valid visa: a used Single Journey Visa when travelling directly from the issuing country back home.) ICA page last updated 25 Nov 2026.",
+   "source_url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa-free-transit-facility",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "transit",
+   "eligible_nationalities": [
+    "India"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "UK",
+    "type": "visa",
+    "subtype": "valid UK visa or long-term pass"
+   },
+   "level": "visa_free_transit",
+   "max_stay_days": 4,
+   "conditions": "96-hour Visa-Free Transit Facility (VFTF), transit only. Indian nationals must hold a visa or long-term pass issued by and/or good for entry into Australia, Canada, Germany, Japan, New Zealand, Switzerland, the UK or the USA, valid at least 1 month from the date of entry into Singapore. Must be travelling to/from a third country, with an onward ticket departing within 96 hours; may depart by air or sea. Extension not allowed; meeting criteria does not guarantee entry. (Only exception for a no-longer-valid visa: a used Single Journey Visa when travelling directly from the issuing country back home.) ICA page last updated 25 Nov 2026.",
+   "source_url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa-free-transit-facility",
+   "source_official": true
+  },
+  {
+   "basis": "credential",
+   "scope": "transit",
+   "eligible_nationalities": [
+    "India"
+   ],
+   "passport_types": [
+    "ordinary"
+   ],
+   "credential": {
+    "issuer": "US",
+    "type": "visa",
+    "subtype": "valid US visa or long-term pass"
+   },
+   "level": "visa_free_transit",
+   "max_stay_days": 4,
+   "conditions": "96-hour Visa-Free Transit Facility (VFTF), transit only. Indian nationals must hold a visa or long-term pass issued by and/or good for entry into Australia, Canada, Germany, Japan, New Zealand, Switzerland, the UK or the USA, valid at least 1 month from the date of entry into Singapore. Must be travelling to/from a third country, with an onward ticket departing within 96 hours; may depart by air or sea. Extension not allowed; meeting criteria does not guarantee entry. (Only exception for a no-longer-valid visa: a used Single Journey Visa when travelling directly from the issuing country back home.) ICA page last updated 25 Nov 2026.",
    "source_url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa-free-transit-facility",
    "source_official": true
   },

@@ -699,6 +699,38 @@
       "conditions": "Holder of a Diplomatic Passport does not require a visa for a short stay according to an agreement between the EC and Cape Verde on the facilitation of the issuance of visas. Footnote ***) on the Swedish Government's official list of third countries whose nationals must be in possession of visas when entering Sweden (last updated 01 September 2023).",
       "source_url": "https://www.government.se/government-policy/migration-and-asylum/list-of-foreign-citizens-who-require-visa-for-entry-into-sweden/",
       "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "visa",
+        "subtype": "valid uniform Schengen visa (Type C) issued by any Schengen state"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "A valid uniform short-stay Schengen visa issued by any Schengen state is generally valid for travel to Sweden (unless issued with limited territorial validity excluding Sweden). Stay limited to the visa's validity and number of entries, and to 90 days in any 180-day period across the Schengen area. Standard Schengen entry conditions (purpose, means, no SIS alert) apply.",
+      "source_url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "residence_permit",
+        "subtype": "valid residence permit issued by another Schengen country"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "Migrationsverket: you do not need a Schengen visa to visit Sweden if you are a long-term resident of another Schengen country or have a residence permit there. Short stays only, max 90 days in any 180-day period; carry the residence permit and a valid passport.",
+      "source_url": "https://www.migrationsverket.se/English/Private-individuals/Visiting-Sweden/Visit-Sweden-up-to-90-days---apply-for-a-visa.html",
+      "source_official": true
     }
   ],
   "cbi": {

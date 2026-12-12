@@ -760,8 +760,10 @@
   "conditional_access": [
     {
       "basis": "credential",
-      "eligible_nationalities": "any_restricted_except",
-      "eligible_nationalities_notes": "All restricted nationals EXCEPT Afghanistan, Bangladesh, Iran, Nigeria. Confirmed by official Jordan Embassy Australia page (re-fetched 2026-06-27). Syria and Yemen have a more favourable rule (visa-free, not VoA) under the same credential types - see separate entries.",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "excluded_nationalities": ["Afghanistan", "Bangladesh", "Iran", "Nigeria"],
+      "eligible_nationalities_notes": "Any nationality (non-restricted nationals get VoA anyway); restricted nationals qualify via this credential EXCEPT Afghanistan, Bangladesh, Iran, Nigeria.",
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "EU",
@@ -777,8 +779,10 @@
     },
     {
       "basis": "credential",
-      "eligible_nationalities": "any_restricted_except",
-      "eligible_nationalities_notes": "All restricted nationals EXCEPT Afghanistan, Bangladesh, Iran, Nigeria.",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "excluded_nationalities": ["Afghanistan", "Bangladesh", "Iran", "Nigeria"],
+      "eligible_nationalities_notes": "Any nationality (non-restricted nationals get VoA anyway); restricted nationals qualify via this credential EXCEPT Afghanistan, Bangladesh, Iran, Nigeria.",
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "GCC",
@@ -794,8 +798,10 @@
     },
     {
       "basis": "credential",
-      "eligible_nationalities": "any_restricted_except",
-      "eligible_nationalities_notes": "All restricted nationals EXCEPT Afghanistan, Bangladesh, Iran, Nigeria.",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "excluded_nationalities": ["Afghanistan", "Bangladesh", "Iran", "Nigeria"],
+      "eligible_nationalities_notes": "Any nationality (non-restricted nationals get VoA anyway); restricted nationals qualify via this credential EXCEPT Afghanistan, Bangladesh, Iran, Nigeria.",
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "US",
@@ -811,8 +817,10 @@
     },
     {
       "basis": "credential",
-      "eligible_nationalities": "any_restricted_except",
-      "eligible_nationalities_notes": "All restricted nationals EXCEPT Afghanistan, Bangladesh, Iran, Nigeria.",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "excluded_nationalities": ["Afghanistan", "Bangladesh", "Iran", "Nigeria"],
+      "eligible_nationalities_notes": "Any nationality (non-restricted nationals get VoA anyway); restricted nationals qualify via this credential EXCEPT Afghanistan, Bangladesh, Iran, Nigeria.",
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Australia",
@@ -828,8 +836,10 @@
     },
     {
       "basis": "credential",
-      "eligible_nationalities": "any_restricted_except",
-      "eligible_nationalities_notes": "All restricted nationals EXCEPT Afghanistan, Bangladesh, Iran, Nigeria.",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "excluded_nationalities": ["Afghanistan", "Bangladesh", "Iran", "Nigeria"],
+      "eligible_nationalities_notes": "Any nationality (non-restricted nationals get VoA anyway); restricted nationals qualify via this credential EXCEPT Afghanistan, Bangladesh, Iran, Nigeria.",
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Canada",
@@ -845,8 +855,10 @@
     },
     {
       "basis": "credential",
-      "eligible_nationalities": "any_restricted_except",
-      "eligible_nationalities_notes": "All restricted nationals EXCEPT Afghanistan, Bangladesh, Iran, Nigeria.",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "excluded_nationalities": ["Afghanistan", "Bangladesh", "Iran", "Nigeria"],
+      "eligible_nationalities_notes": "Any nationality (non-restricted nationals get VoA anyway); restricted nationals qualify via this credential EXCEPT Afghanistan, Bangladesh, Iran, Nigeria.",
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "UK",
@@ -862,8 +874,10 @@
     },
     {
       "basis": "credential",
-      "eligible_nationalities": "any_restricted_except",
-      "eligible_nationalities_notes": "All restricted nationals EXCEPT Afghanistan, Bangladesh, Iran, Nigeria.",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "excluded_nationalities": ["Afghanistan", "Bangladesh", "Iran", "Nigeria"],
+      "eligible_nationalities_notes": "Any nationality (non-restricted nationals get VoA anyway); restricted nationals qualify via this credential EXCEPT Afghanistan, Bangladesh, Iran, Nigeria.",
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Japan",
@@ -879,8 +893,10 @@
     },
     {
       "basis": "credential",
-      "eligible_nationalities": "any_restricted_except",
-      "eligible_nationalities_notes": "All restricted nationals EXCEPT Afghanistan, Bangladesh, Iran, Nigeria.",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "excluded_nationalities": ["Afghanistan", "Bangladesh", "Iran", "Nigeria"],
+      "eligible_nationalities_notes": "Any nationality (non-restricted nationals get VoA anyway); restricted nationals qualify via this credential EXCEPT Afghanistan, Bangladesh, Iran, Nigeria.",
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "South Korea",
@@ -896,8 +912,10 @@
     },
     {
       "basis": "credential",
-      "eligible_nationalities": "any_restricted_except",
-      "eligible_nationalities_notes": "All restricted nationals EXCEPT Afghanistan, Bangladesh, Iran, Nigeria. Includes EFTA member Iceland, Liechtenstein, Norway, Switzerland per Wikipedia/Timatic.",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "excluded_nationalities": ["Afghanistan", "Bangladesh", "Iran", "Nigeria"],
+      "eligible_nationalities_notes": "Any nationality (non-restricted nationals get VoA anyway); restricted nationals qualify via this credential EXCEPT Afghanistan, Bangladesh, Iran, Nigeria.",
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "EFTA",
@@ -913,7 +931,8 @@
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["IRQ"],
+      "scope": "entry",
+      "eligible_nationalities": ["Iraq"],
       "eligible_nationalities_notes": "Iraq nationals specifically - distinct rule from general restricted nationals' residence permit rule.",
       "passport_types": ["ordinary"],
       "credential": {
@@ -930,7 +949,8 @@
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["IRQ"],
+      "scope": "entry",
+      "eligible_nationalities": ["Iraq"],
       "eligible_nationalities_notes": "Iraq nationals specifically.",
       "passport_types": ["ordinary"],
       "credential": {
@@ -947,7 +967,8 @@
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["IRQ"],
+      "scope": "entry",
+      "eligible_nationalities": ["Iraq"],
       "eligible_nationalities_notes": "Iraq nationals specifically.",
       "passport_types": ["ordinary"],
       "credential": {
@@ -959,86 +980,6 @@
       "max_stay_days": 30,
       "fee_jod": 40,
       "conditions": "Citizens of Iraq holding a valid visa issued by the United States may obtain visa on arrival in Jordan. Source: Wikipedia citing Timatic/IATA.",
-      "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Jordan",
-      "source_official": false
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["SYR", "YEM"],
-      "eligible_nationalities_notes": "Syria and Yemen nationals - more favourable rule than general restricted nationals: visa-FREE (not VoA) if holding EU/GCC/EFTA/Canada residence permit or US Green Card.",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "EU",
-        "type": "residence_permit",
-        "subtype": "any valid EU residence permit"
-      },
-      "level": "visa_free",
-      "max_stay_days": 30,
-      "conditions": "Citizens of Syria and Yemen holding a residence permit issued by any EU country are visa-free for Jordan for 1 month per 6-month period. Residence permit must be valid for at least 6 months. Non-refundable return or circle trip ticket required. Note: e-visa is NOT available for Syria; Syria must apply via embassy if not holding qualifying credential. Source: Wikipedia citing Timatic/IATA.",
-      "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Jordan",
-      "source_official": false
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["SYR", "YEM"],
-      "eligible_nationalities_notes": "Syria and Yemen nationals.",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "GCC",
-        "type": "residence_permit",
-        "subtype": "any valid GCC residence permit"
-      },
-      "level": "visa_free",
-      "max_stay_days": 30,
-      "conditions": "Citizens of Syria and Yemen holding a residence permit issued by any GCC country are visa-free for Jordan for 1 month per 6-month period. Residence permit must be valid for at least 6 months. Return ticket required.",
-      "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Jordan",
-      "source_official": false
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["SYR", "YEM"],
-      "eligible_nationalities_notes": "Syria and Yemen nationals.",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "EFTA",
-        "type": "residence_permit",
-        "subtype": "any valid EFTA residence permit (Iceland, Liechtenstein, Norway, Switzerland)"
-      },
-      "level": "visa_free",
-      "max_stay_days": 30,
-      "conditions": "Citizens of Syria and Yemen holding a residence permit issued by any EFTA country (Iceland, Liechtenstein, Norway, Switzerland) are visa-free for Jordan for 1 month per 6-month period. Residence permit must be valid for at least 6 months. Return ticket required.",
-      "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Jordan",
-      "source_official": false
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["SYR", "YEM"],
-      "eligible_nationalities_notes": "Syria and Yemen nationals.",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "Canada",
-        "type": "residence_permit",
-        "subtype": "any valid Canadian residence permit"
-      },
-      "level": "visa_free",
-      "max_stay_days": 30,
-      "conditions": "Citizens of Syria and Yemen holding a residence permit issued by Canada are visa-free for Jordan for 1 month per 6-month period. Residence permit must be valid for at least 6 months. Return ticket required.",
-      "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Jordan",
-      "source_official": false
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["SYR", "YEM"],
-      "eligible_nationalities_notes": "Syria and Yemen nationals.",
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "US",
-        "type": "permanent_resident",
-        "subtype": "Green Card (Permanent Resident Card)"
-      },
-      "level": "visa_free",
-      "max_stay_days": 30,
-      "conditions": "Citizens of Syria and Yemen holding a valid US Permanent Resident Card (Green Card) are visa-free for Jordan for 1 month per 6-month period. Card must be valid for at least 6 months. Return ticket required.",
       "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Jordan",
       "source_official": false
     },

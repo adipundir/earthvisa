@@ -916,6 +916,7 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": [
         "ordinary"
@@ -923,27 +924,31 @@
       "credential": {
         "issuer": "US",
         "type": "visa",
-        "subtype": "any valid and used visa"
+        "subtype": "valid US visa that has already been used"
       },
       "level": "visa_on_arrival",
       "max_stay_days": 30,
-      "conditions": "Traveller must hold a valid US visa that has been used at least once (entered and exited the issuing country). Visa must be unexpired at time of travel to Egypt. Excluded nationalities: Afghanistan, Ethiopia, Iran, Iraq, Israel, Mali, Niger, Sudan, Yemen. Decree effective from 15 December 2020 as announced by Egypt Ministry of Tourism and Antiquities.",
-      "source_url": "https://egyptembassy.net/consular-services/visas-travel/visa-requirements/",
+      "conditions": "Visa on arrival (tourism, single entry, 30-day stay) at Egyptian airports for holders of a valid US visa that has been used at least once. If the visa is valid but not yet used, the Egyptian visa must be obtained in advance from an Egyptian embassy. Egypt's Embassy in Rabat states: 'Citizens holding a valid and previously used visa for those countries [Schengen area, Australia, New Zealand, Canada, USA, Japan, UK] may obtain a visa on arrival at Egyptian airports' (page written for Moroccan citizens; the underlying Dec 2020 decree applies to visa-required nationalities generally). Not available to nationalities that need prior security approval (Afghanistan, Ethiopia, Iran, Israel, Mali, Niger, Palestine, Sudan, Syria, Yemen; Embassy of Egypt Washington also says Bangladeshi nationals need a visa before travel; Iraq kept excluded conservatively; Uzbekistan, Tajikistan, Kyrgyzstan and Turkmenistan move to pre-approval from 1 March 2027). Expired visas do not count.",
+      "source_url": "https://cs.mfa.gov.eg/en/MOR/faq?page=2",
       "source_official": true,
       "excluded_nationalities": [
         "Afghanistan",
+        "Bangladesh",
         "Ethiopia",
         "Iran",
         "Iraq",
         "Israel",
         "Mali",
         "Niger",
+        "Palestine",
         "Sudan",
+        "Syria",
         "Yemen"
       ]
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": [
         "ordinary"
@@ -951,27 +956,31 @@
       "credential": {
         "issuer": "UK",
         "type": "visa",
-        "subtype": "any valid and used visa"
+        "subtype": "valid UK visa that has already been used"
       },
       "level": "visa_on_arrival",
       "max_stay_days": 30,
-      "conditions": "Traveller must hold a valid UK visa that has been used at least once (entered and exited the issuing country). Visa must be unexpired at time of travel to Egypt. Excluded nationalities: Afghanistan, Ethiopia, Iran, Iraq, Israel, Mali, Niger, Sudan, Yemen. Decree effective from 15 December 2020 as announced by Egypt Ministry of Tourism and Antiquities.",
-      "source_url": "https://egyptembassy.net/consular-services/visas-travel/visa-requirements/",
+      "conditions": "Visa on arrival (tourism, single entry, 30-day stay) at Egyptian airports for holders of a valid UK visa that has been used at least once. If the visa is valid but not yet used, the Egyptian visa must be obtained in advance from an Egyptian embassy. Egypt's Embassy in Rabat states: 'Citizens holding a valid and previously used visa for those countries [Schengen area, Australia, New Zealand, Canada, USA, Japan, UK] may obtain a visa on arrival at Egyptian airports' (page written for Moroccan citizens; the underlying Dec 2020 decree applies to visa-required nationalities generally). Not available to nationalities that need prior security approval (Afghanistan, Ethiopia, Iran, Israel, Mali, Niger, Palestine, Sudan, Syria, Yemen; Embassy of Egypt Washington also says Bangladeshi nationals need a visa before travel; Iraq kept excluded conservatively; Uzbekistan, Tajikistan, Kyrgyzstan and Turkmenistan move to pre-approval from 1 March 2027). Expired visas do not count.",
+      "source_url": "https://cs.mfa.gov.eg/en/MOR/faq?page=2",
       "source_official": true,
       "excluded_nationalities": [
         "Afghanistan",
+        "Bangladesh",
         "Ethiopia",
         "Iran",
         "Iraq",
         "Israel",
         "Mali",
         "Niger",
+        "Palestine",
         "Sudan",
+        "Syria",
         "Yemen"
       ]
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": [
         "ordinary"
@@ -979,27 +988,31 @@
       "credential": {
         "issuer": "Schengen",
         "type": "visa",
-        "subtype": "any valid and used Schengen visa"
+        "subtype": "valid Schengen visa that has already been used"
       },
       "level": "visa_on_arrival",
       "max_stay_days": 30,
-      "conditions": "Traveller must hold a valid Schengen area visa that has been used at least once (entered and exited the Schengen area). Visa must be unexpired at time of travel to Egypt. Excluded nationalities: Afghanistan, Ethiopia, Iran, Iraq, Israel, Mali, Niger, Sudan, Yemen. Decree effective from 15 December 2020 as announced by Egypt Ministry of Tourism and Antiquities.",
-      "source_url": "https://egyptembassy.net/consular-services/visas-travel/visa-requirements/",
+      "conditions": "Visa on arrival (tourism, single entry, 30-day stay) at Egyptian airports for holders of a valid Schengen visa that has been used at least once. If the visa is valid but not yet used, the Egyptian visa must be obtained in advance from an Egyptian embassy. Egypt's Embassy in Rabat states: 'Citizens holding a valid and previously used visa for those countries [Schengen area, Australia, New Zealand, Canada, USA, Japan, UK] may obtain a visa on arrival at Egyptian airports' (page written for Moroccan citizens; the underlying Dec 2020 decree applies to visa-required nationalities generally). Not available to nationalities that need prior security approval (Afghanistan, Ethiopia, Iran, Israel, Mali, Niger, Palestine, Sudan, Syria, Yemen; Embassy of Egypt Washington also says Bangladeshi nationals need a visa before travel; Iraq kept excluded conservatively; Uzbekistan, Tajikistan, Kyrgyzstan and Turkmenistan move to pre-approval from 1 March 2027). Expired visas do not count.",
+      "source_url": "https://cs.mfa.gov.eg/en/MOR/faq?page=2",
       "source_official": true,
       "excluded_nationalities": [
         "Afghanistan",
+        "Bangladesh",
         "Ethiopia",
         "Iran",
         "Iraq",
         "Israel",
         "Mali",
         "Niger",
+        "Palestine",
         "Sudan",
+        "Syria",
         "Yemen"
       ]
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": [
         "ordinary"
@@ -1007,27 +1020,31 @@
       "credential": {
         "issuer": "Canada",
         "type": "visa",
-        "subtype": "any valid and used visa"
+        "subtype": "valid Canadian visa that has already been used"
       },
       "level": "visa_on_arrival",
       "max_stay_days": 30,
-      "conditions": "Traveller must hold a valid Canadian visa that has been used at least once. Visa must be unexpired at time of travel to Egypt. Excluded nationalities: Afghanistan, Ethiopia, Iran, Iraq, Israel, Mali, Niger, Sudan, Yemen. Decree effective from 15 December 2020 as announced by Egypt Ministry of Tourism and Antiquities.",
-      "source_url": "https://egyptembassy.net/consular-services/visas-travel/visa-requirements/",
+      "conditions": "Visa on arrival (tourism, single entry, 30-day stay) at Egyptian airports for holders of a valid Canadian visa that has been used at least once. If the visa is valid but not yet used, the Egyptian visa must be obtained in advance from an Egyptian embassy. Egypt's Embassy in Rabat states: 'Citizens holding a valid and previously used visa for those countries [Schengen area, Australia, New Zealand, Canada, USA, Japan, UK] may obtain a visa on arrival at Egyptian airports' (page written for Moroccan citizens; the underlying Dec 2020 decree applies to visa-required nationalities generally). Not available to nationalities that need prior security approval (Afghanistan, Ethiopia, Iran, Israel, Mali, Niger, Palestine, Sudan, Syria, Yemen; Embassy of Egypt Washington also says Bangladeshi nationals need a visa before travel; Iraq kept excluded conservatively; Uzbekistan, Tajikistan, Kyrgyzstan and Turkmenistan move to pre-approval from 1 March 2027). Expired visas do not count.",
+      "source_url": "https://cs.mfa.gov.eg/en/MOR/faq?page=2",
       "source_official": true,
       "excluded_nationalities": [
         "Afghanistan",
+        "Bangladesh",
         "Ethiopia",
         "Iran",
         "Iraq",
         "Israel",
         "Mali",
         "Niger",
+        "Palestine",
         "Sudan",
+        "Syria",
         "Yemen"
       ]
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": [
         "ordinary"
@@ -1035,27 +1052,31 @@
       "credential": {
         "issuer": "Australia",
         "type": "visa",
-        "subtype": "any valid and used visa"
+        "subtype": "valid Australian visa that has already been used"
       },
       "level": "visa_on_arrival",
       "max_stay_days": 30,
-      "conditions": "Traveller must hold a valid Australian visa that has been used at least once. Visa must be unexpired at time of travel to Egypt. Excluded nationalities: Afghanistan, Ethiopia, Iran, Iraq, Israel, Mali, Niger, Sudan, Yemen. Decree effective from 15 December 2020 as announced by Egypt Ministry of Tourism and Antiquities.",
-      "source_url": "https://egyptembassy.net/consular-services/visas-travel/visa-requirements/",
+      "conditions": "Visa on arrival (tourism, single entry, 30-day stay) at Egyptian airports for holders of a valid Australian visa that has been used at least once. If the visa is valid but not yet used, the Egyptian visa must be obtained in advance from an Egyptian embassy. Egypt's Embassy in Rabat states: 'Citizens holding a valid and previously used visa for those countries [Schengen area, Australia, New Zealand, Canada, USA, Japan, UK] may obtain a visa on arrival at Egyptian airports' (page written for Moroccan citizens; the underlying Dec 2020 decree applies to visa-required nationalities generally). Not available to nationalities that need prior security approval (Afghanistan, Ethiopia, Iran, Israel, Mali, Niger, Palestine, Sudan, Syria, Yemen; Embassy of Egypt Washington also says Bangladeshi nationals need a visa before travel; Iraq kept excluded conservatively; Uzbekistan, Tajikistan, Kyrgyzstan and Turkmenistan move to pre-approval from 1 March 2027). Expired visas do not count.",
+      "source_url": "https://cs.mfa.gov.eg/en/MOR/faq?page=2",
       "source_official": true,
       "excluded_nationalities": [
         "Afghanistan",
+        "Bangladesh",
         "Ethiopia",
         "Iran",
         "Iraq",
         "Israel",
         "Mali",
         "Niger",
+        "Palestine",
         "Sudan",
+        "Syria",
         "Yemen"
       ]
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": [
         "ordinary"
@@ -1063,27 +1084,31 @@
       "credential": {
         "issuer": "Japan",
         "type": "visa",
-        "subtype": "any valid and used visa"
+        "subtype": "valid Japanese visa that has already been used"
       },
       "level": "visa_on_arrival",
       "max_stay_days": 30,
-      "conditions": "Traveller must hold a valid Japanese visa that has been used at least once. Visa must be unexpired at time of travel to Egypt. Excluded nationalities: Afghanistan, Ethiopia, Iran, Iraq, Israel, Mali, Niger, Sudan, Yemen. Decree effective from 15 December 2020 as announced by Egypt Ministry of Tourism and Antiquities.",
-      "source_url": "https://egyptembassy.net/consular-services/visas-travel/visa-requirements/",
+      "conditions": "Visa on arrival (tourism, single entry, 30-day stay) at Egyptian airports for holders of a valid Japanese visa that has been used at least once. If the visa is valid but not yet used, the Egyptian visa must be obtained in advance from an Egyptian embassy. Egypt's Embassy in Rabat states: 'Citizens holding a valid and previously used visa for those countries [Schengen area, Australia, New Zealand, Canada, USA, Japan, UK] may obtain a visa on arrival at Egyptian airports' (page written for Moroccan citizens; the underlying Dec 2020 decree applies to visa-required nationalities generally). Not available to nationalities that need prior security approval (Afghanistan, Ethiopia, Iran, Israel, Mali, Niger, Palestine, Sudan, Syria, Yemen; Embassy of Egypt Washington also says Bangladeshi nationals need a visa before travel; Iraq kept excluded conservatively; Uzbekistan, Tajikistan, Kyrgyzstan and Turkmenistan move to pre-approval from 1 March 2027). Expired visas do not count.",
+      "source_url": "https://cs.mfa.gov.eg/en/MOR/faq?page=2",
       "source_official": true,
       "excluded_nationalities": [
         "Afghanistan",
+        "Bangladesh",
         "Ethiopia",
         "Iran",
         "Iraq",
         "Israel",
         "Mali",
         "Niger",
+        "Palestine",
         "Sudan",
+        "Syria",
         "Yemen"
       ]
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": [
         "ordinary"
@@ -1091,27 +1116,31 @@
       "credential": {
         "issuer": "New Zealand",
         "type": "visa",
-        "subtype": "any valid and used visa"
+        "subtype": "valid New Zealand visa that has already been used"
       },
       "level": "visa_on_arrival",
       "max_stay_days": 30,
-      "conditions": "Traveller must hold a valid New Zealand visa that has been used at least once. Visa must be unexpired at time of travel to Egypt. Excluded nationalities: Afghanistan, Ethiopia, Iran, Iraq, Israel, Mali, Niger, Sudan, Yemen. Decree effective from 15 December 2020 as announced by Egypt Ministry of Tourism and Antiquities.",
-      "source_url": "https://egyptembassy.net/consular-services/visas-travel/visa-requirements/",
+      "conditions": "Visa on arrival (tourism, single entry, 30-day stay) at Egyptian airports for holders of a valid New Zealand visa that has been used at least once. If the visa is valid but not yet used, the Egyptian visa must be obtained in advance from an Egyptian embassy. Egypt's Embassy in Rabat states: 'Citizens holding a valid and previously used visa for those countries [Schengen area, Australia, New Zealand, Canada, USA, Japan, UK] may obtain a visa on arrival at Egyptian airports' (page written for Moroccan citizens; the underlying Dec 2020 decree applies to visa-required nationalities generally). Not available to nationalities that need prior security approval (Afghanistan, Ethiopia, Iran, Israel, Mali, Niger, Palestine, Sudan, Syria, Yemen; Embassy of Egypt Washington also says Bangladeshi nationals need a visa before travel; Iraq kept excluded conservatively; Uzbekistan, Tajikistan, Kyrgyzstan and Turkmenistan move to pre-approval from 1 March 2027). Expired visas do not count.",
+      "source_url": "https://cs.mfa.gov.eg/en/MOR/faq?page=2",
       "source_official": true,
       "excluded_nationalities": [
         "Afghanistan",
+        "Bangladesh",
         "Ethiopia",
         "Iran",
         "Iraq",
         "Israel",
         "Mali",
         "Niger",
+        "Palestine",
         "Sudan",
+        "Syria",
         "Yemen"
       ]
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": [
         "ordinary"
@@ -1123,23 +1152,27 @@
       },
       "level": "visa_on_arrival",
       "max_stay_days": 30,
-      "conditions": "Traveller must hold a valid US Green Card (Permanent Resident Card) valid for at least 6 months from arrival date. Excluded nationalities: Afghanistan, Ethiopia, Iran, Iraq, Israel, Mali, Niger, Sudan, Yemen.",
+      "conditions": "Visa on arrival (tourism) for holders of a US Green Card valid for more than 6 months, per the Embassy of Egypt in Washington ('US Green Card must be valid for more than 6 months'; passport valid 6+ months at arrival). Since 1 Sep 2026 the arrival visa is issued as an electronic QR-code visa (visaonarrival.gov.eg) rather than a sticker. Not available to nationalities that need prior security approval (Afghanistan, Ethiopia, Iran, Israel, Mali, Niger, Palestine, Sudan, Syria, Yemen; Embassy of Egypt Washington also says Bangladeshi nationals need a visa before travel; Iraq kept excluded conservatively; Uzbekistan, Tajikistan, Kyrgyzstan and Turkmenistan move to pre-approval from 1 March 2027).",
       "source_url": "https://egyptembassy.net/consular-services/visas-travel/visa-requirements/",
       "source_official": true,
       "excluded_nationalities": [
         "Afghanistan",
+        "Bangladesh",
         "Ethiopia",
         "Iran",
         "Iraq",
         "Israel",
         "Mali",
         "Niger",
+        "Palestine",
         "Sudan",
+        "Syria",
         "Yemen"
       ]
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": [
         "ordinary"
@@ -1153,21 +1186,26 @@
       "max_stay_days": 30,
       "excluded_nationalities": [
         "Afghanistan",
+        "Bangladesh",
         "Ethiopia",
         "Iran",
         "Iraq",
         "Israel",
         "Mali",
         "Niger",
+        "Palestine",
         "Sudan",
+        "Syria",
         "Yemen"
       ],
-      "conditions": "Traveller must hold a valid UK Residence Permit (BRP or Share Code) valid for at least 6 months from date of visa issuance. This requirement applies to nationalities that are not themselves on the visa-on-arrival list (i.e. non-EU, non-USA, non-Australian, non-New Zealand nationals applying from the UK). For nationalities requiring pre-clearance (Afghanistan, Ethiopia, Iran, Mali, Niger, Palestine, Israel), the UK residence permit must still be presented with the clearance application.",
+      "conditions": "Reported (not officially confirmed) visa on arrival for holders of a UK residence permit valid 6+ months. Note: the Egyptian Consulate London page only requires a UK residence permit for visa applications made AT the consulate; it does not state that the permit qualifies for a visa on arrival. Not available to nationalities that need prior security approval (Afghanistan, Ethiopia, Iran, Israel, Mali, Niger, Palestine, Sudan, Syria, Yemen; Embassy of Egypt Washington also says Bangladeshi nationals need a visa before travel; Iraq kept excluded conservatively; Uzbekistan, Tajikistan, Kyrgyzstan and Turkmenistan move to pre-approval from 1 March 2027).",
       "source_url": "https://egyptconsulate.co.uk/visas/",
-      "source_official": true
+      "source_official": true,
+      "notes": "UNVERIFIED (Dec 2026 audit): no official Egyptian page found that grants visa on arrival on the basis of this residence permit; the cited page does not state it. Kept because aggregator/Timatic leads describe it, but treat as unconfirmed."
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": [
         "ordinary"
@@ -1184,18 +1222,23 @@
       "source_official": true,
       "excluded_nationalities": [
         "Afghanistan",
+        "Bangladesh",
         "Ethiopia",
         "Iran",
         "Iraq",
         "Israel",
         "Mali",
         "Niger",
+        "Palestine",
         "Sudan",
+        "Syria",
         "Yemen"
-      ]
+      ],
+      "notes": "UNVERIFIED (Dec 2026 audit): no official Egyptian page found that grants visa on arrival on the basis of this residence permit; the cited page does not state it. Kept because aggregator/Timatic leads describe it, but treat as unconfirmed."
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": [
         "ordinary"
@@ -1212,18 +1255,23 @@
       "source_official": true,
       "excluded_nationalities": [
         "Afghanistan",
+        "Bangladesh",
         "Ethiopia",
         "Iran",
         "Iraq",
         "Israel",
         "Mali",
         "Niger",
+        "Palestine",
         "Sudan",
+        "Syria",
         "Yemen"
-      ]
+      ],
+      "notes": "UNVERIFIED (Dec 2026 audit): no official Egyptian page found that grants visa on arrival on the basis of this residence permit; the cited page does not state it. Kept because aggregator/Timatic leads describe it, but treat as unconfirmed."
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": [
         "ordinary"
@@ -1240,18 +1288,23 @@
       "source_official": true,
       "excluded_nationalities": [
         "Afghanistan",
+        "Bangladesh",
         "Ethiopia",
         "Iran",
         "Iraq",
         "Israel",
         "Mali",
         "Niger",
+        "Palestine",
         "Sudan",
+        "Syria",
         "Yemen"
-      ]
+      ],
+      "notes": "UNVERIFIED (Dec 2026 audit): no official Egyptian page found that grants visa on arrival on the basis of this residence permit; the cited page does not state it. Kept because aggregator/Timatic leads describe it, but treat as unconfirmed."
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": [
         "ordinary"
@@ -1268,18 +1321,23 @@
       "source_official": true,
       "excluded_nationalities": [
         "Afghanistan",
+        "Bangladesh",
         "Ethiopia",
         "Iran",
         "Iraq",
         "Israel",
         "Mali",
         "Niger",
+        "Palestine",
         "Sudan",
+        "Syria",
         "Yemen"
-      ]
+      ],
+      "notes": "UNVERIFIED (Dec 2026 audit): no official Egyptian page found that grants visa on arrival on the basis of this residence permit; the cited page does not state it. Kept because aggregator/Timatic leads describe it, but treat as unconfirmed."
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": [
         "ordinary"
@@ -1296,15 +1354,19 @@
       "source_official": true,
       "excluded_nationalities": [
         "Afghanistan",
+        "Bangladesh",
         "Ethiopia",
         "Iran",
         "Iraq",
         "Israel",
         "Mali",
         "Niger",
+        "Palestine",
         "Sudan",
+        "Syria",
         "Yemen"
-      ]
+      ],
+      "notes": "UNVERIFIED (Dec 2026 audit): no official Egyptian page found that grants visa on arrival on the basis of this residence permit; the cited page does not state it. Kept because aggregator/Timatic leads describe it, but treat as unconfirmed."
     },
     {
       "basis": "passport_type",

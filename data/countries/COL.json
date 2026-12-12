@@ -127,78 +127,147 @@
   "conditional_access": [
     {
       "basis": "credential",
-      "eligible_nationalities": ["Cambodia", "India", "Nicaragua", "Myanmar", "China", "Taiwan", "Thailand", "Vietnam"],
+      "scope": "entry",
+      "eligible_nationalities": ["Cambodia", "India", "Nicaragua", "Myanmar", "China", "Thailand", "Taiwan", "Vietnam"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "US",
+        "type": "visa",
+        "subtype": "any US visa valid for at least 180 days on entry"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "Resolution 5488 of 2022, Art. 3 literal C (as amended by Resolution 3717 of 2023): nationals of Cambodia, India, Nicaragua, Myanmar, People's Republic of China, Thailand, Taiwan and Vietnam may be authorised to enter without a visa for short stays if they hold a valid residence permit of a Schengen Area state or the US, or a Schengen or US visa with at least 180 days validity on the date of entry. Short-stay activities only, no payment, salary or fees in Colombia; short stay is under 90 days, extendable up to 180 days where the rules allow; Migracion Colombia decides the permit granted.",
+      "source_url": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_5488_2022.htm",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": ["Cambodia", "India", "Nicaragua", "Myanmar", "China", "Thailand", "Taiwan", "Vietnam"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "US",
         "type": "residence_permit",
-        "subtype": "permanent residence permit"
+        "subtype": "valid US residence permit (incl. Green Card)"
       },
       "level": "visa_free",
       "max_stay_days": 90,
-      "conditions": "Nationals of Cambodia, India, Nicaragua, Myanmar, People's Republic of China, Taiwan and Vietnam who prove at the time of arrival in Colombia that they have a permanent residence permit issued by the United States are exempt from the Visitor (V) visa for stays up to 90 days. Note: Taiwan was removed from the ordinary visa-free list in May 2023 but retains conditional access via qualifying credentials.",
-      "source_url": "https://unstats.un.org/unsd/undataforum/faq/ENTRY_INTO_COLOMBIA_NWDF_EN.pdf",
-      "source_official": false
+      "conditions": "Resolution 5488 of 2022, Art. 3 literal C (as amended by Resolution 3717 of 2023): nationals of Cambodia, India, Nicaragua, Myanmar, People's Republic of China, Thailand, Taiwan and Vietnam may be authorised to enter without a visa for short stays if they hold a valid residence permit of a Schengen Area state or the US, or a Schengen or US visa with at least 180 days validity on the date of entry. Short-stay activities only, no payment, salary or fees in Colombia; short stay is under 90 days, extendable up to 180 days where the rules allow; Migracion Colombia decides the permit granted.",
+      "source_url": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_5488_2022.htm",
+      "source_official": true
     },
     {
       "basis": "credential",
-      "eligible_nationalities": ["Cambodia", "India", "Nicaragua", "Myanmar", "China", "Taiwan", "Thailand", "Vietnam"],
-      "passport_types": ["ordinary"],
-      "credential": {
-        "issuer": "US",
-        "type": "visa",
-        "subtype": "any valid visa (valid for more than 6 months from arrival date; C1 transit visa excluded)"
-      },
-      "level": "visa_free",
-      "max_stay_days": 90,
-      "conditions": "Nationals of Cambodia, India, Nicaragua, Myanmar, People's Republic of China, Taiwan, Thailand and Vietnam who prove at the time of arrival in Colombia that they hold a visa valid for more than six months issued by the United States are exempt from the Visitor (V) visa for stays up to 90 days. US C1 transit visas do not qualify. Note: Taiwan ordinary passport holders require this credential following removal from the unconditional visa-free list in May 2023.",
-      "source_url": "https://unstats.un.org/unsd/undataforum/faq/ENTRY_INTO_COLOMBIA_NWDF_EN.pdf",
-      "source_official": false
-    },
-    {
-      "basis": "credential",
-      "eligible_nationalities": ["Cambodia", "India", "Nicaragua", "Myanmar", "China", "Taiwan", "Thailand", "Vietnam"],
+      "scope": "entry",
+      "eligible_nationalities": ["Cambodia", "India", "Nicaragua", "Myanmar", "China", "Thailand", "Taiwan", "Vietnam"],
       "passport_types": ["ordinary"],
       "credential": {
         "issuer": "Schengen",
         "type": "visa",
-        "subtype": "any valid Schengen visa (valid for more than 6 months from arrival date)"
+        "subtype": "any Schengen visa valid for at least 180 days on entry"
       },
       "level": "visa_free",
       "max_stay_days": 90,
-      "conditions": "Nationals of Cambodia, India, Nicaragua, Myanmar, People's Republic of China, Taiwan, Thailand and Vietnam who prove at the time of arrival in Colombia that they hold a visa valid for more than six months issued by any country belonging to the Schengen Area are exempt from the Visitor (V) visa for stays up to 90 days.",
-      "source_url": "https://unstats.un.org/unsd/undataforum/faq/ENTRY_INTO_COLOMBIA_NWDF_EN.pdf",
-      "source_official": false
+      "conditions": "Resolution 5488 of 2022, Art. 3 literal C (as amended by Resolution 3717 of 2023): nationals of Cambodia, India, Nicaragua, Myanmar, People's Republic of China, Thailand, Taiwan and Vietnam may be authorised to enter without a visa for short stays if they hold a valid residence permit of a Schengen Area state or the US, or a Schengen or US visa with at least 180 days validity on the date of entry. Short-stay activities only, no payment, salary or fees in Colombia; short stay is under 90 days, extendable up to 180 days where the rules allow; Migracion Colombia decides the permit granted.",
+      "source_url": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_5488_2022.htm",
+      "source_official": true
     },
     {
       "basis": "credential",
-      "eligible_nationalities": "any",
-      "passport_types": "any",
+      "scope": "entry",
+      "eligible_nationalities": ["Cambodia", "India", "Nicaragua", "Myanmar", "China", "Thailand", "Taiwan", "Vietnam"],
+      "passport_types": ["ordinary"],
       "credential": {
-        "issuer": "Pacific Alliance",
-        "type": "permanent_resident",
-        "subtype": "permanent resident card (Chile, Mexico, or Peru)"
+        "issuer": "Schengen",
+        "type": "residence_permit",
+        "subtype": "valid residence permit of a Schengen Area state"
       },
       "level": "visa_free",
       "max_stay_days": 90,
-      "conditions": "Foreigners of any nationality who prove permanent residence in any member country of the Alianza del Pacífico (Chile, Mexico, and Peru) are exempt from the Colombia Visitor (V) visa regardless of their nationality. Activities must not generate payment for services or salary in Colombia.",
-      "source_url": "https://unstats.un.org/unsd/undataforum/faq/ENTRY_INTO_COLOMBIA_NWDF_EN.pdf",
-      "source_official": false
+      "conditions": "Resolution 5488 of 2022, Art. 3 literal C (as amended by Resolution 3717 of 2023): nationals of Cambodia, India, Nicaragua, Myanmar, People's Republic of China, Thailand, Taiwan and Vietnam may be authorised to enter without a visa for short stays if they hold a valid residence permit of a Schengen Area state or the US, or a Schengen or US visa with at least 180 days validity on the date of entry. Short-stay activities only, no payment, salary or fees in Colombia; short stay is under 90 days, extendable up to 180 days where the rules allow; Migracion Colombia decides the permit granted.",
+      "source_url": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_5488_2022.htm",
+      "source_official": true
     },
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": "any",
       "credential": {
-        "issuer": "Andean Community (CAN)",
+        "issuer": "Chile",
         "type": "permanent_resident",
-        "subtype": "permanent resident card (Bolivia, Ecuador, or Peru)"
+        "subtype": "permanent residence (Pacific Alliance member)"
       },
       "level": "visa_free",
       "max_stay_days": 90,
-      "conditions": "Foreigners of any nationality who prove permanent residence in any member country of the Comunidad Andina de Naciones (Bolivia, Ecuador, and Peru) are exempt from the Colombia Visitor (V) visa regardless of their nationality.",
-      "source_url": "https://unstats.un.org/unsd/undataforum/faq/ENTRY_INTO_COLOMBIA_NWDF_EN.pdf",
-      "source_official": false
+      "conditions": "Resolution 5488 of 2022, Art. 4: third-country nationals who prove permanent residence in a Pacific Alliance member state (Chile, Mexico, Peru) may be authorised to enter and stay temporarily without a visa for short-stay, non-lucrative activities.",
+      "source_url": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_5488_2022.htm",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": "any",
+      "credential": {
+        "issuer": "Mexico",
+        "type": "permanent_resident",
+        "subtype": "permanent residence (Pacific Alliance member)"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "Resolution 5488 of 2022, Art. 4: third-country nationals who prove permanent residence in a Pacific Alliance member state (Chile, Mexico, Peru) may be authorised to enter and stay temporarily without a visa for short-stay, non-lucrative activities.",
+      "source_url": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_5488_2022.htm",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": "any",
+      "credential": {
+        "issuer": "Peru",
+        "type": "permanent_resident",
+        "subtype": "permanent residence (Pacific Alliance and Andean Community member)"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "Resolution 5488 of 2022, Art. 4: third-country nationals who prove permanent residence in a Pacific Alliance member state (Chile, Mexico, Peru) may be authorised to enter and stay temporarily without a visa for short-stay, non-lucrative activities. Resolution 5488 of 2022, Art. 5 (Andean Migration Statute, reciprocity): non-community foreigners who prove permanent residence in an Andean Community member state (Bolivia, Ecuador, Peru) may be authorised to enter and stay temporarily without a visa for short-stay, non-lucrative activities.",
+      "source_url": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_5488_2022.htm",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": "any",
+      "credential": {
+        "issuer": "Bolivia",
+        "type": "permanent_resident",
+        "subtype": "permanent residence (Andean Community member)"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "Resolution 5488 of 2022, Art. 5 (Andean Migration Statute, reciprocity): non-community foreigners who prove permanent residence in an Andean Community member state (Bolivia, Ecuador, Peru) may be authorised to enter and stay temporarily without a visa for short-stay, non-lucrative activities.",
+      "source_url": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_5488_2022.htm",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": "any",
+      "credential": {
+        "issuer": "Ecuador",
+        "type": "permanent_resident",
+        "subtype": "permanent residence (Andean Community member)"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "Resolution 5488 of 2022, Art. 5 (Andean Migration Statute, reciprocity): non-community foreigners who prove permanent residence in an Andean Community member state (Bolivia, Ecuador, Peru) may be authorised to enter and stay temporarily without a visa for short-stay, non-lucrative activities.",
+      "source_url": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_5488_2022.htm",
+      "source_official": true
     },
     {
       "basis": "passport_type",

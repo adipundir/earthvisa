@@ -864,6 +864,38 @@
       "conditions": "Agreement between the Republic of Lithuania and the Kingdom of Thailand on the Exemption of Visa Requirement for Holders of Diplomatic and Official or Service Passports. Signed Bangkok 18/06/2024; entered into force 07/04/2025. Published in TAR on 03/02/2025 (i.c. 2025-01650). Covers diplomatic, official, and service passports. Thai ordinary passport holders require a Schengen visa.",
       "source_url": "https://www.urm.lt/en/treaties/bilateral/thailand/2220",
       "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "visa",
+        "subtype": "valid Schengen visa (uniform C visa valid for Schengen states, or national D visa of another Schengen state)"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "EU Immigration Portal, Lithuania page (content on Lithuanian rules): 'You may arrive in Lithuania by visa-free movement, visa or residence permit issued by a Schengen State. With the visa or residence permit issued by another Schengen State, you are allowed to stay in Lithuania for up to 90 days within a 180-day period.' Visa must be valid; LTV visas only if Lithuania is covered.",
+      "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/international-service-provider-lithuania_en",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "entry",
+      "eligible_nationalities": "any",
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "residence_permit",
+        "subtype": "valid residence permit issued by another Schengen state"
+      },
+      "level": "visa_free",
+      "max_stay_days": 90,
+      "conditions": "EU Immigration Portal, Lithuania page: 'With the visa or residence permit issued by another Schengen State, you are allowed to stay in Lithuania for up to 90 days within a 180-day period.' Permit must be valid.",
+      "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/international-service-provider-lithuania_en",
+      "source_official": true
     }
   ],
   "cbi": {

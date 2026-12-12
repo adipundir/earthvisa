@@ -548,6 +548,7 @@
   "conditional_access": [
     {
       "basis": "credential",
+      "scope": "entry",
       "eligible_nationalities": "any",
       "passport_types": ["ordinary"],
       "credential": {
@@ -834,6 +835,70 @@
       "max_stay_days": null,
       "conditions": "Holders of diplomatic and service passports of Vietnam do not require a visa to enter Bulgaria. Ordinary passport holders require a visa. Source: official MFA table, last updated 14 January 2025.",
       "source_url": "https://www.mfa.bg/upload/157416/14-01-2025_EN_VISA_Foreigners_dipl_service_passport.pdf",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": ["Turkey"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "visa",
+        "subtype": "valid visa issued by a Schengen state"
+      },
+      "level": "visa_free_transit",
+      "max_stay_days": 5,
+      "conditions": "Bulgarian MFA visa-regime table (last update 02.07.2026), note (2): citizens of Turkey holding valid regular passports and visas issued by Schengen states may enter the territory of Bulgaria and transit through it without a visa for up to 5 days, only when transiting from Turkey to the state which issued the visa/residence permit, or from that state back to Turkey. Not a tourist stay. Turkish special passport holders are not exempt.",
+      "source_url": "https://www.mfa.bg/upload/161580/02_07_2026_EN_VisaRegime_for_foreigners_ordinary_passports-1.pdf",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": ["Turkey"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "EU",
+        "type": "visa",
+        "subtype": "valid visa issued by an EU member state"
+      },
+      "level": "visa_free_transit",
+      "max_stay_days": 5,
+      "conditions": "Bulgarian MFA visa-regime table (last update 02.07.2026), note (2): citizens of Turkey holding valid regular passports and visas issued by EU member states may enter the territory of Bulgaria and transit through it without a visa for up to 5 days, only when transiting from Turkey to the state which issued the visa/residence permit, or from that state back to Turkey. Not a tourist stay. Turkish special passport holders are not exempt.",
+      "source_url": "https://www.mfa.bg/upload/161580/02_07_2026_EN_VisaRegime_for_foreigners_ordinary_passports-1.pdf",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": ["Turkey"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "Schengen",
+        "type": "residence_permit",
+        "subtype": "valid residence permit issued by a Schengen state"
+      },
+      "level": "visa_free_transit",
+      "max_stay_days": 5,
+      "conditions": "Bulgarian MFA visa-regime table (last update 02.07.2026), note (2): citizens of Turkey holding valid regular passports and residence permits issued by Schengen states (incl. Switzerland and Liechtenstein) may enter the territory of Bulgaria and transit through it without a visa for up to 5 days, only when transiting from Turkey to the state which issued the visa/residence permit, or from that state back to Turkey. Not a tourist stay. Turkish special passport holders are not exempt.",
+      "source_url": "https://www.mfa.bg/upload/161580/02_07_2026_EN_VisaRegime_for_foreigners_ordinary_passports-1.pdf",
+      "source_official": true
+    },
+    {
+      "basis": "credential",
+      "scope": "transit",
+      "eligible_nationalities": ["Turkey"],
+      "passport_types": ["ordinary"],
+      "credential": {
+        "issuer": "EU",
+        "type": "residence_permit",
+        "subtype": "valid residence permit issued by an EU member state"
+      },
+      "level": "visa_free_transit",
+      "max_stay_days": 5,
+      "conditions": "Bulgarian MFA visa-regime table (last update 02.07.2026), note (2): citizens of Turkey holding valid regular passports and residence permits issued by EU member states may enter the territory of Bulgaria and transit through it without a visa for up to 5 days, only when transiting from Turkey to the state which issued the visa/residence permit, or from that state back to Turkey. Not a tourist stay. Turkish special passport holders are not exempt.",
+      "source_url": "https://www.mfa.bg/upload/161580/02_07_2026_EN_VisaRegime_for_foreigners_ordinary_passports-1.pdf",
       "source_official": true
     }
   ],
