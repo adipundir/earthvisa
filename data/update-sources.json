@@ -2,7 +2,7 @@
  "_readme": "GENERATED FILE - do not hand-edit. Central index of every official source URL per country, derived from data/countries/*.json (the single source of truth). Regenerate: node scripts/extract-update-sources.mjs. Use this to find which pages to re-check when updating a country's visa data.",
  "generated_from": "data/countries/*.json",
  "countries": 199,
- "total_source_urls": 5211,
+ "total_source_urls": 5239,
  "index": {
   "AFG": {
    "name": "Afghanistan",
@@ -495,7 +495,7 @@
     "enlargement.ec.europa.eu",
     "ambasadat.gov.al"
    ],
-   "source_count": 9,
+   "source_count": 10,
    "sources": [
     {
      "url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/",
@@ -578,6 +578,14 @@
       "sources_checked",
       "visa_policy"
      ]
+    },
+    {
+     "url": "https://punetejashtme.gov.al/wp-content/uploads/2024/09/II-NR.3-REGJIMI-I-VIZAVE-PER-TE-HUAJT-INFO-PER-TE-HUAJT.pdf",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
+     ]
     }
    ]
   },
@@ -589,7 +597,7 @@
     "visitandorra.com",
     "exteriors.ad"
    ],
-   "source_count": 22,
+   "source_count": 23,
    "sources": [
     {
      "url": "https://portaljuridicandorra.ad/L2012009_12",
@@ -624,7 +632,6 @@
      "description": "Tourist visas page - Ministry of Foreign Affairs, Government of Andorra. Confirms: Andorra has no visa; third-country nationals requiring Schengen visa must obtain double/multiple-entry Schengen visa through French or Spanish embassies.",
      "official": true,
      "used_in": [
-      "conditional_access",
       "sources_checked"
      ]
     },
@@ -776,6 +783,14 @@
      "official": true,
      "used_in": [
       "visa_policy"
+     ]
+    },
+    {
+     "url": "https://www.govern.ad/en/travel-to-andorra",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
@@ -1161,7 +1176,7 @@
     "boletinoficial.gob.ar",
     "mercosur.int"
    ],
-   "source_count": 47,
+   "source_count": 48,
    "sources": [
     {
      "url": "https://ctoro.cancilleria.gob.ar/en/passport-holders-exempt-visa-requirements-certain-immigration-categories",
@@ -1549,6 +1564,14 @@
      ]
     },
     {
+     "url": "https://eindi.cancilleria.gob.ar/en/exemption-indian-citizens-us-b1b2-b1-b2-j-o-p-p1-p2-and-p3-e-and-h-1b-visas",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
+     ]
+    },
+    {
      "url": "https://www.argentina.gob.ar/normativa/nacional/431505/texto",
      "description": "",
      "official": true,
@@ -1573,13 +1596,14 @@
     "evisa.mfa.am",
     "eaeunion.org"
    ],
-   "source_count": 19,
+   "source_count": 18,
    "sources": [
     {
      "url": "https://www.mfa.am/en/visa/",
      "description": "",
      "official": true,
      "used_in": [
+      "conditional_access",
       "sources_checked"
      ]
     },
@@ -1724,14 +1748,6 @@
      "official": true,
      "used_in": [
       "sources_checked"
-     ]
-    },
-    {
-     "url": "https://www.mfa.am/filemanager/consular/visa/2025/2026-06-30-LIST-OF-COUNTRIES-TEMPORARY-VISA-EXEMPTION.pdf",
-     "description": "",
-     "official": true,
-     "used_in": [
-      "conditional_access"
      ]
     }
    ]
@@ -2326,7 +2342,7 @@
     "migration.gv.at",
     "ris.bka.gv.at"
    ],
-   "source_count": 21,
+   "source_count": 22,
    "sources": [
     {
      "url": "https://www.bmeia.gv.at/en/travel-stay/entrance-and-residence-in-austria/visa",
@@ -2496,6 +2512,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/visum_fuer_oesterreich/Seite.3550020",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     },
     {
@@ -2996,7 +3020,6 @@
      "description": "",
      "official": false,
      "used_in": [
-      "conditional_access",
       "sources_checked"
      ]
     },
@@ -3163,6 +3186,7 @@
      "description": "Airport Transit Visa (Type A) official page",
      "official": false,
      "used_in": [
+      "conditional_access",
       "sources_checked",
       "visa_types"
      ]
@@ -3992,7 +4016,7 @@
     "eur-lex.europa.eu",
     "ec.europa.eu"
    ],
-   "source_count": 20,
+   "source_count": 21,
    "sources": [
     {
      "url": "https://www.mfa.bg/en/services-travel/consular-services/travel-bulgaria/visa-bulgaria",
@@ -4163,6 +4187,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://www.mfa.bg/upload/161580/02_07_2026_EN_VisaRegime_for_foreigners_ordinary_passports-1.pdf",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
@@ -4546,7 +4578,6 @@
      "description": "Canadian citizens exempt; up to 8 months per official entry requirements. Landed immigrants with Form 1000 or Canadian P",
      "official": true,
      "used_in": [
-      "conditional_access",
       "sources_checked",
       "visa_policy"
      ]
@@ -4674,7 +4705,6 @@
      "description": "",
      "official": true,
      "used_in": [
-      "conditional_access",
       "sources_checked"
      ]
     },
@@ -4683,7 +4713,6 @@
      "description": "",
      "official": true,
      "used_in": [
-      "conditional_access",
       "sources_checked"
      ]
     },
@@ -5073,7 +5102,6 @@
      "description": "Visa-free under bilateral agreement. Max 21 days for tourism. Return ticket required. Also eligible for airport visa-fre",
      "official": true,
      "used_in": [
-      "conditional_access",
       "sources_checked",
       "visa_policy"
      ]
@@ -7086,7 +7114,7 @@
     "international.canada.ca",
     "travel.gc.ca"
    ],
-   "source_count": 24,
+   "source_count": 25,
    "sources": [
     {
      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/eligibility.html",
@@ -7235,6 +7263,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit/without-visa/china-transit-eligibility.html",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     },
     {
@@ -8198,10 +8234,9 @@
     },
     {
      "url": "https://snedai.com/faq-visa-biometrique/",
-     "description": "This rule is stated in the SNEDAI FAQ without specifying which country's residence permit is accepted. It is likely inte",
+     "description": "",
      "official": false,
      "used_in": [
-      "conditional_access",
       "sources_checked"
      ]
     },
@@ -8793,7 +8828,7 @@
     "portal.migracioncolombia.gov.co",
     "unstats.un.org"
    ],
-   "source_count": 33,
+   "source_count": 34,
    "sources": [
     {
      "url": "https://unstats.un.org/unsd/undataforum/faq/ENTRY_INTO_COLOMBIA_NWDF_EN.pdf",
@@ -9070,6 +9105,14 @@
      "used_in": [
       "visa_policy"
      ]
+    },
+    {
+     "url": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_5488_2022.htm",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
+     ]
     }
    ]
   },
@@ -9170,7 +9213,7 @@
     "travel.gov.cv",
     "boe.incv.cv"
    ],
-   "source_count": 39,
+   "source_count": 40,
    "sources": [
     {
      "url": "https://www.gov.cv/paises-isentos-de-visto-para-cabo-verde [re-verified 2026-06-29]",
@@ -9476,6 +9519,14 @@
      ]
     },
     {
+     "url": "https://boe.incv.cv/Bulletins/DownloadAct?id=89461",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
+     ]
+    },
+    {
      "url": "https://portalconsular.mnec.gov.cv/documents/20126/0/paisesisentosvistos.pdf/88183686-6668-1679-87b4-26b04f18110e",
      "description": "",
      "official": true,
@@ -9507,7 +9558,6 @@
      "description": "Group 2 - no visa required; passport must be valid at least 3 months (90 natural days) from intended entry date (listed ",
      "official": true,
      "used_in": [
-      "conditional_access",
       "sources_checked",
       "visa_policy"
      ]
@@ -9517,6 +9567,7 @@
      "description": "DGME official Directrices Generales de Visas - Alcance N° 148, La Gaceta N° 216, 17 November 2025",
      "official": true,
      "used_in": [
+      "conditional_access",
       "sources_checked"
      ]
     },
@@ -10142,7 +10193,7 @@
     "mpo.gov.cz",
     "mv.gov.cz"
    ],
-   "source_count": 29,
+   "source_count": 30,
    "sources": [
     {
      "url": "https://mzv.gov.cz/jnp/en/information_for_aliens/short_stay_visa/list_of_states_whose_citizens_are_exempt/index.html",
@@ -10293,6 +10344,7 @@
      "description": "Airport Transit Visa (Type A) official page",
      "official": true,
      "used_in": [
+      "conditional_access",
       "sources_checked",
       "visa_types"
      ]
@@ -10401,6 +10453,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://mzv.gov.cz/jnp/en/information_for_aliens/short_stay_visa/x90_180_rule/index.html",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
@@ -11885,7 +11945,7 @@
     "sis.gov.eg",
     "mfa.gov.sg"
    ],
-   "source_count": 28,
+   "source_count": 29,
    "sources": [
     {
      "url": "https://visa2egypt.gov.eg/eVisa/FAQ?lang=en",
@@ -11952,7 +12012,6 @@
      "description": "Free entry permission stamp granted upon arrival. Valid ONLY for Sharm El Sheikh, Dahab, Nuweiba and Taba resorts. Trave",
      "official": false,
      "used_in": [
-      "conditional_access",
       "sources_checked",
       "visa_policy",
       "visa_types"
@@ -12114,6 +12173,14 @@
      ]
     },
     {
+     "url": "https://cs.mfa.gov.eg/en/MOR/faq?page=2",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
+     ]
+    },
+    {
      "url": "https://www.gafi.gov.eg/english/startabusiness/laws-and-regulations/publishingimages/pages/businesslaws/investment%20law%20english%20ban.pdf",
      "description": "Article of Egypt's Investment Law No. 72 of 2017 states: 'The State shall grant the non-Egyptian investors residence in ",
      "official": true,
@@ -12263,7 +12330,7 @@
     "sede.mjusticia.gob.es",
     "boe.es"
    ],
-   "source_count": 68,
+   "source_count": 69,
    "sources": [
     {
      "url": "https://www.exteriores.gob.es/Consulados/washington/en/ServiciosConsulares/Paginas/Consular/Condiciones-de-entrada-en-Espana.aspx",
@@ -12827,6 +12894,14 @@
     },
     {
      "url": "https://www.exteriores.gob.es",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
+     ]
+    },
+    {
+     "url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
      "description": "",
      "official": true,
      "used_in": [
@@ -13468,6 +13543,7 @@
      "description": "Airport Transit Visa (Type A) official page",
      "official": false,
      "used_in": [
+      "conditional_access",
       "sources_checked",
       "visa_types"
      ]
@@ -13528,7 +13604,6 @@
      "description": "",
      "official": false,
      "used_in": [
-      "conditional_access",
       "sources_checked"
      ]
     },
@@ -14058,7 +14133,7 @@
     "home-affairs.ec.europa.eu",
     "consilium.europa.eu"
    ],
-   "source_count": 26,
+   "source_count": 27,
    "sources": [
     {
      "url": "https://www.diplomatie.gouv.fr/en/services-to-foreigners/visiting-france/requesting-a-visa/",
@@ -14284,6 +14359,14 @@
      "official": true,
      "used_in": [
       "visa_policy"
+     ]
+    },
+    {
+     "url": "https://france-visas.gouv.fr/en/visa-de-transit-aeroportuaire",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
@@ -14771,7 +14854,6 @@
      "description": "",
      "official": true,
      "used_in": [
-      "conditional_access",
       "sources_checked"
      ]
     },
@@ -16858,7 +16940,6 @@
      "description": "Up to 14 days. Confirmed on ISS official eligible-countries page (eservices.iss.gov.gy/eligible-countries-landing-permit",
      "official": true,
      "used_in": [
-      "conditional_access",
       "sources_checked",
       "visa_policy"
      ]
@@ -17690,7 +17771,7 @@
     "home-affairs.ec.europa.eu",
     "eur-lex.europa.eu"
    ],
-   "source_count": 32,
+   "source_count": 33,
    "sources": [
     {
      "url": "https://mvep.gov.hr/en/consular-information/visas/visa-requirements-overview/",
@@ -17734,7 +17815,6 @@
      "description": "",
      "official": true,
      "used_in": [
-      "conditional_access",
       "sources_checked"
      ]
     },
@@ -17964,6 +18044,14 @@
      "official": true,
      "used_in": [
       "visa_policy"
+     ]
+    },
+    {
+     "url": "https://mvep.gov.hr/consular-information-130483/visas-180450/visa-requirements-overview-180451/180451",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     },
     {
@@ -18840,7 +18928,7 @@
     "dfa.ie",
     "irishstatutebook.ie"
    ],
-   "source_count": 49,
+   "source_count": 50,
    "sources": [
     {
      "url": "https://assets.ireland.ie/documents/List_of_Visa_Required_Non_Visa_Required_Nationalities_-_May_2025.pdf",
@@ -18973,7 +19061,6 @@
      "description": "ISD Short Stay Visa Waiver Programme (SSVWP) page, last updated 9 May 2025. Confirmed 22 eligible countries.",
      "official": true,
      "used_in": [
-      "conditional_access",
       "sources_checked"
      ]
     },
@@ -19251,6 +19338,14 @@
      "official": true,
      "used_in": [
       "visa_policy"
+     ]
+    },
+    {
+     "url": "https://www.irishimmigration.ie/wp-content/uploads/2026/10/Irish-Short-Stay-Visa-Waiver-Programme-October-2026.pdf",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
@@ -22895,7 +22990,6 @@
      "description": "Embassy of the Republic of Korea to Belgium and the EU - Visa Free Entry for Transfer Passengers (full official policy text, May 2023)",
      "official": true,
      "used_in": [
-      "conditional_access",
       "sources_checked"
      ]
     },
@@ -23022,7 +23116,7 @@
     "mofa.gov.kw",
     "nat.moi.gov.kw"
    ],
-   "source_count": 63,
+   "source_count": 62,
    "sources": [
     {
      "url": "https://kuwaitvisa.moi.gov.kw/ (official Kuwait Ministry of Interior visa portal - JavaScript-rendered, returned no extractable content on re-fetch June 2026)",
@@ -23489,14 +23583,6 @@
      "official": true,
      "used_in": [
       "visa_policy"
-     ]
-    },
-    {
-     "url": "https://blog.wego.com/kuwait-visa-on-arrival-for-gcc-residents/",
-     "description": "",
-     "official": false,
-     "used_in": [
-      "conditional_access"
      ]
     },
     {
@@ -24567,7 +24653,7 @@
     "liechtensteinusa.org",
     "sem.admin.ch"
    ],
-   "source_count": 28,
+   "source_count": 29,
    "sources": [
     {
      "url": "https://www.liechtensteinusa.org/visa-information",
@@ -24804,6 +24890,14 @@
      "official": true,
      "used_in": [
       "visa_policy"
+     ]
+    },
+    {
+     "url": "https://www.llv.li/de/privatpersonen/migration-und-integration/einwanderung/visum",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
@@ -25385,6 +25479,7 @@
      "description": "National Long-Stay Visa Type D - International Service Provider / Posted Worker official page",
      "official": true,
      "used_in": [
+      "conditional_access",
       "visa_types"
      ]
     },
@@ -26160,7 +26255,7 @@
     "acces-maroc.ma",
     "ma.usembassy.gov"
    ],
-   "source_count": 21,
+   "source_count": 22,
    "sources": [
     {
      "url": "https://consulat.ma/fr/liste-des-pays-dont-les-ressortissants-sont-dispenses-du-visa-dentree-au-maroc",
@@ -26176,7 +26271,6 @@
      "description": "Category A e-visa for ordinary passport holders. E-visa launched 10 July 2022. Valid 30 days, extendable up to 6 months ",
      "official": true,
      "used_in": [
-      "conditional_access",
       "sources_checked",
       "visa_policy",
       "visa_types"
@@ -26258,7 +26352,6 @@
      "description": "Wikipedia Visa policy of Morocco - re-fetched 2026-06-29; confirms Albania visa-free from 1 March 2025; confirms all previously recorded changes (Ghana, Ecuador, Kazakhstan, Cape Verde, Azerbaijan, Ivory Coast removal) consistent with existing record; no new ordinary-passport visa-free changes found beyond Albania.",
      "official": false,
      "used_in": [
-      "conditional_access",
       "sources_checked",
       "visa_policy"
      ]
@@ -26344,6 +26437,14 @@
      "used_in": [
       "visa_policy"
      ]
+    },
+    {
+     "url": "https://www.acces-maroc.ma/assets/docs/Conditions%20utilisation%20eVisa%20-%20An.pdf",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
+     ]
     }
    ]
   },
@@ -26360,7 +26461,7 @@
     "legimonaco.mc",
     "journaldemonaco.gouv.mc"
    ],
-   "source_count": 23,
+   "source_count": 24,
    "sources": [
     {
      "url": "https://ambassade-en-france.gouv.mc/en/information-and-services/visiting-monaco",
@@ -26550,6 +26651,14 @@
      "official": true,
      "used_in": [
       "visa_policy"
+     ]
+    },
+    {
+     "url": "https://monservicepublic.gouv.mc/en/thematiques/transports-et-mobilite/voyages/visiter-monaco/sejourner-a-monaco",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
@@ -27087,7 +27196,7 @@
     "sre.gob.mx",
     "visaelectronica.sre.gob.mx"
    ],
-   "source_count": 26,
+   "source_count": 27,
    "sources": [
     {
      "url": "https://consulmex.sre.gob.mx/reinounido/index.php/es/contenido/92-tourist-visa",
@@ -27134,7 +27243,6 @@
      "description": "Sistema de Autorización Electrónica (SAE) - electronic travel authorization required now to board air travel to Mexico. ",
      "official": true,
      "used_in": [
-      "conditional_access",
       "sources_checked",
       "visa_policy"
      ]
@@ -27313,6 +27421,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://www.gob.mx/cms/uploads/attachment/file/863649/OCTUBRE_GUIA_DEL_VIAJERO.pdf",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
@@ -29463,7 +29579,7 @@
     "mdec.my",
     "kln.gov.my"
    ],
-   "source_count": 28,
+   "source_count": 29,
    "sources": [
     {
      "url": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/",
@@ -29711,6 +29827,14 @@
      "official": true,
      "used_in": [
       "visa_policy"
+     ]
+    },
+    {
+     "url": "https://www.kln.gov.my/web/ind_new-delhi/post/visa-on-arrival-for-indian-nationals",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
@@ -30641,7 +30765,7 @@
     "home-affairs.ec.europa.eu",
     "eur-lex.europa.eu"
    ],
-   "source_count": 33,
+   "source_count": 34,
    "sources": [
     {
      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R1806-20250203",
@@ -30767,7 +30891,6 @@
      "description": "",
      "official": false,
      "used_in": [
-      "conditional_access",
       "sources_checked"
      ]
     },
@@ -30793,7 +30916,6 @@
      "description": "",
      "official": false,
      "used_in": [
-      "conditional_access",
       "sources_checked"
      ]
     },
@@ -30933,6 +31055,14 @@
      "used_in": [
       "visa_types"
      ]
+    },
+    {
+     "url": "https://ind.nl/en/travelling-within-the-schengen-area-with-a-residence-permit-or-visa",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
+     ]
     }
    ]
   },
@@ -30942,7 +31072,7 @@
     "udi.no",
     "regjeringen.no"
    ],
-   "source_count": 26,
+   "source_count": 27,
    "sources": [
     {
      "url": "https://www.udi.no/en/word-definitions/persons-who-do-not-need-a-visa-to-visit-norway-/",
@@ -31171,6 +31301,14 @@
      "official": true,
      "used_in": [
       "visa_policy"
+     ]
+    },
+    {
+     "url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
@@ -31668,7 +31806,7 @@
     "mfat.govt.nz",
     "govt.nz"
    ],
-   "source_count": 26,
+   "source_count": 28,
    "sources": [
     {
      "url": "https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/visa-waiver-countries-and-territories/",
@@ -31868,6 +32006,22 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://www.immigration.govt.nz/visas/australian-resident-visa",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
+     ]
+    },
+    {
+     "url": "https://www.immigration.govt.nz/visit/transiting-through-new-zealand/transiting-through-new-zealand-to-another-country/",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     },
     {
@@ -34122,7 +34276,7 @@
     "files.dre.pt",
     "travel-europe.europa.eu"
    ],
-   "source_count": 38,
+   "source_count": 39,
    "sources": [
     {
      "url": "https://vistos.mne.gov.pt/en/short-stay-visas-schengen/general-information/who-needs-a-visa",
@@ -34446,6 +34600,14 @@
      "used_in": [
       "visa_types"
      ]
+    },
+    {
+     "url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
+     ]
     }
    ]
   },
@@ -34752,7 +34914,7 @@
     "mofa.gov.qa",
     "visitqatar.com"
    ],
-   "source_count": 30,
+   "source_count": 32,
    "sources": [
     {
      "url": "https://portal.moi.gov.qa/qatarvisas/",
@@ -34802,7 +34964,6 @@
      "description": "Electronic Travel Authorization / ETA-Backed E-Visa (Hayya A3) official page",
      "official": false,
      "used_in": [
-      "conditional_access",
       "sources_checked",
       "visa_types"
      ]
@@ -35003,6 +35164,22 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://hayya.qa/en/faq?tab=a2",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
+     ]
+    },
+    {
+     "url": "https://hayya.qa/en/faq?tab=a3",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
@@ -37593,7 +37770,7 @@
     "startup.sm",
     "consigliograndeegenerale.sm"
    ],
-   "source_count": 19,
+   "source_count": 20,
    "sources": [
     {
      "url": "https://www.esteri.sm/pub1/EsteriSM/en/Servizi-per-utenza/Informazioni-per-chi-visita-SMR.html",
@@ -37754,6 +37931,14 @@
      "official": false,
      "used_in": [
       "sources_checked"
+     ]
+    },
+    {
+     "url": "https://www.esteri.sm/pub2/EsteriSM/en/Servizi-per-utenza/Permessi-di-Soggiorno-e-Residenze.html",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
@@ -38897,7 +39082,7 @@
     "eeas.europa.eu",
     "travel-europe.europa.eu"
    ],
-   "source_count": 21,
+   "source_count": 22,
    "sources": [
     {
      "url": "https://www.mzv.sk/en/web/en/visa-and-services/schengen-visa",
@@ -39080,6 +39265,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
@@ -39415,7 +39608,7 @@
     "eur-lex.europa.eu",
     "travel-europe.europa.eu"
    ],
-   "source_count": 28,
+   "source_count": 30,
    "sources": [
     {
      "url": "https://www.migrationsverket.se/en/you-want-to-apply/visiting-sweden/visiting-sweden-for-up-to-90-days-entry-visa.html",
@@ -39658,6 +39851,22 @@
      "official": true,
      "used_in": [
       "visa_policy"
+     ]
+    },
+    {
+     "url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
+     ]
+    },
+    {
+     "url": "https://www.migrationsverket.se/English/Private-individuals/Visiting-Sweden/Visit-Sweden-up-to-90-days---apply-for-a-visa.html",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
@@ -42006,7 +42215,7 @@
     "mea.gov.in",
     "cs.mfa.gov.cn"
    ],
-   "source_count": 27,
+   "source_count": 26,
    "sources": [
     {
      "url": "https://www.diplomatie.gov.tn/ (official MFA site - SSL certificate error 2026-06-14, 2026-06-27, and 2026-06-29; sub-pages inaccessible across all runs)",
@@ -42216,14 +42425,6 @@
      "used_in": [
       "conditional_access"
      ]
-    },
-    {
-     "url": "https://gulfnews.com/world/mena/visa-on-arrival-for-gcc-residents-in-tunisia-1.2110258",
-     "description": "",
-     "official": false,
-     "used_in": [
-      "conditional_access"
-     ]
     }
    ]
   },
@@ -42271,7 +42472,6 @@
      "description": "",
      "official": true,
      "used_in": [
-      "conditional_access",
       "sources_checked"
      ]
     },
@@ -42534,7 +42734,7 @@
     "visawebapp.boca.gov.tw",
     "niaspeedy.immigration.gov.tw"
    ],
-   "source_count": 47,
+   "source_count": 48,
    "sources": [
     {
      "url": "https://www.boca.gov.tw/cp-149-4486-7785a-2.html",
@@ -42622,7 +42822,6 @@
      "description": "",
      "official": true,
      "used_in": [
-      "conditional_access",
       "sources_checked"
      ]
     },
@@ -42639,7 +42838,6 @@
      "description": "",
      "official": true,
      "used_in": [
-      "conditional_access",
       "sources_checked"
      ]
     },
@@ -42936,6 +43134,14 @@
      "official": true,
      "used_in": [
       "visa_types"
+     ]
+    },
+    {
+     "url": "https://niaspeedy.immigration.gov.tw/nia_southeast/doMessage?language=1",
+     "description": "",
+     "official": true,
+     "used_in": [
+      "conditional_access"
      ]
     }
    ]
