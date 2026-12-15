@@ -44,9 +44,11 @@ export function loadEnv() {
  */
 export function clientConfig(rawUrl) {
   const url = new URL(rawUrl);
+  // sslmode=disable: Postgres on the same private Docker network (deploy/baremetal).
+  const plain = url.searchParams.get("sslmode") === "disable";
   url.searchParams.delete("sslmode");
   const connectionString = url.toString();
-  if (url.hostname === "localhost" || url.hostname === "127.0.0.1") {
+  if (plain || url.hostname === "localhost" || url.hostname === "127.0.0.1") {
     return { connectionString, ssl: false };
   }
   if (!url.hostname.endsWith(".rds.amazonaws.com")) {

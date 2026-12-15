@@ -63,6 +63,15 @@ ENV NODE_OPTIONS=$NODE_OPTIONS
 # that failure surfaces in a second locally instead of minutes into a remote one.
 RUN npm run build
 
+# ── tools ────────────────────────────────────────────────────────────────────
+# One-off jobs against the production database and bucket: schema migrations,
+# corridor seeding, bucket creation (deploy/baremetal). The full source tree on
+# top of the installed dependencies; nothing here is served.
+FROM deps AS tools
+COPY . .
+ENV NODE_ENV=production
+CMD ["node", "scripts/migrate.mjs"]
+
 # ── runtime ──────────────────────────────────────────────────────────────────
 FROM node:24-alpine AS runner
 RUN apk add --no-cache libc6-compat

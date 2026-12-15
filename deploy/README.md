@@ -1,5 +1,11 @@
 # Deploying Earth Visa
 
+**Current plan (Dec 2026): a home Ubuntu server.** `baremetal/` holds the compose stack (web,
+Postgres, MinIO, Cloudflare Tunnel, nightly backups), the env template and `deploy.sh`. Start at
+`baremetal/README.md`. The Worker in `cloudflare/` stays the edge in front of it.
+
+The sections below describe the earlier Cloud Run and Oracle setups, kept for reference.
+
 Earth Visa runs on Cloud Run behind an edge: Cloudflare with the Worker in
 `cloudflare/` (recommended, about $0/month), or Google's external Application
 Load Balancer (+$18.25/month). The former CloudFormation, CodeBuild, ECS and

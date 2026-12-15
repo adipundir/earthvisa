@@ -56,8 +56,12 @@ async function createPool(): Promise<Pool> {
     });
   } else {
     const url = new URL(process.env.DATABASE_URL!);
+    // sslmode=disable is the one value honoured: a Postgres on the same Docker
+    // network (deploy/baremetal) is reached over a private bridge, not a wire.
+    // Anything else is stripped and TLS is decided by the host, as below.
+    const plain = url.searchParams.get("sslmode") === "disable";
     url.searchParams.delete("sslmode");
-    const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+    const local = plain || url.hostname === "localhost" || url.hostname === "127.0.0.1";
     pool = new Pool({
       connectionString: url.toString(),
       ssl: local ? false : { rejectUnauthorized: true },

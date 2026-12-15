@@ -1,0 +1,129 @@
+# Earth Visa on one Ubuntu machine at home. Everything the iOS app and the site
+# need runs here; nothing listens on a public port.
+#
+#   web          Next.js: the site, the app API (/api/*), the OTA data bundle
+#                (/mobile/*), the pay page and /ops. Port 3000, Docker network only.
+#   db           Postgres 17. Data in $EV_DATA/pg.
+#   minio        S3-compatible document store for passport scans, photos and
+#                delivered visas. Data in $EV_DATA/minio. The phone uploads to it
+#                directly with URLs the web server signs, so it is published
+#                through the tunnel as files.earthvisa.in.
+#   cloudflared  Outbound Cloudflare Tunnel: origin.earthvisa.in -> web,
+#                files.earthvisa.in -> minio. Home CGNAT is no obstacle.
+#   backup       pg_dump every night into $EV_DATA/backups, 14 kept.
+#   tools        one-off jobs only (profile "tools"): migrations, corridor seed,
+#                bucket creation. Run by deploy.sh, never left running.
+#
+# The every-minute job (/api/cron/outbox) is fired by the earthvisa-edge Worker,
+# which holds the edge secret; see README.md.
+#
+# Secrets: /opt/earthvisa/.env and /opt/earthvisa/tunnel.env, chmod 600, never git.
+name: earthvisa
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "20m", max-file: "5" }
+
+services:
+  web:
+    image: earthvisa-web:current
+    build: { context: src, target: runner }
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+      DATABASE_URL: postgres://earthvisa:${POSTGRES_PASSWORD:?set in .env}@db:5432/earthvisa?sslmode=disable
+    depends_on:
+      db: { condition: service_healthy }
+      minio: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    logging: *logging
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: earthvisa
+      POSTGRES_DB: earthvisa
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+    volumes:
+      - ${EV_DATA:-/srv/earthvisa}/pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U earthvisa -d earthvisa"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    shm_size: 256mb
+    logging: *logging
+
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    restart: unless-stopped
+    command: ["server", "/data"]
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY_ID:?set in .env}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_ACCESS_KEY:?set in .env}
+      MINIO_BROWSER: "off"
+    volumes:
+      - ${EV_DATA:-/srv/earthvisa}/minio:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    logging: *logging
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    env_file: tunnel.env   # TUNNEL_TOKEN=... from the Cloudflare dashboard
+    depends_on:
+      web: { condition: service_healthy }
+    logging: *logging
+
+  backup:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      PGHOST: db
+      PGUSER: earthvisa
+      PGDATABASE: earthvisa
+      PGPASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+    volumes:
+      - ${EV_DATA:-/srv/earthvisa}/backups:/backups
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          f=/backups/earthvisa-$$(date -u +%Y%m%dT%H%M%SZ).dump
+          if pg_dump -Fc -f "$$f.part" && mv "$$f.part" "$$f"; then
+            echo "backup: wrote $$f"
+            ls -1t /backups/earthvisa-*.dump | tail -n +15 | xargs -r rm -f
+          else
+            echo "backup: pg_dump FAILED"; rm -f "$$f.part"
+          fi
+          sleep 86400
+        done
+    depends_on:
+      db: { condition: service_healthy }
+    logging: *logging
+
+  tools:
+    image: earthvisa-tools:current
+    build: { context: src, target: tools }
+    profiles: ["tools"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://earthvisa:${POSTGRES_PASSWORD:?set in .env}@db:5432/earthvisa?sslmode=disable
+      S3_INTERNAL_ENDPOINT: http://minio:9000
+    depends_on:
+      db: { condition: service_healthy }
+      minio: { condition: service_healthy }

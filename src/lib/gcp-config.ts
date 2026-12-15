@@ -147,7 +147,11 @@ const CAPABILITIES: {
 ];
 
 export function disabledCapabilities(env: Environment = process.env): string[] {
-  return CAPABILITIES.filter((c) => !c.vars.some((v) => env[v]?.trim())).map((c) => c.name);
+  return CAPABILITIES.filter((c) => !c.vars.some((v) => env[v]?.trim()))
+    // The GCS quarantine pair is only one way to store documents: with an
+    // S3-compatible store (deploy/baremetal) uploads are on, not off.
+    .filter((c) => !(c.name === "document uploads" && env.STORAGE_DRIVER?.trim() === "s3"))
+    .map((c) => c.name);
 }
 
 export function validateGcpRuntimeConfig(env: Environment = process.env): string[] {
