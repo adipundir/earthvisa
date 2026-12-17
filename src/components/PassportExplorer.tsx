@@ -25,9 +25,27 @@ import {
   type ExplorerCore,
 } from "@/lib/explorer-data";
 import { useDetectedPassport } from "@/lib/geo";
-import WorldDotMap from "@/components/WorldDotMap";
+import dynamic from "next/dynamic";
 import { computeWith, parseCred, EXPIRED_SUFFIX, type CombinedEdge } from "@/lib/compute-core";
 import type { Credential, PassportType } from "@/lib/types";
+
+// The reach map is decoration for wide screens only (hidden below lg) and it
+// carries a 44 KB dot-geometry JSON. Split it out of the explorer's chunk and
+// fetch it only where it will actually be drawn, after the answer is on screen.
+const WorldDotMap = dynamic(() => import("@/components/WorldDotMap"), { ssr: false });
+
+/** True once mounted on a viewport at least `minWidth` wide. */
+function useMinWidth(minWidth: number): boolean {
+  const [ok, setOk] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia(`(min-width: ${minWidth}px)`);
+    const sync = () => setOk(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, [minWidth]);
+  return ok;
+}
 
 const PASSPORT_TYPES: { id: PassportType; label: string }[] = [
   { id: "ordinary", label: "Ordinary" },
@@ -290,6 +308,8 @@ function CountrySearch({
 // ── Main component ───────────────────────────────────────────────────────────
 
 export default function PassportExplorer() {
+  // Tailwind's lg breakpoint (64rem), the width the map's container shows at.
+  const wideScreen = useMinWidth(1024);
   const [selected, setSelected] = useState<string[]>([]);
   const [creds, setCreds] = useState<string[]>([]);
   const [ptypes, setPtypes] = useState<Record<string, PassportType>>({});
@@ -752,7 +772,7 @@ export default function PassportExplorer() {
                 half without adding a pixel of height - the filter bar below
                 keeps its original rhythm. */}
             <div className="pointer-events-none absolute right-0 top-1/2 hidden w-[min(46%,560px)] -translate-y-[42%] lg:block" aria-hidden="true">
-              <WorldDotMap kinds={kindByIso3} selected={selected} />
+              {wideScreen && <WorldDotMap kinds={kindByIso3} selected={selected} />}
             </div>
             <div className="min-w-0">
             <p className="stat-num text-[clamp(88px,13vw,148px)] text-ink">
