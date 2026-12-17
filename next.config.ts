@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Production images are built for linux/amd64 under emulation on an ARM Mac,
+  // where prerendering ~2,000 pages and OG images in parallel can push single
+  // pages past Next's default 60s. Allow more time rather than fail the build.
+  staticPageGenerationTimeout: 600,
   // Emits .next/standalone: a self-contained server.js plus only the
   // node_modules actually traced as reachable. That is what the container
   // image runs, and it is the difference between a ~200MB image and shipping
