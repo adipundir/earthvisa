@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://earthvisa.in/privacy" },
 };
 
-const UPDATED = "7 December 2026";
+const UPDATED = "18 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -105,18 +105,10 @@ export default function PrivacyPage() {
           <h3 className="pt-2 text-[16.5px] font-semibold text-ink">When you simply browse the website</h3>
           <p>
             Cloudflare, which delivers the site, tells us the two-letter country your request came
-            from so we can guess your passport. We do not store it. On some pages we use Microsoft
-            Clarity, which records how people scroll and click and can capture a replay of a browsing
-            session, so we can see where the site confuses people. You can opt out of Clarity at{" "}
-            <a
-              className="text-accent underline underline-offset-2"
-              href="https://clarity.microsoft.com/terms"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              clarity.microsoft.com/terms
-            </a>
-            .
+            from so we can guess your passport. We do not store it. We count visits with our own
+            self-hosted analytics (Umami): it sets no cookies, keeps no IP addresses and builds no
+            profile of you, and the numbers never leave our servers. Our servers keep request logs
+            (including IP address) for up to a year for security.
           </p>
         </section>
 
@@ -134,9 +126,8 @@ export default function PrivacyPage() {
         <section className="space-y-3">
           <h2 className="text-[20px] font-bold text-ink">Documents</h2>
           <p>
-            Documents you attach to an application go straight from your phone to Google Cloud
-            Storage in Mumbai over an encrypted connection, and are stored encrypted with a key we
-            control. Visa documents a government issues to you are stored the same way so you can
+            Documents you attach to an application go straight from your phone to our own servers
+            in India over an encrypted connection, and are stored on encrypted disks. Visa documents a government issues to you are stored the same way so you can
             open them in the app. Your passport and photo are scanned on your phone: the scan itself
             does not leave it unless you attach it to an application.
           </p>
@@ -149,13 +140,11 @@ export default function PrivacyPage() {
               Cloudflare, which delivers the website and the app&apos;s connection to our servers.
             </li>
             <li>
-              Google Cloud, for hosting and for encrypted storage of application documents. Our
-              servers and document storage are in Mumbai.
+              Nobody hosts your data for us: our servers, database and document storage are our own
+              machines in India.
             </li>
-            <li>Neon, which hosts our database on Amazon Web Services.</li>
             <li>Razorpay, for payments.</li>
-            <li>Resend and Google Workspace, for email we send and receive.</li>
-            <li>Microsoft Clarity, for website behaviour analytics and session replay.</li>
+            <li>Resend and Zoho, for email we send and receive.</li>
             <li>Apple, if you use Sign in with Apple, and to deliver notifications.</li>
             <li>
               The government, official visa portal or visa centre of the country you apply to, which
