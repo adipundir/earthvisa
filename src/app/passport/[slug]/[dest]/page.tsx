@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { dataset, flagFor, nameFor } from "@/lib/dataset";
 import { compute, LEVEL_LABEL } from "@/lib/compute";
 import type { AccessLevel, VisaType } from "@/lib/types";
-import { TOP_NATIONALITIES, TOP_DESTINATIONS, searchDemandCorridorPairs, isUsefulCorridor, nameToSlug, DEMONYM } from "@/lib/corridors";
+import { TOP_NATIONALITIES, TOP_DESTINATIONS, isUsefulCorridor, nameToSlug, DEMONYM } from "@/lib/corridors";
 import { SHORT_NAME, CORRIDOR_TITLE_ALIAS, ALIASES, UMRAH_NATIONALITIES } from "@/lib/colloquial";
 import { feesFor, relevantFees, variationFor } from "@/lib/fees";
 import { applicationNoteFor } from "@/lib/applicationNotes";
@@ -55,12 +55,8 @@ const slugToCountry = (slug: string) => bySlug.get(slug) ?? null;
 // ISR. Nothing here reads headers, cookies or searchParams - the page is a pure
 // function of (slug, dest) and the data files baked into the image - so every
 // visitor gets the same HTML and it can be cached on the server:
-//   - searchDemandCorridorPairs() (~1,000 corridors with measured Search
-//     Console impressions) is prerendered at build, so the corridors that
-//     actually get traffic are never cold after a deploy. Each corridor is
-//     ~0.5 MB of output (HTML + RSC + prefetch segments); the wider
-//     preWarmCorridorPairs() grid would add ~1 GB to every image;
-//   - the rest of the ~39,000 render on first request (dynamicParams) and are
+//   - none are prerendered at build (see generateStaticParams below);
+//   - all ~39,000 render on first request (dynamicParams) and are
 //     kept in Next's bounded in-memory cache (see cacheMaxMemorySize in
 //     next.config.ts) and at Cloudflare;
 //   - revalidate is a day. The data only changes with a deploy, so this is a
@@ -74,8 +70,13 @@ const slugToCountry = (slug: string) => bySlug.get(slug) ?? null;
 export const revalidate = 86400;
 export const dynamicParams = true;
 
+// Nothing is prerendered at build time: the production image is built for
+// linux/amd64 under emulation, where ~1,000 extra corridor pages pushed the
+// build past half an hour. Every corridor renders on its first request
+// (15-300 ms), then is served from the ISR cache and Cloudflare's edge, so
+// crawlers and visitors get the same full HTML either way.
 export function generateStaticParams() {
-  return searchDemandCorridorPairs().map((c) => ({ slug: c.natSlug, dest: c.destSlug }));
+  return [];
 }
 
 // compute() is pure and per-nationality - memoize it so metadata, the page and
