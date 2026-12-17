@@ -9,8 +9,16 @@
 # Cloudflare-CDN-Cache-Control instead, so the value is copied across; it takes
 # precedence over Cache-Control at Cloudflare and is not passed to browsers.
 # The zone's Cache Rule makes the paths eligible for caching.
+# Access log for audits (kept a year in the server's journal): the visitor's real
+# IP and country as Cloudflare saw them, and the CF ray id to match Cloudflare's
+# own logs. The peer address is always cloudflared, so it is not logged.
+log_format audit '$http_cf_connecting_ip [$time_iso8601] "$request" $status '
+                 '$body_bytes_sent $request_time "$http_referer" "$http_user_agent" '
+                 'country=$http_cf_ipcountry ray=$http_cf_ray';
+
 server {
     listen 8080;
+    access_log /dev/stdout audit;
     server_tokens off;
     client_max_body_size 2m;
 
