@@ -2,7 +2,7 @@
 # Builds the committed tree on this Mac for linux/amd64, loads the images onto
 # the home server over SSH, migrates, and restarts.
 #
-#   EV_HOST=homeserver deploy/baremetal/deploy.sh
+#   EV_HOST=spinalcore deploy/baremetal/deploy.sh
 #
 # EV_HOST is anything ssh accepts (an ~/.ssh/config alias over Tailscale). The
 # server needs Docker and /opt/earthvisa/{.env,tunnel.env}; see README.md.
@@ -62,3 +62,9 @@ else
   echo "web did not become healthy: ssh $HOST 'cd $DIR && sudo docker compose logs --tail 100 web'"
   exit 1
 fi
+
+# Cloudflare keeps page HTML at the edge (a day, a year for fully static pages),
+# so drop the old copies now that the new build is serving.
+echo "==> purge cloudflare"
+PURGE="${CF_PURGE:-$HOME/Documents/Projects/spinalcore/cf-purge.sh}"
+if [[ -x "$PURGE" ]]; then "$PURGE" earthvisa.in; else echo "warning: $PURGE not found, purge the Cloudflare cache by hand"; fi
