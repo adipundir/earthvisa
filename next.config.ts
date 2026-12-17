@@ -15,14 +15,25 @@ const nextConfig: NextConfig = {
     "/passport/[slug]/[dest]": ["./data/vfs/**"],
     "/api/vfs": ["./data/vfs/**"],
   },
+  // ISR cache. Prerendered pages are read from the image as always. Pages
+  // rendered on demand (most corridors) live in an in-memory LRU only, not on
+  // disk, and Cloudflare holds the long-term copy (next.config headers below,
+  // mapped by deploy/baremetal/edge).
+  //
+  // Disk flushing stays off on the home server on purpose, even though its
+  // disk is a real SSD. Two measurements on a production build (Dec 2026):
+  //   - a corridor is ~0.5 MB on disk (HTML, RSC payload and prefetch
+  //     segments), so a crawl of all ~39,000 between two deploys is ~20 GB;
+  //   - a 404 is cached too (~120 KB for /passport/<junk>/<junk>), so random
+  //     URLs grow the cache without limit.
+  // That disk is shared with Postgres and the document store, and a full disk
+  // takes them down with it. The memory cache is bounded instead, and sized
+  // well above Next's 50 MB default: ~500 hot corridors in 256 MB on a box
+  // with 4+ GB that idles at ~350 MB. An evicted corridor re-renders in
+  // 15-300 ms. Revisit (isrFlushToDisk: true) only with a size cap on .next,
+  // e.g. a separate volume.
+  cacheMaxMemorySize: 256 * 1024 * 1024,
   experimental: {
-    // Corridors outside the prerendered set render on first request. By
-    // default Next also writes each one to .next/server on disk, and on Cloud
-    // Run that "disk" is RAM: a crawler walking 36,000 on-demand corridors
-    // grows the container until it is killed, and the restart throws the
-    // cache away anyway. Off, they live only in the bounded in-memory LRU
-    // (cacheMaxMemorySize, 50 MB) and the CDN in front holds the long-term
-    // copy. Prerendered pages are still read from the image as before.
     isrFlushToDisk: false,
   },
   async rewrites() {
@@ -33,20 +44,45 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      {
-        // Corridor pages render per request (see the comment on `dynamic` in
-        // app/passport/[slug]/[dest]/page.tsx) and are cached here, at Vercel's
-        // CDN, instead of in the metered ISR store. Vercel-CDN-Cache-Control is
-        // read only by Vercel's edge and is not rewritten by Next, which forces
-        // "private, no-store" on Cache-Control for dynamic pages - browsers and
-        // other CDNs keep that. A new deployment purges the CDN, so data fixes
-        // still go live on deploy. Elsewhere (next start, Cloud Run) the header
-        // is inert.
-        source: "/passport/:slug/:dest",
-        headers: [
-          { key: "Vercel-CDN-Cache-Control", value: "max-age=86400, stale-while-revalidate=604800" },
-        ],
-      },
+      // Edge TTL for public HTML. On the home server the nginx edge
+      // (deploy/baremetal/edge) copies Vercel-CDN-Cache-Control into
+      // Cloudflare-CDN-Cache-Control, which Cloudflare obeys ahead of
+      // Cache-Control and does not pass on to browsers. (The header name is a
+      // leftover from Vercel, kept so the edge mapping keeps working.)
+      //
+      // Without it Cloudflare follows Next's own Cache-Control, which for a
+      // static page is s-maxage=31536000: a year at the edge, so a data fix
+      // would not reach visitors until someone purged the zone by hand. A day
+      // plus a week of stale-while-revalidate keeps nearly every hit at the
+      // edge and lets a deploy's data reach the edge within a day.
+      //
+      // Only public, identical-for-everyone pages are listed. Never add /api,
+      // /ops, /pay or /earthling: this header overrides Next's
+      // "private, no-store", so anything matched here is shared at the edge.
+      ...[
+        "/",
+        "/passport",
+        "/passport/:slug",
+        "/passport/:slug/:dest",
+        "/destination",
+        "/destination/:path+",
+        "/guide",
+        "/guide/:path+",
+        "/programs",
+        "/programs/:path+",
+        "/rankings",
+        "/rankings/:path+",
+        "/list/:slug",
+        "/visit",
+        "/compare",
+        "/privacy",
+        "/terms",
+        "/refunds",
+        "/support",
+      ].map((source) => ({
+        source,
+        headers: [{ key: "Vercel-CDN-Cache-Control", value: "max-age=86400, stale-while-revalidate=604800" }],
+      })),
       {
         // The manifest is the ONLY mutable URL in the mobile data channel, so it
         // is the only one that must not be cached hard. Five minutes keeps a

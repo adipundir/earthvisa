@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { dataset, flagFor, nameFor } from "@/lib/dataset";
 import { compute, LEVEL_LABEL } from "@/lib/compute";
 import type { AccessLevel, VisaType } from "@/lib/types";
-import { TOP_NATIONALITIES, TOP_DESTINATIONS, isUsefulCorridor, nameToSlug, DEMONYM } from "@/lib/corridors";
+import { TOP_NATIONALITIES, TOP_DESTINATIONS, searchDemandCorridorPairs, isUsefulCorridor, nameToSlug, DEMONYM } from "@/lib/corridors";
 import { SHORT_NAME, CORRIDOR_TITLE_ALIAS, ALIASES, UMRAH_NATIONALITIES } from "@/lib/colloquial";
 import { feesFor, relevantFees, variationFor } from "@/lib/fees";
 import { applicationNoteFor } from "@/lib/applicationNotes";
@@ -52,14 +52,31 @@ const slugToCountry = (slug: string) => bySlug.get(slug) ?? null;
 // a corridor page (199 x 198). isUsefulCorridor() below only rejects invalid
 // slugs and self-pairs.
 //
-// Rendered per request and cached by the CDN (Vercel-CDN-Cache-Control in
-// next.config.ts), NOT by ISR. On Vercel every ISR fill is a metered "ISR
-// write" in 8 KB units, and a ~250 KB corridor costs ~30 of them. Crawlers
-// walking 39,000 corridors used the Hobby plan's whole 200,000-write month in
-// a day (12 Dec 2026). A render costs ~15-150 ms of CPU, so a full crawl is
-// well under an hour; the CDN copy answers repeat hits. Same URL, same HTML,
-// same status code - nothing a search engine can see changed.
-export const dynamic = "force-dynamic";
+// ISR. Nothing here reads headers, cookies or searchParams - the page is a pure
+// function of (slug, dest) and the data files baked into the image - so every
+// visitor gets the same HTML and it can be cached on the server:
+//   - searchDemandCorridorPairs() (~1,000 corridors with measured Search
+//     Console impressions) is prerendered at build, so the corridors that
+//     actually get traffic are never cold after a deploy. Each corridor is
+//     ~0.5 MB of output (HTML + RSC + prefetch segments); the wider
+//     preWarmCorridorPairs() grid would add ~1 GB to every image;
+//   - the rest of the ~39,000 render on first request (dynamicParams) and are
+//     kept in Next's bounded in-memory cache (see cacheMaxMemorySize in
+//     next.config.ts) and at Cloudflare;
+//   - revalidate is a day. The data only changes with a deploy, so this is a
+//     backstop rather than a freshness mechanism, and it keeps the s-maxage Next
+//     sends in line with the edge's own TTL (next.config.ts headers).
+// Per-visitor behaviour (filters, the report form) is client-side already.
+//
+// This was force-dynamic from 12 Dec 2026 until the move to the home server,
+// only because Vercel metered every ISR write (crawlers spent the Hobby plan's
+// month of writes in a day). Self-hosted, an ISR write is a file on local disk.
+export const revalidate = 86400;
+export const dynamicParams = true;
+
+export function generateStaticParams() {
+  return searchDemandCorridorPairs().map((c) => ({ slug: c.natSlug, dest: c.destSlug }));
+}
 
 // compute() is pure and per-nationality - memoize it so metadata, the page and
 // the hero's reach stat share one result instead of re-deriving the graph.

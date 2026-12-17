@@ -4,10 +4,11 @@
 # CF-IPCountry on every request, so the values passed on here are trustworthy.
 # ${EDGE_SHARED_SECRET} is filled in by the nginx image's envsubst at start.
 #
-# Corridor pages: Next marks them "private, no-store" (they render per
-# request) and sets Vercel-CDN-Cache-Control for a CDN. Cloudflare reads
-# Cloudflare-CDN-Cache-Control instead, so the value is copied across; the
-# zone's Cache Rule makes those paths eligible for caching.
+# Public content pages (next.config.ts headers()) carry an edge TTL in
+# Vercel-CDN-Cache-Control, a name left over from Vercel. Cloudflare reads
+# Cloudflare-CDN-Cache-Control instead, so the value is copied across; it takes
+# precedence over Cache-Control at Cloudflare and is not passed to browsers.
+# The zone's Cache Rule makes the paths eligible for caching.
 server {
     listen 8080;
     server_tokens off;

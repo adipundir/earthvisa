@@ -42,10 +42,10 @@ ENV BING_SITE_VERIFICATION=$BING_SITE_VERIFICATION
 
 ENV NEXT_TELEMETRY_DISABLED=1
 
-# Prerendering ~3,000 corridor pages holds a great many live objects at once and
-# overruns Node's default heap on a large build host. The failure is an
-# out-of-memory abort partway through page generation, which reads like a
-# random crash rather than a limit.
+# Prerendering ~1,000 corridor pages, plus ~1,000 other pages, holds a great
+# many live objects at once and overruns Node's default heap on a large build
+# host. The failure is an out-of-memory abort partway through page generation,
+# which reads like a random crash rather than a limit.
 ARG NODE_OPTIONS="--max-old-space-size=8192"
 ENV NODE_OPTIONS=$NODE_OPTIONS
 

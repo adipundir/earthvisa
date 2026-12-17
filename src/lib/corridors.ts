@@ -168,6 +168,19 @@ export function preWarmCorridorPairs(): CorridorPair[] {
   );
 }
 
+/**
+ * Only the corridors with measured search demand (src/data/prerender-corridors.json),
+ * without the curated top-nationality x top-destination grid that
+ * preWarmCorridorPairs() adds. This is what the self-hosted build prerenders:
+ * the grid's ~1,900 extra guesses (92% of which never had an impression) would
+ * add ~1 GB to every image, while an on-demand corridor renders in 15-300 ms
+ * on the server and then sits in its ISR cache and at Cloudflare.
+ */
+export function searchDemandCorridorPairs(): CorridorPair[] {
+  const measured = new Set(PRERENDER.corridors.map((c) => `${c.nat}|${c.dest}`));
+  return corridorPairs().filter((c) => measured.has(`${c.nat}|${c.dest}`));
+}
+
 /** Fast membership check for the internal link mesh (so we never link to a pruned page). */
 export function isUsefulCorridor(nat: string, dest: string): boolean {
   if (!_useful) _useful = new Set(corridorPairs().map((c) => `${c.nat}|${c.dest}`));
