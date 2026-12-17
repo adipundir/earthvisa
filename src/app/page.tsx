@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
+import { evAttrs } from "@/lib/analytics";
 import PassportExplorer from "@/components/PassportExplorer";
 import { dataset, nameFor } from "@/lib/dataset";
 import type { AccessLevel } from "@/lib/types";
@@ -120,7 +121,7 @@ export default function Home() {
           <h2 className="text-[20px] font-bold tracking-tight text-ink">Most checked routes</h2>
           <div className="mt-4 flex flex-wrap gap-2">
             {POPULAR_CORRIDORS.map((c) => (
-              <Link key={c.href} href={c.href} className="chip">
+              <Link key={c.href} href={c.href} {...evAttrs("cta_click", { cta: "popular_route", surface: "home" })} className="chip">
                 <span aria-hidden="true">{c.flag}</span>
                 {c.from} <span aria-hidden="true" className="text-ink-3">→</span> {c.to}
               </Link>
@@ -128,15 +129,15 @@ export default function Home() {
           </div>
 
           <div className="mt-14 grid gap-x-10 gap-y-6 sm:grid-cols-3">
-            <Link href="/rankings" className="group">
+            <Link href="/rankings" {...evAttrs("cta_click", { cta: "rankings", surface: "home" })} className="group">
               <p className="text-[16.5px] font-semibold text-ink transition group-hover:text-accent">Passport Ranking {dataYear} <span aria-hidden="true">→</span></p>
               <p className="mt-1 text-[14.5px] leading-relaxed text-ink-2">All {meta.countriesWithData} passports ranked by real reach.</p>
             </Link>
-            <Link href="/guide/visa-types" className="group">
+            <Link href="/guide/visa-types" {...evAttrs("cta_click", { cta: "visa_types", surface: "home" })} className="group">
               <p className="text-[16.5px] font-semibold text-ink transition group-hover:text-accent">Visa types, explained <span aria-hidden="true">→</span></p>
               <p className="mt-1 text-[14.5px] leading-relaxed text-ink-2">Visa-free vs on arrival vs eTA vs e-visa - one plain-language glossary.</p>
             </Link>
-            <Link href="/earthling" className="group">
+            <Link href="/earthling" {...evAttrs("cta_click", { cta: "earthling", surface: "home" })} className="group">
               <p className="text-[16.5px] font-semibold text-ink transition group-hover:text-accent">How far can you go? <span aria-hidden="true">→</span></p>
               <p className="mt-1 text-[14.5px] leading-relaxed text-ink-2">Claim your Earthling ID and take a seat on the leaderboard.</p>
             </Link>

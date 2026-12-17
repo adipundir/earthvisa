@@ -7,6 +7,7 @@ import LaunchBanner from "@/components/LaunchBanner";
 import { PRODUCT_HUNT_LAUNCH } from "@/lib/launch";
 import Script from "next/script";
 import { dataset } from "@/lib/dataset";
+import { ANALYTICS_INLINE } from "@/lib/analytics-inline";
 const TOTAL_PASSPORTS = dataset.allCountries.length;
 
 // The single sitewide family (design system v2): Archivo variable, with the
@@ -160,6 +161,10 @@ export default function RootLayout({
             })
           }}
         />
+        {/* Umami's before-send hook and the data-ev / outbound click listener
+            (lib/analytics-inline.ts). Inline so the hook exists before the
+            tracker's first send and the listener needs no React bundle. */}
+        <script dangerouslySetInnerHTML={{ __html: ANALYTICS_INLINE }} />
         <a href="#main" className="skip-link">Skip to main content</a>
         <LaunchBanner />
         <Navbar />
@@ -167,6 +172,19 @@ export default function RootLayout({
           {children}
         </div>
         <SiteFooter />
+        {/* Umami, self-hosted at stats.earthvisa.in: pageviews, the custom
+            events from lib/analytics and data-ev attributes, and Core Web
+            Vitals from real visitors (data-performance). No cookies. Loads in
+            every environment; data-domains keeps localhost and preview hosts
+            from reporting. data-before-send redacts tokens and drops /ops. */}
+        <Script
+          src="https://stats.earthvisa.in/m.js"
+          data-website-id="bfe0548b-4c81-4955-bfa9-a40d4fa508f7"
+          data-domains="earthvisa.in"
+          data-before-send="evUmamiBeforeSend"
+          data-performance="true"
+          strategy="afterInteractive"
+        />
         {/* Microsoft Clarity (heatmaps / scroll maps / session recordings).
             Loads only when NEXT_PUBLIC_CLARITY_ID is set, and
             lazily after the page is interactive so it never touches CWV. */}

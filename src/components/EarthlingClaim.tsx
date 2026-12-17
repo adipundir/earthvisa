@@ -133,6 +133,8 @@ export default function EarthlingClaim({ countries, credentials }: {
   async function claim() {
     setClaiming(true);
     setClaimError(null);
+    // Sign-up funnel: attempt -> submitted (or failed with the HTTP status).
+    track("claim_attempt", { passports: passports.length, credentials: creds.size });
     try {
       const res = await fetch("/api/earthling/claim", {
         method: "POST",
@@ -147,7 +149,7 @@ export default function EarthlingClaim({ countries, credentials }: {
       // Non-JSON bodies (plain-text 500s, proxies) must not masquerade as
       // network errors - parse defensively.
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) { setClaimError(data.error ?? `Something went wrong (${res.status}). Try again in a minute.`); return; }
+      if (!res.ok) { track("claim_failed", { status: res.status }); setClaimError(data.error ?? `Something went wrong (${res.status}). Try again in a minute.`); return; }
       setClaimed(data.pendingVerification ? { ...data, pending: true } : data);
       track("claim_submitted", { pending: !!data.pendingVerification });
     } catch {

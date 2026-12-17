@@ -17,6 +17,7 @@ import ReportIssue from "@/components/ReportIssue";
 import VisaTypeFilter from "@/components/VisaTypeFilter";
 import { residualSentences } from "@/lib/residual-notes";
 import { SEO_YEAR } from "@/lib/seo-year";
+import { evAttrs } from "@/lib/analytics";
 
 // Corridor pages show OFFICIAL prices only, in the fee's own currency (USD for
 // the USA, JPY for Japan, an INR reciprocal rate for India->Japan) - no "~$"
@@ -487,9 +488,9 @@ const GLOSSARY_ANCHOR: Record<string, string> = {
 // A real link to the actual application portal, not just a citation - this is
 // the "go do the thing" action, distinct from the small source-citation links
 // shown elsewhere on the page.
-function ApplyLink({ href, label = "Apply here" }: { href: string; label?: string }) {
+function ApplyLink({ href, label = "Apply here", ev }: { href: string; label?: string; ev?: Record<string, string> }) {
   return (
-    <a href={href} target="_blank" rel="noreferrer" className="relative font-semibold text-accent underline-offset-2 after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[''] hover:underline">
+    <a href={href} target="_blank" rel="noreferrer" {...ev} className="relative font-semibold text-accent underline-offset-2 after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[''] hover:underline">
       {label} ↗
     </a>
   );
@@ -839,6 +840,11 @@ export default async function CorridorPage({ params }: { params: Promise<{ slug:
     ? (vfsApplyUrl ?? (statusUrl && !isAdvisoryUrl(statusUrl) ? statusUrl : null) ?? portalUrl)
     : null;
   const advisoryUrl = travelBanned ? statusUrl : null;
+  // Funnel events for the corridor's outbound actions (lib/analytics evAttrs).
+  // ISO codes and the access level only - nothing about the visitor.
+  const applyEv = (surface: string, channel: string) =>
+    evAttrs("apply_click", { nat: n.iso3, dest: d.iso3, level: s.kind, channel, surface });
+  const advisoryEv = (surface: string) => evAttrs("advisory_click", { nat: n.iso3, dest: d.iso3, surface });
   // A fee-variation note sometimes carries the lodging channel itself ("all
   // applications must be lodged through VFS Global Dhaka; the Embassy … no
   // longer accepts direct applications") - that is an apply step, not just a
@@ -1100,19 +1106,19 @@ const sourceHost = (url: string) => { try { return new URL(url).hostname.replace
   const steps = ([
     s.kind === "visa_free" && <>Travel with your valid {nd} passport - no visa, no application.</>,
     s.kind === "visa_on_arrival" && (
-      <>Get your visa at the {d.name} border on arrival - carry the fee and documents.{statusUrl && <> <ApplyLink href={statusUrl} /></>}</>
+      <>Get your visa at the {d.name} border on arrival - carry the fee and documents.{statusUrl && <> <ApplyLink href={statusUrl} ev={applyEv("steps", "status_source")} /></>}</>
     ),
     s.kind === "eta" && (
-      <>Apply online before you travel - approval is usually quick.{statusUrl && <> <ApplyLink href={statusUrl} /></>}</>
+      <>Apply online before you travel - approval is usually quick.{statusUrl && <> <ApplyLink href={statusUrl} ev={applyEv("steps", "status_source")} /></>}</>
     ),
     s.kind === "e_visa" && (
-      <>Apply online before travel and carry the approval.{statusUrl && <> <ApplyLink href={statusUrl} /></>}</>
+      <>Apply online before travel and carry the approval.{statusUrl && <> <ApplyLink href={statusUrl} ev={applyEv("steps", "status_source")} /></>}</>
     ),
     s.kind === "visa_required" && travelBanned && (
-      <>Ordinary travel to {d.name} is currently not possible on {article(nd)} {nd} passport.{advisoryUrl && <> <ApplyLink href={advisoryUrl} label="Read the official advisory" /></>}</>
+      <>Ordinary travel to {d.name} is currently not possible on {article(nd)} {nd} passport.{advisoryUrl && <> <ApplyLink href={advisoryUrl} label="Read the official advisory" ev={advisoryEv("steps")} /></>}</>
     ),
     s.kind === "visa_required" && !travelBanned && (
-      <>Lodge your application {destFees?.vfs.used && destFees.vfs.operator ? `at ${article(destFees.vfs.operator)} ${destFees.vfs.operator} visa application centre` : `at the ${d.name} embassy or consulate that serves your region`}, with the completed form and required documents.{applyUrl && <> <ApplyLink href={applyUrl} /></>}</>
+      <>Lodge your application {destFees?.vfs.used && destFees.vfs.operator ? `at ${article(destFees.vfs.operator)} ${destFees.vfs.operator} visa application centre` : `at the ${d.name} embassy or consulate that serves your region`}, with the completed form and required documents.{applyUrl && <> <ApplyLink href={applyUrl} ev={applyEv("steps", vfsApplyUrl && applyUrl === vfsApplyUrl ? "vfs" : "official")} /></>}</>
     ),
     s.kind === "visa_required" && !travelBanned && lodgingFact && <>{lodgingFact}</>,
     // The processing step and the document-checklist step used to live here.
@@ -1261,6 +1267,7 @@ const sourceHost = (url: string) => { try { return new URL(url).hostname.replace
                   href={applyUrl}
                   target="_blank"
                   rel="noreferrer"
+                  {...applyEv("hero", vfsApplyUrl && applyUrl === vfsApplyUrl ? "vfs" : "official")}
                   className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-accent px-5 text-[14.5px] font-semibold text-white transition hover:bg-accent-deep dark:bg-accent-deep dark:hover:bg-accent"
                 >
                   {vfsApplyUrl && applyUrl === vfsApplyUrl ? `Apply via ${destFees?.vfs.operator ?? "VFS Global"} ↗` : "Apply on the official portal ↗"}
@@ -1271,6 +1278,7 @@ const sourceHost = (url: string) => { try { return new URL(url).hostname.replace
                   href={advisoryUrl}
                   target="_blank"
                   rel="noreferrer"
+                  {...advisoryEv("hero")}
                   className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-hair-strong bg-surface px-5 text-[14.5px] font-semibold text-ink transition hover:border-ink-3"
                 >
                   Read the official advisory ↗
@@ -1439,7 +1447,7 @@ const sourceHost = (url: string) => { try { return new URL(url).hostname.replace
                 })}
               </div>
               <p className="mt-3 text-[14.5px]">
-                <Link href={`/visit?dest=${d.iso3}&passport=${n.iso3}`} className="font-semibold text-accent underline-offset-2 hover:underline">
+                <Link href={`/visit?dest=${d.iso3}&passport=${n.iso3}`} {...evAttrs("cta_click", { cta: "corridor_entry_check", surface: "credentials" })} className="font-semibold text-accent underline-offset-2 hover:underline">
                   Check what all your documents unlock at once →
                 </Link>
               </p>
@@ -1641,7 +1649,7 @@ const sourceHost = (url: string) => { try { return new URL(url).hostname.replace
                     <p className="measure mt-3 text-[14.5px] leading-relaxed text-ink-2">{m.facts.notes}</p>
                   )}
                   {m.facts?.official_url && (
-                    <a href={m.facts.official_url} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1 text-[13px] font-semibold text-accent underline-offset-2 hover:underline">
+                    <a href={m.facts.official_url} target="_blank" rel="noreferrer" {...applyEv("visa_type", "official")} className="mt-3 inline-flex items-center gap-1 text-[13px] font-semibold text-accent underline-offset-2 hover:underline">
                       Official page ↗
                     </a>
                   )}
@@ -1718,7 +1726,7 @@ const sourceHost = (url: string) => { try { return new URL(url).hostname.replace
               ))}
             </div>
             <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13.5px] font-medium text-ink-2">
-              <Link href={`/visit?dest=${d.iso3}&passport=${n.iso3}`} className="transition hover:text-ink">Check entry with visas you already hold →</Link>
+              <Link href={`/visit?dest=${d.iso3}&passport=${n.iso3}`} {...evAttrs("cta_click", { cta: "corridor_entry_check", surface: "faq_foot" })} className="transition hover:text-ink">Check entry with visas you already hold →</Link>
               <Link href={`/guide/visa-types#${GLOSSARY_ANCHOR[s.kind] ?? "visa-required"}`} className="transition hover:text-ink">
                 What &ldquo;{glossaryLabel}&rdquo; means →
               </Link>

@@ -3,6 +3,7 @@ import Link from "@/components/AppLink";
 import { usePathname } from "next/navigation";
 import BrandMark from "@/components/BrandMark";
 import ThemeToggle from "@/components/ThemeToggle";
+import { evAttrs } from "@/lib/analytics";
 
 const LINKS = [
   { href: "/visit", label: "Entry check" },
@@ -42,6 +43,7 @@ export default function Navbar() {
               <Link
                 key={href}
                 href={href}
+                {...evAttrs("nav_click", { target: href })}
                 aria-current={active ? "page" : undefined}
                 className={`flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-md px-2.5 text-[13.5px] transition sm:px-3 sm:text-[14.5px] ${
                   active

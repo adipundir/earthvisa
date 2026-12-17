@@ -4,6 +4,7 @@ import CompareExplorer from "@/components/CompareExplorer";
 import { dataset } from "@/lib/dataset";
 import { nameToSlug } from "@/lib/format";
 import ReportLine from "@/components/ReportLine";
+import { evAttrs } from "@/lib/analytics";
 
 const BASE_TITLE = "Compare Two Passports - Visa-Free Reach Side by Side";
 const BASE_DESC =
@@ -96,7 +97,7 @@ export default function ComparePage() {
           <h2 className="text-[20px] font-bold tracking-tight text-ink">Popular passport matchups</h2>
           <div className="mt-4 flex flex-wrap gap-2">
             {POPULAR_PAIRS.map((p) => (
-              <Link key={`${p.sa}-${p.sb}`} href={`/compare?a=${p.sa}&b=${p.sb}`} className="chip">
+              <Link key={`${p.sa}-${p.sb}`} href={`/compare?a=${p.sa}&b=${p.sb}`} {...evAttrs("cta_click", { cta: "popular_compare", surface: "compare" })} className="chip">
                 <span aria-hidden="true">{p.fa}</span>
                 {p.a} <span aria-hidden="true" className="text-ink-3">vs</span> <span aria-hidden="true">{p.fb}</span> {p.b}
               </Link>

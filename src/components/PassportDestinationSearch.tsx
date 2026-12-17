@@ -3,6 +3,7 @@
 import { useId, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { isoToFlag } from "@/lib/format";
+import { track } from "@/lib/analytics";
 
 interface Opt { slug: string; name: string; iso2: string }
 
@@ -78,8 +79,11 @@ export default function PassportDestinationSearch({
       .map((m) => m.o);
   }, [norm, options]);
 
-  const go = (o: Opt) =>
-    router.push(corridor.has(o.slug) ? `/passport/${natSlug}/${o.slug}` : `/destination/${o.slug}`);
+  const go = (o: Opt) => {
+    const isCorridor = corridor.has(o.slug);
+    track("destination_search_select", { nat: natSlug, dest: o.slug, target: isCorridor ? "corridor" : "destination" });
+    router.push(isCorridor ? `/passport/${natSlug}/${o.slug}` : `/destination/${o.slug}`);
+  };
 
   return (
     <div className="relative mt-6 max-w-xl">

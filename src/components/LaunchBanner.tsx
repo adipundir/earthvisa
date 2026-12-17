@@ -1,5 +1,6 @@
 import { phLaunchEnabled, PRODUCT_HUNT_LAUNCH } from "@/lib/launch";
 import LaunchBannerDismiss from "@/components/LaunchBannerDismiss";
+import { evAttrs } from "@/lib/analytics";
 
 // The Product Hunt launch mark: white disc + orange "P", sits on the orange bar.
 function ProductHuntMark() {
@@ -30,6 +31,7 @@ export default function LaunchBanner() {
         href={PRODUCT_HUNT_LAUNCH.url}
         target="_blank"
         rel="noopener noreferrer"
+        {...evAttrs("launch_banner_click")}
         className="ph-link group"
         aria-label="Earth Visa is live on Product Hunt today. Open the launch and upvote us."
       >
