@@ -25,8 +25,8 @@
 name: earthvisa
 
 x-logging: &logging
-  driver: json-file
-  options: { max-size: "20m", max-file: "5" }
+  driver: journald   # kept a year in the journal for audits (see journald.conf.d)
+  options: { tag: "{{.Name}}" }
 
 services:
   web:
