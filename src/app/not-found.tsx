@@ -4,6 +4,9 @@ import Link from "@/components/AppLink";
 export const metadata: Metadata = {
   title: "Page Not Found",
   robots: { index: false, follow: true },
+  // Otherwise it inherits the root layout's canonical and every 404 would
+  // declare itself a copy of the home page.
+  alternates: { canonical: null },
 };
 
 export default function NotFound() {

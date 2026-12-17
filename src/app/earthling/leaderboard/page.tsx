@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Link from "@/components/AppLink";
 import { dataset } from "@/lib/dataset";
 import { isoToFlag } from "@/lib/format";
@@ -32,6 +33,7 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
 
   return (
     <main className="min-h-screen">
+      <BreadcrumbJsonLd items={[{ name: "Earth Visa", path: "/" }, { name: "Earthling", path: "/earthling" }, { name: "Leaderboard", path: "/earthling/leaderboard" }]} />
       <div className="mx-auto w-full max-w-4xl px-5 pb-20 sm:px-8">
         <nav aria-label="Breadcrumb" className="pt-6 text-[13px] font-medium text-ink-2">
           <ol className="flex flex-wrap items-center gap-x-2">

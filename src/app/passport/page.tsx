@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { Suspense } from "react";
 import Link from "@/components/AppLink";
 import { dataset } from "@/lib/dataset";
@@ -38,6 +39,7 @@ export default function PassportIndex() {
 
   return (
     <main className="min-h-screen">
+      <BreadcrumbJsonLd items={[{ name: "Earth Visa", path: "/" }, { name: "Passports", path: "/passport" }]} />
       <header className="bg-grid-paper border-b border-line-strong bg-paper-2/60">
         <div className="mx-auto w-full max-w-6xl px-5 pt-8 pb-10 sm:px-8">
           <nav aria-label="Breadcrumb" className="mono-chrome mb-4">
