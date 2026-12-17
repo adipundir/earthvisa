@@ -1,0 +1,30 @@
+# The edge in front of `web`, doing on the home server what the earthvisa-edge
+# Worker does on Cloudflare: only cloudflared can reach this port (Docker
+# network, nothing published), and Cloudflare overwrites CF-Connecting-IP and
+# CF-IPCountry on every request, so the values passed on here are trustworthy.
+# ${EDGE_SHARED_SECRET} is filled in by the nginx image's envsubst at start.
+#
+# Corridor pages: Next marks them "private, no-store" (they render per
+# request) and sets Vercel-CDN-Cache-Control for a CDN. Cloudflare reads
+# Cloudflare-CDN-Cache-Control instead, so the value is copied across; the
+# zone's Cache Rule makes those paths eligible for caching.
+server {
+    listen 8080;
+    server_tokens off;
+    client_max_body_size 2m;
+
+    location / {
+        proxy_pass http://web:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header Connection "";
+        proxy_set_header x-earthvisa-edge-auth "${EDGE_SHARED_SECRET}";
+        proxy_set_header x-earthvisa-client-ip $http_cf_connecting_ip;
+        proxy_set_header x-earthvisa-client-country $http_cf_ipcountry;
+        proxy_set_header x-forwarded-host $host;
+        proxy_set_header x-forwarded-proto https;
+        proxy_read_timeout 60s;
+        proxy_hide_header Vercel-CDN-Cache-Control;
+        add_header Cloudflare-CDN-Cache-Control $upstream_http_vercel_cdn_cache_control always;
+    }
+}

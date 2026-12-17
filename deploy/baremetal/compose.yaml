@@ -8,14 +8,18 @@
 #                delivered visas. Data in $EV_DATA/minio. The phone uploads to it
 #                directly with URLs the web server signs, so it is published
 #                through the tunnel as files.earthvisa.in.
-#   cloudflared  Outbound Cloudflare Tunnel: origin.earthvisa.in -> web,
+#   edge         nginx between the tunnel and web: passes on the visitor's IP and
+#                country from Cloudflare's headers, adds the edge secret, and maps
+#                the CDN cache header for Cloudflare (edge/default.conf.template).
+#   cloudflared  Outbound Cloudflare Tunnel: earthvisa.in and www -> edge,
 #                files.earthvisa.in -> minio. Home CGNAT is no obstacle.
+#   cron         Calls /api/cron/outbox every minute (outbox, refunds, housekeeping).
 #   backup       pg_dump every night into $EV_DATA/backups, 14 kept.
 #   tools        one-off jobs only (profile "tools"): migrations, corridor seed,
 #                bucket creation. Run by deploy.sh, never left running.
 #
-# The every-minute job (/api/cron/outbox) is fired by the earthvisa-edge Worker,
-# which holds the edge secret; see README.md.
+# Images are built on the Mac for linux/amd64 and loaded over SSH (deploy.sh);
+# the server never builds.
 #
 # Secrets: /opt/earthvisa/.env and /opt/earthvisa/tunnel.env, chmod 600, never git.
 name: earthvisa
@@ -27,7 +31,6 @@ x-logging: &logging
 services:
   web:
     image: earthvisa-web:current
-    build: { context: src, target: runner }
     restart: unless-stopped
     env_file: .env
     environment:
@@ -80,11 +83,44 @@ services:
       retries: 10
     logging: *logging
 
+  edge:
+    image: nginxinc/nginx-unprivileged:stable-alpine
+    restart: unless-stopped
+    environment:
+      EDGE_SHARED_SECRET: ${EDGE_SHARED_SECRET:?set in .env}
+    volumes:
+      - ./edge/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+    depends_on:
+      web: { condition: service_healthy }
+    logging: *logging
+
   cloudflared:
     image: cloudflare/cloudflared:latest
     restart: unless-stopped
     command: tunnel --no-autoupdate run
-    env_file: tunnel.env   # TUNNEL_TOKEN=... from the Cloudflare dashboard
+    env_file: tunnel.env   # TUNNEL_TOKEN=... (Cloudflare Zero Trust > Tunnels)
+    depends_on:
+      - edge
+      - minio
+    logging: *logging
+
+  cron:
+    image: curlimages/curl:latest
+    restart: unless-stopped
+    environment:
+      CRON_SECRET: ${CRON_SECRET:?set in .env}
+      EDGE_SHARED_SECRET: ${EDGE_SHARED_SECRET:?set in .env}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          curl -fsS -o /dev/null -X POST http://web:3000/api/cron/outbox \
+            -H "authorization: Bearer $$CRON_SECRET" \
+            -H "x-earthvisa-edge-auth: $$EDGE_SHARED_SECRET" \
+            -H "host: earthvisa.in" -H "x-forwarded-host: earthvisa.in" -H "x-forwarded-proto: https" \
+            || echo "cron: outbox call failed"
+          sleep 60
+        done
     depends_on:
       web: { condition: service_healthy }
     logging: *logging
@@ -118,7 +154,6 @@ services:
 
   tools:
     image: earthvisa-tools:current
-    build: { context: src, target: tools }
     profiles: ["tools"]
     env_file: .env
     environment:

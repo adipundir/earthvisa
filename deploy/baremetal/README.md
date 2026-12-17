@@ -6,31 +6,33 @@ same server. The app hard-codes `https://earthvisa.in` (`Auth.swift`, `DataStore
 nothing in the app changes when the host moves. Only DNS does.
 
 ```
-iPhone ──https──> Cloudflare ─┬─ earthvisa.in ──> earthvisa-edge Worker ──> origin.earthvisa.in ─┐
-                              └─ files.earthvisa.in (presigned uploads/downloads) ──────────────┤
-                                                                                   Cloudflare Tunnel
-                                                                                                 │
-home server (no open ports, CGNAT is fine):  cloudflared ─> web:3000 / minio:9000                │
-                                             web ─> db (Postgres 17)          <───────────────────┘
-                                             backup: nightly pg_dump
+iPhone / browser ──https──> Cloudflare (TLS, cache, bot rules)
+   earthvisa.in, www ──┐                files.earthvisa.in (presigned uploads/downloads) ──┐
+                       └──────────── Cloudflare Tunnel (outbound only) ────────────────────┤
+home server (no open ports, CGNAT is fine):                                               │
+   cloudflared ─> edge (nginx) ─> web:3000 ─> db (Postgres 17)                              │
+   cloudflared ─> minio:9000  <─────────────────────────────────────────────────────────────┘
+   cron: POST /api/cron/outbox every minute      backup: nightly pg_dump
 ```
 
 | Service | What | Data on disk |
 |---|---|---|
 | `web` | Next.js: site, app API, OTA bundle, pay page, /ops | none (stateless) |
+| `edge` | nginx: visitor IP/country from Cloudflare's headers, the edge secret, Cloudflare cache header | none |
 | `db` | Postgres 17 | `/srv/earthvisa/pg` |
-| `minio` | S3-compatible store for passport scans, photos, delivered visas | `/srv/earthvisa/minio` |
+| `minio` | S3-compatible store for passport scans, photos, delivered visas (runs as uid 65532: `chown -R 65532:65532 /srv/earthvisa/minio`) | `/srv/earthvisa/minio` |
 | `cloudflared` | outbound tunnel | none |
+| `cron` | the every-minute outbox/refund/housekeeping call | none |
 | `backup` | `pg_dump` every 24 h, keeps 14 | `/srv/earthvisa/backups` |
 | `tools` | one-off: migrations, corridor seed, bucket (deploy.sh runs them) | none |
 
-The every-minute job (`/api/cron/outbox`: push and email outbox, refunds, deletions, retention
-sweeps) is fired by the Worker's cron trigger, which holds the edge secret.
+The earthvisa-edge Worker (deploy/cloudflare) is not used here: its free plan stops at 100k
+requests a day, which crawler traffic alone exceeds. `edge` and `cron` do its two jobs on the box.
 
 ## Hardware
 
-- **16 GB RAM minimum.** The production build prerenders ~3,000 pages with an 8 GB Node heap
-  (Dockerfile `NODE_OPTIONS`). Running needs far less: about 1 GB for everything.
+- **4 GB RAM is enough to run** (everything uses ~350 MB idle). The server never builds: the
+  production build needs an 8 GB Node heap, so deploy.sh builds on the Mac for linux/amd64.
 - An SSD, and a UPS. Postgres and the document store are on this one disk, so the off-site copy
   below is not optional once real users exist.
 
