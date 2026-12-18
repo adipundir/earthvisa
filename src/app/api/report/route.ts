@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { insertReport, recordReportAttempt, ReportStoreUnavailableError } from "@/lib/reports";
-import { clientIp } from "@/lib/client-ip";
+import { clientIp, rateLimitKey } from "@/lib/client-ip";
 
 // POST /api/report { page, message, sourceUrl?, email?, website? }
 // Public data-inaccuracy reports. Stored for review against official sources;
@@ -53,7 +53,7 @@ export async function POST(req: Request) {
 
   try {
     const ip = clientIp(req);
-    if ((await recordReportAttempt(ip)) > 5) {
+    if ((await recordReportAttempt(rateLimitKey(ip))) > 5) {
       return NextResponse.json({ error: "Too many reports from your network - try again in an hour." }, { status: 429 });
     }
     await insertReport({ page, message, sourceUrl, email, ip });

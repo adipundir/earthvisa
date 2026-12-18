@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { insertSubscriber, recordSubscribeAttempt, SubscriberStoreUnavailableError } from "@/lib/subscribers";
-import { clientIp } from "@/lib/client-ip";
+import { clientIp, rateLimitKey } from "@/lib/client-ip";
 
 // POST /api/subscribe { email, passports?, website? }
 // "Notify me when my visa access changes" capture on the reach result. Stored
@@ -35,7 +35,7 @@ export async function POST(req: Request) {
 
   try {
     const ip = clientIp(req);
-    if ((await recordSubscribeAttempt(ip)) > 5) {
+    if ((await recordSubscribeAttempt(rateLimitKey(ip))) > 5) {
       return NextResponse.json({ error: "Too many sign-ups from your network - try again in an hour." }, { status: 429 });
     }
     await insertSubscriber({ email, passports, ip });

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { clientIp } from "@/lib/client-ip";
+import { clientRateLimitKey } from "@/lib/client-ip";
 import {
   AuthStoreUnavailableError,
   MAX_CODES_PER_IP_PER_HOUR,
@@ -63,8 +63,7 @@ async function handle(req: Request): Promise<NextResponse> {
   }
 
   try {
-    const ip = clientIp(req);
-    const { phoneCount, ipCount } = await recordCodeRequest(phone, ip);
+    const { phoneCount, ipCount } = await recordCodeRequest(phone, clientRateLimitKey(req));
 
     // Per-phone protects a person from being SMS-bombed by someone typing their
     // number. Per-IP protects the SMS budget, which is a direct financial
