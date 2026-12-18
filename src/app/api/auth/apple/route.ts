@@ -12,8 +12,11 @@ import {
   upsertAccountByApple,
 } from "@/lib/auth/store";
 
-// POST /api/auth/apple {identityToken, authorizationCode?, fullName?, email?}
+// POST /api/auth/apple {identityToken, rawNonce?, authorizationCode?, fullName?, email?}
 //   -> {token, account}
+//
+// `rawNonce`: the value whose SHA-256 (hex) the app put in the Apple request's
+// nonce. Required when the token carries a nonce; see verifyAppleIdentityToken.
 //
 // The identity token is verified against Apple's published keys before anything
 // is trusted; see src/lib/auth/apple.ts. `fullName` and `email` in the body are
@@ -39,7 +42,8 @@ export async function POST(req: Request) {
 
   let identity;
   try {
-    identity = await verifyAppleIdentityToken(identityToken);
+    const rawNonce = typeof body.rawNonce === "string" && body.rawNonce ? body.rawNonce.slice(0, 256) : null;
+    identity = await verifyAppleIdentityToken(identityToken, rawNonce);
   } catch (err) {
     // 503, not 401, when the failure is OURS. A 401 tells the app the Apple
     // credential was refused and is the signal to discard the token, so

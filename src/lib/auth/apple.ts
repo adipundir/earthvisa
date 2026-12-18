@@ -1,4 +1,4 @@
-import { createPublicKey, verify as cryptoVerify, type JsonWebKey } from "node:crypto";
+import { createHash, createPublicKey, verify as cryptoVerify, type JsonWebKey } from "node:crypto";
 
 // Verifies a Sign in with Apple identity token.
 //
@@ -15,6 +15,7 @@ import { createPublicKey, verify as cryptoVerify, type JsonWebKey } from "node:c
 //   3. Audience is OUR bundle id. Without this, a token minted for any other
 //      app that uses Sign in with Apple would be accepted here.
 //   4. Not expired.
+// Plus a nonce binding, when the client used one (see verifyAppleIdentityToken).
 
 const APPLE_KEYS_URL = "https://appleid.apple.com/auth/keys";
 const APPLE_ISSUER = "https://appleid.apple.com";
@@ -102,7 +103,20 @@ export interface AppleIdentity {
 
 const b64urlToBuffer = (s: string) => Buffer.from(s, "base64url");
 
-export async function verifyAppleIdentityToken(token: string): Promise<AppleIdentity> {
+/** Verifies the token; see the checks at the top of this file.
+ *
+ *  Nonce binding: an app that sets `request.nonce = sha256hex(raw)` gets a
+ *  token whose `nonce` claim is that hash, and then sends the raw value as
+ *  `rawNonce`. Only the device that started the sign-in knows it, so a token
+ *  lifted from a log or a proxy cannot be replayed on its own. Enforced
+ *  whenever the token carries a nonce, and a raw nonce sent with a token that
+ *  has none is refused too. A token without a nonce is still accepted, because
+ *  app builds that do not set one are in the field; once every supported
+ *  build sends one, require it. */
+export async function verifyAppleIdentityToken(
+  token: string,
+  rawNonce: string | null = null,
+): Promise<AppleIdentity> {
   const parts = token.split(".");
   if (parts.length !== 3) throw new Error("malformed identity token");
   const [headerB64, payloadB64, signatureB64] = parts;
@@ -134,6 +148,7 @@ export async function verifyAppleIdentityToken(token: string): Promise<AppleIden
     email?: string;
     email_verified?: boolean | string;
     is_private_email?: boolean | string;
+    nonce?: string;
   };
 
   if (payload.iss !== APPLE_ISSUER) throw new Error("identity token has the wrong issuer");
@@ -145,6 +160,12 @@ export async function verifyAppleIdentityToken(token: string): Promise<AppleIden
     throw new Error("identity token has expired");
   }
   if (!payload.sub) throw new Error("identity token has no subject");
+
+  if (payload.nonce !== undefined || rawNonce) {
+    if (!rawNonce || typeof payload.nonce !== "string") throw new Error("identity token nonce is missing");
+    const expected = createHash("sha256").update(rawNonce, "utf8").digest("hex");
+    if (payload.nonce.toLowerCase() !== expected) throw new Error("identity token nonce does not match");
+  }
 
   // Apple sends these booleans as strings in some flows and as real booleans in
   // others, so both are accepted rather than assuming one.
