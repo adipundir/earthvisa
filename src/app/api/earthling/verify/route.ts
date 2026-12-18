@@ -7,6 +7,10 @@ import { peekPendingClaim, verifyEarthling } from "@/lib/earthling/store";
 // confirmation page whose button POSTs the token; scanners follow GETs but
 // never submit forms, so only a human click verifies the claim.
 
+function escapeHtml(s: string): string {
+  return s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+}
+
 function origin(req: Request): string {
   return process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin;
 }
@@ -18,14 +22,18 @@ export async function GET(req: Request) {
   const rec = await peekPendingClaim(token);
   if (!rec) return NextResponse.redirect(`${origin(req)}/earthling?verify=invalid`, 302);
   // rec.username is store-validated against /^[a-z0-9][a-z0-9_-]{2,18}$/ and the
-  // token is our own hex string, so interpolation below is injection-safe.
+  // token only gets here by matching a stored hex token exactly, so neither
+  // can carry markup today. Escaped anyway: that safety rests on a lookup
+  // elsewhere, and a looser lookup would turn the token into an XSS sink.
+  const username = escapeHtml(rec.username);
+  const reach = escapeHtml(String(rec.reach));
   const html = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Confirm @${rec.username} - Earth Visa</title>
+<title>Confirm @${username} - Earth Visa</title>
 <style>
   body{margin:0;display:grid;min-height:100vh;place-items:center;background:#F6F7F9;color:#0B0E14;font-family:-apple-system,'Segoe UI',sans-serif}
   @media (prefers-color-scheme:dark){body{background:#000000;color:#F2F4F7}}
@@ -40,11 +48,11 @@ export async function GET(req: Request) {
 <body>
 <main>
   <p class="k">Earth Visa</p>
-  <h1>Confirm @${rec.username}</h1>
-  <p class="d">One click makes you a citizen of Earth on record - @${rec.username}, with a reach of ${rec.reach} destinations.</p>
+  <h1>Confirm @${username}</h1>
+  <p class="d">One click makes you a citizen of Earth on record - @${username}, with a reach of ${reach} destinations.</p>
   <form method="post" action="/api/earthling/verify">
-    <input type="hidden" name="token" value="${token}">
-    <button type="submit">Confirm @${rec.username}</button>
+    <input type="hidden" name="token" value="${escapeHtml(token)}">
+    <button type="submit">Confirm @${username}</button>
   </form>
 </main>
 </body>
