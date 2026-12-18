@@ -355,6 +355,64 @@ describe("filing applicant API", { skip: SKIP_REASON }, () => {
     assert.equal(queued.rowCount, 0, "inline delete clears the queue row");
   });
 
+  test("quotas: documents per application, bytes per account, tickets per hour, applications per account", async () => {
+    const C = await newAccount();
+    const app = await createDraft(C.token);
+    const c = await db();
+    const ticket = (byteSize = 4096) =>
+      call(routes.docs.POST, {
+        method: "POST", token: C.token, params: { id: app.id },
+        body: { kind: "photograph", contentType: "image/png", byteSize },
+      });
+    const fill = (n: number, size: number, status = "uploaded", ago = "2 hours") =>
+      c.query(
+        `INSERT INTO documents (application_id, kind, origin, s3_bucket, s3_key, content_type, byte_size, status, created_at)
+         SELECT $1, 'photograph', 'applicant', 'test', 'quota/' || gen_random_uuid(), 'image/png', $2, $3, NOW() - $4::interval
+         FROM generate_series(1, $5)`,
+        [app.id, size, status, ago, n],
+      );
+
+    // 40 per application; rejected uploads do not count.
+    await fill(39, 4096);
+    await fill(5, 4096, "rejected");
+    assert.equal((await ticket()).status, 201);
+    const full = await ticket();
+    assert.equal(full.status, 422);
+    assert.equal(full.json.code, "document_limit");
+    await c.query(`DELETE FROM documents WHERE application_id = $1`, [app.id]);
+
+    // 1 GB of declared bytes across the account.
+    await fill(1, 1024 * 1024 * 1024 - 8192);
+    assert.equal((await ticket(4096)).status, 201);
+    const over = await ticket(8192);
+    assert.equal(over.status, 422);
+    assert.equal(over.json.code, "storage_limit");
+    await c.query(`DELETE FROM documents WHERE application_id = $1`, [app.id]);
+
+    // 120 tickets an hour, rejected ones included.
+    await fill(120, 4096, "rejected", "10 minutes");
+    const fast = await ticket();
+    assert.equal(fast.status, 429);
+    assert.equal(fast.json.code, "rate_limited");
+    await c.query(`DELETE FROM documents WHERE application_id = $1`, [app.id]);
+    assert.equal((await ticket()).status, 201);
+
+    // 50 applications started in 24 hours.
+    await c.query(
+      `INSERT INTO applications (account_id, corridor_id, form_version_id, reference_code, group_id,
+         quoted_govt_fee_minor, quoted_service_fee_minor, quoted_currency, state)
+       SELECT account_id, corridor_id, form_version_id, 'Q' || substr(md5(random()::text), 1, 11),
+         gen_random_uuid(), 0, 0, quoted_currency, 'withdrawn'
+       FROM applications, generate_series(1, 49) WHERE id = $1`,
+      [app.id],
+    );
+    const tooMany = await call(routes.list.POST, { method: "POST", token: C.token, body: draftBody(corridor) });
+    assert.equal(tooMany.status, 429);
+    assert.equal(tooMany.json.code, "application_limit");
+    // Another account is unaffected.
+    await createDraft(B.token);
+  });
+
   test("complete rejects bytes whose type or size does not match", async () => {
     const app = await createDraft(A.token);
     const t = await call(routes.docs.POST, {

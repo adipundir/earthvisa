@@ -124,13 +124,13 @@ One application = one traveller. Travellers on one trip share a `groupId`.
 | Method/path | Body | Success | Errors |
 |---|---|---|---|
 | `GET /api/applications` | - | `{applications: ApplicationSummary[]}` newest first | 401 |
-| `POST /api/applications` | `{residenceIso3, destinationIso3, visaProductId, intendedEntryAt?, groupId?}` | 201 `{application}` | 400 `invalid_*`; 404 `group_not_found`; 409 `group_mismatch` (other corridor); 422 `corridor_unavailable` |
+| `POST /api/applications` | `{residenceIso3, destinationIso3, visaProductId, intendedEntryAt?, groupId?}` | 201 `{application}` | 400 `invalid_*`; 404 `group_not_found`; 409 `group_mismatch` (other corridor); 422 `corridor_unavailable`; 429 `application_limit` (50 open applications, or 50 started in 24h) |
 | `GET /api/applications/:id` | - | `{application}` | 404 `not_found` |
 | `PATCH /api/applications/:id` | `{answers: {...}}` top-level sections, each REPLACES that section | `{application}` | 400 `invalid_answers`; 409 `not_editable`; 413 `answers_too_large` |
 | `POST /api/applications/:id/validate` | - | `{ok: true}` | 422 `incomplete` `{fields: FieldError[]}` |
 | `POST /api/applications/:id/withdraw` | `{reason?}` | `{application}` | 409 `not_withdrawable` |
 | `POST /api/applications/:id/respond` | `{message?}` | `{application}` (blocked → previous state) | 409 `not_blocked` |
-| `POST /api/applications/:id/documents` | `{kind, requirementId?, contentType, byteSize, filename?}` | 201 `{document, upload: UploadTicket}` | 409 `not_editable`; 422 `unsupported_type` `{allowed}`, `too_large` `{maxBytes}`, `too_small` `{minBytes}`; 503 `storage_unavailable` |
+| `POST /api/applications/:id/documents` | `{kind, requirementId?, contentType, byteSize, filename?}` | 201 `{document, upload: UploadTicket}` | 409 `not_editable`; 422 `unsupported_type` `{allowed}`, `too_large` `{maxBytes}`, `too_small` `{minBytes}`, `document_limit` (40 per application), `storage_limit` (1 GB of documents per account); 429 `rate_limited` (120 tickets per account per hour); 503 `storage_unavailable` |
 | `POST /api/applications/:id/documents/:docId/complete` | - | `{document}` | 422 `upload_missing`, `upload_mismatch` (size/type sniff) |
 | `GET /api/applications/:id/documents/:docId/url` | - | `{url, expiresAt}` (signed GET, 5 min) | 404; 409 `not_uploaded` |
 | `DELETE /api/applications/:id/documents/:docId` | - | 204 | 409 `not_editable` |
@@ -427,7 +427,8 @@ user-visible string. Green means visa-free only. Brand red only on actions.
 `invalid_visa_product`, `invalid_entry_date`, `invalid_display_name`,
 `code_incorrect`, `code_expired`, `rate_limited`, `apple_invalid`,
 `email_taken`, `phone_taken`, `corridor_unavailable`, `group_not_found`,
-`group_mismatch`, `not_editable`, `not_withdrawable`, `not_blocked`,
+`group_mismatch`, `application_limit`, `document_limit`, `storage_limit`,
+`not_editable`, `not_withdrawable`, `not_blocked`,
 `not_payable`, `not_uploaded`, `incomplete`, `unsupported_type`, `too_large`,
 `too_small`, `upload_missing`, `upload_mismatch`, `answers_too_large`,
 `invalid_transition`, `message_required`, `message_too_long`,

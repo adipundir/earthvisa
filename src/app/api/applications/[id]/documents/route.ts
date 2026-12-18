@@ -69,8 +69,18 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
       byteSize,
     });
     if (!result.ok) {
-      if (result.reason === "not_found") return notFound();
-      return fail(409, "not_editable", "This application is with Earth Visa now and cannot be changed.");
+      switch (result.reason) {
+        case "not_found":
+          return notFound();
+        case "not_editable":
+          return fail(409, "not_editable", "This application is with Earth Visa now and cannot be changed.");
+        case "document_limit":
+          return fail(422, "document_limit", "This application already has as many documents as it can hold. Remove one to add another.");
+        case "storage_limit":
+          return fail(422, "storage_limit", "Your account has reached its storage limit for documents. Remove some to add more.");
+        case "upload_rate_limit":
+          return fail(429, "rate_limited", "Too many uploads in a short time. Please try again later.", { retryAfter: 3600 });
+      }
     }
     return ok({ document: result.document, upload }, 201);
   } catch (err) {

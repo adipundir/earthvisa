@@ -622,7 +622,35 @@ export interface CreateDraftInput {
 
 export type CreateDraftResult =
   | { ok: true; application: Application }
-  | { ok: false; reason: "corridor_unavailable" | "group_not_found" | "group_mismatch" };
+  | { ok: false; reason: "corridor_unavailable" | "group_not_found" | "group_mismatch" | "application_limit" };
+
+// ── Per-account quotas ───────────────────────────────────────────────────────
+//
+// Accounts are free to make with any mailbox, and every upload ticket lets the
+// phone PUT up to 15 MB straight into the document store, which shares one
+// disk with Postgres and the other sites on the box. Without a ceiling one
+// script could fill it. The limits are sized far above any real trip (a
+// family of nine with a dozen documents each fits comfortably) and only stop
+// automation.
+//
+// Counts are read in the same statement as the insert. Under READ COMMITTED
+// two concurrent requests can each see the count one under the limit, so a
+// burst can overshoot by about the number of requests in flight (the pool is
+// 10 connections): a bounded overshoot, which is all a disk guard needs.
+
+/** Applications not yet in a terminal state. */
+export const MAX_OPEN_APPLICATIONS_PER_ACCOUNT = 50;
+/** Applications started in any rolling 24 hours, whatever happened to them. */
+export const MAX_APPLICATIONS_PER_ACCOUNT_PER_DAY = 50;
+/** Applicant documents on one application, not counting rejected uploads. */
+export const MAX_DOCUMENTS_PER_APPLICATION = 40;
+/** Declared bytes of all of an account's applicant documents, across every
+ *  application, pending tickets included (a ticket is a promise of bytes). */
+export const MAX_DOCUMENT_BYTES_PER_ACCOUNT = 1024 * 1024 * 1024;
+/** Upload tickets issued per rolling hour, rejected ones included. */
+export const MAX_UPLOAD_TICKETS_PER_ACCOUNT_PER_HOUR = 120;
+
+const TERMINAL_STATES: string[] = ["approved", "refused", "outcome_unknown", "withdrawn"];
 
 /** Starts an application (one traveller), pinning both the price and the form.
  *
@@ -673,6 +701,15 @@ export async function createDraft(
             FROM applications g
             WHERE g.account_id = ${accountId}::uuid AND g.group_id = ${groupId}::uuid
           ),
+          quota AS (
+            SELECT
+              count(*) FILTER (WHERE NOT (q.state = ANY(${TERMINAL_STATES}::text[])))
+                < ${MAX_OPEN_APPLICATIONS_PER_ACCOUNT}::int
+              AND count(*) FILTER (WHERE q.created_at > NOW() - INTERVAL '24 hours')
+                < ${MAX_APPLICATIONS_PER_ACCOUNT_PER_DAY}::int AS ok
+            FROM applications q
+            WHERE q.account_id = ${accountId}::uuid
+          ),
           created AS (
             INSERT INTO applications (
               account_id, corridor_id, form_version_id, reference_code, group_id,
@@ -684,7 +721,8 @@ export async function createDraft(
                    c.govt_fee_minor, c.service_fee_minor, c.currency,
                    ${input.intendedEntryAt ?? null}::date
             FROM corridor c JOIN form f ON f.corridor_id = c.id
-            WHERE ${groupId}::uuid IS NULL OR (SELECT n > 0 AND same FROM grp)
+            WHERE (${groupId}::uuid IS NULL OR (SELECT n > 0 AND same FROM grp))
+              AND (SELECT ok FROM quota)
             RETURNING id
           ),
           ev AS (
@@ -697,7 +735,8 @@ export async function createDraft(
           )
           SELECT (SELECT id FROM created) AS id,
                  (SELECT n FROM grp) AS group_size,
-                 EXISTS (SELECT 1 FROM form) AS corridor_ok`) as Row[];
+                 EXISTS (SELECT 1 FROM form) AS corridor_ok,
+                 (SELECT ok FROM quota) AS quota_ok`) as Row[];
         return rows[0];
       } catch (err) {
         if (attempt < 2 && isUniqueViolation(err)) continue;
@@ -707,6 +746,7 @@ export async function createDraft(
   });
 
   if (!outcome.id) {
+    if (!outcome.quota_ok) return { ok: false, reason: "application_limit" };
     if (groupId !== null && int(outcome.group_size) === 0) return { ok: false, reason: "group_not_found" };
     if (!outcome.corridor_ok) return { ok: false, reason: "corridor_unavailable" };
     return { ok: false, reason: "group_mismatch" };
@@ -791,9 +831,11 @@ export interface RecordDocumentInput {
   byteSize: number;
 }
 
+export type DocumentLimit = "document_limit" | "storage_limit" | "upload_rate_limit";
+
 export type RecordDocumentResult =
   | { ok: true; document: DocumentRecord }
-  | { ok: false; reason: "not_found" | "not_editable" };
+  | { ok: false; reason: "not_found" | "not_editable" | DocumentLimit };
 
 /** Records the pending (awaiting_upload) row for an applicant upload.
  *
@@ -818,6 +860,25 @@ export async function recordDocument(
           AND account_id = ${accountId}::uuid
           AND state = ANY(${EDITABLE_STATES}::text[])
       ),
+      -- Per-account quotas (see "Per-account quotas" above). Applicant
+      -- documents only: what an operator attaches is not the applicant's quota.
+      usage AS (
+        SELECT
+          count(*) FILTER (WHERE d.application_id = ${applicationId}::uuid AND d.status <> 'rejected') AS on_app,
+          COALESCE(sum(d.byte_size) FILTER (WHERE d.status <> 'rejected'), 0) AS bytes,
+          count(*) FILTER (WHERE d.created_at > NOW() - INTERVAL '1 hour') AS last_hour
+        FROM documents d
+        JOIN applications a ON a.id = d.application_id
+        WHERE a.account_id = ${accountId}::uuid AND d.origin = 'applicant'
+      ),
+      verdict AS (
+        SELECT CASE
+          WHEN last_hour >= ${MAX_UPLOAD_TICKETS_PER_ACCOUNT_PER_HOUR}::int THEN 'upload_rate_limit'
+          WHEN on_app >= ${MAX_DOCUMENTS_PER_APPLICATION}::int THEN 'document_limit'
+          WHEN bytes + ${input.byteSize}::bigint > ${MAX_DOCUMENT_BYTES_PER_ACCOUNT}::bigint THEN 'storage_limit'
+        END AS refused
+        FROM usage
+      ),
       created AS (
         INSERT INTO documents (
           application_id, kind, requirement_id, origin, filename, s3_bucket, s3_key,
@@ -827,15 +888,21 @@ export async function recordDocument(
                ${input.filename ?? null}, ${input.bucket}, ${input.key},
                ${input.contentType}, ${input.byteSize}
         FROM target t
+        WHERE (SELECT refused FROM verdict) IS NULL
         RETURNING *
       )
-      SELECT id, kind, requirement_id, origin, filename, content_type, byte_size,
-             status, scan_state, uploaded_at, created_at
-      FROM created`) as Row[];
-    return rows.length ? rows[0] : null;
+      SELECT c.id, c.kind, c.requirement_id, c.origin, c.filename, c.content_type, c.byte_size,
+             c.status, c.scan_state, c.uploaded_at, c.created_at,
+             EXISTS (SELECT 1 FROM target) AS editable,
+             (SELECT refused FROM verdict) AS refused
+      FROM (SELECT 1) one LEFT JOIN created c ON TRUE`) as Row[];
+    return rows[0];
   });
 
-  if (!inserted) {
+  if (inserted && !inserted.id && inserted.editable && inserted.refused) {
+    return { ok: false, reason: inserted.refused as DocumentLimit };
+  }
+  if (!inserted?.id) {
     return {
       ok: false,
       reason: (await ownsApplication(accountId, applicationId)) ? "not_editable" : "not_found",

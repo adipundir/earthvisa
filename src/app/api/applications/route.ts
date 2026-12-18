@@ -91,6 +91,8 @@ export async function POST(req: Request) {
           return fail(404, "group_not_found", "That trip was not found.");
         case "group_mismatch":
           return fail(409, "group_mismatch", "Everyone on one trip must apply for the same visa.");
+        case "application_limit":
+          return fail(429, "application_limit", "You have started too many applications. Finish or withdraw some first, or try again tomorrow.");
         default:
           // Closed, or no published form. Both mean "we cannot file this for
           // you yet", which is not the request's fault.
