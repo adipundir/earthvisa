@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
+import { LEGAL_ENTITY } from "@/lib/legal-entity";
 
 // Terms of use.
 //
@@ -33,6 +34,11 @@ export default function TermsPage() {
             passport and destination, with a link to the official source for every fact. In the iOS
             app it is also a visa application service: for the destinations listed there, we prepare
             your application and file it with the government on your behalf.
+          </p>
+          <p>
+            Earth Visa is operated by {LEGAL_ENTITY.name} (CIN {LEGAL_ENTITY.cin}), registered at{" "}
+            {LEGAL_ENTITY.address}. &ldquo;We&rdquo; and &ldquo;us&rdquo; in these terms mean that
+            company.
           </p>
           <p className="font-semibold text-ink">
             Earth Visa is not a government, an immigration adviser or a law firm, and nothing here is
@@ -166,6 +172,9 @@ export default function TermsPage() {
 
         <section className="space-y-3">
           <h2 className="text-[20px] font-bold text-ink">Contact</h2>
+          <p>
+            {LEGAL_ENTITY.name}, {LEGAL_ENTITY.address}.
+          </p>
           <p>
             <a className="text-accent underline underline-offset-2" href="mailto:hello@earthvisa.in">
               hello@earthvisa.in

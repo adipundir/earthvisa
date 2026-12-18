@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
+import { LEGAL_ENTITY } from "@/lib/legal-entity";
 
 // Refund policy for the visa application service in the iOS app.
 //
@@ -99,6 +100,10 @@ export default function RefundsPage() {
               hello@earthvisa.in
             </a>{" "}
             with your reference code, which looks like EV-K7M2-Q9RT.
+          </p>
+          <p>
+            Payments and refunds are handled by {LEGAL_ENTITY.name}, which operates Earth Visa.
+            Refunds go back to the card, UPI account or bank account you paid from.
           </p>
         </section>
       </div>

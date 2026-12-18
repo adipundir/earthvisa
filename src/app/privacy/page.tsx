@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
+import { LEGAL_ENTITY } from "@/lib/legal-entity";
 
 // Privacy policy.
 //
@@ -42,6 +43,14 @@ export default function PrivacyPage() {
             We only hold personal data when you deliberately give it to us: by creating an account,
             applying for a visa through the app, reporting an inaccuracy, asking to be notified, or
             claiming an Earthling profile.
+          </p>
+          <p>
+            Earth Visa is operated by {LEGAL_ENTITY.name} (CIN {LEGAL_ENTITY.cin}), {LEGAL_ENTITY.address},
+            which is responsible for the personal data described here. Write to{" "}
+            <a className="text-accent underline underline-offset-2" href="mailto:hello@earthvisa.in">
+              hello@earthvisa.in
+            </a>{" "}
+            about anything in this policy.
           </p>
         </section>
 
