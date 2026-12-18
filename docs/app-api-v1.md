@@ -39,7 +39,7 @@ guaranteed, the government decides.
 | `GET /api/auth/methods` (public) | - | `{apple: true, email: bool, phone: bool}` | - |
 | `POST /api/auth/apple` | `{identityToken, authorizationCode?, fullName?, email?}` | `{token, account}` | 400 `bad_request`; 401 `apple_invalid`; 503 |
 | `POST /api/auth/email/start` | `{email}` | `{ok: true}` | 400 `invalid_email`; 429 `rate_limited` `{retryAfter}`; 503 `email_unavailable` |
-| `POST /api/auth/email/verify` | `{email, code}` | `{token, account}` (account created on first verify) | 400 `invalid_email`, `code_incorrect` `{attemptsRemaining}`, `code_expired` (also: already used, or burned by 5 wrong tries) |
+| `POST /api/auth/email/verify` | `{email, code}` | `{token, account}` (account created on first verify) | 400 `invalid_email`, `code_incorrect` `{attemptsRemaining}`, `code_expired` (also: already used, or burned by 5 wrong tries); 429 `rate_limited` `{retryAfter}` (address locked, or too many wrong codes from this network) |
 | `POST /api/auth/email/link` (token) | `{email, code}` | `{account}` | 409 `email_taken`; same code errors |
 | `POST /api/auth/phone/{start,verify,link}` | unchanged | unchanged (`link` now returns `{account}`) | `503 phone_unavailable` when SMS is not configured |
 | `GET /api/auth/me` (token) | - | `{account}` | 401 |
@@ -53,7 +53,13 @@ Rules:
 - Email codes: 6 digits, 10 min, 5 attempts, hashed, rate limit 5/email/h and
   20/IP/h (only allowed requests count). Sent with the shared email sender
   (section 9), subject `Your Earth Visa code: 123456`. A new code replaces the
-  previous one.
+  previous one. IPv6 clients are rate-limited per /64.
+- Wrong codes are also counted in a log that a new code does not reset: 30
+  wrong codes for one address in 24h lock it (start, verify and link all answer
+  429 `rate_limited`, even for the right code) until the oldest counted failure
+  is 24h old; 30 wrong codes from one IP (/64) in an hour refuse further
+  verifies from it for the hour. Operator reset:
+  `DELETE FROM auth_email_failures WHERE email = '<address>'`.
 - `emailVerified` is true only for an address proved by an email code or by
   Apple's signed `email_verified` claim. Only verified addresses identify an
   account (one account per verified address) and only they receive mail.
@@ -62,8 +68,15 @@ Rules:
 - **Review login**: if `REVIEW_EMAIL` and `REVIEW_CODE` (6 digits) are both set,
   `email/start` for exactly that address sends nothing, skips the per-address
   limit, and arms `REVIEW_CODE`; `email/verify` then accepts exactly that code
-  (normal 10 min / 5 attempts). For App Review only. One without the other
-  refuses start.
+  (normal 10 min / 5 attempts; a correct code is not used up, so several
+  reviewers can sign in). Asking again while the code is live does not reset
+  its attempts. 10 wrong codes in 24h lock the review address (the right code
+  is refused too) until 24h pass or an operator runs
+  `DELETE FROM auth_email_failures WHERE email = '<review address>'` and
+  `DELETE FROM auth_email_codes WHERE email = '<review address>'`. Keep
+  `REVIEW_EMAIL` unguessable and out of every repo, and unset both when no
+  review is in progress. For App Review only. One without the other refuses
+  start.
 - **Dev**: outside production, `email/start` also logs the code to the server
   console, and succeeds without an email transport.
 - Apple: if `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` (and

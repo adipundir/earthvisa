@@ -1,4 +1,4 @@
-import { clientIp } from "@/lib/client-ip";
+import { clientRateLimitKey } from "@/lib/client-ip";
 import { reviewLogin } from "@/lib/auth/config";
 import { fail, json, normaliseEmail, readObject, unavailable } from "@/lib/auth/http";
 import { AuthStoreUnavailableError, newEmailCode, startEmailCode } from "@/lib/auth/store";
@@ -11,15 +11,16 @@ import { renderEmail } from "@/lib/email/template";
 // address has an account, so this cannot be used to learn who has signed up.
 //
 // App Review: for exactly REVIEW_EMAIL nothing is sent; the stored code is
-// REVIEW_CODE, and verify then works exactly as for anyone else (5 attempts,
-// 10 minutes). Arming the code here, rather than accepting REVIEW_CODE at
-// verify unconditionally, keeps the attempt limit in force for that address.
-// It skips the per-address limit (a stranger spamming the review address must
-// not lock the reviewer out) but keeps the per-IP one.
+// REVIEW_CODE, and verify then works as for anyone else (5 attempts, 10
+// minutes). Arming the code here, rather than accepting REVIEW_CODE at verify
+// unconditionally, keeps the attempt limit in force for that address. It skips
+// the per-address request limit (a stranger spamming the review address must
+// not lock the reviewer out by asking for codes) but keeps the per-IP one.
+// Asking again while a review code is live does NOT reset its 5 attempts, and
+// wrong guesses count towards a 24-hour lock (see "Wrong-code caps" in
+// lib/auth/store.ts), because the review code itself never changes.
 
 export const dynamic = "force-dynamic";
-
-const PG_INT_MAX = 2_147_483_647;
 
 export async function POST(req: Request) {
   const body = await readObject(req);
@@ -39,11 +40,15 @@ export async function POST(req: Request) {
 
   const code = isReview && review ? review.code : newEmailCode();
   try {
-    const started = await startEmailCode(email, clientIp(req), code, isReview ? PG_INT_MAX : undefined);
+    const started = await startEmailCode(email, clientRateLimitKey(req), code, { review: isReview });
     if (!started.ok) {
-      return fail(429, "rate_limited", "Too many codes requested. Please try again later.", {
-        retryAfter: started.retryAfter,
-      });
+      // Same status and code for both, so the app needs no change; only the
+      // wording differs.
+      const message =
+        started.reason === "locked"
+          ? "Too many wrong codes were entered for this email. Please try again later."
+          : "Too many codes requested. Please try again later.";
+      return fail(429, "rate_limited", message, { retryAfter: started.retryAfter });
     }
   } catch (err) {
     if (err instanceof AuthStoreUnavailableError) return unavailable();

@@ -248,6 +248,87 @@ describe("email sign-in", { skip }, () => {
     assert.equal(sent.length, 2);
   });
 
+  test("review login: asking again does not reset a live code's attempts", async () => {
+    const email = address("review-reset");
+    env.REVIEW_EMAIL = email;
+    env.REVIEW_CODE = "246810";
+    assert.equal((await start(post({ email }))).status, 200);
+    for (const remaining of [4, 3]) {
+      const res = await verify(post({ email, code: "000000" }));
+      assert.equal(((await res.json()) as { attemptsRemaining: number }).attemptsRemaining, remaining);
+    }
+    assert.equal((await start(post({ email }))).status, 200);
+    const res = await verify(post({ email, code: "000000" }));
+    assert.equal(((await res.json()) as { attemptsRemaining: number }).attemptsRemaining, 2);
+    // Once the code has expired, asking again arms a fresh one.
+    await sql`UPDATE auth_email_codes SET expires_at = NOW() - INTERVAL '1 second' WHERE email = ${email}`;
+    assert.equal((await start(post({ email }))).status, 200);
+    assert.equal((await verify(post({ email, code: "246810" }))).status, 200);
+  });
+
+  test("review login: 10 wrong codes in a day lock it, even for the right code, until reset", async () => {
+    const email = address("review-lock");
+    env.REVIEW_EMAIL = email;
+    env.REVIEW_CODE = "246810";
+    for (let round = 0; round < 2; round++) {
+      await sql`DELETE FROM auth_email_codes WHERE email = ${email}`;
+      assert.equal((await start(post({ email }))).status, 200);
+      for (let i = 0; i < 5; i++) assert.equal((await verify(post({ email, code: "000000" }))).status, 400);
+    }
+    const [{ n }] = await sql`SELECT COUNT(*)::int AS n FROM auth_email_failures WHERE email = ${email}`;
+    assert.equal(n, 10);
+
+    await sql`DELETE FROM auth_email_codes WHERE email = ${email}`;
+    const refused = await start(post({ email }));
+    assert.equal(refused.status, 429);
+    const body = (await refused.json()) as { code: string; retryAfter: number };
+    assert.equal(body.code, "rate_limited");
+    assert.ok(body.retryAfter > 86_000 && body.retryAfter <= 86_400);
+
+    // Even a live, correct code is refused while locked.
+    await sql`
+      INSERT INTO auth_email_codes (email, code_hash, expires_at)
+      VALUES (${email}, encode(sha256('246810'::bytea), 'hex'), NOW() + INTERVAL '10 minutes')`;
+    const locked = await verify(post({ email, code: "246810" }));
+    assert.equal(locked.status, 429);
+    assert.equal(((await locked.json()) as { code: string }).code, "rate_limited");
+
+    // The operator reset, as documented in lib/auth/store.ts.
+    await sql`DELETE FROM auth_email_failures WHERE email = ${email}`;
+    await sql`DELETE FROM auth_email_codes WHERE email = ${email}`;
+    assert.equal((await start(post({ email }))).status, 200);
+    assert.equal((await verify(post({ email, code: "246810" }))).status, 200);
+  });
+
+  test("any address: 30 wrong codes in 24 hours lock start and verify; older failures do not count", async () => {
+    const email = address("cap");
+    await sql`
+      INSERT INTO auth_email_failures (email, ip, created_at)
+      SELECT ${email}, '10.0.0.1', NOW() - INTERVAL '25 hours' FROM generate_series(1, 40)`;
+    assert.equal((await start(post({ email }))).status, 200);
+    const code = codeFor(email);
+    await sql`
+      INSERT INTO auth_email_failures (email, ip)
+      SELECT ${email}, '10.0.0.1' FROM generate_series(1, 30)`;
+    assert.equal((await verify(post({ email, code }))).status, 429, "right code refused while locked");
+    assert.equal((await start(post({ email }))).status, 429);
+    assert.equal(sent.length, 1, "nothing sent while locked");
+  });
+
+  test("per-IP: 30 wrong codes in an hour from one network refuse further verifies from it", async () => {
+    const email = address("ipcap");
+    const net = "2001:db8:aa:bb";
+    await start(post({ email }));
+    const code = codeFor(email);
+    await sql`
+      INSERT INTO auth_email_failures (email, ip)
+      SELECT 'someone-' || g || '@example.com', ${net + "::/64"} FROM generate_series(1, 30) g`;
+    // Any address in the same /64 shares the budget.
+    const limited = await verify(post({ email, code }, { "x-real-ip": `${net}:1:2:3:4` }));
+    assert.equal(limited.status, 429);
+    assert.equal((await verify(post({ email, code }, { "x-real-ip": "2001:db8:cc:dd::1" }))).status, 200);
+  });
+
   test("link: puts a verified address on the account; a taken address is 409 email_taken", async () => {
     const a = await signIn(address("owner"));
     const b = await signIn(address("linker"));

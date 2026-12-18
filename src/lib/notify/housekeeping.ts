@@ -27,12 +27,19 @@ const STATEMENTS: [string, (sql: Sql) => Promise<unknown[]>][] = [
   ["auth_codes", (sql) => sql`DELETE FROM auth_codes WHERE expires_at < NOW() RETURNING 1`],
   [
     "auth_email_codes",
-    (sql) => sql`DELETE FROM auth_email_codes WHERE expires_at < NOW() OR attempts >= 5 RETURNING 1`,
+    // Expired only, not "burned by five wrong guesses": a burned row must
+    // outlive its 10 minutes, or deleting it would hand the fixed App Review
+    // code five fresh guesses before it expires (see startEmailCode).
+    (sql) => sql`DELETE FROM auth_email_codes WHERE expires_at < NOW() RETURNING 1`,
   ],
   ["auth_sessions", (sql) => sql`DELETE FROM auth_sessions WHERE expires_at < NOW() RETURNING 1`],
   [
     "auth_code_requests",
     (sql) => sql`DELETE FROM auth_code_requests WHERE created_at < NOW() - INTERVAL '24 hours' RETURNING 1`,
+  ],
+  [
+    "auth_email_failures",
+    (sql) => sql`DELETE FROM auth_email_failures WHERE created_at < NOW() - INTERVAL '24 hours' RETURNING 1`,
   ],
   [
     "auth_email_code_requests",

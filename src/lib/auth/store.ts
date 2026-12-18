@@ -201,27 +201,71 @@ export const MAX_CODES_PER_IP_PER_HOUR = 20;
 export const MAX_EMAIL_CODES_PER_EMAIL_PER_HOUR = 5;
 export const MAX_EMAIL_CODES_PER_IP_PER_HOUR = 20;
 
+// ── Wrong-code caps ──────────────────────────────────────────────────────────
+//
+// The per-code limit (5 guesses) resets whenever a new code is issued, so on
+// its own it caps guessing at 25 an hour per address for ever. Every wrong
+// guess is therefore also written to auth_email_failures, which issuing a code
+// never touches, and two rolling limits read it:
+//
+//   - per address, 24 hours: at the cap the address is locked. start refuses
+//     to issue a code and verify/link refuse every code, right or wrong, until
+//     the oldest counted failure is 24 hours old. Refusing a correct code too
+//     is the point: otherwise guessing would simply continue past the cap.
+//   - per IP (/64 for IPv6), 1 hour: stops one network guessing across many
+//     addresses. It never locks a person out, only that network.
+//
+// A stranger can lock an address out for a day by spending 30 wrong guesses
+// on it. That is the accepted price of a ceiling: without one a 6-digit code
+// falls to patience. Sign in with Apple is unaffected.
+//
+// The App Review address has its own, lower cap, because its code never
+// changes and its address may be public. An operator lifts a lock with
+//   DELETE FROM auth_email_failures WHERE email = '<address>';
+// (and, for the review address, DELETE FROM auth_email_codes WHERE email = ...
+// to clear a code burned by five wrong guesses).
+
+export const MAX_EMAIL_FAILURES_PER_EMAIL_PER_DAY = 30;
+export const MAX_REVIEW_FAILURES_PER_DAY = 10;
+export const MAX_EMAIL_FAILURES_PER_IP_PER_HOUR = 30;
+
+const failureCap = (review: boolean) =>
+  review ? MAX_REVIEW_FAILURES_PER_DAY : MAX_EMAIL_FAILURES_PER_EMAIL_PER_DAY;
+
 /** A uniformly random 6-digit code. */
 export function newEmailCode(): string {
   return String(randomInt(0, 1_000_000)).padStart(6, "0");
 }
 
-export type StartEmailCodeResult = { ok: true } | { ok: false; retryAfter: number };
+export type StartEmailCodeResult =
+  | { ok: true }
+  | { ok: false; reason: "rate_limited" | "locked"; retryAfter: number };
 
 /** Rate-limits, records the request and stores the code, atomically.
  *
  *  The limit check, the request row and the code row are one statement so two
  *  concurrent starts cannot both slip under the limit by reading the same
  *  count. A refused request writes nothing (see init-auth-db.mjs for why).
- *  `emailLimit` is a parameter only so the App Review address can skip the
- *  per-address cap while keeping the per-IP one. */
+ *
+ *  `review` is for the App Review address only. Its code is the fixed
+ *  REVIEW_CODE, so:
+ *    - the per-address request cap is skipped (a stranger spamming the address
+ *      must not lock the reviewer out by asking for codes); the per-IP cap and
+ *      the failure lock still apply;
+ *    - a live code is left exactly as it is, attempts included. Re-requesting
+ *      used to reset the attempt counter, which gave an attacker 5 fresh
+ *      guesses at the same, never-changing code on every request. Now a code's
+ *      5 guesses last its whole 10 minutes, and only an expired code (or a
+ *      changed REVIEW_CODE) is replaced. */
 export async function startEmailCode(
   email: string,
   ip: string,
   code: string,
-  emailLimit = MAX_EMAIL_CODES_PER_EMAIL_PER_HOUR,
+  { review = false }: { review?: boolean } = {},
 ): Promise<StartEmailCodeResult> {
   const expiresAt = new Date(Date.now() + CODE_TTL_MINUTES * 60_000).toISOString();
+  const emailLimit = review ? 2_147_483_647 : MAX_EMAIL_CODES_PER_EMAIL_PER_HOUR;
+  const cap = failureCap(review);
   return writeQuery(async (sql) => {
     const rows = (await sql`
       WITH counts AS (
@@ -232,9 +276,18 @@ export async function startEmailCode(
           MIN(created_at) FILTER (WHERE ip = ${ip})       AS i_oldest
         FROM auth_email_code_requests
         WHERE created_at > NOW() - INTERVAL '1 hour'
+      ), lock AS (
+        -- Lifts when the cap-th newest failure is 24 hours old.
+        SELECT
+          (SELECT COUNT(*) FROM auth_email_failures
+            WHERE email = ${email} AND created_at > NOW() - INTERVAL '24 hours') AS f_count,
+          (SELECT created_at FROM auth_email_failures
+            WHERE email = ${email} AND created_at > NOW() - INTERVAL '24 hours'
+            ORDER BY created_at DESC OFFSET ${cap - 1}::int LIMIT 1) AS f_edge
       ), allowed AS (
-        SELECT 1 FROM counts
+        SELECT 1 FROM counts, lock
         WHERE e_count < ${emailLimit}::int AND i_count < ${MAX_EMAIL_CODES_PER_IP_PER_HOUR}::int
+          AND f_count < ${cap}::int
       ), req AS (
         INSERT INTO auth_email_code_requests (email, ip)
         SELECT ${email}, ${ip} FROM allowed
@@ -245,22 +298,35 @@ export async function startEmailCode(
         ON CONFLICT (email) DO UPDATE SET
           code_hash = EXCLUDED.code_hash, expires_at = EXCLUDED.expires_at,
           attempts = 0, created_at = NOW()
+        WHERE NOT ${review}::boolean
+          OR auth_email_codes.expires_at <= NOW()
+          OR auth_email_codes.code_hash <> EXCLUDED.code_hash
         RETURNING email
       )
       SELECT
-        EXISTS (SELECT 1 FROM code) AS allowed,
+        EXISTS (SELECT 1 FROM req) AS allowed,
+        lock.f_count >= ${cap}::int AS locked,
         GREATEST(1, CEIL(EXTRACT(EPOCH FROM (
-          CASE WHEN e_count >= ${emailLimit}::int THEN e_oldest ELSE i_oldest END
-          + INTERVAL '1 hour' - NOW()))))::int AS retry_after
-      FROM counts`) as Row[];
+          CASE
+            WHEN lock.f_count >= ${cap}::int THEN lock.f_edge + INTERVAL '24 hours'
+            WHEN e_count >= ${emailLimit}::int THEN e_oldest + INTERVAL '1 hour'
+            ELSE i_oldest + INTERVAL '1 hour'
+          END - NOW()))))::int AS retry_after
+      FROM counts, lock`) as Row[];
     const r = rows[0];
-    return r?.allowed ? { ok: true } : { ok: false, retryAfter: Number(r?.retry_after ?? 3600) };
+    if (r?.allowed) return { ok: true };
+    return {
+      ok: false,
+      reason: r?.locked ? "locked" : "rate_limited",
+      retryAfter: Number(r?.retry_after ?? 3600),
+    };
   });
 }
 
 export type CodeFailure =
   | { ok: false; reason: "expired" }
-  | { ok: false; reason: "incorrect"; attemptsRemaining: number };
+  | { ok: false; reason: "incorrect"; attemptsRemaining: number }
+  | { ok: false; reason: "locked" | "rate_limited"; retryAfter: number };
 
 export type EmailVerifyResult = { ok: true; account: Account } | CodeFailure;
 
@@ -270,6 +336,10 @@ export type EmailVerifyResult = { ok: true; account: Account } | CodeFailure;
  *  `attempts < 5` under the row lock, so concurrent guesses can never exceed
  *  five in total and a code is redeemed at most once.
  *
+ *  Both statements also share the `guard` CTE (see "Wrong-code caps"): when
+ *  the address is locked or the IP is over its failure limit, neither `hit`
+ *  nor `miss` runs, so nothing is checked, counted or consumed.
+ *
  *  The hash comparison happens in SQL rather than with timingSafeEqual. The
  *  value compared is SHA-256 of a guess, which an attacker cannot steer
  *  towards a chosen prefix of the stored hash, and guesses are capped at five,
@@ -277,8 +347,17 @@ export type EmailVerifyResult = { ok: true; account: Account } | CodeFailure;
  *
  *  Returns null on a hit, so the caller decides what success means. */
 function codeFailure(r: Row | undefined): CodeFailure | null {
+  if (r?.locked) {
+    return { ok: false, reason: "locked", retryAfter: Math.max(1, Number(r.retry_after ?? 86_400)) };
+  }
+  if (r?.ip_limited) {
+    return { ok: false, reason: "rate_limited", retryAfter: Math.max(1, Number(r.retry_after ?? 3600)) };
+  }
   if (r?.hit) return null;
   if (r?.miss_attempts != null) {
+    if (r.locks_now) {
+      console.warn(`[auth] email sign-in locked for 24h after repeated wrong codes (${r.locks_now})`);
+    }
     return {
       ok: false,
       reason: "incorrect",
@@ -298,33 +377,57 @@ function isUniqueViolation(err: unknown): boolean {
  *  verified address: all in one statement, so a consumed code always yields
  *  an account. Creating on first verify is the whole sign-up.
  *
- *  `keep` leaves a correct code in place instead of consuming it. Only the App
- *  Review address uses it: several reviewers (or test runners) sign into that
- *  one account at once, and consuming the shared code made every sign-in after
- *  the first fail until someone asked for a code again. Wrong codes still count
- *  attempts and still burn it. The row lock in `matched` keeps the normal path
- *  single-use: a concurrent verify waits, then finds the row gone. */
+ *  `review` marks the App Review address. Its correct code is kept instead of
+ *  consumed: several reviewers (or test runners) sign into that one account at
+ *  once, and consuming the shared code made every sign-in after the first fail
+ *  until someone asked for a code again. Wrong codes still count attempts and
+ *  still burn it, and it has the lower failure cap. The row lock in `matched`
+ *  keeps the normal path single-use: a concurrent verify waits, then finds the
+ *  row gone. */
 export async function verifyEmailCode(
   email: string,
   code: string,
-  { keep = false }: { keep?: boolean } = {},
+  ip: string,
+  { review = false }: { review?: boolean } = {},
 ): Promise<EmailVerifyResult> {
+  const cap = failureCap(review);
   return writeQuery(async (sql) => {
     const rows = (await sql`
-      WITH matched AS (
+      WITH guard AS (
+        SELECT
+          (SELECT COUNT(*) FROM auth_email_failures
+            WHERE email = ${email} AND created_at > NOW() - INTERVAL '24 hours') AS f_count,
+          (SELECT created_at FROM auth_email_failures
+            WHERE email = ${email} AND created_at > NOW() - INTERVAL '24 hours'
+            ORDER BY created_at DESC OFFSET ${cap - 1}::int LIMIT 1) AS f_edge,
+          (SELECT COUNT(*) FROM auth_email_failures
+            WHERE ip = ${ip} AND created_at > NOW() - INTERVAL '1 hour') AS i_count,
+          (SELECT created_at FROM auth_email_failures
+            WHERE ip = ${ip} AND created_at > NOW() - INTERVAL '1 hour'
+            ORDER BY created_at DESC OFFSET ${MAX_EMAIL_FAILURES_PER_IP_PER_HOUR - 1}::int LIMIT 1) AS i_edge
+      ), open AS (
+        SELECT 1 FROM guard
+        WHERE f_count < ${cap}::int AND i_count < ${MAX_EMAIL_FAILURES_PER_IP_PER_HOUR}::int
+      ), matched AS (
         SELECT email FROM auth_email_codes
         WHERE email = ${email} AND code_hash = ${sha256(code)}
           AND expires_at > NOW() AND attempts < ${MAX_ATTEMPTS}::int
+          AND EXISTS (SELECT 1 FROM open)
         FOR UPDATE
       ), consumed AS (
         DELETE FROM auth_email_codes
-        WHERE NOT ${keep}::boolean AND email IN (SELECT email FROM matched)
+        WHERE NOT ${review}::boolean AND email IN (SELECT email FROM matched)
         RETURNING email
       ), miss AS (
         UPDATE auth_email_codes SET attempts = attempts + 1
         WHERE email = ${email} AND code_hash <> ${sha256(code)}
           AND expires_at > NOW() AND attempts < ${MAX_ATTEMPTS}::int
+          AND EXISTS (SELECT 1 FROM open)
         RETURNING attempts
+      ), failed AS (
+        INSERT INTO auth_email_failures (email, ip)
+        SELECT ${email}, ${ip} FROM miss
+        RETURNING 1
       ), acct AS (
         INSERT INTO accounts (email, email_verified)
         SELECT email, TRUE FROM matched
@@ -335,7 +438,15 @@ export async function verifyEmailCode(
       SELECT
         EXISTS (SELECT 1 FROM matched) AS hit,
         (SELECT attempts FROM miss) AS miss_attempts,
-        (SELECT row_to_json(acct) FROM acct) AS account`) as Row[];
+        (SELECT row_to_json(acct) FROM acct) AS account,
+        guard.f_count >= ${cap}::int AS locked,
+        guard.i_count >= ${MAX_EMAIL_FAILURES_PER_IP_PER_HOUR}::int AS ip_limited,
+        CASE WHEN guard.f_count + 1 = ${cap}::int AND EXISTS (SELECT 1 FROM miss)
+          THEN ${review ? "review address" : "an address"}::text END AS locks_now,
+        GREATEST(1, CEIL(EXTRACT(EPOCH FROM (
+          CASE WHEN guard.f_count >= ${cap}::int THEN guard.f_edge + INTERVAL '24 hours'
+               ELSE guard.i_edge + INTERVAL '1 hour' END - NOW()))))::int AS retry_after
+      FROM guard`) as Row[];
     const r = rows[0];
     return codeFailure(r) ?? { ok: true, account: rowToAccount(r.account) };
   });
@@ -351,26 +462,54 @@ export type LinkEmailResult =
  *  The code is checked BEFORE whether the address is taken is revealed, so
  *  this cannot be used to probe which addresses have accounts without reading
  *  their mail. A correct code for a taken address is still consumed: the
- *  conflict is permanent, so there is nothing a retry could achieve. */
+ *  conflict is permanent, so there is nothing a retry could achieve.
+ *
+ *  Wrong guesses here count against the same failure caps as verify: a hit
+ *  answers "email_taken" rather than "incorrect", so this route is a code
+ *  oracle too and must not be a way around the lock. */
 export async function linkEmailToAccount(
   accountId: string,
   email: string,
   code: string,
+  ip: string,
+  { review = false }: { review?: boolean } = {},
 ): Promise<LinkEmailResult> {
+  const cap = failureCap(review);
   return writeQuery(async (sql) => {
     let rows: Row[];
     try {
       rows = (await sql`
-        WITH hit AS (
+        WITH guard AS (
+          SELECT
+            (SELECT COUNT(*) FROM auth_email_failures
+              WHERE email = ${email} AND created_at > NOW() - INTERVAL '24 hours') AS f_count,
+            (SELECT created_at FROM auth_email_failures
+              WHERE email = ${email} AND created_at > NOW() - INTERVAL '24 hours'
+              ORDER BY created_at DESC OFFSET ${cap - 1}::int LIMIT 1) AS f_edge,
+            (SELECT COUNT(*) FROM auth_email_failures
+              WHERE ip = ${ip} AND created_at > NOW() - INTERVAL '1 hour') AS i_count,
+            (SELECT created_at FROM auth_email_failures
+              WHERE ip = ${ip} AND created_at > NOW() - INTERVAL '1 hour'
+              ORDER BY created_at DESC OFFSET ${MAX_EMAIL_FAILURES_PER_IP_PER_HOUR - 1}::int LIMIT 1) AS i_edge
+        ), open AS (
+          SELECT 1 FROM guard
+          WHERE f_count < ${cap}::int AND i_count < ${MAX_EMAIL_FAILURES_PER_IP_PER_HOUR}::int
+        ), hit AS (
           DELETE FROM auth_email_codes
           WHERE email = ${email} AND code_hash = ${sha256(code)}
             AND expires_at > NOW() AND attempts < ${MAX_ATTEMPTS}::int
+            AND EXISTS (SELECT 1 FROM open)
           RETURNING email
         ), miss AS (
           UPDATE auth_email_codes SET attempts = attempts + 1
           WHERE email = ${email} AND code_hash <> ${sha256(code)}
             AND expires_at > NOW() AND attempts < ${MAX_ATTEMPTS}::int
+            AND EXISTS (SELECT 1 FROM open)
           RETURNING attempts
+        ), failed AS (
+          INSERT INTO auth_email_failures (email, ip)
+          SELECT ${email}, ${ip} FROM miss
+          RETURNING 1
         ), taken AS (
           SELECT 1 FROM accounts
           WHERE email_verified AND lower(email) = ${email} AND id <> ${accountId}::uuid
@@ -384,7 +523,15 @@ export async function linkEmailToAccount(
           EXISTS (SELECT 1 FROM hit) AS hit,
           (SELECT attempts FROM miss) AS miss_attempts,
           EXISTS (SELECT 1 FROM taken) AS taken,
-          (SELECT row_to_json(upd) FROM upd) AS account`) as Row[];
+          (SELECT row_to_json(upd) FROM upd) AS account,
+          guard.f_count >= ${cap}::int AS locked,
+          guard.i_count >= ${MAX_EMAIL_FAILURES_PER_IP_PER_HOUR}::int AS ip_limited,
+          CASE WHEN guard.f_count + 1 = ${cap}::int AND EXISTS (SELECT 1 FROM miss)
+            THEN ${review ? "review address" : "an address"}::text END AS locks_now,
+          GREATEST(1, CEIL(EXTRACT(EPOCH FROM (
+            CASE WHEN guard.f_count >= ${cap}::int THEN guard.f_edge + INTERVAL '24 hours'
+                 ELSE guard.i_edge + INTERVAL '1 hour' END - NOW()))))::int AS retry_after
+        FROM guard`) as Row[];
     } catch (err) {
       // Two accounts linking the same address at the same instant both pass
       // `taken`; the unique index refuses the second. Same answer as above.

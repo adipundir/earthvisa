@@ -28,13 +28,26 @@ export const unauthenticated = () => fail(401, "unauthenticated", "Please sign i
 export const unavailable = (code = "unavailable") =>
   fail(503, code, "This is briefly unavailable. Please try again shortly.");
 
-/** The two code errors, shared by email verify and link. */
+/** The code errors, shared by email verify and link. A lock and the per-IP
+ *  failure limit are both 429 rate_limited, the code the app already handles
+ *  for start. */
 export function codeFailureResponse(failure: CodeFailure): NextResponse {
-  return failure.reason === "incorrect"
-    ? fail(400, "code_incorrect", "That code is not right.", {
+  switch (failure.reason) {
+    case "incorrect":
+      return fail(400, "code_incorrect", "That code is not right.", {
         attemptsRemaining: failure.attemptsRemaining,
-      })
-    : fail(400, "code_expired", "That code has expired or was already used. Ask for a new one.");
+      });
+    case "locked":
+      return fail(429, "rate_limited", "Too many wrong codes were entered for this email. Please try again later.", {
+        retryAfter: failure.retryAfter,
+      });
+    case "rate_limited":
+      return fail(429, "rate_limited", "Too many wrong codes from your network. Please try again later.", {
+        retryAfter: failure.retryAfter,
+      });
+    default:
+      return fail(400, "code_expired", "That code has expired or was already used. Ask for a new one.");
+  }
 }
 
 /** The JSON object body, or null when the body is not a JSON object. */

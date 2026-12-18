@@ -107,6 +107,22 @@ await sql`
   )`;
 await sql`CREATE INDEX IF NOT EXISTS auth_email_code_requests_recent ON auth_email_code_requests (created_at DESC)`;
 
+// Every wrong email code, for the rolling caps in lib/auth/store.ts ("Wrong-
+// code caps"): 24 hours per address, 1 hour per IP (/64 for IPv6). Issuing a
+// new code never touches this table, which is the point: the per-code attempt
+// counter resets on every new code, this does not. Rows older than 24 hours
+// are deleted by housekeeping.
+await sql`
+  CREATE TABLE IF NOT EXISTS auth_email_failures (
+    id         BIGSERIAL PRIMARY KEY,
+    email      TEXT NOT NULL,
+    ip         TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  )`;
+await sql`CREATE INDEX IF NOT EXISTS auth_email_failures_email ON auth_email_failures (email, created_at DESC)`;
+await sql`CREATE INDEX IF NOT EXISTS auth_email_failures_ip ON auth_email_failures (ip, created_at DESC)`;
+await sql`CREATE INDEX IF NOT EXISTS auth_email_failures_recent ON auth_email_failures (created_at)`;
+
 // ── Stored-file deletion queue ───────────────────────────────────────────────
 
 // Objects in the bucket do not cascade with the rows that point at them. When
@@ -139,6 +155,7 @@ const cleanedReq = await sql`DELETE FROM auth_code_requests WHERE created_at < N
 const cleanedSess = await sql`DELETE FROM auth_sessions WHERE expires_at < NOW() RETURNING token_hash`;
 await sql`DELETE FROM auth_email_codes WHERE expires_at < NOW()`;
 await sql`DELETE FROM auth_email_code_requests WHERE created_at < NOW() - INTERVAL '2 hours'`;
+await sql`DELETE FROM auth_email_failures WHERE created_at < NOW() - INTERVAL '24 hours'`;
 
 console.log("auth schema ready");
 console.log(`  cleaned ${cleaned.length} expired codes, ${cleanedReq.length} old requests, ${cleanedSess.length} expired sessions`);

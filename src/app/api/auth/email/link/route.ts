@@ -1,3 +1,5 @@
+import { clientRateLimitKey } from "@/lib/client-ip";
+import { reviewLogin } from "@/lib/auth/config";
 import {
   codeFailureResponse,
   fail,
@@ -34,7 +36,9 @@ export async function POST(req: Request) {
   try {
     const account = await accountForToken(token);
     if (!account) return unauthenticated();
-    const result = await linkEmailToAccount(account.id, email, code);
+    const result = await linkEmailToAccount(account.id, email, code, clientRateLimitKey(req), {
+      review: reviewLogin()?.email === email,
+    });
     if (result.ok) return json({ account: result.account });
     if (result.reason === "email_taken") {
       // 409, permanent: the only way forward is signing in as that account.

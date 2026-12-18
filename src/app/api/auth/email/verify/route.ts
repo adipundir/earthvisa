@@ -1,3 +1,4 @@
+import { clientRateLimitKey } from "@/lib/client-ip";
 import { reviewLogin } from "@/lib/auth/config";
 import { codeFailureResponse, fail, json, normaliseEmail, readObject, unavailable } from "@/lib/auth/http";
 import { AuthStoreUnavailableError, createSession, verifyEmailCode } from "@/lib/auth/store";
@@ -18,8 +19,11 @@ export async function POST(req: Request) {
 
   try {
     // The App Review account is shared by every reviewer, so its code is not
-    // used up by the first sign-in (see verifyEmailCode).
-    const result = await verifyEmailCode(email, code, { keep: reviewLogin()?.email === email });
+    // used up by the first sign-in, and it has a lower wrong-code cap (see
+    // verifyEmailCode).
+    const result = await verifyEmailCode(email, code, clientRateLimitKey(req), {
+      review: reviewLogin()?.email === email,
+    });
     if (!result.ok) return codeFailureResponse(result);
     const token = await createSession(result.account.id);
     return json({ token, account: result.account });
