@@ -138,6 +138,7 @@ services:
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
+        umask 077
         while true; do
           f=/backups/earthvisa-$$(date -u +%Y%m%dT%H%M%SZ).dump
           if pg_dump -Fc -f "$$f.part" && mv "$$f.part" "$$f"; then
