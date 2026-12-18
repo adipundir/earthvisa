@@ -362,6 +362,20 @@ describe("email sign-in", { skip }, () => {
     assert.equal(anon.headers.get("cache-control"), "no-store");
   });
 
+  test("DELETE /sessions signs the account out everywhere, and only that account", async () => {
+    const { DELETE: revokeAll } = await import("../src/app/api/auth/sessions/route");
+    const email = address("everywhere");
+    const one = await signIn(email);
+    const two = await signIn(email);
+    const other = await signIn(address("bystander"));
+    const res = await revokeAll(bearer(one.token, { method: "DELETE" }));
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), { ok: true, revoked: 2 });
+    for (const t of [one.token, two.token]) assert.equal((await me.GET(bearer(t))).status, 401);
+    assert.equal((await me.GET(bearer(other.token))).status, 200);
+    assert.equal((await revokeAll(bearer(one.token, { method: "DELETE" }))).status, 401);
+  });
+
   test("GET and PATCH /me", async () => {
     const a = await signIn(address("me"));
     const got = await me.GET(bearer(a.token));

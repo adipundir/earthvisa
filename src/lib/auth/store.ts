@@ -749,6 +749,23 @@ export async function revokeSession(token: string, deviceToken: string | null = 
   );
 }
 
+/** Signs an account out everywhere: every session, and every push device, so
+ *  no phone keeps receiving its notifications. For a token the person thinks
+ *  has leaked (a shared or lost phone); sessions otherwise last 180 days.
+ *  Returns how many sessions were revoked. */
+export async function revokeAllSessions(accountId: string): Promise<number> {
+  return writeQuery(async (sql) => {
+    const rows = (await sql`
+      WITH s AS (
+        DELETE FROM auth_sessions WHERE account_id = ${accountId}::uuid RETURNING 1
+      ), d AS (
+        DELETE FROM devices WHERE account_id = ${accountId}::uuid
+      )
+      SELECT count(*)::int AS n FROM s`) as Row[];
+    return Number(rows[0]?.n ?? 0);
+  });
+}
+
 /** Reads a bearer token from a request, or null. */
 export function bearerToken(req: Request): string | null {
   const header = req.headers.get("authorization") ?? "";

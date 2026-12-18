@@ -37,7 +37,7 @@ guaranteed, the government decides.
 | Method/path | Body | 200 | Errors |
 |---|---|---|---|
 | `GET /api/auth/methods` (public) | - | `{apple: true, email: bool, phone: bool}` | - |
-| `POST /api/auth/apple` | `{identityToken, authorizationCode?, fullName?, email?}` | `{token, account}` | 400 `bad_request`; 401 `apple_invalid`; 503 |
+| `POST /api/auth/apple` | `{identityToken, rawNonce?, authorizationCode?, fullName?, email?}` (`rawNonce` required when the token carries a `nonce`, which must be its SHA-256 hex) | `{token, account}` | 400 `bad_request`; 401 `apple_invalid`; 503 |
 | `POST /api/auth/email/start` | `{email}` | `{ok: true}` | 400 `invalid_email`; 429 `rate_limited` `{retryAfter}`; 503 `email_unavailable` |
 | `POST /api/auth/email/verify` | `{email, code}` | `{token, account}` (account created on first verify) | 400 `invalid_email`, `code_incorrect` `{attemptsRemaining}`, `code_expired` (also: already used, or burned by 5 wrong tries); 429 `rate_limited` `{retryAfter}` (address locked, or too many wrong codes from this network) |
 | `POST /api/auth/email/link` (token) | `{email, code}` | `{account}` | 409 `email_taken`; same code errors |
@@ -45,6 +45,7 @@ guaranteed, the government decides.
 | `GET /api/auth/me` (token) | - | `{account}` | 401 |
 | `PATCH /api/auth/me` (token) | `{displayName?: string\|null}` (trimmed, inner spaces collapsed, max 120; empty or null clears) | `{account}` | 400 `invalid_display_name` |
 | `POST /api/auth/signout` | token optional; header `X-Device-Token` optional | `{ok: true}` | - |
+| `DELETE /api/auth/sessions` (token) | - | `{ok: true, revoked: n}`: every session of the account (this one included) and every push device are revoked | 401; 503 |
 | `DELETE /api/auth/account` (token) | - | `{ok: true}` | 401; 503 |
 
 `account` = `{id, email|null, emailVerified: bool, phone|null, displayName|null, createdAt}`.
