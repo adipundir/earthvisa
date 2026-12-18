@@ -1,6 +1,29 @@
 import type { NextConfig } from "next";
 
+// Security headers for every response. Deliberately not a script CSP: Umami,
+// Clarity and Next's own inline scripts would all need allow-listing (or
+// nonces, which turn every page dynamic). HSTS is left to Cloudflare, which
+// terminates TLS.
+//
+// Permissions-Policy turns off powerful features no page uses. `payment` and
+// clipboard are left alone: /pay hosts Razorpay's checkout, and the explorer
+// copies share links.
+const SECURITY_HEADERS = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+  {
+    key: "Permissions-Policy",
+    value:
+      "camera=(), microphone=(), geolocation=(), usb=(), serial=(), hid=(), " +
+      "bluetooth=(), midi=(), display-capture=(), browsing-topics=()",
+  },
+];
+
 const nextConfig: NextConfig = {
+  // No `x-powered-by: Next.js`.
+  poweredByHeader: false,
   // Production images are built for linux/amd64 under emulation on an ARM Mac,
   // where prerendering ~2,000 pages and OG images in parallel can push single
   // pages past Next's default 60s. Allow more time rather than fail the build.
@@ -48,6 +71,20 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      { source: "/:path*", headers: SECURITY_HEADERS },
+      {
+        // The pay page (a route handler the app opens top-level in a
+        // WKWebView) sets these itself and is stricter: the URL carries a pay
+        // token, so no Referer at all, and it is never framed. Repeated here
+        // because a later entry overrides an earlier one for the same key, so
+        // whichever of config and handler wins, the answer is the same.
+        source: "/pay/:path*",
+        headers: [
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+        ],
+      },
       // Edge TTL for public HTML. On the home server the nginx edge
       // (deploy/baremetal/edge) copies Vercel-CDN-Cache-Control into
       // Cloudflare-CDN-Cache-Control, which Cloudflare obeys ahead of
