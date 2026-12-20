@@ -68,11 +68,11 @@ test("dry run: at least 10 open IND corridors with real government fees", () => 
   const vnm = open.filter((c) => c.destination_iso3 === "VNM").map((c) => c.visa_product_id).sort();
   assert.deepEqual(vnm, ["vnm-evisa-90d-multiple", "vnm-evisa-90d-single"]);
   const mdg = open.filter((c) => c.destination_iso3 === "MDG");
-  assert.deepEqual(mdg.map((c) => c.max_stay_days).sort((a, b) => a - b), [15, 30, 60]);
+  assert.deepEqual(mdg.map((c) => c.max_stay_days ?? 0).sort((a, b) => a - b), [15, 30, 60]);
   assert.equal(new Set(mdg.map((c) => c.display_name.split(",")[0])).size, 1, "one visa, three lengths");
   // A portal add-on (Georgia's identity check) is charged on every product there.
   const geo = open.filter((c) => c.destination_iso3 === "GEO");
-  assert.ok(geo.every((c) => c.source.govtFee.addons?.length), "GEO add-on on every product");
+  assert.ok(geo.every((c) => (c.source.govtFee as { addons?: unknown[] }).addons?.length), "GEO add-on on every product");
   // Unknown fee never opens, and never shows as a price.
   for (const c of corridors.filter((x) => x.source.govtFee.unknown)) assert.equal(c.is_open, false);
 });
