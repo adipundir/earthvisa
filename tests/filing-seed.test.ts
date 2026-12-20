@@ -51,15 +51,28 @@ test("dry run: at least 10 open IND corridors with real government fees", () => 
     assert.equal(c.service_fee_minor, c.channel === "eta" ? 49900 : 99900);
     assert.ok(!c.source.govtFee.unknown);
     assert.equal(c.govt_fee_minor % 1000, 0, "rounded to whole Rs 10");
+    // A business visa also needs the host company's letter; nothing else is
+    // ever required up front.
+    const business = c.visa_product_id.includes("-biz-");
     assert.deepEqual(
       c.documents.filter((d) => d.required).map((d) => d.kind),
-      ["passport_bio_page", "photograph"],
+      business ? ["passport_bio_page", "photograph", "invitation_letter"] : ["passport_bio_page", "photograph"],
     );
     assert.doesNotMatch(c.display_name, /[\u2013\u2014]/, "no en or em dashes in copy");
   }
   // Product ids are the natural key: a duplicate would make two rows fight.
   const ids = corridors.map((c) => `${c.destination_iso3}/${c.visa_product_id}`);
   assert.equal(new Set(ids).size, ids.length);
+  // A destination offers its other published visas too (a longer stay, more
+  // entries, business), each its own product; the plain one stays put.
+  const vnm = open.filter((c) => c.destination_iso3 === "VNM").map((c) => c.visa_product_id).sort();
+  assert.deepEqual(vnm, ["vnm-evisa-90d-multiple", "vnm-evisa-90d-single"]);
+  const mdg = open.filter((c) => c.destination_iso3 === "MDG");
+  assert.deepEqual(mdg.map((c) => c.max_stay_days).sort((a, b) => a - b), [15, 30, 60]);
+  assert.equal(new Set(mdg.map((c) => c.display_name.split(",")[0])).size, 1, "one visa, three lengths");
+  // A portal add-on (Georgia's identity check) is charged on every product there.
+  const geo = open.filter((c) => c.destination_iso3 === "GEO");
+  assert.ok(geo.every((c) => c.source.govtFee.addons?.length), "GEO add-on on every product");
   // Unknown fee never opens, and never shows as a price.
   for (const c of corridors.filter((x) => x.source.govtFee.unknown)) assert.equal(c.is_open, false);
 });
@@ -73,7 +86,10 @@ test("the universal form validates a complete traveller and names what is missin
     );
     assert.deepEqual(validateAnswers(form, { ...completeAnswers(), documents: docs }), [], c.visa_product_id);
     const missing = validateAnswers(form, { ...completeAnswers(), documents: {} }).map((e) => e.path);
-    assert.deepEqual(missing.sort(), ["/documents/passport_bio_page", "/documents/photograph"]);
+    assert.deepEqual(
+      missing.sort(),
+      c.documents.filter((d) => d.required).map((d) => `/documents/${d.kind}`).sort(),
+    );
 
     assert.equal(uiSchema.version, 2);
     assert.equal(uiSchema.steps[0].scope, "trip");

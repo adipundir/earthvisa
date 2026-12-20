@@ -207,6 +207,51 @@ function entriesOf(rowName, type) {
   return null;
 }
 
+/** Published visas that are NOT a separate product a traveller picks for
+ *  their own trip: schemes for other residents or groups, regional visas,
+ *  letters bought from an agent, and emergency/referral routes. */
+const NOT_A_CHOICE =
+  /group|gcc resident|\bsponsored|emergency|referral|taiwan|joint|kaza|east african|social|cultural|workshop|conference|studies|facilitation|travel pass|pre-?approved|letter|\bpaid\b/i;
+
+/**
+ * The OTHER visas a traveller could pick at this destination besides the
+ * plain product: a longer stay, more entries, or a business visa. Each is a
+ * separate product with its own price, so the app can ask "how long is your
+ * trip?" and offer what fits. Only online tourist and business types with a
+ * stated stay and a published fee; one per (purpose, stay, entries).
+ */
+function variantTypes(types, primary) {
+  const key = (t) => `${t.category}|${t.max_stay_days}|${normEntries(t.entries)}`;
+  const seen = new Set([key(primary)]);
+  const out = [];
+  for (const t of types) {
+    if (t === primary || !t.online) continue;
+    if (!["tourist", "business"].includes(t.category)) continue;
+    if (!t.max_stay_days || t.fee_usd == null) continue;
+    if (NOT_A_CHOICE.test(t.name)) continue;
+    const k = key(t);
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(t);
+  }
+  return out;
+}
+
+function normEntries(e) {
+  if (e === "multiple" || e === "double") return "multiple";
+  if (e === "single") return "single";
+  return null;
+}
+
+export const BUSINESS_DOCUMENTS = [
+  {
+    kind: "invitation_letter",
+    label: "Business invitation letter",
+    required: true,
+    help: "From the company you are visiting, on its letterhead, naming you and the dates.",
+  },
+];
+
 /**
  * @param {object} input
  * @param {object} input.dataset  src/data/dataset.json
@@ -320,6 +365,98 @@ export function deriveCorridors({ dataset, fees, fx, config, vfsFor }) {
         datasetUpdated: dataset.meta?.lastUpdated ?? null,
       },
     });
+  }
+
+  // Variants are derived after the primary products so each can reuse its
+  // destination's access edge, documents and closing rules.
+  for (const primary of corridors.slice()) {
+    const dest = primary.destination_iso3;
+    const edge = (dataset.passportAccess[residence] ?? []).find((e) => e.dest === dest);
+    const types = dataset.destinationVisaTypes[dest] ?? [];
+    const primaryType = types.find((t) => t.name === primary.visa_type);
+    if (!edge || !primaryType) continue;
+    // A nationality whose fees follow a different (embassy) route gets no
+    // online variants either.
+    if (primary.source.govtFee.unknown && /different route/.test(primary.source.govtFee.reason ?? "")) continue;
+    for (const type of variantTypes(types, primaryType)) {
+      const business = type.category === "business";
+      // A tourist variant of the SAME visa (a longer Madagascar e-visa) keeps
+      // the plain product's name and channel so the app shows it as another
+      // length of one visa, not as a different visa.
+      const sameVisa = !business && TYPE_PREFERENCE[edge.level].test(type.name);
+      const isEta = sameVisa ? primary.channel === "eta" && edge.level === "eta" : TYPE_PREFERENCE.eta.test(type.name);
+      const channel = sameVisa ? primary.channel : isEta ? "eta" : "e_visa";
+      // Costs the portal adds for every applicant (Georgia's identity check)
+      // apply to every visa filed there, not only the plain one.
+      const addons = primary.source.govtFee.addons ?? [];
+      const baseMinor = toInrMinor(type.fee_usd, "USD", fx.rates);
+      const addonMinors = addons.map((a) => toInrMinor(a.amount, a.currency, fx.rates));
+      const govtFeeMinor =
+        baseMinor == null || addonMinors.some((m) => m == null)
+          ? null
+          : addonMinors.reduce((sum, m) => sum + m, baseMinor);
+      const serviceFeeMinor = config.serviceFeeMinorByChannel?.[channel] ?? null;
+      const maxStay = type.max_stay_days;
+      const entries = normEntries(type.entries);
+      const min = type.processing_days_min ?? null;
+      const max = type.processing_days_max ?? null;
+      const p50 = min != null && max != null ? Math.round((min + max) / 2) : (max ?? min);
+      const kindLabel = business
+        ? (isEta ? "Business eTA" : "Business e-Visa")
+        : sameVisa ? LABEL[edge.level] : (isEta ? "eTA" : "e-Visa");
+      const slug = sameVisa ? SLUG[edge.level] : isEta ? "eta" : "evisa";
+      const displayName = [
+        `${primary.destination_name} ${kindLabel}`,
+        `${maxStay} days`,
+        entries ? `${entries} entry` : null,
+      ].filter(Boolean).join(", ");
+      const productId = [dest.toLowerCase(), business ? "biz" : null, slug, `${maxStay}d`, entries]
+        .filter(Boolean)
+        .join("-");
+      if (corridors.some((c) => c.destination_iso3 === dest && c.visa_product_id === productId)) continue;
+      const documents = business
+        ? [...BASE_DOCUMENTS, ...BUSINESS_DOCUMENTS]
+        : primary.documents;
+
+      let closedReason = null;
+      if (closed[dest]) closedReason = closed[dest];
+      else if (govtFeeMinor == null) closedReason = `No FX rate for USD in the ${fx.date} snapshot`;
+      else if (serviceFeeMinor == null) closedReason = `No service fee set for the ${channel} channel`;
+      else if (!open.has(dest)) closedReason = "Not in the launch list";
+
+      corridors.push({
+        ...primary,
+        visa_product_id: productId,
+        visa_type: type.name,
+        display_name: displayName,
+        channel,
+        govt_fee_minor: govtFeeMinor ?? 0,
+        service_fee_minor: serviceFeeMinor ?? 0,
+        processing_days_min: min,
+        processing_days_max: max,
+        processing_days_p50: p50 ?? null,
+        max_stay_days: maxStay,
+        validity_days: type.validity_days ?? null,
+        entries,
+        documents,
+        is_open: closedReason === null,
+        closed_reason: closedReason,
+        source: {
+          ...primary.source,
+          visaType: { name: type.name, officialUrl: type.official_url ?? null, variantOf: primary.visa_product_id },
+          govtFee: {
+            amount: type.fee_usd,
+            currency: "USD",
+            from: "visa_type",
+            note: type.name,
+            sourceUrl: type.official_url ?? null,
+            addons: addons.length ? addons : undefined,
+            fxDate: fx.date,
+            fxRate: fx.rates.USD ? fx.rates.INR / fx.rates.USD : null,
+          },
+        },
+      });
+    }
   }
 
   corridors.sort((a, b) => Number(b.is_open) - Number(a.is_open) || a.display_name.localeCompare(b.display_name));
