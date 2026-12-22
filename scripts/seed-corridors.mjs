@@ -98,7 +98,9 @@ async function seed() {
 
   let published = 0;
   for (const c of corridors) {
-    const { jsonSchema, uiSchema } = buildEvisaForm(c);
+    const hasBusinessVisa = corridors.some(
+      (o) => o.destination_iso3 === c.destination_iso3 && o.is_open && /-biz-/.test(o.visa_product_id));
+    const { jsonSchema, uiSchema } = buildEvisaForm(c, { hasBusinessVisa });
     const checksum = createHash("sha256").update(JSON.stringify(jsonSchema) + JSON.stringify(uiSchema)).digest("hex");
 
     // One Client, one connection (scripts/lib/db.mjs), so BEGIN/COMMIT here are

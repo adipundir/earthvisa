@@ -84,8 +84,10 @@ test("the universal form validates a complete traveller and names what is missin
     const docs = Object.fromEntries(
       c.documents.filter((d) => d.required).map((d) => [d.kind, { document_id: crypto.randomUUID() }]),
     );
-    assert.deepEqual(validateAnswers(form, { ...completeAnswers(), documents: docs }), [], c.visa_product_id);
-    const missing = validateAnswers(form, { ...completeAnswers(), documents: {} }).map((e) => e.path);
+    const purpose = ((jsonSchema.properties as any).travel.properties.purpose.enum as string[])[0];
+    const answers = { ...completeAnswers(), travel: { ...completeAnswers().travel, purpose } };
+    assert.deepEqual(validateAnswers(form, { ...answers, documents: docs }), [], c.visa_product_id);
+    const missing = validateAnswers(form, { ...answers, documents: {} }).map((e) => e.path);
     assert.deepEqual(
       missing.sort(),
       c.documents.filter((d) => d.required).map((d) => `/documents/${d.kind}`).sort(),
@@ -150,4 +152,21 @@ describe("seeding a database", { skip: SKIP_REASON }, () => {
     const repriced = await c.query("SELECT govt_fee_minor FROM corridors WHERE visa_product_id = $1", [target]);
     assert.notEqual(Number(repriced.rows[0].govt_fee_minor), 123400);
   });
+});
+
+test("the purpose of the trip follows the visa: tourist purposes on a tourist visa, business on a business one", () => {
+  const open = dryRun().filter((x) => x.is_open);
+  const purposes = (c: (typeof open)[number], opts?: { hasBusinessVisa?: boolean }) => {
+    const { jsonSchema, uiSchema } = buildEvisaForm(c, opts);
+    const field = uiSchema.steps[0].blocks.flatMap((b: any) => b.fields ?? []).find((f: any) => f.path === "travel.purpose");
+    return { enum: (jsonSchema.properties as any).travel.properties.purpose.enum as string[], field };
+  };
+  const tourist = open.find((c) => c.visa_product_id === "geo-evisa-30d")!;
+  const business = open.find((c) => c.visa_product_id === "geo-biz-evisa-90d-multiple")!;
+  assert.deepEqual(purposes(tourist).enum, ["tourism", "visiting_family_or_friends"]);
+  assert.deepEqual(purposes(business).enum, ["business_meetings", "conference"]);
+  assert.deepEqual(purposes(business).field.options.map((o: any) => o.value), purposes(business).enum);
+  assert.equal(purposes(tourist).field.help, undefined);
+  assert.match(purposes(tourist, { hasBusinessVisa: true }).field.help, /business visa/);
+  assert.equal(purposes(business, { hasBusinessVisa: true }).field.help, undefined);
 });

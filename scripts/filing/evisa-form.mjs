@@ -47,9 +47,25 @@ function documentRef() {
  * @param {string} corridor.visa_product_id
  * @param {number|null} corridor.max_stay_days
  * @param {{kind: string, label: string, required: boolean, help: string|null}[]} corridor.documents
+ * @param {object} [options]
+ * @param {boolean} [options.hasBusinessVisa] the destination also sells a business visa
  */
-export function buildEvisaForm(corridor) {
+export function buildEvisaForm(corridor, { hasBusinessVisa = false } = {}) {
   const docs = corridor.documents;
+  // The purposes a visa is actually for: a tourist visa covers a holiday or
+  // seeing people; a business visa covers meetings and events. Offering
+  // "business" on a tourist visa invites a refusal, so it is never an option
+  // there; the tourist form points to the business visa instead.
+  const business = /-biz-/.test(corridor.visa_product_id);
+  const purposes = business
+    ? [
+        { value: "business_meetings", label: "Meetings with a company" },
+        { value: "conference", label: "Conference or trade fair" },
+      ]
+    : [
+        { value: "tourism", label: "Holiday" },
+        { value: "visiting_family_or_friends", label: "Visiting family or friends" },
+      ];
   const extraDocs = docs.filter((d) => d.kind !== "passport_bio_page" && d.kind !== "photograph");
 
   const jsonSchema = {
@@ -65,7 +81,7 @@ export function buildEvisaForm(corridor) {
         properties: {
           arrival_date: isoDate,
           departure_date: isoDate,
-          purpose: { type: "string", enum: ["tourism", "visiting_family_or_friends"] },
+          purpose: { type: "string", enum: purposes.map((p) => p.value) },
         },
       },
       stay: {
@@ -151,10 +167,8 @@ export function buildEvisaForm(corridor) {
               path: "travel.purpose",
               label: "Purpose of the trip",
               widget: "choice",
-              options: [
-                { value: "tourism", label: "Holiday" },
-                { value: "visiting_family_or_friends", label: "Visiting family or friends" },
-              ],
+              options: purposes,
+              ...(!business && hasBusinessVisa ? { help: "Going for work? Pick the business visa." } : {}),
             },
             {
               path: "stay.type",
