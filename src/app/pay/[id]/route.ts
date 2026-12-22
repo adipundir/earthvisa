@@ -1,3 +1,4 @@
+import { type PayChoice, parsePayChoice } from "@/lib/payments/pay-choice";
 import { payPageData, type PayPageData } from "@/lib/payments/checkouts";
 import { PaymentsStoreUnavailableError } from "@/lib/payments/store";
 
@@ -92,6 +93,9 @@ function documentHtml(title: string, main: string, script = ""): string {
   .chip{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
         background:#FFF4D6;color:#7A5200;border-radius:6px;padding:2px 8px;margin:0 0 12px}
   [hidden]{display:none!important}
+  /* Hand-off from the app's own pay screen: only the outcome shows. */
+  .handoff main>*:not(#status):not(#back){display:none}
+  .handoff main{padding-top:40vh;text-align:center}
 </style>
 </head>
 <body>
@@ -111,7 +115,28 @@ ${appLink ? `<a class="button pay" href="${escapeHtml(appLink)}">Return to the a
   return new Response(documentHtml(title, main), { status, headers: HEADERS });
 }
 
-function payPage(data: PayPageData, token: string): Response {
+function displayFor(choice: PayChoice | null) {
+  if (!choice) {
+    // UPI first (what most Indian customers pay with), every other method
+    // still listed below it.
+    return {
+      blocks: { upi: { name: "Pay with UPI", instruments: [{ method: "upi" }] } },
+      sequence: ["block.upi"],
+      preferences: { show_default_blocks: true },
+    };
+  }
+  const instrument =
+    choice.method === "upi"
+      ? { method: "upi", flows: ["intent"], ...(choice.app ? { apps: [choice.app] } : {}) }
+      : { method: choice.method };
+  return {
+    blocks: { chosen: { name: "Pay", instruments: [instrument] } },
+    sequence: ["block.chosen"],
+    preferences: { show_default_blocks: false },
+  };
+}
+
+function payPage(data: PayPageData, token: string, choice: PayChoice | null = null): Response {
   const { checkout, provider, contact, testPayment } = data;
   const travellers = checkout.items
     .map((item, i) => {
@@ -158,6 +183,7 @@ ${actions}
     // Relative: same origin as this page, whatever host the proxy answered on.
     verifyUrl: `/api/checkouts/${checkout.id}/razorpay/verify`,
     test: testPayment,
+    autostart: choice !== null,
     razorpay:
       provider.kind === "razorpay"
         ? {
@@ -173,15 +199,7 @@ ${actions}
             },
             notes: { checkoutId: checkout.id },
             theme: { color: BRAND_RED },
-            // UPI first (what most Indian customers pay with), every other
-            // method still listed below it.
-            config: {
-              display: {
-                blocks: { upi: { name: "Pay with UPI", instruments: [{ method: "upi" }] } },
-                sequence: ["block.upi"],
-                preferences: { show_default_blocks: true },
-              },
-            },
+            config: { display: displayFor(choice) },
           }
         : null,
   };
@@ -288,6 +306,11 @@ ${actions}
     });
     rzp.open();
   });
+  // Chosen in the app: straight to the method, no second Pay button.
+  if (C.autostart) {
+    document.body.classList.add("handoff");
+    payBtn.click();
+  }
 })();
 </script>`;
 
@@ -322,6 +345,6 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
         appLink("cancelled"),
       );
     default:
-      return payPage(data, token);
+      return payPage(data, token, parsePayChoice(url));
   }
 }
