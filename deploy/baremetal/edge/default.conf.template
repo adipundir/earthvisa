@@ -16,6 +16,11 @@ log_format audit '$http_cf_connecting_ip [$time_iso8601] "$request" $status '
                  '$body_bytes_sent $request_time "$http_referer" "$http_user_agent" '
                  'country=$http_cf_ipcountry ray=$http_cf_ray';
 
+# Docker's DNS, re-read every 10 s. Without it nginx resolves `web` once at
+# start and keeps the old container address after `web` is recreated (a deploy
+# or an env change), answering 502 until the edge itself restarts.
+resolver 127.0.0.11 valid=10s ipv6=off;
+
 server {
     listen 8080;
     access_log /dev/stdout audit;
@@ -23,7 +28,9 @@ server {
     client_max_body_size 2m;
 
     location / {
-        proxy_pass http://web:3000;
+        # A variable makes nginx resolve per request through the resolver above.
+        set $web_upstream http://web:3000;
+        proxy_pass $web_upstream;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         proxy_set_header Connection "";
