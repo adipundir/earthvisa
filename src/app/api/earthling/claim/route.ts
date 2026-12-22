@@ -122,9 +122,8 @@ export async function POST(req: Request) {
     // The claim record would sit as a dead 24h reservation - free the name
     // immediately, then tell the user what actually happened.
     await expirePendingClaim(token);
-    // A fixed sentence. The underlying SES message is in CloudWatch; putting it
-    // here would publish the sender identity, region and account id to anyone
-    // who POSTs to this unauthenticated endpoint.
+    // A fixed sentence. Provider diagnostics stay in server logs rather than
+    // being published to anyone who POSTs to this unauthenticated endpoint.
     return NextResponse.json(
       { error: "Couldn't send the confirmation email. The name was not claimed - please try again." },
       { status: 502 },

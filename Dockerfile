@@ -1,19 +1,8 @@
 # The production image: Next.js in standalone mode, one long-lived process.
 #
-# A container rather than Lambda, deliberately. Two reasons that are specific to
-# this app rather than general taste:
-#
-#   1. Egress. The auth routes must reach appleid.apple.com (JWKS) and
-#      control.msg91.com (OTP delivery) while ALSO reaching a private RDS. A
-#      Lambda in a VPC gets no internet without a NAT gateway, which is
-#      $40.88/month in ap-south-1 - nearly three times the database it would be
-#      protecting. A Fargate task in a public subnet has direct egress and
-#      private VPC reach at the same time, for the price of one public IPv4.
-#   2. A long-lived process means a real `pg` pool, and no cold start on
-#      /api/auth/me - the request every app launch makes.
-#
-# Build it in CodeBuild, not here: `npm run build` prerenders ~3,000 corridor
-# pages and the resulting image is roughly 2.5GB.
+# The production image runs on Cloud Run. Application Default Credentials bind
+# Cloud SQL, Cloud Storage, Cloud KMS, IAM Credentials and Gmail API calls to
+# the runtime service account; no cloud credential file is copied into it.
 
 # ── deps ─────────────────────────────────────────────────────────────────────
 FROM node:24-alpine AS deps
@@ -94,16 +83,8 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 
-# The Amazon RDS certificate authorities. src/lib/db.ts reads this from
-# process.cwd()/certs and VERIFIES the database certificate against it. RDS
-# presents a cert from its own CA, which is not in Node's trust store, so
-# without this file every query fails with SELF_SIGNED_CERT_IN_CHAIN - at run
-# time, on a container that started and health-checked perfectly.
-COPY --from=builder --chown=nextjs:nodejs /app/certs ./certs
-
-# The schema scripts, so migrations can run as a one-off task on this same
-# image from INSIDE the VPC (deploy/deploy.sh migrate). They are a few KB and
-# they remove the need to ever expose RDS to an operator's home IP address.
+# The schema scripts let a Cloud Run Job use this same immutable image for
+# migrations without exposing Cloud SQL to an operator's home IP address.
 # They are not traced into the standalone tree because nothing imports them.
 COPY --from=builder --chown=nextjs:nodejs /app/scripts ./scripts
 

@@ -1,60 +1,27 @@
-import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
-import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { Storage } from "@google-cloud/storage";
 import { randomUUID } from "node:crypto";
+import { getGcsUploadConfig } from "@/lib/gcp-config";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Presigned uploads - the phone PUTs a document straight to S3.
+// Signed uploads - the phone PUTs a document straight to Cloud Storage.
 //
 // THE BYTES NEVER TOUCH THE APP SERVER. There is nothing here to buffer, no
-// multipart body to parse, no passport scan sitting in a Fargate task's memory
+// multipart body to parse, no passport scan sitting in a Cloud Run instance
 // or in a Postgres backup, and no upload size that can exhaust the container.
 // This module mints a URL; the phone does the transfer.
 //
-// Uploads land in the QUARANTINE bucket and only reach earthvisa-docs-aps1
+// Uploads land in the private quarantine bucket and only reach the clean bucket
 // after scanning. Nothing in this file may ever point at the clean bucket: an
 // unscanned object in the clean bucket is indistinguishable from a scanned one,
 // which is the whole reason there are two.
 //
-// Credentials come from the Fargate task role via the SDK's default chain.
-// There is no access key here to leak, rotate, or forget to rotate - the same
-// decision as src/lib/auth/sms.ts.
-//
-// ── What was measured against the real bucket, rather than assumed ──
-//
-// 1. `signableHeaders` IS LOAD-BEARING. Without it the SDK signs
-//    content-length, host and the two SSE headers, but NOT content-type - so
-//    the content type is decorative and a caller can upload anything under any
-//    label. Adding it puts content-type in SignedHeaders; an upload that then
-//    changes it is refused with SignatureDoesNotMatch. Verified both ways.
-//
-// 2. There is no content-length-RANGE on a presigned PUT. A range is a
-//    presigned-POST policy feature. What a PUT can do is pin the EXACT byte
-//    count into the signature, which is strictly stronger, and the range is
-//    enforced here before anything is signed. A body of a different length is
-//    refused (verified: a doubled body gets SignatureDoesNotMatch). The two
-//    together are the constraint the range was asked for.
-//
-// 3. `requestChecksumCalculation: "WHEN_REQUIRED"` is set deliberately. The
-//    SDK's default ("WHEN_SUPPORTED") puts `x-amz-checksum-crc32=AAAAAA==` and
-//    `x-amz-sdk-checksum-algorithm=CRC32` into the signed query string - and
-//    `AAAAAA==` is the CRC32 of an EMPTY body, because presigning has no body
-//    to hash. Today S3 ignores those query parameters and the upload succeeds
-//    (verified: the object stored intact). That is a latent trap, not a
-//    working feature: the URL carries a checksum claim that is false for every
-//    real file, and anything that starts honouring it - a stricter S3, an SDK
-//    upgrade, a client that promotes the parameter to a header - breaks every
-//    upload at once, with an error naming integrity rather than configuration.
-//    Turning it off costs nothing and removes the trap.
-//
-// 4. `alias/earthvisa-docs` is safe to send even though the bucket policy's
-//    DenyWrongKey condition names the key ARN. S3 resolves the alias before
-//    evaluating the condition (verified: an upload with the alias succeeded and
-//    the stored object reports the expected key ARN). Sending the alias rather
-//    than the ARN keeps the key rotatable without a code change, which is what
-//    an alias is for.
+// Application Default Credentials use the Cloud Run service account. Signed
+// URLs require IAM signBlob permission but no downloadable service-account
+// key. Content-Type, Content-Length and the create-only precondition are part
+// of the V4 signature. The bucket's default CMEK is checked before signing.
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** The upload could not be signed - the SDK, the role, or the region. A caller
+/** The upload could not be signed - the SDK, IAM, bucket, or KMS policy. A caller
  *  maps this to 503, never to a client error: nothing the applicant did caused
  *  it and retrying is the right advice. */
 export class UploadUnavailableError extends Error {}
@@ -71,20 +38,8 @@ export class UploadRejectedError extends Error {
   }
 }
 
-/** Uploads land here and are purged by a 7-day lifecycle rule. That expiry is
- *  a real deadline on the scanner, not housekeeping: an object that is not
- *  scanned and promoted within a week is deleted, and the document row left
- *  pointing at it would be a pointer to nothing. */
-export const QUARANTINE_BUCKET = "earthvisa-docs-quarantine-aps1";
-
-/** Named by ALIAS, never by key id. Rotating the key is then a KMS operation
- *  rather than a deploy. */
-export const DOCS_KMS_KEY = "alias/earthvisa-docs";
-
-const REGION = "ap-south-1";
-
 /** Five minutes. Long enough for a slow upload to START on an Indian mobile
- *  connection - S3 checks the expiry when the request begins, not when it
+ *  connection - GCS checks the expiry when the request begins, not when it
  *  finishes, so a large file already in flight is not cut off - and short
  *  enough that a URL captured from a log or a crash report is worthless by the
  *  time anyone reads it. */
@@ -120,23 +75,23 @@ const EXTENSIONS: Record<string, string> = {
   "image/png": "png",
 };
 
-/** Reused across warm invocations so the SDK does not re-resolve credentials
- *  and re-open a TLS connection for every upload request. */
-let client: S3Client | null = null;
-function s3(): S3Client {
-  if (!client) {
-    client = new S3Client({
-      region: REGION,
-      maxAttempts: 2,
-      // Presigning is local crypto, but resolving the task role on a cold
-      // container is a real request to the container credential endpoint, and
-      // that is what this bounds.
-      requestHandler: { requestTimeout: 5_000 },
-      // See note 3 in the header. Not a preference.
-      requestChecksumCalculation: "WHEN_REQUIRED",
+const storage = new Storage();
+let verifiedBucket: Promise<void> | null = null;
+
+async function verifyBucketEncryption(bucketName: string, kmsKey: string): Promise<void> {
+  verifiedBucket ??= storage
+    .bucket(bucketName)
+    .getMetadata()
+    .then(([metadata]) => {
+      if (metadata.encryption?.defaultKmsKeyName !== kmsKey) {
+        throw new Error("quarantine bucket default KMS key does not match GCS_DOCS_KMS_KEY");
+      }
+    })
+    .catch((error: unknown) => {
+      verifiedBucket = null;
+      throw error;
     });
-  }
-  return client;
+  return verifiedBucket;
 }
 
 export interface UploadTarget {
@@ -199,36 +154,28 @@ export async function presignDocumentUpload(input: PresignInput): Promise<Upload
     throw new UploadRejectedError("That file looks empty or truncated.", "too_small");
   }
 
+  const { quarantineBucket, kmsKey } = getGcsUploadConfig();
   const key = `applications/${input.applicationId}/${randomUUID()}.${EXTENSIONS[contentType]}`;
   const headers: Record<string, string> = {
     "content-type": contentType,
-    "x-amz-server-side-encryption": "aws:kms",
-    "x-amz-server-side-encryption-aws-kms-key-id": DOCS_KMS_KEY,
+    "x-goog-encryption-kms-key-name": kmsKey,
+    "x-goog-if-generation-match": "0",
   };
 
   let url: string;
   try {
-    url = await getSignedUrl(
-      s3(),
-      new PutObjectCommand({
-        Bucket: QUARANTINE_BUCKET,
-        Key: key,
-        ContentType: contentType,
-        ContentLength: input.byteSize,
-        ServerSideEncryption: "aws:kms",
-        SSEKMSKeyId: DOCS_KMS_KEY,
-      }),
-      {
-        expiresIn: URL_TTL_SECONDS,
-        // See note 1 in the header: content-type is unsigned without this.
-        signableHeaders: new Set([
-          "content-length",
-          "content-type",
-          "x-amz-server-side-encryption",
-          "x-amz-server-side-encryption-aws-kms-key-id",
-        ]),
+    await verifyBucketEncryption(quarantineBucket, kmsKey);
+    [url] = await storage.bucket(quarantineBucket).file(key).getSignedUrl({
+      version: "v4",
+      action: "write",
+      expires: Date.now() + URL_TTL_SECONDS * 1000,
+      contentType,
+      extensionHeaders: {
+        "content-length": String(input.byteSize),
+        "x-goog-encryption-kms-key-name": kmsKey,
+        "x-goog-if-generation-match": "0",
       },
-    );
+    });
   } catch (err) {
     throw new UploadUnavailableError(
       err instanceof Error ? err.message : "could not sign the upload",
@@ -236,7 +183,7 @@ export async function presignDocumentUpload(input: PresignInput): Promise<Upload
   }
 
   return {
-    bucket: QUARANTINE_BUCKET,
+    bucket: quarantineBucket,
     key,
     url,
     method: "PUT",

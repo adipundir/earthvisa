@@ -1,0 +1,103 @@
+const BUCKET_RE = /^[a-z0-9][a-z0-9._-]{1,220}[a-z0-9]$/;
+const KMS_KEY_RE =
+  /^projects\/[^/]+\/locations\/[^/]+\/keyRings\/[^/]+\/cryptoKeys\/[^/]+$/;
+const SERVICE_ACCOUNT_RE =
+  /^[a-z][a-z0-9-]{4,28}[a-z0-9]@[a-z][a-z0-9-]{4,28}[a-z0-9]\.iam\.gserviceaccount\.com$/;
+const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
+const CLOUD_SQL_CONNECTION_RE = /^[a-z][a-z0-9-]{4,28}[a-z0-9]:[a-z0-9-]+:[a-z][a-z0-9-]+$/;
+
+export class GcpConfigurationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "GcpConfigurationError";
+  }
+}
+
+type Environment = Record<string, string | undefined>;
+
+function required(env: Environment, name: string): string {
+  const value = env[name]?.trim();
+  if (!value) throw new GcpConfigurationError(`${name} is required`);
+  return value;
+}
+
+function mailbox(value: string): string {
+  const match = /^(?:[^<>\r\n]+<)?([^<>\s\r\n]+@[^<>\s\r\n]+)>?$/.exec(value.trim());
+  const email = match?.[1]?.toLowerCase() ?? "";
+  if (!EMAIL_RE.test(email)) {
+    throw new GcpConfigurationError("EMAIL_FROM must contain one valid email address");
+  }
+  return email;
+}
+
+export function getGcsUploadConfig(env: Environment = process.env) {
+  const quarantineBucket = required(env, "GCS_DOCS_QUARANTINE_BUCKET");
+  const kmsKey = required(env, "GCS_DOCS_KMS_KEY");
+
+  if (!BUCKET_RE.test(quarantineBucket)) {
+    throw new GcpConfigurationError("GCS_DOCS_QUARANTINE_BUCKET is not a valid bucket name");
+  }
+  if (!KMS_KEY_RE.test(kmsKey)) {
+    throw new GcpConfigurationError(
+      "GCS_DOCS_KMS_KEY must be a full Cloud KMS CryptoKey resource name",
+    );
+  }
+
+  return { quarantineBucket, kmsKey };
+}
+
+export function getCloudSqlConfig(env: Environment = process.env) {
+  const connectionName = required(env, "CLOUD_SQL_CONNECTION_NAME");
+  const user = required(env, "PGUSER");
+  const database = required(env, "PGDATABASE");
+  if (!CLOUD_SQL_CONNECTION_RE.test(connectionName)) {
+    throw new GcpConfigurationError(
+      "CLOUD_SQL_CONNECTION_NAME must use project:region:instance format",
+    );
+  }
+  return { connectionName, user, database };
+}
+
+export function getGmailConfig(env: Environment = process.env) {
+  const from = required(env, "EMAIL_FROM");
+  const delegatedUser = required(env, "GMAIL_DELEGATED_USER").toLowerCase();
+  const serviceAccountEmail = required(env, "GMAIL_SERVICE_ACCOUNT_EMAIL").toLowerCase();
+  const fromEmail = mailbox(from);
+
+  if (!EMAIL_RE.test(delegatedUser)) {
+    throw new GcpConfigurationError("GMAIL_DELEGATED_USER must be an email address");
+  }
+  if (!SERVICE_ACCOUNT_RE.test(serviceAccountEmail)) {
+    throw new GcpConfigurationError(
+      "GMAIL_SERVICE_ACCOUNT_EMAIL must be a service-account email address",
+    );
+  }
+  if (fromEmail !== delegatedUser) {
+    throw new GcpConfigurationError(
+      "EMAIL_FROM mailbox must match GMAIL_DELEGATED_USER. Use an existing Workspace seat; do not create a billed user for sending.",
+    );
+  }
+
+  return { from, fromEmail, delegatedUser, serviceAccountEmail };
+}
+
+export function trustsGcpLoadBalancer(env: Environment = process.env): boolean {
+  return env.GCP_TRUST_LOAD_BALANCER_HEADERS === "1";
+}
+
+export function validateGcpRuntimeConfig(env: Environment = process.env): string[] {
+  const errors: string[] = [];
+  for (const read of [getCloudSqlConfig, getGcsUploadConfig, getGmailConfig]) {
+    try {
+      read(env);
+    } catch (error) {
+      errors.push(error instanceof Error ? error.message : String(error));
+    }
+  }
+  if (!trustsGcpLoadBalancer(env)) {
+    errors.push(
+      "GCP_TRUST_LOAD_BALANCER_HEADERS must be 1 after Cloud Run ingress is restricted to the load balancer",
+    );
+  }
+  return errors;
+}
