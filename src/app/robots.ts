@@ -50,6 +50,8 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: "https://earthvisa.in/sitemap.xml",
-    host: "https://earthvisa.in",
+    // No `host`: it is a Yandex-only directive. Google flags it as an unsupported
+    // rule in Search Console's robots.txt report; the canonical tags already say
+    // which host is preferred.
   };
 }
