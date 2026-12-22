@@ -212,17 +212,19 @@ const S = (post, f) => ({
 
 // ---------------- The 10 posts (figures verified 2026-07-30) ----------------
 const POSTS = [
-  {
-    slug: "p02-nauru", flag: "nr", source: "Source: official program portal, ecrcp.gov.nr, July 2026",
-    slides: [
-      { type: "cover", photo: "nauru-aerial", pos: "48% 68%",  headline: `The cheapest passport<br>on Earth is ${hl("on sale")}.`, sub: "Nauru sells citizenship. You never even have to visit." },
-      { bg: "pacific-iss", bgPos: "center 45%", type: "stat", eyebrow: "First things first", value: "#3", title: "Nauru is the third-smallest country on Earth", rows: [["21 km²", "total area"], ["3,300 km", "from Australia"], ["Pacific", "just south of the equator"]] },
-      { bg: "nauru-pinnacles", bgPos: "center 40%", type: "stat", eyebrow: "Nauru · citizenship by investment", value: "$65,000", title: "the promotional rate, down from $90,000, running since 3 Feb 2026", rows: [["$77,700", "all-in, single applicant"], ["3-4 mo", "processing"], ["0", "visits required"]], note: "The citizenship oath can be taken by video link. You keep your current citizenship too." },
-      { bg: "passport-desk", bgPos: "center 45%", type: "text", eyebrow: "How it actually works", heading: "Four steps, zero flights.", lines: ["Apply through a licensed agent, who checks your background ($11,000 in fees)", "You pay the rest only after you are approved", "Take the citizenship oath over a video call", "Your passport is couriered to you, 3 to 4 months total"] },
-      { bg: "wing-over-ocean", bgPos: "center 65%", type: "stat", eyebrow: "The catch", value: "76", title: "destinations the Nauru passport reaches without a pre-arranged visa", rows: [["50", "visa-free"], ["21", "on arrival"], ["5", "eTA"]], note: "Our honest score, e-visas never counted. For contrast: a St Kitts passport (also buyable, $250,000) reaches 115. In passports, you get what you pay for." },
-      { bg: "earthrise", bgPos: "center 35%", type: "cta", headline: "Every program,<br>priced and verified.", sub: "13 citizenship-by-investment programs will actually take your money in 2026. See what each passport really reaches." },
-    ],
-  },
+  // p02-nauru is NOT rendered here any more. It was rebuilt 2026-08-23 with its own
+  // frame and lives in scripts/make-instagram-p02-nauru.mjs. Leaving its spec in this
+  // array would let `node scripts/make-instagram-series.mjs p02-nauru` silently
+  // overwrite the rebuilt slides with the old ones.
+  //
+  // The reason it left: this file's dimBg scrim was authored for a 4:5 crop but every
+  // post renders 9:16, where content is bottom-anchored at 1390px (72.4% of frame).
+  // dimBg only reaches .32 alpha at 50% and .66 at 66%, spending its darkest stops
+  // (.86 at 82%) below the type, inside the band Instagram covers with its own UI.
+  // Measured under the text, p02's labels ran 1.93:1 to 3.15:1 against white. Every
+  // post in this array has the same bug; see the header of make-instagram-p02-nauru.mjs
+  // for the fix (ramp finishes by 42% and holds its floor to 100%) and for the
+  // legibility gate that proves it.
   {
     slug: "p03-k1-fiance", flag: "us", source: "Source: US State Dept + USCIS fees, July 2026",
     slides: [
