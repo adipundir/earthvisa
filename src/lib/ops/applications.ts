@@ -16,6 +16,7 @@ import {
   type UploadRejection,
   type UploadTicket,
 } from "@/lib/filing/storage";
+import { afterPaymentChange } from "@/lib/payments/kick";
 import { logAccess, type AccessMeta } from "./access";
 import type { Operator } from "./auth";
 import { isUuid, opsQuery, type Row } from "./db";
@@ -284,6 +285,24 @@ export async function transitionApplication(
         AND NOT EXISTS (SELECT 1 FROM refunds r WHERE r.payment_id = pay.id)
       RETURNING id
     ),
+    -- Refused after filing: the Earth Visa fee goes back in full, as a pending
+    -- refund the payments worker carries out. The government fee is not
+    -- refunded; the government keeps it. Once per payment: a second 'refusal'
+    -- refund is never queued, and a free service (fee 0) has nothing to return.
+    -- Partial (service fee only), so the payment stays 'captured'; it becomes
+    -- 'refunded' only when refunds cover the whole amount.
+    refusal_refund AS (
+      INSERT INTO refunds (payment_id, amount_minor, currency, reason, state, initiated_by)
+      SELECT pay.id, pay.service_fee_minor, pay.currency,
+             'refusal', 'pending', ${op.id}::uuid
+      FROM moved m
+      JOIN payments pay ON pay.application_id = m.id AND pay.state = 'captured'
+      WHERE ${to}::text = 'refused'
+        AND pay.service_fee_minor > 0
+        AND NOT EXISTS (SELECT 1 FROM refunds r
+                        WHERE r.payment_id = pay.id AND r.reason = 'refusal')
+      RETURNING id, amount_minor
+    ),
     out_transition AS (
       INSERT INTO outbox (topic, payload, application_id, dedupe_key)
       SELECT 'application.transition',
@@ -291,7 +310,8 @@ export async function transitionApplication(
                'accountId', m.account_id, 'applicationId', m.id,
                'referenceCode', m.reference_code, 'from', m.from_state,
                'to', ${to}::text, 'actor', 'operator', 'destinationIso3', c.destination_iso3,
-               'corridorName', c.display_name),
+               'corridorName', c.display_name,
+               'serviceFeeRefundMinor', (SELECT sum(amount_minor) FROM refusal_refund)),
              m.id, 'application.transition:' || e.id
       FROM moved m CROSS JOIN ev e JOIN corridors c ON c.id = m.corridor_id
     ),
@@ -307,9 +327,13 @@ export async function transitionApplication(
              m.id, 'application.action_required:' || a.id
       FROM moved m CROSS JOIN asked a JOIN corridors c ON c.id = m.corridor_id
     )
-    SELECT from_state FROM moved`);
+    SELECT m.from_state, EXISTS (SELECT 1 FROM refusal_refund) AS refund_queued FROM moved m`);
 
-  if (rows.length) return { ok: true, fromState: rows[0].from_state };
+  if (rows.length) {
+    // Send the refund now instead of at the next cron tick (best effort).
+    if (rows[0].refund_queued) afterPaymentChange({ refunds: true });
+    return { ok: true, fromState: rows[0].from_state };
+  }
   const [current] = await opsQuery((sql) => sql`
     SELECT state FROM applications WHERE id = ${applicationId}::uuid`);
   return current

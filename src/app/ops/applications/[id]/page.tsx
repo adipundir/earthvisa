@@ -188,7 +188,7 @@ function Facts({ app }: { app: Application & OperatorView }) {
     ["Route", `${app.corridor.residenceIso3} resident to ${app.corridor.destinationIso3}`],
     ["Entry", app.intendedEntryAt ?? "-"],
     ["Government ref", app.governmentReference ?? "-"],
-    ["Payment", `${app.payment.state}, ${money(app.payment.amountMinor, app.payment.currency)}${app.payment.paidAt ? `, ${when(app.payment.paidAt)}` : ""}`],
+    ["Payment", `${app.payment.state}, ${money(app.payment.amountMinor, app.payment.currency)}${app.payment.paidAt ? `, ${when(app.payment.paidAt)}` : ""}${app.payment.refundAmountMinor > 0 ? `, refund ${money(app.payment.refundAmountMinor, app.payment.currency)}` : ""}`],
     ["Quoted", `${money(app.quotedGovtFeeMinor, app.quotedCurrency)} govt + ${money(app.quotedServiceFeeMinor, app.quotedCurrency)} service`],
     ["Created", when(app.createdAt)],
     ["Filed", when(app.submittedAt)],

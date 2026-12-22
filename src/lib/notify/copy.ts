@@ -76,7 +76,14 @@ export function renderApplicationTopic(
         case "approved":
           return say(`Your ${place} visa is ready`, "Open Earth Visa to download it.");
         case "refused":
-          return say(`A decision on your ${place} application`, "Open Earth Visa to read it.");
+          // serviceFeeRefundMinor is set only when the transition queued the
+          // refusal refund, so this never promises money that is not moving.
+          return Number(payload.serviceFeeRefundMinor) > 0
+            ? say(
+                `A decision on your ${place} application`,
+                "Open Earth Visa to read it. We are refunding your Earth Visa fee to your payment method. It usually takes 5 to 7 working days.",
+              )
+            : say(`A decision on your ${place} application`, "Open Earth Visa to read it.");
         case "outcome_unknown":
           return say(`An update on your ${place} application`, "Open Earth Visa to see it.");
         case "withdrawn":

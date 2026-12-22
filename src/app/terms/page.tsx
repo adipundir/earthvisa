@@ -75,7 +75,8 @@ export default function TermsPage() {
               <Link className="text-accent underline underline-offset-2" href="/refunds">
                 refund policy
               </Link>
-              . You can withdraw for a full refund until we file.
+              . You can withdraw for a full refund until we file. If the visa is refused, we refund
+              the Earth Visa fee.
             </li>
           </ul>
         </section>

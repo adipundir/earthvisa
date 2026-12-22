@@ -166,6 +166,10 @@ export type PaymentState = "unpaid" | "pending" | "paid" | "refund_pending" | "r
 export interface PaymentSummary {
   state: PaymentState;
   amountMinor: number;
+  /** Refunds queued or sent for this payment (pending + succeeded). A refusal
+   *  refunds the service fee only, so this can be less than amountMinor while
+   *  state stays `paid` / `refund_pending`; `refunded` means the whole amount. */
+  refundAmountMinor: number;
   currency: string;
   paidAt: string | null;
   checkoutId: string | null;
@@ -334,7 +338,7 @@ function paymentSummary(r: Row): PaymentSummary {
   const quoted = int(r.quoted_govt_fee_minor) + int(r.quoted_service_fee_minor);
   const p = r.pay as Row | null;
   if (!p || p.state === "failed" || p.state === "voided") {
-    return { state: "unpaid", amountMinor: quoted, currency: r.quoted_currency, paidAt: null, checkoutId: null };
+    return { state: "unpaid", amountMinor: quoted, refundAmountMinor: 0, currency: r.quoted_currency, paidAt: null, checkoutId: null };
   }
   const state: PaymentState =
     p.state === "refunded"
@@ -347,6 +351,7 @@ function paymentSummary(r: Row): PaymentSummary {
   return {
     state,
     amountMinor: int(p.govt_fee_minor) + int(p.service_fee_minor),
+    refundAmountMinor: int(r.refund_amount_minor),
     currency: p.currency,
     paidAt: iso(p.captured_at),
     checkoutId: p.checkout_id ?? null,
@@ -490,6 +495,7 @@ async function readApplications(scope: ReadScope): Promise<Row[]> {
       CASE WHEN ${scope.detail}::boolean THEN fv.ui_schema END AS ui_schema,
       d.docs AS documents, COALESCE(d.n, 0) AS document_count,
       ev.events, pay.p AS pay, COALESCE(pay.refund_pending, FALSE) AS refund_pending,
+      COALESCE(pay.refund_amount_minor, 0) AS refund_amount_minor,
       ar.detail AS action_detail, ar.at AS action_at
     FROM applications a
     JOIN corridors c ON c.id = a.corridor_id
@@ -520,7 +526,9 @@ async function readApplications(scope: ReadScope): Promise<Row[]> {
       -- failure must read as pending.
       SELECT to_jsonb(p) AS p,
              EXISTS (SELECT 1 FROM refunds r
-                     WHERE r.payment_id = p.id AND r.state = 'pending') AS refund_pending
+                     WHERE r.payment_id = p.id AND r.state = 'pending') AS refund_pending,
+             (SELECT COALESCE(sum(r.amount_minor), 0) FROM refunds r
+              WHERE r.payment_id = p.id AND r.state IN ('pending', 'succeeded')) AS refund_amount_minor
       FROM payments p
       WHERE p.application_id = a.id
       ORDER BY (p.state IN ('pending', 'authorized', 'captured', 'refunded')) DESC,

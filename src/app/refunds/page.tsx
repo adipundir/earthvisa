@@ -7,9 +7,12 @@ import { LEGAL_ENTITY } from "@/lib/legal-entity";
 // Every promise here maps to code: withdrawal is POST /api/applications/:id/withdraw
 // (allowed before an operator files, i.e. draft, collecting, ready), a paid
 // withdrawal inserts a `refunds` row with reason `withdrawn_before_filing` that
-// the payments worker sends to Razorpay, and the other reasons below are the
-// `refunds.reason` values in scripts/init-filing-db.mjs. If the withdraw rules or
-// the refund worker change, this page changes in the same commit.
+// the payments worker sends to Razorpay, an operator recording a refusal
+// (transitionApplication in src/lib/ops/applications.ts) inserts a `refusal`
+// refund for the service fee only, and the other reasons below are the
+// `refunds.reason` values in scripts/init-filing-db.mjs. If the withdraw rules,
+// the refusal refund or the refund worker change, this page changes in the same
+// commit.
 
 export const metadata: Metadata = {
   title: "Refund Policy",
@@ -18,7 +21,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://earthvisa.in/refunds" },
 };
 
-const UPDATED = "7 December 2026";
+const UPDATED = "23 December 2026";
 
 export default function RefundsPage() {
   return (
@@ -31,8 +34,8 @@ export default function RefundsPage() {
           <h2 className="text-[20px] font-bold text-ink">The short version</h2>
           <p>
             Until we file your application with the government, you can withdraw it in the app and
-            get back everything you paid. Once it is filed, the government has its fee and our work is
-            done, so neither fee comes back, whatever the decision.
+            get back everything you paid. If the government refuses your visa, we refund the Earth
+            Visa fee in full. You do not need to ask.
           </p>
         </section>
 
@@ -66,13 +69,16 @@ export default function RefundsPage() {
         <section className="space-y-3">
           <h2 className="text-[20px] font-bold text-ink">After we file</h2>
           <p>
-            Filing pays the government fee to the government, and governments do not return it,
-            whether the visa is granted or refused. The Earth Visa fee covers work that is complete at
-            that point, so it is not refunded either.
+            Filing pays the government fee to the government. Governments keep it, whether the visa
+            is granted or refused, so we cannot refund it.
           </p>
           <p>
-            A refusal is the government&apos;s decision. If you receive one, message us and we will tell
-            you what the decision says and what your options are.
+            If the visa is refused, we refund the Earth Visa fee in full. The refund starts on its own
+            when we record the decision, and goes back to the payment method you used. Banks usually
+            take 5 to 7 working days to show it.
+          </p>
+          <p>
+            If you want to know what the decision says or what your options are, message us.
           </p>
         </section>
 

@@ -370,6 +370,38 @@ describe("operator transitions", { skip }, () => {
     assert.equal((await q(`SELECT 1 FROM refunds WHERE payment_id = $1`, [pay2.id])).length, 0);
   });
 
+  test("a refusal refunds the Earth Visa fee only, once, and says so", async () => {
+    const app = await application("in_progress");
+    const [pay] = await q(
+      `INSERT INTO payments (application_id, state, collection_mode, govt_fee_minor, service_fee_minor, currency, captured_at)
+       VALUES ($1, 'captured', 'earthvisa_collects', 260000, 99900, 'INR', NOW()) RETURNING id`,
+      [app.id],
+    );
+    assert.equal((await transition(app.id, { to: "refused" })).status, 200);
+    const refunds = await q(`SELECT amount_minor, reason, state FROM refunds WHERE payment_id = $1`, [pay.id]);
+    assert.deepEqual(refunds, [{ amount_minor: "99900", reason: "refusal", state: "pending" }]);
+    const [out] = await q(
+      `SELECT payload FROM outbox WHERE application_id = $1 AND topic = 'application.transition'`,
+      [app.id],
+    );
+    assert.equal(Number(out.payload.serviceFeeRefundMinor), 99900);
+
+    // A free service has nothing to refund, and the push says nothing about money.
+    const free = await application("submitted");
+    const [pay2] = await q(
+      `INSERT INTO payments (application_id, state, collection_mode, govt_fee_minor, service_fee_minor, currency, captured_at)
+       VALUES ($1, 'captured', 'earthvisa_collects', 260000, 0, 'INR', NOW()) RETURNING id`,
+      [free.id],
+    );
+    assert.equal((await transition(free.id, { to: "refused" })).status, 200);
+    assert.equal((await q(`SELECT 1 FROM refunds WHERE payment_id = $1`, [pay2.id])).length, 0);
+    const [out2] = await q(
+      `SELECT payload FROM outbox WHERE application_id = $1 AND topic = 'application.transition'`,
+      [free.id],
+    );
+    assert.equal(out2.payload.serviceFeeRefundMinor, null);
+  });
+
   test("bad input and unknown ids", async () => {
     const app = await application("ready");
     assert.equal((await transition(app.id, { to: "draft" })).status, 400);

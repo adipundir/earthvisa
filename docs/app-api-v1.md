@@ -152,7 +152,7 @@ PUTs the exact bytes with exactly those headers, then calls `.../complete`.
   "attemptNo": 1, "corridor": CorridorSummary,
   "travellerName": "Aditya Pundir" | null,
   "quotedGovtFeeMinor": 260000, "quotedServiceFeeMinor": 99900, "quotedCurrency": "INR",
-  "payment": {"state": "unpaid|pending|paid|refund_pending|refunded", "amountMinor": 359900, "currency": "INR", "paidAt": null, "checkoutId": null},
+  "payment": {"state": "unpaid|pending|paid|refund_pending|refunded", "amountMinor": 359900, "refundAmountMinor": 0, "currency": "INR", "paidAt": null, "checkoutId": null},
   "actionRequired": {"message": "...", "requestedAt": "...", "documentKinds": ["bank_statement"]} | null,
   "intendedEntryAt": "2026-12-20" | null, "documentCount": 2,
   "submittedAt": null, "decidedAt": null, "createdAt": "...", "updatedAt": "..." }
@@ -223,11 +223,15 @@ draft | collecting | ready → withdrawn (applicant)   any → withdrawn (operat
   `checkout_id`), ledger groups `charge` and `capture` (each sums to 0; cash
   captured = checkout amount), outbox `application.paid` + `application.ready`
   `{accountId, applicationId, referenceCode, checkoutId}`.
-- Refunds: `refunds` rows in state `pending` (written by withdraw, or by an
-  unneeded payment) are sent by `processRefunds()` (`src/lib/payments/refunds.ts`,
+- Refunds: `refunds` rows in state `pending` (written by withdraw, by an
+  operator recording a refusal, or by an unneeded payment) are sent by `processRefunds()` (`src/lib/payments/refunds.ts`,
   run by `POST /api/cron/outbox` and after payments) with
   `X-Refund-Idempotency: <refund id>`; settled on Razorpay's response or the
-  `refund.processed` webhook. The payment becomes `refunded` once refunds cover it.
+  `refund.processed` webhook. The payment becomes `refunded` once refunds cover it
+  in full. A refusal refunds the Earth Visa fee only, so after it the payment reads
+  `refund_pending` and then `paid` again, with `payment.refundAmountMinor` (pending +
+  succeeded refunds) equal to the service fee; `refunded` always means the whole
+  amount came back.
 - Config: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`,
   all or none (partial = refuse start). Absent → 503 `payments_unavailable`
   (except total-0 checkouts). A `rzp_test_` key with `NODE_ENV=production` is
@@ -305,7 +309,11 @@ the applicant can see the note), outbox rows. `submitted` sets `submittedAt`
 also writes a `contact` event `detail: {message, documentKinds}` (the app's
 `actionRequired`). Withdrawing from `ready` with a captured payment inserts a
 pending `refunds` row for the full amount (`withdrawn_before_filing`); later
-withdrawals are settled by hand. Outbox payloads (all carry `accountId`,
+withdrawals are settled by hand. `refused` with a captured payment inserts a
+pending `refunds` row for the service fee only (`refusal`, once per payment,
+skipped when the service fee is 0); the government fee is not refunded. Its
+`application.transition` payload then carries `serviceFeeRefundMinor`, and the
+applicant push says the Earth Visa fee is being refunded. Outbox payloads (all carry `accountId`,
 `applicationId`, `referenceCode`, `destinationIso3`, `corridorName`):
 `application.transition` `{from, to, actor: "operator"}`,
 `application.action_required` `{message, documentKinds}`,

@@ -117,7 +117,7 @@ describe("filing applicant API", { skip: SKIP_REASON }, () => {
     assert.equal(app.quotedGovtFeeMinor, 233000);
     assert.equal(app.quotedServiceFeeMinor, 99900);
     assert.deepEqual(app.payment, {
-      state: "unpaid", amountMinor: 332900, currency: "INR", paidAt: null, checkoutId: null,
+      state: "unpaid", amountMinor: 332900, refundAmountMinor: 0, currency: "INR", paidAt: null, checkoutId: null,
     });
     assert.equal(app.actionRequired, null);
     assert.equal(app.travellerName, null);
