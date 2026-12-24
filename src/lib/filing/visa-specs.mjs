@@ -25,7 +25,7 @@
 //   business    extra fields for business products (-biz-)
 //   stayPrivate false when the portal refuses a private address
 //   notices     [{ tone, text }] shown on the trip step
-//   products    { <productId>: { journey?, documents?, notices? } } overrides
+//   products    { <productId>: { journey?, documents?, notices?, about? } } overrides
 
 /** Document kinds: label and help, as the traveller sees them. */
 export const DOCUMENTS = {
@@ -42,6 +42,12 @@ export const DOCUMENTS = {
   sponsor_letter: { label: "Sponsor letter", help: "From your host company, signed." },
   proof_of_residence: { label: "Proof of address", help: "Aadhaar, a utility bill or a bank letter." },
   yellow_fever_certificate: { label: "Yellow fever card", help: "India asks for it when you fly back." },
+  held_visa: { label: "Your US, UK, Schengen, Canada, Australia or Japan visa", help: "The visa page. It must still be valid." },
+  host_letter: { label: "Letter from your host in Indonesia", help: "From a company or institution, or your Indonesian spouse or parent." },
+  cv: { label: "Your CV", help: "One or two pages." },
+  itinerary: { label: "Travel plan", help: "Where you go, day by day." },
+  employer_letter: { label: "Letter from your company", help: "On letterhead, signed. Why you are travelling." },
+  eligibility_proof: { label: "Proof you qualify", help: "Company, ministry or family letter, or the immigration permission letter." },
 };
 
 // ─── Reusable fields ────────────────────────────────────────────────────────
@@ -277,6 +283,8 @@ export const VISA_SPECS = {
       default: ["passport_bio_page", "photograph", "bank_statement"],
       "idn-evoa-30d-single": ["passport_bio_page", "photograph", "?return_ticket"],
       "idn-biz-evisa-60d-single": ["passport_bio_page", "photograph", "bank_statement", "invitation_letter"],
+      "idn-evisa-60d-multiple": ["passport_bio_page", "photograph", "bank_statement", "host_letter", "cv", "itinerary"],
+      "idn-biz-evisa-60d-multiple": ["passport_bio_page", "photograph", "bank_statement", "invitation_letter", "cv", "itinerary"],
     },
     products: {
       "idn-evoa-30d-single": {
@@ -288,6 +296,15 @@ export const VISA_SPECS = {
           { icon: "form", title: "Fill the free arrival card, 3 days before" },
           J.border("Walk through with visa and return ticket"),
         ],
+      },
+      "idn-evisa-60d-multiple": {
+        notices: [
+          { tone: "info", text: "Valid 1 year. Stay up to 60 days each visit." },
+          { tone: "warn", text: "You need a letter from a host in Indonesia: a company, an institution, or your Indonesian spouse or parent." },
+        ],
+      },
+      "idn-biz-evisa-60d-multiple": {
+        notices: [{ tone: "info", text: "Valid 1 year. Stay up to 60 days each visit." }],
       },
     },
     notices: [{ tone: "info", text: "Your bank statement should show at least USD 2,000." }],
@@ -344,9 +361,23 @@ export const VISA_SPECS = {
     ],
     carry: ["e-visa", "Hotel booking", "Return ticket"],
     trip: [],
-    about: [...HOME, F.occupation],
+    about: [...HOME, F.occupation, {
+      path: "eligibility.held_visa",
+      label: "Which visa do you hold?",
+      widget: "choice",
+      help: "Oman gives Indians this e-visa only with one of these, still valid.",
+      options: [
+        { value: "us", label: "USA" }, { value: "uk", label: "UK" }, { value: "schengen", label: "Schengen" },
+        { value: "canada", label: "Canada" }, { value: "australia", label: "Australia" }, { value: "japan", label: "Japan" },
+      ],
+    }],
     checks: [],
-    documents: { default: ["passport_bio_page", "photograph", "hotel_booking", "return_ticket", "travel_insurance"] },
+    documents: { default: ["passport_bio_page", "photograph", "held_visa", "hotel_booking", "return_ticket", "travel_insurance"] },
+    products: {
+      "omn-evisa-30d-multiple": {
+        notices: [{ tone: "info", text: "Valid 1 year. Stay up to 30 days each visit." }],
+      },
+    },
   },
 
   BHR: {
@@ -381,7 +412,10 @@ export const VISA_SPECS = {
     trip: [],
     about: [],
     checks: [],
-    documents: { default: ["passport_bio_page", "photograph", "travel_insurance"] },
+    documents: {
+      default: ["passport_bio_page", "photograph", "travel_insurance"],
+      "geo-biz-evisa-90d-multiple": ["passport_bio_page", "photograph", "travel_insurance", "invitation_letter", "company_registration"],
+    },
     notices: [{ tone: "warn", text: "Georgia requires travel insurance for your whole stay. It is checked at the border." }],
   },
 
@@ -423,8 +457,28 @@ export const VISA_SPECS = {
     documents: {
       default: ["passport_bio_page", "photograph", "return_ticket"],
       "tza-biz-evisa-90d-single": ["passport_bio_page", "photograph", "return_ticket", "work_contract"],
+      "tza-evisa-90d-multiple": ["passport_bio_page", "photograph", "return_ticket", "eligibility_proof"],
     },
     notices: [{ tone: "info", text: "Apply at least 10 days before you fly." }],
+    products: {
+      "tza-evisa-90d-multiple": {
+        notices: [
+          { tone: "info", text: "Valid 1 year. Stay up to 90 days each visit." },
+          { tone: "warn", text: "Only for company directors, government work, visiting a spouse or child, or with immigration permission. For a holiday, pick single entry." },
+        ],
+        about: [{
+          path: "eligibility.multiple_entry_reason",
+          label: "Why you qualify",
+          widget: "choice",
+          options: [
+            { value: "company_director", label: "Director of a Tanzanian company" },
+            { value: "government", label: "Government project or official meeting" },
+            { value: "family", label: "Visiting my spouse or child there" },
+            { value: "permission", label: "I have a permission letter from immigration" },
+          ],
+        }],
+      },
+    },
   },
 
   UGA: {
@@ -489,7 +543,29 @@ export const VISA_SPECS = {
     ],
     about: [...HOME, F.occupation, F.marital, F.funds],
     checks: ["convicted"],
-    documents: { default: ["passport_bio_page", "photograph", "proof_of_residence", "hotel_booking"] },
+    documents: {
+      default: ["passport_bio_page", "photograph", "proof_of_residence", "hotel_booking"],
+      "zwe-biz-evisa-30d-single": ["passport_bio_page", "photograph", "proof_of_residence", "invitation_letter", "employer_letter"],
+      "zwe-evoa-30d-single": ["passport_bio_page"],
+    },
+    products: {
+      "zwe-evisa-45d-multiple": {
+        notices: [{ tone: "info", text: "Valid 6 months. Come and go as often as you like." }],
+      },
+      "zwe-biz-evisa-30d-single": {
+        notices: [{ tone: "info", text: "Valid 6 months. Come and go as often as you like." }],
+      },
+      "zwe-evoa-30d-single": {
+        journey: [
+          J.fill,
+          { icon: "send", title: "We file your arrival form online" },
+          J.arrives("Your reference number"),
+          { icon: "card", title: "Pay USD 30 at the border" },
+          J.border("The officer stamps your visa"),
+        ],
+        notices: [{ tone: "info", text: "The USD 30 visa fee is paid at the border, in cash. You pay us only for filing." }],
+      },
+    },
   },
 
   MDG: {
@@ -615,7 +691,7 @@ export function visaSpec(iso3, productId) {
     journey: p.journey ?? d.journey ?? DEFAULT_JOURNEY,
     carry: d.carry ?? [],
     trip: d.trip ?? [],
-    about: [...(d.about ?? []), ...(business ? d.business ?? [] : [])],
+    about: [...(d.about ?? []), ...(business ? d.business ?? [] : []), ...(p.about ?? [])],
     checks: (d.checks ?? []).map((k) => CHECK[k]),
     stayPrivate: d.stayPrivate !== false,
     notices: [...(d.notices ?? []), ...(p.notices ?? [])],

@@ -97,6 +97,12 @@ async function seed() {
     process.exit(1);
   }
 
+  // A product that does not exist on the portal is closed, and a corrected
+  // product's government fee is rewritten, on every run: neither may wait for
+  // --sync-open / --reprice, which would touch every other corridor too.
+  const forcedClosed = (c) => Boolean(config.closedProducts?.[c.visa_product_id]);
+  const forcedPrice = (c) => Boolean(config.productFixes?.[c.visa_product_id]?.fee);
+
   let published = 0;
   for (const c of corridors) {
     const hasBusinessVisa = corridors.some(
@@ -136,12 +142,12 @@ async function seed() {
           documents = EXCLUDED.documents,
           source = EXCLUDED.source,
           govt_fee_paid_by = EXCLUDED.govt_fee_paid_by,
-          govt_fee_minor = CASE WHEN corridors.is_open AND NOT ${REPRICE}::boolean
+          govt_fee_minor = CASE WHEN corridors.is_open AND NOT ${REPRICE || forcedPrice(c)}::boolean
                                 THEN corridors.govt_fee_minor ELSE EXCLUDED.govt_fee_minor END,
           service_fee_minor = CASE WHEN corridors.is_open AND NOT ${REPRICE}::boolean
                                    THEN corridors.service_fee_minor ELSE EXCLUDED.service_fee_minor END,
-          is_open = CASE WHEN ${SYNC_OPEN}::boolean THEN EXCLUDED.is_open ELSE corridors.is_open END,
-          closed_reason = CASE WHEN ${SYNC_OPEN}::boolean THEN EXCLUDED.closed_reason
+          is_open = CASE WHEN ${SYNC_OPEN || forcedClosed(c)}::boolean THEN EXCLUDED.is_open ELSE corridors.is_open END,
+          closed_reason = CASE WHEN ${SYNC_OPEN || forcedClosed(c)}::boolean THEN EXCLUDED.closed_reason
                                ELSE corridors.closed_reason END,
           updated_at = NOW()
         RETURNING id, is_open`;

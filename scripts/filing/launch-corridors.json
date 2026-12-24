@@ -37,18 +37,119 @@
     "UKR": "Not selling while travel advisories for Ukraine are in force",
     "RUS": "Held back until payment and sanctions checks for Russia are reviewed"
   },
-  "_comment_closedProducts": "Products held back by id because the official portal does not offer them to Indian nationals as described (research: src/data/visa-portals/<ISO3>.json). Applied to existing rows only with --sync-open.",
+  "_comment_closedProducts": "Products that do not exist for Indian nationals on the official portal (research: src/data/visa-portals/<ISO3>.json). Always closed by the seed, even on existing rows.",
   "closedProducts": {
-    "omn-evisa-30d-single": "Oman's online tourist visa needs a US, UK, Schengen, Canada, Australia or Japan visa for Indians",
-    "omn-evisa-30d-multiple": "No 30 day multiple entry visa; Oman's multiple entry visa is 1 year at OMR 50 with the same condition",
     "geo-evisa-365d-multiple": "Georgia's 1 year e-visa is not offered to Indian nationals",
-    "geo-biz-evisa-90d-multiple": "Georgia's e-visa for Indians is 30 days single entry for every purpose",
-    "idn-evisa-60d-multiple": "Indonesia's multiple entry tourist visa (D1) is 1, 2 or 5 years, not 60 days",
-    "idn-biz-evisa-60d-multiple": "Indonesia's multiple entry business visa (D2) is 1, 2 or 5 years, not 60 days",
-    "eth-evoa-90d-single": "Ethiopia's portal only offers the 30 day tourist e-visa",
-    "tza-evisa-90d-multiple": "Tanzania's multiple entry visa is not open to Indian tourists",
-    "zwe-evisa-45d-multiple": "Zimbabwe's multiple entry e-visa is 6 months at USD 55; needs re-pricing",
-    "zwe-biz-evisa-30d-single": "Zimbabwe has no separate business e-visa",
-    "zwe-evoa-30d-single": "Zimbabwe's single entry option is a declaration; the visa fee is paid at the border"
+    "eth-evoa-90d-single": "Ethiopia's portal only sells the 30 day tourist e-visa"
+  },
+  "_comment_productFixes": "Products the dataset described wrongly, corrected to what the official portal sells (research: src/data/visa-portals/<ISO3>.json). Fields replace the derived ones; fee {amount, currency} is converted with the FX snapshot and always written, even on open rows.",
+  "productFixes": {
+    "omn-evisa-30d-multiple": {
+      "display_name": "Oman e-Visa, 1 year, multiple entry",
+      "visa_type": "Tourist Visit Visa 1 year multiple entry (36M)",
+      "max_stay_days": 30,
+      "validity_days": 365,
+      "entries": "multiple",
+      "fee": {
+        "amount": 50,
+        "currency": "OMR"
+      }
+    },
+    "omn-evisa-30d-single": {
+      "display_name": "Oman e-Visa, 30 days, single entry",
+      "visa_type": "Tourist Visit Visa 30 days (26M)",
+      "max_stay_days": 30,
+      "entries": "single",
+      "fee": {
+        "amount": 20,
+        "currency": "OMR"
+      }
+    },
+    "geo-biz-evisa-90d-multiple": {
+      "display_name": "Georgia Business e-Visa, 30 days, single entry",
+      "visa_type": "e-Visa (Business/Professional)",
+      "max_stay_days": 30,
+      "validity_days": 120,
+      "entries": "single"
+    },
+    "idn-evisa-60d-multiple": {
+      "display_name": "Indonesia e-Visa, 1 year, multiple entry",
+      "visa_type": "D1 Tourist Multiple Entry Visa, 1 year",
+      "max_stay_days": 60,
+      "validity_days": 365,
+      "entries": "multiple",
+      "processing_days_min": 5,
+      "processing_days_max": 10,
+      "fee": {
+        "amount": 3000000,
+        "currency": "IDR"
+      }
+    },
+    "idn-biz-evisa-60d-multiple": {
+      "display_name": "Indonesia Business e-Visa, 1 year, multiple entry",
+      "visa_type": "D2 Business Multiple Entry Visa, 1 year",
+      "max_stay_days": 60,
+      "validity_days": 365,
+      "entries": "multiple",
+      "processing_days_min": 5,
+      "processing_days_max": 10,
+      "fee": {
+        "amount": 4000000,
+        "currency": "IDR"
+      }
+    },
+    "tza-evisa-90d-multiple": {
+      "display_name": "Tanzania e-Visa, 1 year, multiple entry",
+      "visa_type": "Multiple Entry Visa",
+      "max_stay_days": 90,
+      "validity_days": 365,
+      "entries": "multiple",
+      "processing_days_min": 1,
+      "processing_days_max": 10,
+      "fee": {
+        "amount": 100,
+        "currency": "USD"
+      }
+    },
+    "zwe-evisa-45d-multiple": {
+      "display_name": "Zimbabwe e-Visa, 6 months, multiple entry",
+      "visa_type": "Multiple Entry Visa (prepaid)",
+      "max_stay_days": null,
+      "validity_days": 180,
+      "entries": "multiple",
+      "processing_days_min": 3,
+      "processing_days_max": 7,
+      "fee": {
+        "amount": 55,
+        "currency": "USD"
+      }
+    },
+    "zwe-biz-evisa-30d-single": {
+      "display_name": "Zimbabwe Business e-Visa, 6 months, multiple entry",
+      "visa_type": "Multiple Entry Visa (prepaid), purpose Business",
+      "max_stay_days": null,
+      "validity_days": 180,
+      "entries": "multiple",
+      "processing_days_min": 3,
+      "processing_days_max": 7,
+      "fee": {
+        "amount": 55,
+        "currency": "USD"
+      }
+    },
+    "zwe-evoa-30d-single": {
+      "display_name": "Zimbabwe Visa on arrival, single entry",
+      "visa_type": "Visa On Arrival, single entry (online declaration)",
+      "max_stay_days": null,
+      "validity_days": 90,
+      "entries": "single",
+      "processing_days_min": 0,
+      "processing_days_max": 1,
+      "fee": {
+        "amount": 30,
+        "currency": "USD"
+      },
+      "govt_fee_paid_by": "applicant"
+    }
   }
 }

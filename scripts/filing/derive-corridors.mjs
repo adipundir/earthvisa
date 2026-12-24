@@ -466,8 +466,41 @@ export function deriveCorridors({ dataset, fees, fx, config, vfsFor }) {
     //    replaces the VFS guess, for every destination that has been read.
     const spec = visaSpec(c.destination_iso3, c.visa_product_id);
     if (spec?.documents) c.documents = spec.documents;
-    // 6. A product the portal does not actually offer this nationality, or not
-    //    as described, is held back by id (config.closedProducts).
+    // 6. A product the dataset described wrongly (Indonesia's D1 is a 1 year
+    //    visa, not 60 days) is corrected to what the portal sells
+    //    (config.productFixes).
+    const fix = config.productFixes?.[c.visa_product_id];
+    if (fix) {
+      for (const k of ["display_name", "visa_type", "max_stay_days", "validity_days", "entries",
+        "processing_days_min", "processing_days_max", "govt_fee_paid_by"]) {
+        if (k in fix) c[k] = fix[k];
+      }
+      if ("processing_days_min" in fix || "processing_days_max" in fix) {
+        const lo = c.processing_days_min, hi = c.processing_days_max;
+        c.processing_days_p50 = lo != null && hi != null ? Math.round((lo + hi) / 2) : (hi ?? lo);
+      }
+      if (fix.fee) {
+        const minor = toInrMinor(fix.fee.amount, fix.fee.currency, fx.rates);
+        if (minor == null) throw new Error(`productFixes ${c.visa_product_id}: no FX rate for ${fix.fee.currency}`);
+        c.govt_fee_minor = minor;
+        c.source = {
+          ...c.source,
+          visaType: { ...c.source.visaType, name: c.visa_type },
+          govtFee: {
+            amount: fix.fee.amount,
+            currency: fix.fee.currency,
+            from: "productFixes",
+            note: c.visa_type,
+            sourceUrl: c.source.visaType?.officialUrl ?? null,
+            fxDate: fx.date,
+            fxRate: fx.rates[fix.fee.currency] ? fx.rates.INR / fx.rates[fix.fee.currency] : null,
+          },
+        };
+      }
+      c.source = { ...c.source, fixed: true };
+    }
+    // 7. A product the portal does not offer this nationality at all is held
+    //    back by id (config.closedProducts).
     const held = config.closedProducts?.[c.visa_product_id];
     if (held && c.is_open) {
       c.is_open = false;
