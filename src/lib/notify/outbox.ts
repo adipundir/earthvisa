@@ -34,6 +34,7 @@ export const NOTIFY_TOPICS = [
   "application.transition",
   "application.action_required",
   "application.outcome_ready",
+  "application.interview_scheduled",
   "enquiry.created",
   "enquiry.message",
   "enquiry.replied",

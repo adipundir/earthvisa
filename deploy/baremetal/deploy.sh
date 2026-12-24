@@ -50,7 +50,8 @@ ssh "$HOST" "set -e; dc() { sudo docker compose -f $DIR/compose.yaml \"\$@\"; }
   dc up -d --wait db minio
   dc run --rm tools node deploy/baremetal/init-bucket.mjs
   dc run --rm tools node scripts/migrate.mjs
-  dc run --rm tools node scripts/seed-corridors.mjs"
+  dc run --rm tools node scripts/seed-corridors.mjs
+  dc run --rm tools node scripts/seed-mock-interview.mjs"
 
 echo "==> start"
 ssh "$HOST" "sudo docker compose -f $DIR/compose.yaml up -d --remove-orphans && sudo docker image prune -f >/dev/null"

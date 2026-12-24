@@ -115,7 +115,12 @@ async function ApplicationsTable({
                 </Link>
               </td>
               <td className={td}>{a.travellerName ?? <span className="text-ink-3">No name yet</span>}</td>
-              <td className={td}>{a.corridor.displayName}</td>
+              <td className={td}>
+                {a.productKind === "mock_interview" && (
+                  <span className="mr-1.5 rounded bg-ink px-1.5 py-0.5 text-[11px] font-bold text-surface">Interview</span>
+                )}
+                {a.corridor.displayName}
+              </td>
               <td className={td}><StateChip state={a.state} /></td>
               <td className={`${td} tabular-nums`}>
                 {a.payment.state} <span className="text-ink-2">{money(a.payment.amountMinor, a.payment.currency)}</span>

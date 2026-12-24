@@ -80,6 +80,8 @@ export interface CheckoutItemRecord {
   travellerName: string | null;
   govtFeeMinor: number;
   serviceFeeMinor: number;
+  /** 'visa' or 'mock_interview', from the corridor: the pay page words it. */
+  productKind: "visa" | "mock_interview";
 }
 
 export interface CheckoutRecord {
@@ -121,6 +123,7 @@ function rowToCheckout(r: Row): CheckoutRecord {
       travellerName: (i.traveller_name as string | null) ?? null,
       govtFeeMinor: num(i.govt_fee_minor),
       serviceFeeMinor: num(i.service_fee_minor),
+      productKind: i.product_kind === "mock_interview" ? "mock_interview" : "visa",
     })),
   };
 }
@@ -145,9 +148,11 @@ async function selectCheckout(checkoutId: string, accountId: string | null): Pro
                        a.answers #>> '{applicant,given_names}',
                        a.answers #>> '{applicant,surname}')), ''),
                    'govt_fee_minor', ci.govt_fee_minor,
-                   'service_fee_minor', ci.service_fee_minor)
+                   'service_fee_minor', ci.service_fee_minor,
+                   'product_kind', cor.product_kind)
                  ORDER BY a.created_at, a.id)
           FROM checkout_items ci JOIN applications a ON a.id = ci.application_id
+          JOIN corridors cor ON cor.id = a.corridor_id
           WHERE ci.checkout_id = c.id
         ), '[]'::jsonb) AS items
       FROM checkouts c
@@ -440,18 +445,22 @@ async function applyPayment(checkoutId: string, providerPaymentId: string | null
         FROM co, checkout_items ci
         WHERE ci.checkout_id = co.id AND a.id = ci.application_id
           AND a.account_id = co.account_id AND a.state = ANY(${PAYABLE_STATES}::text[])
-        RETURNING a.id, a.reference_code
+        RETURNING a.id, a.reference_code, a.corridor_id
       ),
       ev AS (
         INSERT INTO status_events (application_id, kind, from_state, to_state, actor_type, summary, detail)
         SELECT m.id, k.kind,
                CASE WHEN k.kind = 'transition' THEN b.state END,
                CASE WHEN k.kind = 'transition' THEN 'ready' END,
-               'system', k.summary,
+               'system',
+               CASE WHEN k.ord = 2 AND cor.product_kind = 'mock_interview'
+                    THEN 'Paid. An expert will confirm your time'
+                    ELSE k.summary END,
                jsonb_build_object('checkoutId', co.id, 'amountMinor', p.total, 'currency', p.currency)
         FROM moved m
         JOIN before b ON b.id = m.id
         JOIN pay p ON p.application_id = m.id
+        JOIN corridors cor ON cor.id = m.corridor_id
         CROSS JOIN co
         CROSS JOIN (VALUES (1, 'payment', 'Payment received'),
                            (2, 'transition', 'Ready for an Earth Visa operator to file')) k(ord, kind, summary)

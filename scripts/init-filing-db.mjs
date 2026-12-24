@@ -137,6 +137,18 @@ await sql`
 await sql`ALTER TABLE corridors ADD COLUMN IF NOT EXISTS documents JSONB NOT NULL DEFAULT '[]'::jsonb`;
 await sql`ALTER TABLE corridors ADD COLUMN IF NOT EXISTS source JSONB NOT NULL DEFAULT '{}'::jsonb`;
 
+// What a corridor sells. 'visa' is everything above; 'mock_interview' is a
+// paid practice interview with a human expert (US visa, over Google Meet). It
+// rides the same draft, checkout and ops pipeline, so it is a corridor too,
+// with its own channel 'interview' because nothing is filed with a government.
+await sql`
+  ALTER TABLE corridors ADD COLUMN IF NOT EXISTS product_kind TEXT NOT NULL DEFAULT 'visa'
+    CHECK (product_kind IN ('visa', 'mock_interview'))`;
+await sql`ALTER TABLE corridors DROP CONSTRAINT IF EXISTS corridors_channel_check`;
+await sql`
+  ALTER TABLE corridors ADD CONSTRAINT corridors_channel_check
+    CHECK (channel IN ('eta', 'e_visa', 'embassy', 'vfs', 'interview'))`;
+
 // The form itself, as data. json_schema carries shape and validation; ui_schema
 // carries order, grouping and conditionals. Two documents rather than one
 // because the renderer needs layout it must not invent, and the validator needs
@@ -288,6 +300,9 @@ await sql`
 // backfill below gives older rows a group of their own (a group of one is
 // exactly what they were).
 await sql`ALTER TABLE applications ADD COLUMN IF NOT EXISTS group_id UUID`;
+// A mock interview's Google Meet link, set by ops when the time is confirmed
+// (the time itself is appearance_at / appearance_tz).
+await sql`ALTER TABLE applications ADD COLUMN IF NOT EXISTS meeting_url TEXT`;
 await sql`UPDATE applications SET group_id = id WHERE group_id IS NULL`;
 // "Add a traveller to this trip" looks the group up by (account, group): the
 // account first, because a group id is only meaningful inside one account.

@@ -148,12 +148,15 @@ function payPage(data: PayPageData, token: string, choice: PayChoice | null = nu
 <p class="name">${escapeHtml(name)}</p>
 <p class="ref">${escapeHtml(item.referenceCode)}</p>
 ${govt}
-<div class="row"><span>Earth Visa fee</span><span>${money(item.serviceFeeMinor, checkout.currency)}</span></div>
+<div class="row"><span>${item.productKind === "mock_interview" ? "Mock interview, 45 minutes" : "Earth Visa fee"}</span><span>${money(item.serviceFeeMinor, checkout.currency)}</span></div>
 </div>`;
     })
     .join("\n");
   const total = money(checkout.amountMinor, checkout.currency);
   const many = checkout.items.length > 1;
+  // A checkout of only mock interviews is worded as one; anything with a visa
+  // in it keeps the visa wording.
+  const interview = checkout.items.length > 0 && checkout.items.every((i) => i.productKind === "mock_interview");
 
   const unavailable = !provider || !checkout.providerOrderId;
   const actions = unavailable
@@ -164,7 +167,7 @@ ${govt}
 <button class="button secondary" id="fail" type="button">Fail (test)</button>`
       : `<button class="pay" id="pay" type="button">Pay ${total}</button>`;
 
-  const main = `<h1>${many ? `Pay for ${checkout.items.length} travellers` : "Pay for your visa"}</h1>
+  const main = `<h1>${interview ? "Pay for your mock interview" : many ? `Pay for ${checkout.items.length} travellers` : "Pay for your visa"}</h1>
 <p class="sub">${checkout.state === "failed" ? "The last attempt did not go through. You can try again." : "One payment covers everything below."}</p>
 <div class="card">
 ${travellers}
@@ -173,7 +176,7 @@ ${travellers}
 ${actions}
 <p class="status" id="status" role="status" aria-live="polite"></p>
 <a class="button secondary" id="back" href="#" hidden>Return to the app</a>
-<p class="note">Earth Visa files your application. The government makes the decision.${provider?.kind === "razorpay" ? " Payments are processed securely by Razorpay." : ""}</p>`;
+<p class="note">${interview ? "45 minutes with an expert on Google Meet. We confirm your time by email." : "Earth Visa files your application. The government makes the decision."}${provider?.kind === "razorpay" ? " Payments are processed securely by Razorpay." : ""}</p>`;
 
   if (unavailable) return new Response(documentHtml("Pay", main), { status: 200, headers: HEADERS });
 
@@ -192,7 +195,9 @@ ${actions}
             amount: checkout.amountMinor,
             currency: checkout.currency,
             name: "Earth Visa",
-            description: many ? `Visa applications for ${checkout.items.length} travellers` : "Visa application",
+            description: interview
+              ? "US visa mock interview"
+              : many ? `Visa applications for ${checkout.items.length} travellers` : "Visa application",
             prefill: {
               ...(contact.email ? { email: contact.email } : {}),
               ...(contact.phone ? { contact: contact.phone } : {}),

@@ -3,6 +3,7 @@ import {
   listApplicationsAsOperator,
   type ApplicationState,
   type DocumentRecord,
+  type ProductKind,
 } from "@/lib/filing/store";
 import {
   checkUploadRequest,
@@ -67,6 +68,25 @@ const TRANSITION_SUMMARY: Record<OperatorTarget, string> = {
   outcome_unknown: "No decision received from the government",
   withdrawn: "Withdrawn by Earth Visa",
 };
+
+/** A mock interview is never filed and never decided by a government: it is
+ *  scheduled (scheduleInterview), held, then marked done ('approved'). */
+export const INTERVIEW_TRANSITIONS: Partial<Record<OperatorTarget, ApplicationState[]>> = {
+  blocked: ["ready", "submitted"],
+  approved: ["submitted"],
+  withdrawn: ["draft", "collecting", "ready", "submitted", "blocked"],
+};
+
+const INTERVIEW_SUMMARY: Partial<Record<OperatorTarget, string>> = {
+  blocked: "Earth Visa needs something from you",
+  approved: "Mock interview done",
+  withdrawn: "Cancelled by Earth Visa",
+};
+
+/** The states `to` may be reached from, for this product kind. */
+export function allowedFrom(kind: ProductKind, to: OperatorTarget): ApplicationState[] {
+  return kind === "mock_interview" ? (INTERVIEW_TRANSITIONS[to] ?? []) : OPERATOR_TRANSITIONS[to];
+}
 
 export const isOperatorTarget = (v: unknown): v is OperatorTarget =>
   typeof v === "string" && Object.hasOwn(OPERATOR_TRANSITIONS, v);
@@ -227,7 +247,10 @@ export async function transitionApplication(
   if (!isUuid(applicationId)) return { ok: false, reason: "not_found" };
   const to = input.to;
   if (to === "blocked" && !input.message) throw new Error("blocked needs a message");
-  const from = OPERATOR_TRANSITIONS[to];
+  const kind = await productKindOf(applicationId);
+  if (!kind) return { ok: false, reason: "not_found" };
+  const from = allowedFrom(kind, to);
+  const summary = kind === "mock_interview" ? (INTERVIEW_SUMMARY[to] ?? TRANSITION_SUMMARY[to]) : TRANSITION_SUMMARY[to];
   const detail: Record<string, unknown> = {};
   if (input.note) detail.note = input.note;
   if (input.governmentReference) detail.governmentReference = input.governmentReference;
@@ -257,7 +280,7 @@ export async function transitionApplication(
       INSERT INTO status_events
         (application_id, kind, from_state, to_state, actor_type, actor_id, summary, detail)
       SELECT id, 'transition', from_state, ${to}::text, 'operator', ${op.id}::uuid,
-             ${TRANSITION_SUMMARY[to]}, ${JSON.stringify(detail)}::jsonb
+             ${summary}, ${JSON.stringify(detail)}::jsonb
       FROM moved
       RETURNING id
     ),
@@ -297,6 +320,7 @@ export async function transitionApplication(
              'refusal', 'pending', ${op.id}::uuid
       FROM moved m
       JOIN payments pay ON pay.application_id = m.id AND pay.state = 'captured'
+      JOIN corridors c ON c.id = m.corridor_id AND c.product_kind = 'visa'
       WHERE ${to}::text = 'refused'
         AND pay.service_fee_minor > 0
         AND NOT EXISTS (SELECT 1 FROM refunds r
@@ -334,6 +358,89 @@ export async function transitionApplication(
     if (rows[0].refund_queued) afterPaymentChange({ refunds: true });
     return { ok: true, fromState: rows[0].from_state };
   }
+  const [current] = await opsQuery((sql) => sql`
+    SELECT state FROM applications WHERE id = ${applicationId}::uuid`);
+  return current
+    ? { ok: false, reason: "invalid_transition", state: current.state }
+    : { ok: false, reason: "not_found" };
+}
+
+async function productKindOf(applicationId: string): Promise<ProductKind | null> {
+  const [r] = await opsQuery((sql) => sql`
+    SELECT c.product_kind FROM applications a JOIN corridors c ON c.id = a.corridor_id
+    WHERE a.id = ${applicationId}::uuid`);
+  if (!r) return null;
+  return r.product_kind === "mock_interview" ? "mock_interview" : "visa";
+}
+
+// ── Mock interviews ──────────────────────────────────────────────────────────
+
+export type ScheduleResult =
+  | { ok: true; fromState: ApplicationState }
+  | { ok: false; reason: "not_found" | "not_interview" }
+  | { ok: false; reason: "invalid_transition"; state: ApplicationState };
+
+/** Confirms (or moves) a mock interview: sets the time and the Google Meet
+ *  link, moves ready -> submitted, and queues the email with the link. From
+ *  submitted it reschedules in place. Input comes from parseSchedule. */
+export async function scheduleInterview(
+  op: Operator,
+  applicationId: string,
+  input: { at: Date; tz: string; url: string },
+): Promise<ScheduleResult> {
+  if (!isUuid(applicationId)) return { ok: false, reason: "not_found" };
+  const kind = await productKindOf(applicationId);
+  if (!kind) return { ok: false, reason: "not_found" };
+  if (kind !== "mock_interview") return { ok: false, reason: "not_interview" };
+  const at = input.at.toISOString();
+
+  const rows = await opsQuery((sql) => sql`
+    WITH prev AS (
+      SELECT id, state FROM applications
+      WHERE id = ${applicationId}::uuid AND state IN ('ready', 'submitted')
+      FOR UPDATE
+    ),
+    moved AS (
+      UPDATE applications a
+      SET state = 'submitted',
+          submitted_at = COALESCE(a.submitted_at, NOW()),
+          appearance_at = ${at}::timestamptz,
+          appearance_tz = ${input.tz},
+          meeting_url = ${input.url},
+          updated_at = NOW()
+      FROM prev p
+      WHERE a.id = p.id AND a.state = p.state
+      RETURNING a.id, p.state AS from_state, a.account_id, a.reference_code, a.corridor_id
+    ),
+    ev AS (
+      INSERT INTO status_events
+        (application_id, kind, from_state, to_state, actor_type, actor_id, summary, detail)
+      SELECT id,
+             CASE WHEN from_state = 'ready' THEN 'transition' ELSE 'note' END,
+             CASE WHEN from_state = 'ready' THEN from_state END,
+             CASE WHEN from_state = 'ready' THEN 'submitted' END,
+             'operator', ${op.id}::uuid,
+             CASE WHEN from_state = 'ready' THEN 'Mock interview scheduled' ELSE 'Mock interview moved' END,
+             jsonb_build_object('appearanceAt', ${at}::text, 'appearanceTz', ${input.tz}::text,
+                                'meetingUrl', ${input.url}::text)
+      FROM moved
+      RETURNING id
+    ),
+    out_scheduled AS (
+      INSERT INTO outbox (topic, payload, application_id, dedupe_key)
+      SELECT 'application.interview_scheduled',
+             jsonb_build_object(
+               'accountId', m.account_id, 'applicationId', m.id,
+               'referenceCode', m.reference_code, 'destinationIso3', c.destination_iso3,
+               'corridorName', c.display_name,
+               'appearanceAt', ${at}::text, 'appearanceTz', ${input.tz}::text,
+               'meetingUrl', ${input.url}::text),
+             m.id, 'application.interview_scheduled:' || e.id
+      FROM moved m CROSS JOIN ev e JOIN corridors c ON c.id = m.corridor_id
+    )
+    SELECT from_state FROM moved`);
+
+  if (rows.length) return { ok: true, fromState: rows[0].from_state };
   const [current] = await opsQuery((sql) => sql`
     SELECT state FROM applications WHERE id = ${applicationId}::uuid`);
   return current

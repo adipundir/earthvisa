@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { FilingStoreUnavailableError, openCorridors } from "@/lib/filing/store";
 import { journeyFor } from "@/lib/filing/visa-specs.mjs";
+import { catalogFor } from "@/lib/filing/catalog";
 
 // GET /api/corridors?residence=IND -> { corridors: [...] }
 //
@@ -26,10 +27,14 @@ export async function GET(req: Request) {
   try {
     // `journey`: the steps this visa really takes, as the destination's portal
     // runs it (src/lib/filing/visa-specs.mjs). Older apps ignore the key.
-    const corridors = (await openCorridors(raw)).map((c) => ({
-      ...c,
-      journey: journeyFor(c.destinationIso3, c.visaProductId),
-    }));
+    //
+    // `kinds=all` also returns products that are not visas (the US mock
+    // interview). Builds that predate them do not send it, so they never show
+    // an interview as a visa.
+    const corridors = catalogFor(await openCorridors(raw), {
+      allKinds: new URL(req.url).searchParams.get("kinds") === "all",
+      journeyFor,
+    });
     return NextResponse.json(
       { corridors },
       {

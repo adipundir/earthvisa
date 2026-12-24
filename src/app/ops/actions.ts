@@ -2,7 +2,8 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { parseTransition, transitionApplication } from "@/lib/ops/applications";
+import { parseTransition, scheduleInterview, transitionApplication } from "@/lib/ops/applications";
+import { parseSchedule } from "@/lib/filing/mock-interview.mjs";
 import {
   endOpsSession,
   normalizeEmail,
@@ -92,6 +93,29 @@ export async function transitionAction(applicationId: string, fd: FormData) {
   }
   kickOutboxAfterResponse();
   redirect(back(page, { done: input.to }));
+}
+
+/** Confirms or moves a mock interview: time in India time + Google Meet link. */
+export async function scheduleAction(applicationId: string, fd: FormData) {
+  const op = await requireOperator();
+  const page = `/ops/applications/${applicationId}`;
+  const parsed = parseSchedule(str(fd, "when"), str(fd, "meetingUrl"));
+  if ("error" in parsed) redirect(back(page, { error: parsed.error }));
+  const result = await scheduleInterview(op, applicationId, parsed);
+  if (!result.ok) {
+    redirect(
+      back(page, {
+        error:
+          result.reason === "not_found"
+            ? "Not found."
+            : result.reason === "not_interview"
+              ? "Only mock interviews are scheduled here."
+              : `It is ${"state" in result ? result.state : "changed"} now; it cannot be scheduled.`,
+      }),
+    );
+  }
+  kickOutboxAfterResponse();
+  redirect(back(page, { done: "scheduled" }));
 }
 
 // ── Enquiries ────────────────────────────────────────────────────────────────

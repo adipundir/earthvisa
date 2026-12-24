@@ -1,10 +1,11 @@
 import Link from "@/components/AppLink";
 import { notFound } from "next/navigation";
 import type { Application, DocumentRecord, OperatorView, StatusEventRecord } from "@/lib/filing/store";
-import { getForOps, OPERATOR_TRANSITIONS, type OperatorTarget } from "@/lib/ops/applications";
+import { allowedFrom, getForOps, type OperatorTarget } from "@/lib/ops/applications";
 import { bytes, humanize, money, when } from "@/lib/ops/format";
 import { pageAccessMeta, requireOperator } from "@/lib/ops/session";
-import { transitionAction } from "../../actions";
+import { scheduleAction, transitionAction } from "../../actions";
+import { formatIst } from "@/lib/filing/mock-interview.mjs";
 import { btn, btnPrimary, Flash, input, label, meta, one, OpsHeader, StateChip, textarea } from "../../ui";
 import OutcomeUpload from "./OutcomeUpload";
 import { portalResearch } from "@/data/visa-portals";
@@ -23,6 +24,7 @@ const DONE: Record<string, string> = {
   approve: "Approved and visa uploaded.",
   refuse: "Refusal recorded.",
   document: "Document uploaded.",
+  scheduled: "Interview scheduled. The applicant gets the Meet link by email.",
 };
 
 const COMMON_KINDS = ["passport_bio_page", "photograph", "bank_statement", "flight_booking", "hotel_booking", "other"];
@@ -40,7 +42,9 @@ export default async function OpsApplication({
   const app = await getForOps(op, id, await pageAccessMeta("console:application"));
   if (!app) notFound();
 
-  const can = (to: OperatorTarget) => OPERATOR_TRANSITIONS[to].includes(app.state);
+  const interview = app.productKind === "mock_interview";
+  const can = (to: OperatorTarget) => allowedFrom(app.productKind, to).includes(app.state);
+  const schedule = scheduleAction.bind(null, app.id);
   const act = transitionAction.bind(null, app.id);
   const docUrl = (d: DocumentRecord) => `/api/ops/applications/${app.id}/documents/${d.id}`;
   const done = one(sp.done);
@@ -63,7 +67,7 @@ export default async function OpsApplication({
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
           <div className="flex min-w-0 flex-col gap-6">
             <Facts app={app} />
-            <Playbook iso3={app.corridor.destinationIso3} productId={app.corridor.visaProductId} />
+            {!interview && <Playbook iso3={app.corridor.destinationIso3} productId={app.corridor.visaProductId} />}
             {app.actionRequired && app.state === "blocked" && (
               <section className="rounded-xl border border-hair bg-surface p-4">
                 <h2 className="mb-1 text-[13px] font-bold">Waiting on the applicant since {when(app.actionRequired.requestedAt)}</h2>
@@ -80,6 +84,32 @@ export default async function OpsApplication({
           </div>
 
           <aside className="flex flex-col gap-3 lg:sticky lg:top-16 lg:self-start" aria-label="Actions">
+            {interview && (app.state === "ready" || app.state === "submitted") && (
+              <Action title={app.state === "ready" ? "Schedule interview" : "Move the interview"} open={app.state === "ready"}>
+                <form action={schedule} className="flex flex-col gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className={label}>Date and time (India time)</span>
+                    <input className={input} type="datetime-local" name="when" required />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className={label}>Google Meet link</span>
+                    <input className={input} type="url" name="meetingUrl" required maxLength={200}
+                      placeholder="https://meet.google.com/abc-defg-hij" pattern="https://meet\.google\.com/.+" />
+                  </label>
+                  <p className={meta}>The applicant gets the time and link by email and in the app.</p>
+                  <div><button className={btnPrimary} type="submit">{app.state === "ready" ? "Confirm and send" : "Move and send"}</button></div>
+                </form>
+              </Action>
+            )}
+            {interview && can("approved") && (
+              <Action title="Mark completed">
+                <form action={act} className="flex flex-col gap-2">
+                  <input type="hidden" name="to" value="approved" />
+                  <Field name="note" text="Feedback (the applicant can see this)" />
+                  <div><button className={btn} type="submit">Interview done</button></div>
+                </form>
+              </Action>
+            )}
             {can("submitted") && (
               <Action title="File with the government" open>
                 <form action={act} className="flex flex-col gap-2">
@@ -99,7 +129,7 @@ export default async function OpsApplication({
                 </form>
               </Action>
             )}
-            {can("approved") && (
+            {!interview && can("approved") && (
               <Action title="Approve and upload the visa" open={app.state === "in_progress"}>
                 <OutcomeUpload applicationId={app.id} mode="approve" primary={app.state === "in_progress"} />
               </Action>
@@ -150,7 +180,7 @@ export default async function OpsApplication({
                   <input type="hidden" name="to" value="withdrawn" />
                   <Field name="note" text="Reason (the applicant can see this)" />
                   {app.state === "ready" && app.payment.state === "paid" && (
-                    <p className={meta}>Paid and not filed: a full refund is started.</p>
+                    <p className={meta}>{interview ? "Paid and not scheduled" : "Paid and not filed"}: a full refund is started.</p>
                   )}
                   <div><button className={btn} type="submit">Withdraw application</button></div>
                 </form>
@@ -225,6 +255,12 @@ function Facts({ app }: { app: Application & OperatorView }) {
   const rows: [string, React.ReactNode][] = [
     ["Account", app.accountEmail ?? "-"],
     ["Visa", `${app.corridor.displayName} (${app.corridor.channel.replace("_", " ")})`],
+    ...(app.productKind === "mock_interview"
+      ? ([
+          ["Interview", app.appearanceAt ? formatIst(app.appearanceAt) : "Not scheduled"],
+          ["Meet link", app.meetingUrl ? <a className="underline" href={app.meetingUrl} target="_blank" rel="noreferrer">{app.meetingUrl}</a> : "-"],
+        ] as [string, React.ReactNode][])
+      : []),
     ["Route", `${app.corridor.residenceIso3} resident to ${app.corridor.destinationIso3}`],
     ["Entry", app.intendedEntryAt ?? "-"],
     ["Government ref", app.governmentReference ?? "-"],

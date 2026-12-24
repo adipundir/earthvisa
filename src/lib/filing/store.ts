@@ -103,6 +103,8 @@ const WITHDRAWABLE_STATES: string[] = ["draft", "collecting", "ready"];
 
 export type UploadScanState = "pending" | "clean" | "infected" | "failed";
 
+export type ProductKind = "visa" | "mock_interview";
+
 export interface CorridorDocument {
   kind: string;
   label: string;
@@ -119,7 +121,9 @@ export interface Corridor {
   visaProductId: string;
   visaType: string;
   displayName: string;
-  channel: "eta" | "e_visa" | "embassy" | "vfs";
+  channel: "eta" | "e_visa" | "embassy" | "vfs" | "interview";
+  /** What the corridor sells: a visa we file, or a mock interview. */
+  productKind: ProductKind;
   govtFeePaidBy: "applicant" | "earthvisa";
   govtFeeMinor: number;
   serviceFeeMinor: number;
@@ -209,6 +213,13 @@ export interface ApplicationSummary {
   decidedAt: string | null;
   createdAt: string;
   updatedAt: string;
+  /** The corridor's product kind, repeated here so the app can pick its screen. */
+  productKind: ProductKind;
+  /** Mock interview: the confirmed session time, once ops has scheduled it. */
+  appearanceAt: string | null;
+  appearanceTz: string | null;
+  /** Mock interview: the Google Meet link, once ops has scheduled it. */
+  meetingUrl: string | null;
 }
 
 /** One row of the timeline, as the app draws it.
@@ -286,6 +297,7 @@ function rowToCorridor(r: Row): Corridor {
     visaType: r.visa_type,
     displayName: r.display_name,
     channel: r.channel,
+    productKind: r.product_kind === "mock_interview" ? "mock_interview" : "visa",
     govtFeePaidBy: r.govt_fee_paid_by,
     govtFeeMinor: int(r.govt_fee_minor),
     serviceFeeMinor: int(r.service_fee_minor),
@@ -385,6 +397,10 @@ function rowToSummary(r: Row): ApplicationSummary {
     decidedAt: iso(r.decided_at),
     createdAt: iso(r.created_at)!,
     updatedAt: iso(r.updated_at)!,
+    productKind: r.product_kind === "mock_interview" ? "mock_interview" : "visa",
+    appearanceAt: iso(r.appearance_at),
+    appearanceTz: r.appearance_tz ?? null,
+    meetingUrl: r.meeting_url ?? null,
   };
 }
 
@@ -483,6 +499,7 @@ async function readApplications(scope: ReadScope): Promise<Row[]> {
       a.quoted_govt_fee_minor, a.quoted_service_fee_minor, a.quoted_currency,
       a.intended_entry_at, a.submitted_at, a.decided_at, a.created_at, a.updated_at,
       a.account_id, a.government_reference, a.answers -> 'applicant' AS applicant_answers,
+      a.appearance_at, a.appearance_tz, a.meeting_url, c.product_kind,
       CASE WHEN ${scope.detail}::boolean THEN a.answers END AS answers,
       CASE WHEN ${operator}::boolean THEN to_jsonb(acc) ->> 'email' END AS account_email,
       c.id AS corridor_id, c.residence_iso3, c.destination_iso3, c.visa_product_id,
@@ -1299,7 +1316,7 @@ export async function openCorridors(residenceIso3: string | null = null): Promis
            visa_type, display_name, channel, govt_fee_paid_by, govt_fee_minor,
            service_fee_minor, currency, processing_days_min, processing_days_max,
            processing_days_p50, max_stay_days, validity_days, entries, refusal_rate_bp,
-           documents AS corridor_documents
+           documents AS corridor_documents, product_kind
     FROM corridors
     WHERE is_open
       AND (${residenceIso3}::text IS NULL OR residence_iso3 = ${residenceIso3}::text)

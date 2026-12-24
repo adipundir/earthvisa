@@ -1,6 +1,7 @@
 import type { PushMessage } from "@/lib/notify/apns";
 import type { ApplicationContext, EnquiryContext } from "@/lib/notify/store";
 import { renderEmail } from "@/lib/email/template";
+import { formatIst } from "@/lib/filing/mock-interview.mjs";
 
 // What each outbox topic says, and to whom.
 //
@@ -51,6 +52,8 @@ export function renderApplicationTopic(
   const ref = app.referenceCode;
   const say = (title: string, body: string) => applicant(title, body, ref, `application:${app.id}`, app.id);
 
+  if (app.productKind === "mock_interview") return renderInterviewTopic(topic, payload, app);
+
   switch (topic) {
     case "application.paid":
       return say("Payment received", `Your ${place} application is in the queue to be filed.`);
@@ -91,6 +94,62 @@ export function renderApplicationTopic(
         default:
           // blocked is announced by application.action_required, which
           // carries the request; ready has no news for the applicant.
+          return null;
+      }
+    }
+    default:
+      return null;
+  }
+}
+
+/** The US visa mock interview. Nothing here is filed with a government, so
+ *  nothing may say filed, approved or refused. */
+function renderInterviewTopic(
+  topic: string,
+  payload: Record<string, unknown>,
+  app: ApplicationContext,
+): Rendered | null {
+  const ref = app.referenceCode;
+  const route = `application:${app.id}`;
+  const say = (title: string, body: string) => applicant(title, body, ref, route, app.id);
+
+  switch (topic) {
+    case "application.paid":
+      return say("Mock interview booked", "Payment received. We will confirm your time and send a Google Meet link.");
+    case "application.ready":
+      return ops(
+        `Schedule mock interview: ${ref}`,
+        `${ref} (${app.corridorName}) is paid. Confirm a time and add the Google Meet link.`,
+        `/ops/applications/${app.id}`,
+      );
+    case "application.interview_scheduled": {
+      const at = str(payload.appearanceAt);
+      const url = str(payload.meetingUrl);
+      if (!at || !url) return null;
+      const when = formatIst(at);
+      const title = "Your mock interview is confirmed";
+      const body = `${when}, 45 minutes on Google Meet.`;
+      const { html, text } = renderEmail({
+        heading: title,
+        paragraphs: [body, "Have your DS-160 and passport with you, and join from a quiet place.", `Reference: ${ref}`],
+        action: { label: "Join Google Meet", url },
+      });
+      return { applicant: { push: { title, body, threadId: app.id, route }, email: { subject: title, text, html } } };
+    }
+    case "application.action_required":
+      return say("Earth Visa needs something from you", "Open Earth Visa to see what your mock interview booking needs.");
+    case "application.outcome_ready":
+      return say("Your mock interview notes are ready", "Open Earth Visa to see them.");
+    case "application.transition": {
+      if ((str(payload.actor) ?? str(payload.actorType)) === "applicant") return null;
+      switch (str(payload.to) ?? str(payload.toState)) {
+        case "approved":
+          return say("Thanks for your mock interview", "Open Earth Visa for your notes. Good luck at the consulate.");
+        case "withdrawn":
+          return say("Your mock interview was cancelled", "Open Earth Visa for details.");
+        default:
+          // submitted is announced by application.interview_scheduled, which
+          // carries the time and the link.
           return null;
       }
     }

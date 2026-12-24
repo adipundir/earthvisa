@@ -166,6 +166,8 @@ export interface ApplicationContext extends Recipient {
   state: string;
   destinationIso3: string;
   corridorName: string;
+  /** 'visa' or 'mock_interview': the copy is worded by it. */
+  productKind: "visa" | "mock_interview";
 }
 
 export async function applicationContext(
@@ -174,7 +176,7 @@ export async function applicationContext(
 ): Promise<ApplicationContext | null> {
   return query(async (sql) => {
     const rows = await sql`
-      SELECT a.id, a.reference_code, a.state, c.destination_iso3, c.display_name,
+      SELECT a.id, a.reference_code, a.state, c.destination_iso3, c.display_name, c.product_kind,
              CASE WHEN acc.email_verified THEN acc.email END AS email
       FROM applications a
       JOIN corridors c ON c.id = a.corridor_id
@@ -188,6 +190,7 @@ export async function applicationContext(
           state: r.state,
           destinationIso3: String(r.destination_iso3).trim(),
           corridorName: r.display_name,
+          productKind: r.product_kind === "mock_interview" ? "mock_interview" : "visa",
           email: r.email ?? null,
         }
       : null;
