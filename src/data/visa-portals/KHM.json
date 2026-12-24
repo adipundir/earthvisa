@@ -1,0 +1,270 @@
+{
+  "iso3": "KHM",
+  "researched_on": "2026-12-24",
+  "portal": {
+    "name": "Cambodia e-Visa (Kingdom of Cambodia), E-Visa Office of the Ministry of Foreign Affairs and International Cooperation",
+    "url": "https://www.evisa.gov.kh/",
+    "official_evidence": "Royal Embassy of Cambodia in London (MFAIC mission): 'The e-Visa is operated by the E-Visa Office of the Ministry of Foreign Affairs and International Cooperation of Cambodia' and sends issues to evisa.gov.kh/contact_us (https://www.cambodiaembassyuk.org/?p=5939). Government .gov.kh domain.",
+    "scam_lookalikes": [
+      "cambodia-evisa / cambodiaevisa .com/.org style agent sites (commonly reported; none named by an official source we could read)"
+    ],
+    "account_required": false,
+    "captcha": true,
+    "languages": [
+      "en",
+      "zh",
+      "fr",
+      "de",
+      "ja",
+      "ko",
+      "es",
+      "it",
+      "nl",
+      "pt",
+      "ru",
+      "tr",
+      "cs",
+      "el"
+    ]
+  },
+  "third_party_filing": {
+    "allowed": "unclear",
+    "evidence": "Could not read the portal's terms: evisa.gov.kh sits behind a Nexusguard bot challenge that blocks automated reading, and MFAIC pages returned 'Request Rejected'. No official statement found either way.",
+    "applicant_declaration": null
+  },
+  "payment": {
+    "methods": [
+      "Card payment online (asset names on the portal suggest Visa, Mastercard, JCB, Diners Club, UnionPay, Alipay and ABA PayWay; unverified)"
+    ],
+    "currency": "USD",
+    "surcharge": "Unverified. Older pricing was USD 30 + USD 6 processing = USD 36; Government press release of 28 Dec 2024 (via KPMG) cut the Tourist e-Visa from USD 36 to USD 30 and Ordinary (E) from USD 42 to USD 35 from 1 Jan 2025, which suggests the processing fee is now included.",
+    "indian_cards_work": "unknown",
+    "refundable": null
+  },
+  "products": [
+    {
+      "visa_product_id": "khm-evoa-30d-single",
+      "official_name": "Tourist e-Visa (Visa type T)",
+      "fee": "USD 30 (from 1 Jan 2025, per Royal Government press release 28 Dec 2024 as summarised by KPMG)",
+      "entries": "single",
+      "max_stay_days": 30,
+      "validity": "Hint: valid 3 months from issue for entry; 30-day stay.",
+      "processing": "Unverified; third parties say 3 working days.",
+      "express": null,
+      "eligibility": "Indian ordinary passports eligible (existing country file: e-Visa and Visa on Arrival both available).",
+      "matches_our_product": true,
+      "notes": "Our id says 'evoa' but this is the online e-Visa. Indians can also get a Visa on Arrival at airports, so the e-Visa competes with a free-to-arrange option. Tourist e-Visa extension: unverified (generally one extension in-country)."
+    },
+    {
+      "visa_product_id": "khm-biz-evisa-30d-single",
+      "official_name": "Ordinary / Business e-Visa (Visa type E)",
+      "fee": "USD 35 (from 1 Jan 2025, same source)",
+      "entries": "single",
+      "max_stay_days": 30,
+      "validity": "Hint: entry within 90 days of issue; 30-day stay.",
+      "processing": "Unverified.",
+      "express": null,
+      "eligibility": "Unverified for e-Visa. Cambodian embassy (London) says a Business visa needs a 'Guarantee or invitation validation certificate' from a local partner, made through Cambodia Data Exchange (CamDX) at registrationservices.gov.kh. Third parties disagree on whether the e-Visa form itself asks for it.",
+      "matches_our_product": "unclear",
+      "notes": "Online Type E e-Visa launched January 2023 (Fragomen). Standard business travellers cannot extend in-country; only those getting a work permit can. If the CamDX certificate is now required, the traveller's Cambodian host must create it first."
+    }
+  ],
+  "passport_rules": {
+    "validity_months_after_arrival": 6,
+    "blank_pages": 2,
+    "notes": "From the London embassy business visa page (6 months after entry, two blank pages). Not confirmed on the e-Visa portal."
+  },
+  "photo_spec": {
+    "size": "unverified; third-party hint 4x6 cm (London embassy uses 35x45 mm for paper visas)",
+    "pixels": null,
+    "max_kb": 2048,
+    "background": "white",
+    "format": [
+      "jpg"
+    ],
+    "other": "HINT ONLY (third-party guide, official form not readable): recent passport-style photo, white background, looking straight, JPG, max 2MB. Photo can be changed after submission by emailing info@evisa.gov.kh with the reference number (third-party)."
+  },
+  "documents": [
+    {
+      "kind": "passport_bio_page",
+      "label": "Passport bio page scan",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "HINT ONLY (third-party guide, official form not readable): JPG, max 2MB",
+      "source": "https://www.legendtravelgroup.com (hint)"
+    },
+    {
+      "kind": "photograph",
+      "label": "Recent photo",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "HINT ONLY (third-party guide, official form not readable): JPG, max 2MB, white background",
+      "source": "https://www.legendtravelgroup.com (hint)"
+    },
+    {
+      "kind": "invitation_letter",
+      "label": "Invitation / CamDX guarantee certificate",
+      "required": false,
+      "applies_to": [
+        "khm-biz-evisa-30d-single"
+      ],
+      "spec": "Unverified for e-Visa. Embassy route: certificate created by the Cambodian partner on CamDX (registrationservices.gov.kh).",
+      "source": "https://www.cambodiaembassyuk.org/?p=5939"
+    }
+  ],
+  "portal_questions": [
+    {
+      "section": "Start",
+      "question": "Security check / captcha",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "HINT ONLY (third-party guide, official form not readable): captcha before the form"
+    },
+    {
+      "section": "Upload",
+      "question": "HINT ONLY (third-party guide, official form not readable): Passport scan",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.passport_bio_page",
+      "notes": ""
+    },
+    {
+      "section": "Upload",
+      "question": "HINT ONLY (third-party guide, official form not readable): Photo",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.photograph",
+      "notes": ""
+    },
+    {
+      "section": "Personal details",
+      "question": "HINT ONLY (third-party guide, official form not readable): Surname, Given names, Sex, Date of birth, Place/Country of birth, Nationality",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Passport details",
+      "question": "HINT ONLY (third-party guide, official form not readable): Passport number, issue date, expiry date",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_number",
+      "notes": ""
+    },
+    {
+      "section": "Address in Cambodia",
+      "question": "HINT ONLY (third-party guide, official form not readable): Address in Cambodia (hotel)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "stay.address",
+      "notes": ""
+    },
+    {
+      "section": "Travel details",
+      "question": "HINT ONLY (third-party guide, official form not readable): Visa type: Tourist (T) or Business (E)",
+      "type": "choice",
+      "options": [
+        "Tourist (T)",
+        "Ordinary/Business (E)"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Travel details",
+      "question": "HINT ONLY (third-party guide, official form not readable): Intended date of entry",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "travel.arrival_date",
+      "notes": ""
+    },
+    {
+      "section": "Travel details",
+      "question": "HINT ONLY (third-party guide, official form not readable): Port of entry",
+      "type": "choice",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Contact",
+      "question": "HINT ONLY (third-party guide, official form not readable): Email",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.email",
+      "notes": ""
+    }
+  ],
+  "entry_ports": {
+    "must_choose": true,
+    "list": [
+      "Techo International Airport (Phnom Penh, replaced Phnom Penh International in 2025)",
+      "Siem Reap-Angkor International Airport",
+      "Sihanoukville International Airport",
+      "Selected land borders (list unverified)"
+    ],
+    "notes": "Unverified. The portal posted an 'announce_new_airport' notice in late 2025. Thai land borders (Poipet, Cham Yeam) were reported closed to e-Visa entry from Aug 2025 and closed entirely in Dec 2025 during the border dispute. Check the portal before each filing."
+  },
+  "steps_for_traveller": [
+    "Fill in your details in the app",
+    "We file it on Cambodia's portal",
+    "Cambodia reviews it, a few working days",
+    "Your e-visa arrives by email",
+    "Print it and carry it",
+    "Show it with passport on arrival"
+  ],
+  "filing_playbook": [
+    "0. Official pages could not be read by our tools (bot protection). Before the first real filing, an operator must open https://www.evisa.gov.kh/ in a normal browser, note every field and the terms text, and update this file.",
+    "1. Open https://www.evisa.gov.kh/ > Apply. Pass the security check.",
+    "2. Upload passport scan and photo (JPG, keep under 2MB).",
+    "3. Fill personal, passport, Cambodian address (hotel) and travel details; choose Tourist (T) for khm-evoa-30d-single or Ordinary/Business (E) for khm-biz-evisa-30d-single; pick port of entry and date.",
+    "4. Review, accept terms, pay by card (USD 30 / 35 plus any fee shown).",
+    "5. Save the application reference number. Status is checked on the portal with that number.",
+    "6. The e-Visa PDF is emailed on approval; check and forward to traveller. Also remind the traveller about the separate Cambodia e-Arrival card (submit before arrival; link from the e-Visa site)."
+  ],
+  "after_approval": {
+    "result_document": "e-Visa (PDF certificate)",
+    "delivered_by": "email",
+    "print_required": true,
+    "on_arrival": "Show printed e-Visa and passport at immigration; Fragomen: government 'will email the applicant a certificate that can be downloaded and printed for entry purposes'.",
+    "also_needed_at_border": [
+      "printed e-Visa",
+      "passport",
+      "Cambodia e-Arrival submission (unverified whether mandatory)"
+    ]
+  },
+  "refusal_and_changes": "Unverified. Third-party: photo can be swapped by emailing info@evisa.gov.kh with the reference number.",
+  "sources": [
+    "https://www.evisa.gov.kh/ (blocked by Nexusguard challenge)",
+    "https://www.cambodiaembassyuk.org/?p=5939",
+    "https://kpmg.com/kh/en/home/insights/2025/01/technical-update.html",
+    "https://www.fragomen.com/insights/cambodia-new-e-visa-for-business-travel.html",
+    "HINTS: https://www.legendtravelgroup.com/a/exploring-cambodia-e-visa-application-form-a-comprehensive-guide-for-international-travelers, https://www.issacompass.com/insights/cambodia-business-visa-type-e-requirements, https://www.ivisa.com/cambodia/business-e-visa"
+  ],
+  "unverified": [
+    "Entire form field list (portal blocked by bot protection; Wayback copy fetch was not permitted).",
+    "Whether USD 30/35 includes the old USD 6 processing fee.",
+    "Payment methods and Indian card acceptance.",
+    "Photo spec.",
+    "Whether the Business (E) e-Visa requires an invitation letter or CamDX certificate.",
+    "Current e-Visa entry ports, especially land borders.",
+    "Third-party/agent filing rules and the applicant declaration text.",
+    "Refund policy text."
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "iso3": "KEN",
+  "researched_on": "2026-12-24",
+  "portal": {
+    "name": "Kenya Electronic Travel Authorisation (eTA), Directorate of Immigration Services",
+    "url": "https://etakenya.go.ke/",
+    "official_evidence": "The Directorate of Immigration Services site https://immigration.go.ke/ links to https://etakenya.go.ke/en. The .go.ke government domain shows the footer 'The Ministry of Interior and National Administration, State Department for Immigration and Citizen Services, Directorate of Immigration Services'. https://evisa.go.ke serves the same application, so it is an official alias.",
+    "scam_lookalikes": ["eta-kenya.com (live site titled 'ETA Kenya - Electronic Travel Authorisation', not .go.ke)", "kenya-eta.com, etakenya.com, kenyaeta.com, kenya-evisa.com (registered and resolving, not .go.ke)"],
+    "account_required": false,
+    "captcha": false,
+    "languages": ["en", "fr", "de", "pt", "es", "it", "sw", "pl", "ko", "zh", "hi", "ru", "ar", "bn", "ja", "ur", "vi", "tr", "nl", "fa", "so"]
+  },
+  "third_party_filing": {
+    "allowed": "yes",
+    "evidence": "FAQ: 'Can someone apply on behalf of others? Yes, just ensure that the traveler's information is provided and you indicate that you are applying on their behalf when finishing the application.' (https://etakenya.go.ke/faqs). The Declaration of Consent adds: 'If you apply on behalf of someone else, it is your responsibility to obtain consent of that person.' The FAQ also says 'eTA applications must be completed only through this official website or the \"Kenya Travel Authorisation\" official mobile application'.",
+    "applicant_declaration": "Declaration of Consent (checkbox 'I have read and agreed to the above.'): 'By confirming and proceeding you agree that your information will be used for the purpose to determine your eligibility to travel. If you apply on behalf of someone else, it is your responsibility to obtain consent of that person. As a parent you can apply for your child by providing parental consent. that the possession of an approved eTA is not the final authority to enter the Republic of Kenya. Admissibility is determined at the point of entry upon travellers' arrival. providing false or incomplete information may result in the rejection of your travel authorisation. that if you are granted entry into Kenya, you will need to agree to comply with national laws of the Republic of Kenya.' Also: 'If you submit an application for a eTA ... on behalf of your child or another person, you confirm that (1) you have given your parental consent or have obtained the legally binding consent of such other person ... and (2) you have informed them of how their personal data will be used.' A passport-scan step also asks: 'I have reviewed the details as scanned from this identity document and confirm that they are correct.'"
+  },
+  "payment": {
+    "methods": ["Credit/debit card ('Credit card, debit card or other means of payment' per portal)", "Visa and Mastercard (per a third-party walkthrough, used as a hint only)"],
+    "currency": "USD",
+    "surcharge": "None stated. Expedited processing costs an extra USD 100 ('expedited (immediate processing) at an addition $100', FAQ).",
+    "indian_cards_work": "unknown",
+    "refundable": "'Your eTA application fee is non-refundable. Once you submit your eTA application, the fee is non-refundable, and you cannot transfer it to another person. This is also true if your eTA is denied or if for any reason, including a force majeure, there are deviations to your planned journey.' (https://etakenya.go.ke/terms-and-conditions)"
+  },
+  "products": [
+    {
+      "visa_product_id": "ken-eta-90d-single",
+      "official_name": "Standard eTA ('Allows entry into Kenya once')",
+      "fee": "USD 30 (Normal). Expedited is USD 30 + USD 100.",
+      "entries": "single",
+      "max_stay_days": 90,
+      "validity": "'The ETA is valid for travel within 90 days from the date of issuance. Once you arrive, the duration of your stay is determined at the point of entry.'",
+      "processing": "'Processing time is three (3) working days but in some cases it may take longer.' The portal recommends applying at least 2 weeks before travel.",
+      "express": "Expedited: 'processed immediately', +USD 100",
+      "eligibility": "Indian ordinary passport holders are not exempt, so they need an eTA. Indian diplomatic/official/service passports are exempt for up to 90 days. Every traveller, including infants, needs their own eTA.",
+      "matches_our_product": true,
+      "notes": "Other portal products: Transit eTA USD 20, One Year Multi-Entry eTA USD 300, Five Year Multi-Entry eTA USD 185 (US nationals only), East African Tourist eTA 'COMING SOON'. Our '90d' fits the 90-day validity, but the length of stay is set by the officer on arrival, so 90 days in Kenya is not guaranteed."
+    }
+  ],
+  "passport_rules": {
+    "validity_months_after_arrival": 6,
+    "blank_pages": 1,
+    "notes": "'Valid passport for at least six (6) months after your planned date of arrival into Kenya, with at least one blank page'"
+  },
+  "photo_spec": {
+    "size": null,
+    "pixels": null,
+    "max_kb": null,
+    "background": "plain/white (per third-party walkthrough, hint only)",
+    "format": [],
+    "other": "Portal step 'Selfie or Photo': 'Selfie or passport-type photo'. Per a third-party walkthrough (hint), the system face-matches the selfie against the passport bio photo and rejects non-matching images, so it may take several tries. The portal publishes no size or pixel spec."
+  },
+  "documents": [
+    {"kind": "passport_bio_page", "label": "Passport bio page photo/scan", "required": true, "applies_to": ["all"], "spec": "'Provide a photo or a scan of the biodata page on your passport.' The MRZ is read automatically. Name, date of birth, nationality, issuer, document number and validity are pre-filled and must be confirmed.", "source": "https://etakenya.go.ke/form/apply/individual/passport-information"},
+    {"kind": "photograph", "label": "Selfie or passport-type photo", "required": true, "applies_to": ["all"], "spec": "Taken live or uploaded. Face-matched to the passport photo (hint). Plain light background.", "source": "https://etakenya.go.ke/form/apply/how-to-apply?type=tourist"},
+    {"kind": "hotel_booking", "label": "Accommodation booking confirmation(s)", "required": true, "applies_to": ["all"], "spec": "Booking confirmation for each place of stay in Kenya", "source": "https://etakenya.go.ke/form/apply/how-to-apply?type=tourist"},
+    {"kind": "return_ticket", "label": "Arrival and departure itinerary (flight booking)", "required": true, "applies_to": ["all"], "spec": "'Details of your arrival and departure itinerary'. Per the hint, an upload of the flight itinerary with name, arrival and departure clearly visible.", "source": "https://etakenya.go.ke/form/apply/how-to-apply?type=tourist"},
+    {"kind": "invitation_letter", "label": "Invitation letter from family/host + host's ID/passport/alien card/entry permit", "required": false, "applies_to": ["ken-eta-90d-single"], "spec": "Only when visiting family/friends", "source": "https://etakenya.go.ke/form/apply/how-to-apply?type=tourist"},
+    {"kind": "business_invitation", "label": "Invitation letter from company + copy of company registration", "required": false, "applies_to": ["ken-eta-90d-single"], "spec": "Only for business travel", "source": "https://etakenya.go.ke/form/apply/how-to-apply?type=tourist"},
+    {"kind": "other_purpose_documents", "label": "Medical referral letter / conference invitation / employment contract / resettlement documents", "required": false, "applies_to": ["ken-eta-90d-single"], "spec": "Depending on purpose", "source": "https://etakenya.go.ke/form/apply/how-to-apply?type=tourist"},
+    {"kind": "yellow_fever_certificate", "label": "Yellow fever vaccination certificate", "required": false, "applies_to": ["all"], "spec": "Not part of the eTA upload as far as we could see ('Vaccination(s) or test results certificates' appears only under purpose-based extras). Kenya MoH: arrivals 'from countries where yellow fever is endemic should present a valid yellow fever certificate'; India is not endemic. BUT India's MoHFW lists Kenya as yellow fever endemic, so travellers returning to India within 6 days of leaving Kenya without a valid certificate (given 10+ days before) face quarantine of up to 6 days. Treat it as strongly recommended.", "source": "https://ihpoe.mohfw.gov.in/vaccination.php ; https://health.go.ke/node/431"}
+  ],
+  "portal_questions": [
+    {"section": "Start", "question": "Tourists & Visitors / Diplomats", "type": "choice", "options": ["Tourists & Visitors", "Diplomats"], "required": true, "maps_to": null, "notes": "Choose Tourists & Visitors. Then the 'How to Apply' page. Verified live."},
+    {"section": "Declaration of Consent", "question": "I have read and agreed to the above.", "type": "yes_no", "options": null, "required": true, "maps_to": null, "notes": "Verified live. Optional checkbox: 'Opt-in to enter giveaways, and receive special offers...' (leave unticked)."},
+    {"section": "Country of Residence", "question": "Please select your country of residence. This is the country where you live and pay taxes.", "type": "country", "options": null, "required": true, "maps_to": "applicant.country_of_residence_iso3", "notes": "Verified live. Search 'India'."},
+    {"section": "Select Type", "question": "Select type of application", "type": "choice", "options": ["Individual Application", "Group Application"], "required": true, "maps_to": null, "notes": "Verified live. Group = up to 6 people who meet eligibility rules."},
+    {"section": "Passport Information", "question": "Upload Passport (photo or scan of the biodata page)", "type": "file", "options": null, "required": true, "maps_to": "documents.passport_bio_page", "notes": "Verified live. The MRZ is read and Full Name, Date of Birth, Nationality, Issuer, Document number and Validity are shown read-only. 'Rescan' is available."},
+    {"section": "Passport Information", "question": "I have reviewed the details as scanned from this identity document and confirm that they are correct.", "type": "yes_no", "options": null, "required": true, "maps_to": null, "notes": "Verified live"},
+    {"section": "Selfie or Photo", "question": "Selfie or passport-type photo", "type": "file", "options": null, "required": true, "maps_to": "documents.photograph", "notes": "Step name verified live. Face-match behaviour is from a third-party walkthrough (hint)."},
+    {"section": "Contact Information", "question": "Email address", "type": "text", "options": null, "required": true, "maps_to": "contact.email", "notes": "Step name verified. Field from the portal's document list ('Contact information, email address and phone number')."},
+    {"section": "Contact Information", "question": "Phone number", "type": "text", "options": null, "required": true, "maps_to": "contact.phone_e164", "notes": "The portal uses an intl-tel-input widget (country code + number)"},
+    {"section": "Trip Information", "question": "Reason/purpose of travel", "type": "choice", "options": null, "required": true, "maps_to": "travel.purpose", "notes": "Hint: 'The reason for travel is Tourism'. Exact options not verified."},
+    {"section": "Travel Information", "question": "Arrival: mode of travel (arriving by air / land / sea)", "type": "choice", "options": ["Air", "Land", "Sea"], "required": true, "maps_to": null, "notes": "From the hint"},
+    {"section": "Travel Information", "question": "Arrival date in Kenya", "type": "date", "options": null, "required": true, "maps_to": "travel.arrival_date", "notes": "From the hint"},
+    {"section": "Travel Information", "question": "Arrival airline and flight number", "type": "text", "options": null, "required": true, "maps_to": null, "notes": "From the hint: airline first, then pick the flight number from a dropdown. There is a 'Can't find your airline or flight' option. We need new fields: travel.arrival_airline, travel.arrival_flight_number."},
+    {"section": "Travel Information", "question": "Arrival port (e.g. Jomo Kenyatta International Airport) and country of origin", "type": "choice", "options": null, "required": true, "maps_to": null, "notes": "From the hint. Country of origin = country the flight departs from (India for direct flights)."},
+    {"section": "Travel Information", "question": "Departure date, mode, airline/flight number, departure port and destination country", "type": "text", "options": null, "required": true, "maps_to": "travel.departure_date", "notes": "From the hint. Same structure as arrival. Land departures (e.g. to Tanzania) are allowed."},
+    {"section": "Travel Information", "question": "Address(es) in Kenya with dates ('add another' for each hotel)", "type": "text", "options": null, "required": true, "maps_to": "stay.address", "notes": "From the hint. Each stay needs name, address and dates. Map stay.name/stay.address/stay.city. Multiple stays need a list in our form."},
+    {"section": "Travel Information", "question": "Country of birth", "type": "country", "options": null, "required": true, "maps_to": null, "notes": "From the hint"},
+    {"section": "Travel Information", "question": "Nationality at birth", "type": "country", "options": null, "required": true, "maps_to": null, "notes": "From the hint"},
+    {"section": "Travel Information", "question": "Marital status", "type": "choice", "options": null, "required": true, "maps_to": null, "notes": "From the hint"},
+    {"section": "Travel Information", "question": "Previous travel to Kenya", "type": "yes_no", "options": null, "required": true, "maps_to": null, "notes": "From the hint. Follow-up details are likely if yes."},
+    {"section": "Travel Information", "question": "Previous convictions (criminal history)", "type": "yes_no", "options": null, "required": true, "maps_to": null, "notes": "From the hint ('any previous convictions'). Exact wording and follow-ups not verified. Ask the traveller directly; never answer for them."},
+    {"section": "Travel Information", "question": "Is your trip financed by a third party?", "type": "yes_no", "options": null, "required": true, "maps_to": null, "notes": "From the hint. If yes, details of the sponsor are likely."},
+    {"section": "Customs Declaration", "question": "Are you bringing more than USD 10,000 (or equivalent) into Kenya?", "type": "yes_no", "options": null, "required": true, "maps_to": null, "notes": "From the hint. Other customs items (goods, commercial items) may also be asked. The section name is verified, its contents are not."},
+    {"section": "Required Documents", "question": "Upload accommodation booking(s) and flight itinerary (plus purpose-specific documents)", "type": "file", "options": null, "required": true, "maps_to": null, "notes": "Section name verified. Content from the portal's 'Please have the following documents ready' list and the hint."},
+    {"section": "Confirm and Proceed", "question": "Review and confirm (indicate if applying on someone's behalf)", "type": "yes_no", "options": null, "required": true, "maps_to": null, "notes": "The FAQ says to indicate you are applying on their behalf 'when finishing the application'"},
+    {"section": "Select type of TA", "question": "Type of eTA and processing speed", "type": "choice", "options": ["Transit eTA $20", "Standard eTA $30", "One Year Multi-Entry eTA $300", "Normal", "Expedited (+$100)"], "required": true, "maps_to": null, "notes": "Pick Standard eTA + Normal unless the traveller paid for expedited"},
+    {"section": "Notices / Payment", "question": "Card payment", "type": "text", "options": null, "required": true, "maps_to": null, "notes": "Hint: an email may also guide you to a secure payment checkout"}
+  ],
+  "entry_ports": {"must_choose": true, "list": ["Jomo Kenyatta International Airport (Nairobi)"], "notes": "Arrival and departure ports are part of the travel information (hint). We did not see the full list. Other international entry points (e.g. Moi International Airport Mombasa, land borders) presumably appear but are unverified."},
+  "steps_for_traveller": [
+    "Fill in details, flights and hotels in the app",
+    "Upload passport, selfie, bookings",
+    "We file it on Kenya's eTA portal",
+    "Kenya reviews it, about 3 working days",
+    "Your eTA arrives as a PDF by email",
+    "Get a yellow fever shot for return to India",
+    "Show the eTA at check-in and arrival"
+  ],
+  "filing_playbook": [
+    "1. Open https://etakenya.go.ke (or the alias evisa.go.ke). Never use eta-kenya.com or similar. No account is needed. Click Apply Now and choose 'Tourists & Visitors'. Read 'How to Apply' and click Continue.",
+    "2. Declaration of Consent: tick 'I have read and agreed to the above.' Leave the giveaways opt-in unticked. Continue. A draft is created (URL has draft_id); keep the tab open.",
+    "3. Country of Residence: search and pick India (applicant.country_of_residence_iso3). Continue.",
+    "4. Select Type: Individual Application (or Group, max 6, for families filed together).",
+    "5. Passport Information: upload documents.passport_bio_page (clear photo/scan, full MRZ visible). Check the scanned Full Name, Date of Birth, Nationality, Issuer, Document number and Validity against our applicant.* fields. If wrong, Rescan with a better image. Tick 'I have reviewed the details...' and Continue.",
+    "6. Selfie or Photo: upload documents.photograph (front-facing, plain light background, looks like the passport photo). If the face match fails, get a better photo from the traveller rather than forcing it.",
+    "7. Contact Information: contact.email (the eTA PDF and the reference number go here; use the traveller's email or an Earth Visa inbox they agreed to) and contact.phone_e164.",
+    "8. Trip/Travel Information: purpose = Tourism (travel.purpose). Arrival: by air, travel.arrival_date, airline and flight number from the dropdowns (or 'Can't find your airline or flight'), arrival port (usually Jomo Kenyatta International Airport), country of origin. Departure: same for the onward/return flight, travel.departure_date. Add each hotel with name, address and dates (stay.*). Then country of birth, nationality at birth, marital status, previous travel to Kenya, previous convictions (traveller's own answer), whether a third party finances the trip.",
+    "9. Customs Declaration: answer the traveller's declared answers (e.g. carrying over USD 10,000: normally No).",
+    "10. Required Documents: upload hotel booking confirmation(s) and the flight itinerary, plus purpose extras (invitation letter + host ID for family visits, company letter + registration for business).",
+    "11. Confirm and Proceed: review everything. Indicate the application is made on the traveller's behalf (FAQ requirement). Errors after payment need a new paid application.",
+    "12. Select type of TA: Standard eTA (USD 30) + Normal. Expedited (+USD 100) only if paid for. Pay by card and keep the payment confirmation email.",
+    "13. Emails follow: receipt of application, receipt of payment, then Approval/Refusal with the eTA PDF attached. Status: homepage 'Check Status' (https://etakenya.go.ke/lookup/ta) with the emailed reference number. An approved eTA can also be validated by passport number.",
+    "14. Download the eTA PDF, check the details and send it to the traveller. Remind them about the yellow fever certificate for the return to India."
+  ],
+  "after_approval": {
+    "result_document": "Kenya Electronic Travel Authorisation (eTA) PDF",
+    "delivered_by": "email",
+    "print_required": false,
+    "on_arrival": "'print the PDF document ... or download the document to your mobile device or save it in the \"Kenya Travel Authorisation\" mobile app. This is your electronic travel authorisation that needs to be shown at all departure and arrival points.' Airline check-in sees only name + eTA status. 'Admissibility is determined at the point of entry' and the officer sets the length of stay.",
+    "also_needed_at_border": ["passport used for the eTA", "return/onward ticket", "accommodation details", "yellow fever certificate (needed by India on return; Kenya asks only arrivals from endemic countries)"]
+  },
+  "refusal_and_changes": "'Prior to submitting an application with the required payment information, you can correct all application data fields. If an applicant applied with mistakes, he or she might need to submit a new application. The associated fee will be charged for each new application submitted.' Fee non-refundable even if denied. On denial: 'you will not be able to travel to Kenya for the moment. Please contact etakenya@ecitizen.go.ke to report your situation and obtain further details.'",
+  "sources": [
+    "https://etakenya.go.ke/",
+    "https://etakenya.go.ke/how-to-apply",
+    "https://etakenya.go.ke/form/apply/how-to-apply?type=tourist",
+    "https://etakenya.go.ke/form/apply/declaration?type=tourist",
+    "https://etakenya.go.ke/eligibility",
+    "https://etakenya.go.ke/faqs",
+    "https://etakenya.go.ke/general-information",
+    "https://etakenya.go.ke/terms-and-conditions",
+    "https://etakenya.go.ke/privacy-policy",
+    "https://immigration.go.ke/",
+    "https://health.go.ke/node/431",
+    "https://ihpoe.mohfw.gov.in/vaccination.php",
+    "HINT ONLY (third party): https://support.goaheadtours.com/hc/en-us/articles/25997856020123-Kenya-ETA-Electronic-Travel-Authorization-walkthrough-guide"
+  ],
+  "unverified": [
+    "Exact wording and options of every question after the passport-scan step (Selfie, Contact, Trip, Travel, Customs, Required Documents). The step names were seen live in the portal's progress bar; field details come from a third-party walkthrough. We stopped at the passport step: getting further needs a real passport image, and fabricating one was not appropriate.",
+    "Exact criminal-history question wording and follow-ups.",
+    "Payment methods beyond 'credit card, debit card or other means', and whether Indian-issued cards work. The hint says Visa and Mastercard.",
+    "Full list of arrival/departure ports.",
+    "Photo pixel/size spec. None published.",
+    "Whether Kenya itself checks yellow fever certificates from Indian arrivals. Kenya MoH requires them only from endemic countries and India isn't one. India's own return rule (Kenya is on India's endemic list) is verified."
+  ]
+}

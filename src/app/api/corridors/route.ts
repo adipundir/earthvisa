@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { FilingStoreUnavailableError, openCorridors } from "@/lib/filing/store";
+import { journeyFor } from "@/lib/filing/visa-specs.mjs";
 
 // GET /api/corridors?residence=IND -> { corridors: [...] }
 //
@@ -23,7 +24,12 @@ export async function GET(req: Request) {
   }
 
   try {
-    const corridors = await openCorridors(raw);
+    // `journey`: the steps this visa really takes, as the destination's portal
+    // runs it (src/lib/filing/visa-specs.mjs). Older apps ignore the key.
+    const corridors = (await openCorridors(raw)).map((c) => ({
+      ...c,
+      journey: journeyFor(c.destinationIso3, c.visaProductId),
+    }));
     return NextResponse.json(
       { corridors },
       {

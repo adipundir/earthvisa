@@ -40,6 +40,8 @@
 //      the visa centre route, so it tells us what may be asked, not what the
 //      online form demands.
 
+import { visaSpec } from "../../src/lib/filing/visa-specs.mjs";
+
 const LEVEL_CHANNEL = { eta: "eta", e_visa: "e_visa", visa_on_arrival: "e_visa" };
 
 const FEE_KINDS = {
@@ -456,6 +458,20 @@ export function deriveCorridors({ dataset, fees, fx, config, vfsFor }) {
           },
         },
       });
+    }
+  }
+
+  for (const c of corridors) {
+    // 5. What the official portal really asks for (src/lib/filing/visa-specs.mjs)
+    //    replaces the VFS guess, for every destination that has been read.
+    const spec = visaSpec(c.destination_iso3, c.visa_product_id);
+    if (spec?.documents) c.documents = spec.documents;
+    // 6. A product the portal does not actually offer this nationality, or not
+    //    as described, is held back by id (config.closedProducts).
+    const held = config.closedProducts?.[c.visa_product_id];
+    if (held && c.is_open) {
+      c.is_open = false;
+      c.closed_reason = held;
     }
   }
 

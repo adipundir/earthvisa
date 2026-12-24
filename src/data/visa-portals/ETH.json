@@ -1,0 +1,550 @@
+{
+  "iso3": "ETH",
+  "researched_on": "2026-12-24",
+  "portal": {
+    "name": "Ethiopian e-Visa (Immigration and Citizenship Service), powered by Ethiopian Airlines",
+    "url": "https://www.evisa.gov.et/visa",
+    "official_evidence": "Restricted .gov.et domain; site footer reads '(c) 2017 - 2026 Immigration And Citizenship Service ... Powered by: Ethiopian Airlines'; backend APIs on visaservice/masterdataservice/payment-service.evisa.gov.et. Ethiopian Embassy London (ethioembassy.org.uk/?p=444) and ethiopianembassy.org/e-visa point applicants to evisa.gov.et. I could not find a link from the ics.gov.et homepage itself (checked rendered page 2026-12-24).",
+    "scam_lookalikes": [
+      "ethiopiaevisa.com",
+      "ethiopiaimmigration.org",
+      "ethiopiaonlinevisa.com",
+      "evisaforethiopia.com",
+      "ethiopian-visa.com",
+      "ethiopia-evisa.com",
+      "ethiopiavisas.net"
+    ],
+    "account_required": false,
+    "captcha": true,
+    "languages": [
+      "en"
+    ]
+  },
+  "third_party_filing": {
+    "allowed": "unclear",
+    "evidence": "No clause in the portal Terms & Conditions (https://www.evisa.gov.et/termsandconditions) or FAQ forbids filing on someone's behalf, and no individual account is needed. The only 'Partner Login' / 'Company Registration' is for sponsoring organisations inside Ethiopia (categories: NGO, Private Company owned by Ethiopians/Foreigner, Governmental, International, Religious Organization), not for foreign travel agents. T&C: 'Applicant accept the responsibility for supplying, checking, and verifying the accuracy and correctness of the information they provide. Incorrect or inaccurate information may result in forfeiture of visa application.' The portal also warns that 'the Ethiopian Government doesn't have any agreement with the owners of those websites [lookalike visa sites]. Any visa application submitted or payment made through these websites is not acceptable' - this targets unofficial websites, not someone filing on the official portal for the traveller.",
+    "applicant_declaration": "Checkbox on step 1: 'I agree to the terms and conditions*'. The T&C text starts: 'I agree and acknowledge that all payments are NOT REFUNDABLE. All payments shall be managed by the Immigration and Citizenship Service, which will be responsible for processing the payments and providing any necessary payment support.'"
+  },
+  "payment": {
+    "methods": [
+      "Card via the Ethiopian Airlines-run payment page (paymentservice RequestOrder). The payment screen shows VISA, MasterCard, American Express, Diners Club International, Union Pay, AliPay, WeChat Pay, Google Pay and Masterpass logos"
+    ],
+    "currency": "USD",
+    "surcharge": "Tourist Visa 30 days: total USD 62 = visaApplicationFee 60 + serviceFee 2 (live master data API). No other surcharge is shown.",
+    "indian_cards_work": "unknown",
+    "refundable": "'I agree and acknowledge that all payments are NOT REFUNDABLE.' FAQ: 'Payment of the application fee does not guarantee approval of a visa. Unfortunately, we are not able to refund as we have clearly stated in our Terms Conditions.'"
+  },
+  "products": [
+    {
+      "visa_product_id": "eth-evoa-30d-single",
+      "official_name": "Tourist Visa (VT) - Single Entry 30 Days",
+      "fee": "USD 62 (60 visa fee + 2 service fee)",
+      "entries": "single",
+      "max_stay_days": 30,
+      "validity": "30 days, counted from the arrival date entered on the form (FAQ: 'validity ... starts from the date of entry to Ethiopia you selected while applying')",
+      "processing": "Up to 3 days (official FAQ and tourist info page)",
+      "express": "none offered",
+      "eligibility": "Citizens of all countries (official tourist page). Tourist or other non-business purposes only. 'Applicants and holders of tourist visas should not be found at any organization in Ethiopia.'",
+      "matches_our_product": true,
+      "notes": "Indian ordinary passport holders can also get a Tourist Visa on Arrival at Bole (India is on the official VoA list), so this e-visa is optional for Indians. Online extension possible for 1-15 days after expiry; longer extensions need an in-person visit to ICS Head Office, Addis Ababa (30-day extension fee USD 102 per info page)."
+    },
+    {
+      "visa_product_id": "eth-evoa-90d-single",
+      "official_name": "Tourist Visa (VT) - Single Entry 90 Days (listed on info page only)",
+      "fee": "USD 152 per the /information/tourist page",
+      "entries": "single",
+      "max_stay_days": 90,
+      "validity": "90 days from the arrival date (per info page)",
+      "processing": "3 days (info page)",
+      "express": "none",
+      "eligibility": "Same as the 30-day tourist visa",
+      "matches_our_product": false,
+      "notes": "CANNOT BE BOUGHT RIGHT NOW. The /information/tourist page still lists 'Single Entry 90 Days - 152', but the live apply form (checked 2026-12-24) shows only 'Single Entry 30 Days' under Visa Validity for Tourist Visa. The master-data API (masterdataservice .../BulkMasterData/ApplyVisaBulkData) agrees: Tourist Visa has a single validity option, id 1 '30 days', USD 62. Hide or pause this product until the portal offers it again."
+    }
+  ],
+  "passport_rules": {
+    "validity_months_after_arrival": 6,
+    "blank_pages": null,
+    "notes": "Info page: 'Passport ... valid for at least 6 months from the intended date of entry to Ethiopia.' The form's expiry-date picker says: 'Select calendar after six months from now so that your passport expiry date must be after six months.' Blank page count not stated. Passport types on the form: Ordinary Passport, Laissez-passer, Travel Document."
+  },
+  "photo_spec": {
+    "size": "recent passport-size photo (no mm size stated)",
+    "pixels": null,
+    "max_kb": 2000,
+    "background": "clean, not blurred (no colour stated)",
+    "format": [
+      "jpeg",
+      "jpg",
+      "png"
+    ],
+    "other": "Attachments note on the form: 'Size of the image/document should be less than 2MB. Photo and Passport Copy should be only in Image file type of JPEG, JPG, PNG format. ... The image/document should be clear and readable. An image/document with blurred or unclean background is not acceptable.' The form shows a 'Photograph Tips' screenshot. FAQ allows camera photos instead of scans if clearly visible."
+  },
+  "documents": [
+    {
+      "kind": "passport_bio_page",
+      "label": "Passport Copy",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Image only (JPEG/JPG/PNG), under 2MB, clear and readable. Portal attachment type id 1 'Passport Copy'.",
+      "source": "https://visaservice.evisa.gov.et/visaservice/api/v1/RequiredAttachement/GetByVisaType?visaTypeId=31&visaMode=0"
+    },
+    {
+      "kind": "photograph",
+      "label": "Photo",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Image only (JPEG/JPG/PNG), under 2MB, recent passport-size, clean background. Portal attachment type id 2 'Photo' (isProfilePhoto).",
+      "source": "https://visaservice.evisa.gov.et/visaservice/api/v1/RequiredAttachement/GetByVisaType?visaTypeId=31&visaMode=0"
+    },
+    {
+      "kind": "yellow_fever_certificate",
+      "label": "Yellow fever certificate (not uploaded; needed to re-enter India)",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Not asked by the Ethiopian portal. Ethiopia is on India's yellow-fever-endemic list (MoHFW, WHO list updated 03 Jan 2023), so India requires a valid certificate when the traveller comes back. The vaccine must be taken at least 10 days before arriving in India. Without it, the traveller can be quarantined for up to 6 days.",
+      "source": "https://ihpoe.mohfw.gov.in/vaccination.php"
+    }
+  ],
+  "portal_questions": [
+    {
+      "section": "Visa Category (VISA SELECTION)",
+      "question": "Visa Type",
+      "type": "choice",
+      "options": [
+        "Medical Treatment Visa",
+        "Sports Competition and Training Visa",
+        "Residence Visa",
+        "Religion Visa",
+        "Student Visa",
+        "Entertainment Industry Visa",
+        "Private Work Visa",
+        "NGO Visa-NV",
+        "Government Work Visa",
+        "Investment Visa",
+        "Tourist Visa",
+        "Workshop/Conference Visa",
+        "Journalist Visa"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Choose 'Tourist Visa' (API id 31). Business visa types need a 'Company Reference number' from an Ethiopian sponsor."
+    },
+    {
+      "section": "Visa Category (VISA SELECTION)",
+      "question": "Visa Validity",
+      "type": "choice",
+      "options": [
+        "Single Entry 30 Days"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "For Tourist Visa the only live option is 'Single Entry 30 Days' (USD 62)."
+    },
+    {
+      "section": "Visa Category (VISA SELECTION)",
+      "question": "I agree to the terms and conditions",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Checkbox. T&C = non-refundable payment, applicant responsible for accuracy, arrival must be within 3 months of application."
+    },
+    {
+      "section": "Arrival Information",
+      "question": "Arrival Date",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "travel.arrival_date",
+      "notes": "The visa validity starts on this date. T&C: 'if the time interval between the application date and the arrival date exceeds three months, the e-visa will not be issued.' Apply at least 3 days before arrival."
+    },
+    {
+      "section": "Arrival Information",
+      "question": "Departure Country",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Country the flight to Ethiopia leaves from (normally India). We don't collect this yet."
+    },
+    {
+      "section": "Arrival Information",
+      "question": "Departure City",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "For example Mumbai or Delhi. We don't collect this yet."
+    },
+    {
+      "section": "Arrival Information",
+      "question": "Airline",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Optional (no asterisk)."
+    },
+    {
+      "section": "Arrival Information",
+      "question": "Flight Number",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Optional (no asterisk)."
+    },
+    {
+      "section": "Address in Ethiopia",
+      "question": "Accommodation Type",
+      "type": "choice",
+      "options": [
+        "Hotel",
+        "Guest House",
+        "Resort",
+        "Other"
+      ],
+      "required": true,
+      "maps_to": "stay.type",
+      "notes": "Our hotel maps to Hotel. Our 'private' maps to Other."
+    },
+    {
+      "section": "Address in Ethiopia",
+      "question": "Accommodation Name",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "stay.name",
+      "notes": null
+    },
+    {
+      "section": "Address in Ethiopia",
+      "question": "Accommodation City",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "stay.city",
+      "notes": null
+    },
+    {
+      "section": "Address in Ethiopia",
+      "question": "Accommodation Street Address",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "stay.address",
+      "notes": null
+    },
+    {
+      "section": "Address in Ethiopia",
+      "question": "Accommodation Telephone",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Required. Phone number of the hotel or host. We don't collect this yet."
+    },
+    {
+      "section": "Personal Information",
+      "question": "Given Name",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.given_names",
+      "notes": "Must match passport."
+    },
+    {
+      "section": "Personal Information",
+      "question": "Surname",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.surname",
+      "notes": null
+    },
+    {
+      "section": "Personal Information",
+      "question": "Citizenship",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": "Nationality list; dual nationals must choose the passport used for travel."
+    },
+    {
+      "section": "Personal Information",
+      "question": "Gender",
+      "type": "choice",
+      "options": [
+        "Male",
+        "Female"
+      ],
+      "required": true,
+      "maps_to": "applicant.sex",
+      "notes": "Radio buttons; only two options."
+    },
+    {
+      "section": "Personal Information",
+      "question": "Country of Birth",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Separate from place of birth. We don't collect this yet. For most Indian travellers it is India."
+    },
+    {
+      "section": "Personal Information",
+      "question": "Date of Birth",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.date_of_birth",
+      "notes": null
+    },
+    {
+      "section": "Personal Information",
+      "question": "Place of Birth",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.place_of_birth",
+      "notes": null
+    },
+    {
+      "section": "Personal Information",
+      "question": "Email Address",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.email",
+      "notes": "A one-time code is sent here, and the approval letter is emailed here too."
+    },
+    {
+      "section": "Personal Information",
+      "question": "Confirm Email Address",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.email",
+      "notes": null
+    },
+    {
+      "section": "Personal Information",
+      "question": "Email verification code",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Click 'Send code', type the code from the email, then click 'Verify'. Use an inbox the operator can read, or ask the traveller for the code."
+    },
+    {
+      "section": "Personal Information",
+      "question": "Phone Number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.phone_e164",
+      "notes": null
+    },
+    {
+      "section": "Personal Information",
+      "question": "Occupation",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Free text. We don't collect this yet."
+    },
+    {
+      "section": "Personal Information",
+      "question": "Street Address",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Home address. We don't collect this yet."
+    },
+    {
+      "section": "Personal Information",
+      "question": "Address City",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Home city. We don't collect this yet."
+    },
+    {
+      "section": "Personal Information",
+      "question": "Address Country",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.country_of_residence_iso3",
+      "notes": null
+    },
+    {
+      "section": "Passport Information",
+      "question": "Passport Type",
+      "type": "choice",
+      "options": [
+        "Ordinary Passport",
+        "Laissez-passer",
+        "Travel Document"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Indian travellers: Ordinary Passport."
+    },
+    {
+      "section": "Passport Information",
+      "question": "Passport Number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_number",
+      "notes": null
+    },
+    {
+      "section": "Passport Information",
+      "question": "Passport Issue Date",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_issue_date",
+      "notes": null
+    },
+    {
+      "section": "Passport Information",
+      "question": "Passport Expiry Date",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_expiry_date",
+      "notes": "The date picker only allows dates more than 6 months from today."
+    },
+    {
+      "section": "Passport Information",
+      "question": "Passport Issuing Country",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Choose India for Indian passports. Not a field in our form yet; can be derived."
+    },
+    {
+      "section": "Passport Information",
+      "question": "Passport Issuing Authority",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_place_of_issue",
+      "notes": "Free text. For Indian passports, the 'Place of Issue' on the passport (e.g. 'MUMBAI') is the closest value. The portal gives no guidance on format."
+    },
+    {
+      "section": "Review",
+      "question": "(read-only summary of all answers)",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Check everything here. Applicant data cannot be changed after submission (FAQ)."
+    },
+    {
+      "section": "Attachments",
+      "question": "Passport Copy",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.passport_bio_page",
+      "notes": "JPEG/JPG/PNG, under 2MB."
+    },
+    {
+      "section": "Attachments",
+      "question": "Photo",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.photograph",
+      "notes": "JPEG/JPG/PNG, under 2MB."
+    },
+    {
+      "section": "Attachments",
+      "question": "Security check",
+      "type": "choice",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Cloudflare Turnstile widget (site key in bundle). Then Submit, which goes to payment."
+    }
+  ],
+  "entry_ports": {
+    "must_choose": false,
+    "list": [
+      "Addis Ababa Bole International Airport"
+    ],
+    "notes": "The e-visa form has no port-of-entry field. Bole is the airport named for visa on arrival and in the FAQ. Whether e-visa holders may also use land borders is not stated on the portal."
+  },
+  "steps_for_traveller": [
+    "Fill in your details in the app",
+    "Upload passport page and photo",
+    "We file it on Ethiopia's portal",
+    "Ethiopia reviews it, up to 3 days",
+    "Approval letter arrives by email",
+    "Print it, plus yellow fever card",
+    "Show both at Addis Ababa airport"
+  ],
+  "filing_playbook": [
+    "1. Open https://www.evisa.gov.et (type the address; never use search-ad links, there are many lookalike sites). Menu Visa > Apply Visa > 'New Visa Application' (route /visa).",
+    "2. VISA SELECTION: Visa Type = 'Tourist Visa'. Visa Validity = 'Single Entry 30 Days' (the only option; USD 62). Tick 'I agree to the terms and conditions'. Next.",
+    "3. ARRIVAL INFORMATION: Arrival Date = travel.arrival_date (no more than 3 months away; at least 3 days ahead is advised). Departure Country/City = where the flight leaves from (ask the traveller; default India). Airline and Flight Number are optional. ADDRESS IN ETHIOPIA: Accommodation Type (Hotel / Guest House / Resort / Other) from stay.type, Accommodation Name = stay.name, City = stay.city, Street Address = stay.address, Accommodation Telephone = the hotel's phone (look it up if the traveller didn't give it). Next.",
+    "4. PERSONAL INFORMATION: Given Name, Surname, Citizenship (India), Gender, Country of Birth, Date of Birth, Place of Birth exactly as on the passport. Email Address + Confirm Email: use the address whose inbox we control for this order (or the traveller's, if they will pass on the code). Click 'Send code', paste the code into 'Email verification code', click 'Verify'. Phone Number = contact.phone_e164. Occupation, Street Address, Address City, Address Country = home details. Next.",
+    "5. PASSPORT INFORMATION: Passport Type 'Ordinary Passport'. Passport Number, Issue Date, Expiry Date (must be more than 6 months from today) from the bio page. Passport Issuing Country 'India'. Passport Issuing Authority = place of issue printed on the passport. Next.",
+    "6. Review: compare every field with the passport MRZ/bio page. Nothing can be changed after submission and fees are non-refundable.",
+    "7. Attachments: upload 'Passport Copy' and 'Photo' (JPEG/JPG/PNG, under 2MB each; crop the bio page so it is clear, and use a plain clean background for the photo). Complete the Turnstile 'Security check'. Submit.",
+    "8. Payment: on the payment page ('Continue to a Payment') pay USD 62 by card through the Ethiopian Airlines gateway. Wait for 'Your payment has been authorized'. If it is cancelled, refused or pending, do NOT pay again with a new application. Check the bank first, and use the 'continue payment' option for an incomplete request (looked up by passport number). Save the Reference Code shown and emailed.",
+    "9. Status: https://www.evisa.gov.et/status, enter Passport Number + Reference Code. Normal processing is up to 3 days. Rejections come without a reason.",
+    "10. Result: the approval letter ('eVisa Approval Letter') is emailed. It can also be downloaded at https://www.evisa.gov.et/download-visa with Passport Number + Reference Code. Send the PDF to the traveller and tell them to print it."
+  ],
+  "after_approval": {
+    "result_document": "e-Visa approval letter (PDF)",
+    "delivered_by": "email (also downloadable on the portal via Download Visa)",
+    "print_required": true,
+    "on_arrival": "Show the passport and approval letter to immigration at Addis Ababa Bole. Officials 'reserve the right to deny entry into Ethiopia to a holder of an e-Visa without any explanation'. The 30-day validity counts from the arrival date entered on the form.",
+    "also_needed_at_border": [
+      "passport valid 6+ months from entry",
+      "printed e-visa approval letter",
+      "yellow fever certificate (needed by India on return; check Ethiopia's own rule for travellers from YF-risk countries)"
+    ]
+  },
+  "refusal_and_changes": "No edits after submission (FAQ: 'Our e-Visa system is not able to update or modify any of the information applicants have entered wrongly'). No refunds, including on rejection. Rejection reasons are not given. The traveller can submit and pay for a new application. Extension: online for 1-15 days past expiry; longer means going in person to the ICS Head Office, Addis Ababa.",
+  "sources": [
+    "https://www.evisa.gov.et/visa",
+    "https://www.evisa.gov.et/information/tourist",
+    "https://www.evisa.gov.et/information/touristOnArrivalVisa",
+    "https://www.evisa.gov.et/termsandconditions",
+    "https://www.evisa.gov.et/faq",
+    "https://www.evisa.gov.et/status",
+    "https://www.evisa.gov.et/download-visa",
+    "https://masterdataservice.evisa.gov.et/masterdataservice/api/v1/BulkMasterData/ApplyVisaBulkData",
+    "https://masterdataservice.evisa.gov.et/masterdataservice/api/v1/Faq/GetAll?status=2",
+    "https://visaservice.evisa.gov.et/visaservice/api/v1/RequiredAttachement/GetByVisaType?visaTypeId=31&visaMode=0",
+    "https://companyservices.evisa.gov.et/companyservice/api/v1/CompanyCategory/GetAll?recordStatus=2",
+    "https://ihpoe.mohfw.gov.in/vaccination.php",
+    "https://ethioembassy.org.uk/?p=444"
+  ],
+  "unverified": [
+    "The 90-day single-entry tourist e-visa: the info page lists it at USD 152, but the live form and API offer only 30 days. It may come back; check again before selling.",
+    "Whether Indian-issued cards work at the payment gateway. India is not on the portal's blocked list (Cuba, Iraq, Sudan, Yemen, Somalia, North Korea, Afghanistan, South Sudan, Crimea, Syria), but this was not tested because nothing was paid.",
+    "Exact photo pixel/mm size and background colour: the portal only says passport-size, clean background, image under 2MB.",
+    "The expected format of 'Passport Issuing Authority' (place of issue vs 'Ministry of External Affairs').",
+    "Ethiopia's own yellow-fever entry rule for Indian arrivals (India is not a YF-risk country). Only India's rule on return was verified (MoHFW).",
+    "Whether India's quarantine rule also covers a transit through Addis Ababa (e.g. India-Addis-Nairobi trips). Not checked against the Indian Aircraft (Public Health) Rules.",
+    "Whether e-visa holders may enter by land borders. The portal says nothing about it."
+  ]
+}

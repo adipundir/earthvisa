@@ -1,0 +1,505 @@
+{
+  "iso3": "MMR",
+  "researched_on": "2026-12-24",
+  "portal": {
+    "name": "Official Myanmar eVisa, Ministry of Immigration and Population",
+    "url": "https://evisa.moip.gov.mm/",
+    "official_evidence": "Government .gov.mm domain of the Ministry of Immigration and Population (moip.gov.mm); portal footer '(c) Ministry of Immigration and Population'; Myanmar Consulate General Los Angeles e-visa page sends applicants to https://evisa.moip.gov.mm/ (https://myanmarcgla.org/index.php/visa/e-visa); Ministry announcement: 'the Ministry of Immigration and Population launched the e-Visa Website (evisa.moip.gov.mm) on 1st September 2014'.",
+    "scam_lookalikes": [
+      "Commercial 'myanmar-evisa' / 'myanmarvisa' sites (none confirmed by name in official sources found)"
+    ],
+    "account_required": true,
+    "captcha": true,
+    "languages": [
+      "en"
+    ]
+  },
+  "third_party_filing": {
+    "allowed": "unclear",
+    "evidence": "No rule found that allows or forbids agents. Accounts are tied to one email: 'you can register only one account using the same email address.' Group tours: 'each individual must submit a separate application and payment.' The tourist form asks 'Are you travelling as part of a tour group or a package tour? If yes ... Agency Name / Agency Contact', so travel agencies are an expected part of the process. Source: evisa.moip.gov.mm FAQ (assets/jsondata/faq.json) and form text.",
+    "applicant_declaration": "'I hereby declare that I fully understand the abovementioned terms and conditions, that the particulars submitted are true and correct and further that I will not engage in any activities irrelevant to the purpose of entry stated here in.' Plus checkboxes 'I agree to the terms and conditions.' and 'I have read and understood the notice to tourist.' / '...notice to business.'"
+  },
+  "payment": {
+    "methods": [
+      "Visa, MasterCard, JCB credit cards (online only; button says 'PAY BY VISA/MasterCard')"
+    ],
+    "currency": "USD",
+    "surcharge": "Portal: 'the Visa Transaction Fee will be collected by Galaluz Pte Ltd.' Amount not shown publicly.",
+    "indian_cards_work": "unknown",
+    "refundable": "'As stated in our Terms & Conditions, no refunds are issued under any circumstances.' Payment step checkbox: 'I agree and acknowledge that the Visa Processing Fee is non-refundable.'"
+  },
+  "products": [
+    {
+      "visa_product_id": "mmr-evoa-28d-single",
+      "official_name": "Tourist eVisa",
+      "fee": "USD 50 (Tourist Visa Express online USD 56)",
+      "entries": "single",
+      "max_stay_days": 28,
+      "validity": "Approval letter valid 90 days from issue; stay 28 days from arrival.",
+      "processing": "Minimum 3 working days (Myanmar time), starts after the acknowledgement email following payment.",
+      "express": "Tourist Visa Express (online) USD 56 listed by Myanmar Consulate LA; turnaround not stated.",
+      "eligibility": "Ordinary passport holders of 100 countries; India is on the list (tourism.gov.mm eVisa page, No. 42).",
+      "matches_our_product": true,
+      "notes": "Our id says 'evoa' but this is an e-Visa, not visa on arrival. Separately, Indians can currently get a tourist Visa on Arrival (USD 50) at Yangon/Mandalay/Nay Pyi Taw under a pilot (existing country file, myanmargeneva.org), which competes with this product. Tourist eVisa cannot be extended."
+    },
+    {
+      "visa_product_id": "mmr-biz-evisa-70d-single",
+      "official_name": "Business eVisa",
+      "fee": "USD 70",
+      "entries": "single",
+      "max_stay_days": 70,
+      "validity": "Approval letter valid 90 days from issue; stay 70 days from arrival.",
+      "processing": "Minimum 3 working days.",
+      "express": "None found.",
+      "eligibility": "Ordinary passport holders of 54 countries (India listed in our existing country file; not re-confirmed today). Must be invited by a company registered in Myanmar Companies Online (MyCO) or a registered chamber; 'NGO/ INGO are not eligible'.",
+      "matches_our_product": true,
+      "notes": "Needs 5 company documents from the Myanmar host. Can be extended in Myanmar via eStay (https://estay.moip.gov.mm), service resumed 1 Sept 2025."
+    }
+  ],
+  "passport_rules": {
+    "validity_months_after_arrival": 6,
+    "blank_pages": null,
+    "notes": "Form validator: 'Your passport must be valid for at least six months from the date of your planned departure.' 'Only passports are eligible for e-Visa. Travel documents are not accepted.' Passport number: letters and numbers, no spaces. Must enter with the same passport."
+  },
+  "photo_spec": {
+    "size": "passport size; third-party hint 4.6 cm high x 3.8 cm wide (unverified)",
+    "pixels": null,
+    "max_kb": 2048,
+    "background": null,
+    "format": [
+      "jpg",
+      "png"
+    ],
+    "other": "'Passport Size Color Photo', 'Select your image file on your computer (2MB Max)'. Ministry of Hotels and Tourism: one colour photo 'taking during last (3) months'. Portal crops it; must be upright and clear ('If your photo is not upright or not seen clearly, please upload again')."
+  },
+  "documents": [
+    {
+      "kind": "photograph",
+      "label": "Passport-size colour photo",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Colour, taken in last 3 months, max 2MB",
+      "source": "https://evisa.moip.gov.mm/"
+    },
+    {
+      "kind": "passport_bio_page",
+      "label": "Passport bio-data page scan",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "JPEG/PNG/PDF, max 2MB",
+      "source": "https://evisa.moip.gov.mm/ FAQ"
+    },
+    {
+      "kind": "hotel_booking",
+      "label": "Hotel booking",
+      "required": true,
+      "applies_to": [
+        "mmr-evoa-28d-single"
+      ],
+      "spec": "Registered hotel, motel, inn, guest house, resort or boat. JPEG/PNG/PDF max 2MB",
+      "source": "https://evisa.moip.gov.mm/ FAQ; https://tourism.gov.mm/en/e-visa"
+    },
+    {
+      "kind": "return_ticket",
+      "label": "Return ticket from Myanmar",
+      "required": true,
+      "applies_to": [
+        "mmr-evoa-28d-single"
+      ],
+      "spec": "JPEG/PNG/PDF max 2MB. Kawthaung land entry: boat booking and trip plan instead",
+      "source": "https://evisa.moip.gov.mm/ FAQ"
+    },
+    {
+      "kind": "invitation_letter",
+      "label": "Letter of invitation from Myanmar company",
+      "required": true,
+      "applies_to": [
+        "mmr-biz-evisa-70d-single"
+      ],
+      "spec": "From a MyCO-registered company or registered chamber; portal has a sample (/common-items/sample-invitation)",
+      "source": "https://evisa.moip.gov.mm/ FAQ"
+    },
+    {
+      "kind": "requisition_letter",
+      "label": "Business eVisa Requisition Letter",
+      "required": true,
+      "applies_to": [
+        "mmr-biz-evisa-70d-single"
+      ],
+      "spec": "From the inviting company; sample at /common-items/sample-requisition",
+      "source": "https://evisa.moip.gov.mm/ FAQ"
+    },
+    {
+      "kind": "company_registration",
+      "label": "Company registration certificate",
+      "required": true,
+      "applies_to": [
+        "mmr-biz-evisa-70d-single"
+      ],
+      "spec": "Inviting company; sample at /common-items/sample",
+      "source": "https://evisa.moip.gov.mm/ FAQ"
+    },
+    {
+      "kind": "company_extract",
+      "label": "Company extract",
+      "required": true,
+      "applies_to": [
+        "mmr-biz-evisa-70d-single"
+      ],
+      "spec": "Inviting company (third-party hint: DICA extract issued within the last month)",
+      "source": "https://evisa.moip.gov.mm/ FAQ"
+    },
+    {
+      "kind": "annual_return",
+      "label": "Proof of valid annual return",
+      "required": true,
+      "applies_to": [
+        "mmr-biz-evisa-70d-single"
+      ],
+      "spec": "Inviting company",
+      "source": "https://evisa.moip.gov.mm/ FAQ"
+    }
+  ],
+  "portal_questions": [
+    {
+      "section": "Account registration",
+      "question": "Full Name / Email / Password / Confirm Password / Country/Region / Phone Number / Security Verification",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "One account per email; email activation link"
+    },
+    {
+      "section": "Entry Information",
+      "question": "Nationality",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": ""
+    },
+    {
+      "section": "Entry Information",
+      "question": "Passport No.",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_number",
+      "notes": ""
+    },
+    {
+      "section": "Entry Information",
+      "question": "Port of Entry",
+      "type": "choice",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Entry Information",
+      "question": "I agree to the terms and conditions.",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Entry Information",
+      "question": "I have read and understood the notice to tourist. / notice to business.",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Entry Information",
+      "question": "Security Verification",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Captcha"
+    },
+    {
+      "section": "Personal Information",
+      "question": "Passport Issued Date",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_issue_date",
+      "notes": ""
+    },
+    {
+      "section": "Personal Information",
+      "question": "Passport Expiry Date",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_expiry_date",
+      "notes": "Must be 6+ months after planned departure"
+    },
+    {
+      "section": "Personal Information",
+      "question": "Passport Issuing Country/Region",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": ""
+    },
+    {
+      "section": "Personal Information",
+      "question": "Full Name",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Letters only; as in MRZ; order of surname/given name does not matter. Build from applicant.surname + applicant.given_names"
+    },
+    {
+      "section": "Personal Information",
+      "question": "Date of Birth",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.date_of_birth",
+      "notes": ""
+    },
+    {
+      "section": "Personal Information",
+      "question": "Country/Region of Birth",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Derive from applicant.place_of_birth"
+    },
+    {
+      "section": "Personal Information",
+      "question": "Gender",
+      "type": "choice",
+      "options": [
+        "Male",
+        "Female"
+      ],
+      "required": true,
+      "maps_to": "applicant.sex",
+      "notes": ""
+    },
+    {
+      "section": "Personal Information",
+      "question": "Occupation",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Personal Information",
+      "question": "Permanent Address",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Business form allows only letters, - / & ."
+    },
+    {
+      "section": "Personal Information",
+      "question": "Country/Region",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.country_of_residence_iso3",
+      "notes": ""
+    },
+    {
+      "section": "Personal Information",
+      "question": "Postal Code",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Personal Information",
+      "question": "Contact No. (Code + number)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.phone_e164",
+      "notes": "Digits only, separate country code"
+    },
+    {
+      "section": "Personal Information",
+      "question": "Accommodation Type",
+      "type": "choice",
+      "options": null,
+      "required": true,
+      "maps_to": "stay.type",
+      "notes": "Options not visible. Notice: 'Strictly NO residential or home address. Please specify only registered hotel, motel, inn, guest house, resort or on boat'. stay.type=private is not acceptable for tourist."
+    },
+    {
+      "section": "Personal Information",
+      "question": "Address in Myanmar",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "stay.address",
+      "notes": "Hotel name + address"
+    },
+    {
+      "section": "Personal Information",
+      "question": "Are you travelling as part of a tour group or a package tour? If yes: Agency Name, Agency Contact",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Tourist form only"
+    },
+    {
+      "section": "Inviting Company's Information (NGO/ INGO are not eligible)",
+      "question": "Company Registration Number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Business form only; digits, at least 9 characters"
+    },
+    {
+      "section": "Inviting Company's Information (NGO/ INGO are not eligible)",
+      "question": "Company Name",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Business form only"
+    },
+    {
+      "section": "Inviting Company's Information (NGO/ INGO are not eligible)",
+      "question": "Company Contact No.",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Business form only"
+    },
+    {
+      "section": "Children Information (sharing the same passport)",
+      "question": "Name / Date of Birth / Gender",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Children under 7 on the parent's passport"
+    },
+    {
+      "section": "Photo & Document",
+      "question": "Passport Size Color Photo",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.photograph",
+      "notes": ""
+    },
+    {
+      "section": "Photo & Document",
+      "question": "Documents (type + file), JPEG/PNG/PDF max 2MB",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.passport_bio_page",
+      "notes": "Tourist: passport page, hotel booking, return ticket. Business: plus documents.invitation_letter and 4 other company documents"
+    },
+    {
+      "section": "Confirmation",
+      "question": "I hereby declare that I fully understand the abovementioned terms and conditions, that the particulars submitted are true and correct ...",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Make Payment",
+      "question": "I agree and acknowledge that the Visa Processing Fee is non-refundable. (I Agree / I Don't Agree)",
+      "type": "choice",
+      "options": [
+        "I Agree",
+        "I Don't Agree"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": ""
+    }
+  ],
+  "entry_ports": {
+    "must_choose": true,
+    "list": [
+      "Yangon International Airport",
+      "Mandalay International Airport",
+      "Nay Pyi Taw International Airport",
+      "Kawthaung Land Border Checkpoint"
+    ],
+    "notes": "Portal FAQ and tourism.gov.mm list these 4. Myanmar Consulate LA also lists Tachileik, Myawaddy, Tamu and Rih Khaw Dar land borders (Tamu and Rih Khaw Dar are on the India border). Not by seaport. Exit through any listed airport or land checkpoint."
+  },
+  "steps_for_traveller": [
+    "Fill in your details in the app",
+    "Upload hotel booking and return ticket",
+    "We file it on Myanmar's portal",
+    "Myanmar reviews it, 3+ working days",
+    "Approval letter arrives by email",
+    "Print it and carry it",
+    "Visa is stamped on arrival"
+  ],
+  "filing_playbook": [
+    "1. Open https://evisa.moip.gov.mm/ in Chrome or Edge 110+. Use one browser tab only; do not use Back/Forward.",
+    "2. Log in to the Earth Visa filing account (register once: Full Name, Email, Password, Country/Region, Phone, captcha; activate by email). Decide internally whether each traveller gets their own account; the portal allows only one account per email.",
+    "3. Apply Visa > New Application > Tourist Visa (mmr-evoa-28d-single) or Business Visa (mmr-biz-evisa-70d-single).",
+    "4. Entry Information: Nationality=India, Passport No., Port of Entry (flight airport, usually Yangon), tick terms and notice boxes, captcha.",
+    "5. Personal Information: passport issue/expiry dates, issuing country India, Full Name (as MRZ), DOB, country of birth, gender, occupation, permanent address, Country/Region=India, postal code, contact number, Accommodation Type (hotel), Address in Myanmar=stay.name + stay.address. Tourist: tour group/agency only if the traveller is on a package tour. Business: inviting company registration number, name, contact.",
+    "6. Children under 7 on the same passport: add under Children Information.",
+    "7. Photo & Document: upload photo (crop, 2MB max), then the passport page and supporting documents (tourist: hotel booking, return ticket; business: invitation letter, requisition letter, company registration, company extract, annual return). JPEG/PNG/PDF, 2MB each.",
+    "8. Confirmation screen: check everything (no changes after payment), tick the declaration, Confirm.",
+    "9. Make Payment: note the Application No., choose 'I Agree' on non-refundable fee, PAY BY VISA/MasterCard with the company card (USD 50 tourist / 70 business + transaction fee to Galaluz Pte Ltd). Payment can take 5 to 15 minutes. If charged but status still 'Ongoing', do not pay again; email contact@moip.gov.mm.",
+    "10. Track in 'eVisa Application Requests' dashboard: Ongoing (unpaid, deleted after 90 days), Under Processing, Approved, Rejected. No reasons given for rejection.",
+    "11. When Approved, the eVisa Approval Letter is emailed and can be downloaded from https://evisa.moip.gov.mm/apply-visa/user-application-request ('Download Approval Letter'). Check details and send to the traveller."
+  ],
+  "after_approval": {
+    "result_document": "eVisa Approval Letter (the visa itself is stamped on arrival)",
+    "delivered_by": "email and portal download",
+    "print_required": true,
+    "on_arrival": "Show the printed approval letter and the same passport at the immigration counter of the chosen port; the visa is stamped into the passport (about 1.5x1.5 inch stamp). One printed copy, black and white is fine.",
+    "also_needed_at_border": [
+      "printed approval letter",
+      "same passport",
+      "tourist: hotel booking and return ticket (as uploaded)"
+    ]
+  },
+  "refusal_and_changes": "All details can be edited before payment via Manage Application > Continue Application. After payment nothing can be changed, including visa type. A wrong approval letter cannot be corrected; file a new application. No refunds under any circumstances. Rejection reasons are not given; can re-apply online or at an embassy.",
+  "sources": [
+    "https://evisa.moip.gov.mm/",
+    "https://evisa.moip.gov.mm/assets/jsondata/faq.json",
+    "https://evisa.moip.gov.mm/assets/jsondata/announcement.json",
+    "https://tourism.gov.mm/en/e-visa",
+    "https://myanmarcgla.org/index.php/visa/e-visa",
+    "https://www.myanmargeneva.org/announcement-2/ (via existing country file, India VOA pilot)"
+  ],
+  "unverified": [
+    "Whether India is on the 54-country Business eVisa list today; the official notice page (/notice/business) loads from a locked API and the :80 mirror timed out. Existing country file says yes.",
+    "Exact photo dimensions and background colour; 4.6x3.8 cm is a third-party hint (visaatlas.org).",
+    "Accommodation Type dropdown options and Port of Entry list as shown in the form (loaded from an API that returned 'Unauthorized client').",
+    "Transaction fee charged by Galaluz Pte Ltd and whether Indian cards are accepted.",
+    "Whether ports beyond the 4 in the portal FAQ (Tachileik, Myawaddy, Tamu, Rih Khaw Dar per Consulate LA) are currently open to eVisa holders.",
+    "The form code has default amounts '5.00 USD' (tourist) and '7.00 USD' (business) in the payment step; probably placeholders, real fee comes from the server. Official fee pages say USD 50 / 70."
+  ]
+}

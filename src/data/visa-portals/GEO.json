@@ -1,0 +1,605 @@
+{
+  "iso3": "GEO",
+  "researched_on": "2026-12-24",
+  "portal": {
+    "name": "Georgia e-Visa Portal (Ministry of Foreign Affairs of Georgia)",
+    "url": "https://www.evisa.gov.ge/GeoVisa/en/VisaApp",
+    "official_evidence": "Georgian MFA embassy page https://armenia.mfa.gov.ge/en/eVisa-portal points to evisa.gov.ge; the portal's About page says 'Ministry of Foreign Affairs of Georgia has launched e-Visa portal' and warns 'The Ministry is not related to any private company offering services for submitting applications for Georgian e-Visa' (https://www.evisa.gov.ge/GeoVisa/en/Home/AboutVisa). .gov.ge government domain.",
+    "scam_lookalikes": [],
+    "account_required": false,
+    "captcha": true,
+    "languages": [
+      "en",
+      "ka",
+      "es",
+      "fr",
+      "zh"
+    ]
+  },
+  "third_party_filing": {
+    "allowed": "unclear",
+    "evidence": "No clause forbids it. The form has a 'ByRepresentative' checkbox ('Check the box if application is submitted by representative') with 'Relationship to the applicant' (ConnectionToRepresentativeID) and the representative's first name, last name and passport number (form model in https://www.evisa.gov.ge/GeoVisa/en/VisaApp). The page script makes it mandatory for applicants under 18, so it looks aimed at parents/guardians; whether an agency may tick it for an adult is not stated. FAQ: 'Should the card be under my name? No. The card does not have to be under your name.' (https://www.evisa.gov.ge/GeoVisa/en/Home/FAQ). About page: 'The Ministry is not related to any private company offering services for submitting applications for Georgian e-Visa. Therefore the Ministry cannot be responsible for any misuse of information or failure of service on their side.' FAQ also: 'Only an applicant himself/herself or a legal representative is entitled to get information on visa issuance or denial.'",
+    "applicant_declaration": "Terms & Conditions step checkboxes (exact model labels): 'I can prove that I hold a return ticket, hotel reservation and at least 50 $ per each day of my stay'; 'I hold a valid supporting document (Schengen or other visa from any OECD member country)'; 'My passport covers the period that I will be staying in Georgia'; 'I'm travelling for the purpose of tourism or business'; 'I am aware that applying for e-Visa from the territory of Georgia is the ground for refusal.'; 'My travel document/passport validity extends at least three months after validity of Georgian Visa.'; 'I can prove at the border that I have sufficient funds to cover all the costs associated with my travel to Georgia including funds for financing accompanying me minors and persons under guardianship or custody.'; 'I fully acknowledge that submission of any false document/information may become the ground for visa/entry refusal.'; 'I fully acknowledge that I am responsible for determining the date from which I will have a right to enter Georgia'; 'I confirm that I meet each and every one of the conditions listed above'; 'I confirm that I meet conditions for crossing the Georgian Border. I understand that if I fail to provide documents required for crossing the Georgian border I will be refused to enter Georgia.' Step 1 also: 'I confirm that I have read and understood terms and conditions for entering territory Georgia.'"
+  },
+  "payment": {
+    "methods": [
+      "Visa / MasterCard debit or credit card (state fee, after email verification)",
+      "Separate DuVerify payment of USD 15 per applicant (method not documented on the portal)"
+    ],
+    "currency": "USD",
+    "surcharge": "2% service fee on the USD 20 state fee (FAQ: '20 USD + 2% service fee'); plus mandatory DuVerify step 'Additional fees of 15USD per applicant'. Total about USD 35.40.",
+    "indian_cards_work": "unknown",
+    "refundable": "'If my e-Visa application is denied, will my payment be refunded? No. e-Visa fee is not refundable.' (https://www.evisa.gov.ge/GeoVisa/en/Home/FAQ)"
+  },
+  "products": [
+    {
+      "visa_product_id": "geo-evisa-30d",
+      "official_name": "Georgian e-Visa (short-term, purpose Tourism)",
+      "fee": "USD 20 + 2% service fee + USD 15 DuVerify",
+      "entries": "single",
+      "max_stay_days": 30,
+      "validity": "120 days (portal CheckCountry for INDIA: VisaAllDays 120, VisaInCountryDays 30, NumberOfEntriesText 'Single', CanChangeNumberOfEntries false)",
+      "processing": "'not less then 5 working days' (FAQ); C5 note says up to 5, extendable to 10 working days",
+      "express": "none",
+      "eligibility": "Indian ordinary passport: CanGetVisa true. Indians who hold a valid visa/residence permit of a listed country (US, UK, Schengen states, GCC, Japan, Korea, Australia, Canada, NZ, Israel etc. - the 'supporting document' list) are routed out of the e-visa flow because they do not need a visa (CheckSupportingDocumentIsFilled true).",
+      "matches_our_product": true,
+      "notes": "Must apply from outside Georgia. Passport must be valid 3 months beyond the visa's validity (i.e. beyond the 120-day window)."
+    },
+    {
+      "visa_product_id": "geo-evisa-365d-multiple",
+      "official_name": "C5 e-Visa 'Tourism up to 1 year' (USD 300)",
+      "fee": "USD 300 (C5) - NOT available to India",
+      "entries": "single for those eligible (NumberOfEntriesC5 1)",
+      "max_stay_days": null,
+      "validity": "up to one year",
+      "processing": "up to 5 working days, extendable to 10",
+      "express": "none",
+      "eligibility": "CheckCountry for INDIA returns CanGetC5Visa false, FeeForC5Visa empty; the 'Tourism up to 1 year' option is removed for Indian applicants.",
+      "matches_our_product": false,
+      "notes": "No 365-day multiple-entry e-visa exists for Indians on evisa.gov.ge. Indian e-visa is fixed at 120-day validity / 30-day stay / single entry. Recommend closing this corridor."
+    },
+    {
+      "visa_product_id": "geo-biz-evisa-90d-multiple",
+      "official_name": "Georgian e-Visa, purpose 'Business/Professional'",
+      "fee": "USD 20 + 2% service fee + USD 15 DuVerify",
+      "entries": "single",
+      "max_stay_days": 30,
+      "validity": "120 days (same country-level parameters as tourism)",
+      "processing": "not less than 5 working days",
+      "express": "none",
+      "eligibility": "Indian ordinary passport; purpose 'Business/Professional' (VisaType 2). For countries with AdditionalDocuments=true the business purpose asks for a company 'Registry Statement' instead of a bank statement.",
+      "matches_our_product": false,
+      "notes": "The portal gives Indians single entry and a 30-day stay whatever the purpose (CanChangeNumberOfEntries false). A 90-day multiple-entry business e-visa does not exist for Indians; that would need a consular C-visa via the embassy/VFS. Could be re-labelled 'geo-biz-evisa-30d' at the same price as tourism."
+    }
+  ],
+  "passport_rules": {
+    "validity_months_after_arrival": null,
+    "blank_pages": 2,
+    "notes": "FAQ: validity 'shall extend at least for 3 months after the validity period of requested Georgian visa' (with 120-day validity that is about 7 months from the visa start date); 'not less then 2 free pages'; 'should not be damaged and should not include unofficial remarks'; 'it should be issued within the previous 10 years'. Ordinary passport only for this product."
+  },
+  "photo_spec": {
+    "size": null,
+    "pixels": null,
+    "max_kb": null,
+    "background": "plain, light (not stated exactly on the portal)",
+    "format": [],
+    "other": "Official FAQ: taken within 6 months, current appearance; face the camera directly (no profile); head 50%-70% of image height from top of hair to chin; head covering only if worn daily for religious reasons, full face visible, no shadows; child must be alone in the photo; no copies of photos from licences/documents; 'Snapshots, magazine photos, low-resolution vending machine photos, mobile device photos or full-length photos are not acceptable.' File format/size limits are shown only on the upload step (not verified)."
+  },
+  "documents": [
+    {
+      "kind": "photograph",
+      "label": "Photo",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "See photo_spec. Uploaded as 'Photo' (PhotoPath).",
+      "source": "https://www.evisa.gov.ge/GeoVisa/en/Home/FAQ"
+    },
+    {
+      "kind": "passport_bio_page",
+      "label": "Passport scanned in a single PDF",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Pre-upload notice says 'Passport scanned in a single PDF.' Data page must show surname, given names, photo, DOB, place of birth, validity, issuing authority, number.",
+      "source": "https://www.evisa.gov.ge/GeoVisa/en/VisaApp"
+    },
+    {
+      "kind": "supporting_visa_or_residence_permit",
+      "label": "Copy of supporting visa / residence permit (only if you hold one)",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Only if the traveller has a valid visa/residence permit of a listed country; but holding one usually means no Georgian visa is needed at all.",
+      "source": "https://www.evisa.gov.ge/GeoVisa/en/VisaApp"
+    },
+    {
+      "kind": "hotel_booking",
+      "label": "Proof of accommodation",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Hotel booking or rental agreement for the whole stay, or proof of real estate. Upload row shown only when the country flag AdditionalDocuments is true (false for India); must still be carried to the border.",
+      "source": "https://www.evisa.gov.ge/GeoVisa/en/Home/FAQ"
+    },
+    {
+      "kind": "return_ticket",
+      "label": "Round flight ticket",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Two-way ticket reservation. Upload only if AdditionalDocuments true (false for India); carry at border.",
+      "source": "https://www.evisa.gov.ge/GeoVisa/en/VisaApp"
+    },
+    {
+      "kind": "travel_insurance",
+      "label": "Travel / health insurance",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Step 1 checkbox 'I have valid travel insurance.' Law of Georgia 'On Tourism': from 1 Jan 2026 every foreign tourist must hold health and accident insurance with cover of at least GEL 30,000 for the whole stay, valid in all Georgia (Georgian or foreign insurer); checked at the border. Upload only if AdditionalDocuments true.",
+      "source": "https://switzerland.mfa.gov.ge/en/news/370174-saqartveloshi-mogzaurobis-msurvelta-sakuradghebod"
+    },
+    {
+      "kind": "bank_statement",
+      "label": "Proof of financial means",
+      "required": false,
+      "applies_to": [
+        "geo-evisa-30d"
+      ],
+      "spec": "Bank statement of last 3 months, employer reference with position and income, real-estate proof, or dated signed sponsor letter. Declaration requires at least USD 50 per day. Upload only if AdditionalDocuments true; carry at border.",
+      "source": "https://www.evisa.gov.ge/GeoVisa/en/Home/FAQ"
+    },
+    {
+      "kind": "company_registry_statement",
+      "label": "Company registry statement (business purpose)",
+      "required": false,
+      "applies_to": [
+        "geo-biz-evisa-90d-multiple"
+      ],
+      "spec": "Form model 'RegistryStatement'; shown for Business/Professional when AdditionalDocuments true.",
+      "source": "https://www.evisa.gov.ge/GeoVisa/en/VisaApp"
+    },
+    {
+      "kind": "invitation_letter",
+      "label": "Proof of travel purpose",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Invitation, letter from nominating organisation or other document proving the purpose; in English or Georgian. Carry at border.",
+      "source": "https://www.evisa.gov.ge/GeoVisa/en/Home/FAQ"
+    }
+  ],
+  "portal_questions": [
+    {
+      "section": "Citizenship/Country",
+      "question": "Citizenship/Country",
+      "type": "country",
+      "options": [
+        "INDIA (id 443)"
+      ],
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": "Select per passport."
+    },
+    {
+      "section": "Citizenship/Country",
+      "question": "Type of Travel Document/Passport",
+      "type": "choice",
+      "options": [
+        "Diplomatic",
+        "Ordinary",
+        "Service/Special/Official",
+        "Travel Document for Stateless Person"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Always 'Ordinary'."
+    },
+    {
+      "section": "Citizenship/Country",
+      "question": "Purpose of visit",
+      "type": "choice",
+      "options": [
+        "Tourism",
+        "Business/Professional",
+        "Visiting friends and relatives",
+        "Study and Training less than 90 days",
+        "Health and medical care",
+        "Religion/Pilgrimages",
+        "Tourism up to 1 year"
+      ],
+      "required": true,
+      "maps_to": "travel.purpose",
+      "notes": "'Tourism up to 1 year' (C5) is removed for India."
+    },
+    {
+      "section": "Citizenship/Country",
+      "question": "Insurance: I have valid travel insurance.",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Checkbox; links to Georgian eInsurance/eCover sellers."
+    },
+    {
+      "section": "Citizenship/Country",
+      "question": "I am holder of valid visa and/or residence permit of respective country (if applicable)",
+      "type": "country",
+      "options": [
+        "Not Specified",
+        "Australia",
+        "Austria",
+        "Bahrain",
+        "Belgium",
+        "Bulgaria",
+        "Canada",
+        "Croatia",
+        "Cyprus",
+        "Czech Republic",
+        "Denmark",
+        "Estonia",
+        "Finland",
+        "France",
+        "Germany",
+        "Greece",
+        "Hungary",
+        "Iceland",
+        "Ireland",
+        "Israel",
+        "Italy",
+        "Japan",
+        "Korea, Republic",
+        "Kuwait",
+        "Latvia",
+        "Liechtenstein",
+        "Lithuania",
+        "Luxembourg",
+        "Malta",
+        "Netherlands",
+        "New Zealand",
+        "Norway",
+        "Oman",
+        "Poland",
+        "Portugal",
+        "Qatar",
+        "Romania",
+        "Saudi Arabia",
+        "Slovak Republic",
+        "Slovenia",
+        "Spain",
+        "Sweden",
+        "Switzerland",
+        "United Arab Emirates",
+        "United Kingdom",
+        "USA"
+      ],
+      "required": false,
+      "maps_to": null,
+      "notes": "Leave 'Not Specified' if none. If set, the traveller likely does not need a visa and the flow ends."
+    },
+    {
+      "section": "Citizenship/Country",
+      "question": "Security verification (captcha text)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Image captcha, refreshes every 60 s."
+    },
+    {
+      "section": "Citizenship/Country",
+      "question": "I confirm that I have read and understood terms and conditions for entering territory Georgia.",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Opens 'Border cross info' modal."
+    },
+    {
+      "section": "Travel Information",
+      "question": "Select the date of intended arrival to Georgia",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "travel.arrival_date",
+      "notes": "dd/mm/yyyy datepicker. No departure date or address asked."
+    },
+    {
+      "section": "Terms&Conditions",
+      "question": "I can prove that I hold a return ticket, hotel reservation and at least 50 $ per each day of my stay",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Terms&Conditions",
+      "question": "I hold a valid supporting document (Schengen or other visa from any OECD member country)",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Exact handling for travellers without one not verified."
+    },
+    {
+      "section": "Terms&Conditions",
+      "question": "My passport covers the period that I will be staying in Georgia",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Terms&Conditions",
+      "question": "I'm travelling for the purpose of tourism or business",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Terms&Conditions",
+      "question": "I am aware that applying for e-Visa from the territory of Georgia is the ground for refusal.",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Terms&Conditions",
+      "question": "My travel document/passport validity extends at least three months after validity of Georgian Visa.",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Terms&Conditions",
+      "question": "I can prove at the border that I have sufficient funds to cover all the costs associated with my travel to Georgia ...",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Terms&Conditions",
+      "question": "I fully acknowledge that submission of any false document/information may become the ground for visa/entry refusal.",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Terms&Conditions",
+      "question": "I fully acknowledge that I am responsible for determining the date from which I will have a right to enter Georgia",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Terms&Conditions",
+      "question": "I confirm that I meet each and every one of the conditions listed above",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Terms&Conditions",
+      "question": "I confirm that I meet conditions for crossing the Georgian Border...",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Personal Information",
+      "question": "First name (Given Name)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.given_names",
+      "notes": "Latin letters and spaces only, max 100. Middle name goes here after the given name. Single-part names go in surname."
+    },
+    {
+      "section": "Personal Information",
+      "question": "Last name (Surname)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.surname",
+      "notes": "Latin letters only, max 100."
+    },
+    {
+      "section": "Personal Information",
+      "question": "Document number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_number",
+      "notes": "Alphanumeric only."
+    },
+    {
+      "section": "Personal Information",
+      "question": "Expiration date of Travel Document/Passport",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_expiry_date",
+      "notes": "dd/mm/yyyy"
+    },
+    {
+      "section": "Personal Information",
+      "question": "Sex",
+      "type": "choice",
+      "options": [
+        "Male",
+        "Female"
+      ],
+      "required": true,
+      "maps_to": "applicant.sex",
+      "notes": "Radio"
+    },
+    {
+      "section": "Personal Information",
+      "question": "Date of Birth",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.date_of_birth",
+      "notes": "If under 18, representative or companion block becomes mandatory."
+    },
+    {
+      "section": "Personal Information",
+      "question": "Email",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.email",
+      "notes": "Verification link valid 1 hour; payment and e-visa go here. Use an Earth Visa-controlled mailbox per application."
+    },
+    {
+      "section": "Personal Information",
+      "question": "Application submitted by representative (checkbox) + Relationship to the applicant + representative first name, last name, passport number",
+      "type": "choice",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Relationship option list not seen (it appears on the server-rendered step). Mandatory for minors."
+    },
+    {
+      "section": "Personal Information",
+      "question": "Travelling With Companion (checkbox) + per companion: Relationship to the accompanying person, first name, last name, passport number (up to 10)",
+      "type": "choice",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Optional; FAQ advises listing companions for joint examination. Relationship options not seen."
+    },
+    {
+      "section": "Personal Information",
+      "question": "Upload: Photo",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.photograph",
+      "notes": null
+    },
+    {
+      "section": "Personal Information",
+      "question": "Upload: Passport Scan",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.passport_bio_page",
+      "notes": "Single PDF"
+    },
+    {
+      "section": "Personal Information",
+      "question": "Upload: Supporting Document Scan",
+      "type": "file",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Only if a supporting visa/permit was declared"
+    },
+    {
+      "section": "Personal Information",
+      "question": "Upload: Two Way Ticket / Hotel Reservation / Travel Insurance / Bank Statement (tourism) or Registry Statement (business)",
+      "type": "file",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Rows shown only if the country flag AdditionalDocuments is true; it is false for INDIA as of 2026-12-24, so these are probably not asked. Confirm live."
+    },
+    {
+      "section": "Verification",
+      "question": "Email verification link (click within 1 hour) then card payment within 5 hours",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Missing either deadline cancels the application."
+    }
+  ],
+  "entry_ports": {
+    "must_choose": false,
+    "list": [],
+    "notes": "No entry port is asked. Any Georgian border crossing point."
+  },
+  "steps_for_traveller": [
+    "Fill in your details in the app",
+    "Buy Georgia travel insurance (GEL 30,000 cover)",
+    "We file it on Georgia's e-Visa portal",
+    "You complete a quick DuVerify identity check",
+    "Georgia decides in about 5 working days",
+    "Your e-visa PDF arrives by email",
+    "Print it and carry insurance, hotel, ticket"
+  ],
+  "filing_playbook": [
+    "1. Open https://www.evisa.gov.ge/GeoVisa/en/VisaApp (only this domain). Click CONTINUE on the 'List of Necessary Documents' notice.",
+    "2. Step 'Citizenship/Country': Citizenship/Country = INDIA; Type of Travel Document = Ordinary; Purpose of visit = Tourism (geo-evisa-30d) or Business/Professional (business). Tick 'I have valid travel insurance.' only if the traveller has a compliant policy (min GEL 30,000). Leave the supporting visa/residence permit field 'Not Specified' unless the traveller holds one (if they do, tell them they may not need a visa at all).",
+    "3. Type the captcha (refreshes every 60 s), tick 'I confirm that I have read and understood terms...', click NEXT. The portal confirms India is e-visa eligible with 120 days validity / 30 days stay / single entry.",
+    "4. Step 'Travel Information': arrival date = travel.arrival_date (dd/mm/yyyy).",
+    "5. Step 'Terms&Conditions': tick each declaration only if true for the traveller (return ticket + hotel + USD 50/day, passport covers stay, purpose, not in Georgia, passport valid 3 months after visa, funds, false-info warning, entry-date responsibility, meets conditions, border conditions).",
+    "6. Step 'Personal Information': First name = applicant.given_names (add middle name after a space); Last name = applicant.surname; Document number = applicant.passport_number; Expiration date = applicant.passport_expiry_date; Sex = applicant.sex; Date of Birth = applicant.date_of_birth; Email = an Earth Visa-controlled mailbox for this application. Only use the representative block for minors (parent details). Add companions if a family is filed together (each still needs their own application).",
+    "7. Upload Photo (documents.photograph) and Passport Scan as ONE PDF (documents.passport_bio_page). Upload any extra rows the portal shows (ticket, hotel, insurance, bank statement / registry statement) from the traveller's documents.",
+    "8. Submit. Open the verification email and click the link within 1 HOUR (else the application is cancelled). Use 'Resend' if it does not arrive; check spam.",
+    "9. Pay the state fee (USD 20 + 2%) by Visa/MasterCard within 5 HOURS of the payment email. The card does not need to be in the traveller's name. Save the payment confirmation email (no invoice is issued).",
+    "10. Within 24 HOURS complete the DuVerify application from the link emailed (USD 15 per applicant). This step may need the traveller's own live identity check - arrange a call/app session with them in advance (not verified).",
+    "11. Wait at least 5 working days. Status/decision comes by email. The approved e-visa is a PDF sent by email; download, check every field against the passport, send to the traveller.",
+    "12. If any detail is wrong after submission, it cannot be edited: file a new application (and pay again)."
+  ],
+  "after_approval": {
+    "result_document": "Georgian e-Visa (PDF)",
+    "delivered_by": "email",
+    "print_required": true,
+    "on_arrival": "Show passport and printed e-visa at the Georgian border; the details are checked and wrong details make the e-visa invalid. Officers may ask for the supporting documents.",
+    "also_needed_at_border": [
+      "health/accident insurance min GEL 30,000 for the whole stay",
+      "proof of accommodation",
+      "return ticket",
+      "proof of funds (about USD 50/day)",
+      "proof of travel purpose"
+    ]
+  },
+  "refusal_and_changes": "No edits after submission: 'You must create a new e-Visa application.' Fee not refunded on refusal, mistakes or non-use. Reapply with a new application. Each traveller (including children) needs their own application.",
+  "sources": [
+    "https://www.evisa.gov.ge/GeoVisa/en/VisaApp",
+    "https://www.evisa.gov.ge/GeoVisa/en/VisaApp/CheckCountry?countryid=443",
+    "https://www.evisa.gov.ge/GeoVisa/en/Home/FAQ",
+    "https://www.evisa.gov.ge/GeoVisa/en/Home/AboutVisa",
+    "https://armenia.mfa.gov.ge/en/eVisa-portal",
+    "https://switzerland.mfa.gov.ge/en/news/370174-saqartveloshi-mogzaurobis-msurvelta-sakuradghebod",
+    "https://www.mfa.gr/missionsabroad/en/georgia-en/news/mandatory-health-insurance-for-tourists-entering-georgia-from-january-2026.html",
+    "https://visafoto.com/georgia/e-visa-guide (third-party hint only: DuVerify sequence)"
+  ],
+  "unverified": [
+    "Steps 2-4 of the form are server-rendered after the captcha; labels above come from the page's form model and validation messages, not from viewing those steps. Option lists for 'Relationship to the applicant' and companion relationship were not seen.",
+    "Whether India's AdditionalDocuments=false really hides the ticket/hotel/insurance/bank upload rows (read from portal JS, not seen live).",
+    "Photo file format, pixel size and max KB on the upload step - not published on the FAQ.",
+    "DuVerify: who operates it, what it asks (likely passport + selfie/liveness of the traveller) and payment methods - only the portal notice 'Complete DuVerify application(Additional fees of 15USD per applicant is applicable) within 24 hours(link to the Duverify will be sent by email)' is official.",
+    "Whether Indian-issued Visa/Mastercard cards are accepted by the payment gateway (FAQ says Visa/MasterCard, no country restriction stated).",
+    "Whether an agency may tick 'submitted by representative' for an adult; no explicit rule found.",
+    "Whether a business purpose changes days/entries for India (CheckCountry is country-level and says 30 days, single, entries cannot change)."
+  ]
+}

@@ -1,0 +1,581 @@
+{
+  "iso3": "HKG",
+  "researched_on": "2026-12-24",
+  "portal": {
+    "name": "Pre-arrival Registration for Indian Nationals (Hong Kong Immigration Department, via GovHK e-services)",
+    "url": "https://www.gov.hk/en/apps/immdes2indianparreg.htm",
+    "official_evidence": "Linked from the ImmD page https://www.immd.gov.hk/eng/services/visas/pre-arrival_registration_for_indian_nationals.html and Guidance Notes ID(E) 1023. The gov.hk page redirects to eservices.es2.immd.gov.hk / webapp.es2.immd.gov.hk/applies2-client/i-par-reg/. All are .gov.hk / immd.gov.hk hosts.",
+    "scam_lookalikes": [
+      "ImmD FAQ Q19: 'there are agents / websites claiming that they can assist Indian nationals to obtain PAR and impose a charge... The Immigration Department has NOT appointed or authorised any agent / website'. No specific domains named."
+    ],
+    "account_required": false,
+    "captcha": true,
+    "languages": [
+      "en",
+      "zh-HK",
+      "zh-CN"
+    ]
+  },
+  "third_party_filing": {
+    "allowed": "yes",
+    "evidence": "The registration form's confirm step offers 'I apply for pre-arrival registration on behalf of the registrant.', asking for 'My name', 'My relationship with registrant', 'My address', 'My contact telephone number' (webapp.es2.immd.gov.hk/applies2-client/i-par-reg/assets/i18n/parind/en-US.json). FAQ Q19: 'Whether you choose to apply for PAR by yourself or through a third party, your application must still be lodged via the designated GovHK website... No one can guarantee success... The Immigration Department has NOT appointed or authorised any agent / website to handle applications for PAR on its behalf.' Allowed, but agents are unendorsed and must not imply they are official or that they improve chances.",
+    "applicant_declaration": "Proxy: 'I have obtained prior consent from the registrant in applying for pre-arrival registration on his/her behalf.' 'I confirm that the above information is correct. I also understand that incorrect information or information inconsistent with the registrant's India passport will render the registrant's pre-arrival registration invalid. As a result, the registrant will be refused boarding of a conveyance...' 'I understand that any person who knowingly and wilfully makes a statement or gives information which he/she knows to be false or does not believe to be true may be liable for prosecution under the Laws of Hong Kong.'"
+  },
+  "payment": {
+    "methods": [],
+    "currency": "HKD",
+    "surcharge": "None - 'PAR is free of charge.'",
+    "indian_cards_work": "yes",
+    "refundable": "Not applicable (free)"
+  },
+  "products": [
+    {
+      "visa_product_id": "hkg-eta-14d-multiple",
+      "official_name": "Pre-arrival Registration for Indian Nationals (PAR). Result: 'Notification Slip for Pre-arrival Registration for Indian Nationals'",
+      "fee": "Free (HKD 0)",
+      "entries": "multiple",
+      "max_stay_days": 14,
+      "validity": "6 months from registration; multiple visits, up to 14 days each. You can enter on the last day of validity and still get up to 14 days.",
+      "processing": "Instant - 'the result will be made known instantly'",
+      "express": null,
+      "eligibility": "Indian passport valid 6+ months. Visit or transit up to 14 days. Not needed for direct airside transit, diplomatic/official passports, e-Channel frequent-visitor enrolees, or holders of an HK visa. All ages, each person individually. If registration fails, a visa is needed (about 4 weeks, applied directly to ImmD; Chinese missions won't accept it).",
+      "matches_our_product": true,
+      "notes": "It is not called an ETA. It is a free registration, not a visa. Nothing is uploaded and there is no photo. A new PAR can't be made while one is valid. A new passport or changed particulars needs a new PAR. Visitors may not work, do business or study."
+    }
+  ],
+  "passport_rules": {
+    "validity_months_after_arrival": 6,
+    "blank_pages": null,
+    "notes": "'holds an Indian passport valid for at least six months' (at registration). The same passport used for PAR must be presented. Blank-page rule not stated."
+  },
+  "photo_spec": {
+    "size": null,
+    "pixels": null,
+    "max_kb": null,
+    "background": null,
+    "format": [],
+    "other": "No photo required. FAQ Q16: 'You are not required to provide or upload any document when applying for PAR.'"
+  },
+  "documents": [
+    {
+      "kind": "none_uploaded",
+      "label": "No uploads",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "FAQ Q16: no supporting documents",
+      "source": "https://webapp.es2.immd.gov.hk/applies2-client/static/faq/i-par-reg/en-US/i-par-reg-faq.html"
+    },
+    {
+      "kind": "notification_slip",
+      "label": "Printed and signed notification slip",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Printed on blank white A4 and signed by the registrant (or a parent/guardian if under 16) after checking it matches the passport. Shown at boarding and on arrival.",
+      "source": "https://www.immd.gov.hk/pdforms/ID(E)1023.pdf"
+    },
+    {
+      "kind": "return_ticket",
+      "label": "Onward/return ticket",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Normal immigration requirement, unless in transit to Mainland China or Macao",
+      "source": "https://www.immd.gov.hk/pdforms/ID(E)1023.pdf para 14"
+    }
+  ],
+  "portal_questions": [
+    {
+      "section": "Start",
+      "question": "To proceed with pre-arrival registration, please select your nationality below: Nationality",
+      "type": "country",
+      "options": [
+        "India"
+      ],
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": "Then confirm 'I confirm that my selected nationality is India.'"
+    },
+    {
+      "section": "Start",
+      "question": "I have read, understood and agree to the Guidance Notes (including the Statement of Purpose thereon).",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Start",
+      "question": "Declaration: I have read and agree to the above Copyright Notice, Privacy Policy, Statement of Purpose and Disclaimer.",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Part A: Information of registrant",
+      "question": "Name - Surname in English",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.surname",
+      "notes": "Must match the passport exactly. Leave blank if the passport has no surname (common for Indian passports with only a given name)."
+    },
+    {
+      "section": "Part A: Information of registrant",
+      "question": "Name - Given name in English",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.given_names",
+      "notes": "Full given names as in the passport"
+    },
+    {
+      "section": "Part A: Information of registrant",
+      "question": "Is there any alias in English on your passport?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Mandatory per ImmD FAQ Q10 (alias). If Yes: 'Alias surname in English (as shown on passport, if any)', 'Alias given name in English'."
+    },
+    {
+      "section": "Part A: Information of registrant",
+      "question": "Have you ever been known by any other names?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": false,
+      "maps_to": null,
+      "notes": "If Yes: Surname in English / Given name in English. Not in FAQ Q10 mandatory list: 'You should also provide other information in the non-mandatory fields as far as possible.' Exact required flag not verified."
+    },
+    {
+      "section": "Part A: Information of registrant",
+      "question": "Sex",
+      "type": "choice",
+      "options": [
+        "Male",
+        "Female"
+      ],
+      "required": true,
+      "maps_to": "applicant.sex",
+      "notes": "Mandatory per ImmD FAQ Q10"
+    },
+    {
+      "section": "Part A: Information of registrant",
+      "question": "Marital status",
+      "type": "choice",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Mandatory per ImmD FAQ Q10. Options not captured. Not in our form."
+    },
+    {
+      "section": "Part A: Information of registrant",
+      "question": "Date of birth (DD MMM YYYY)",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.date_of_birth",
+      "notes": "If the passport shows only the year, choose '--' and '---' for day and month"
+    },
+    {
+      "section": "Part A: Information of registrant",
+      "question": "Place of birth (as shown on passport)",
+      "type": "choice",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.place_of_birth",
+      "notes": "Dropdown of Indian districts/cities, 'Other district/city in India (Please specify below)' or 'Place outside India (please specify below)'. Must match the passport text."
+    },
+    {
+      "section": "Part A: Information of registrant",
+      "question": "Is your residential address in India?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "maps_to": "applicant.country_of_residence_iso3",
+      "notes": "Mandatory per ImmD FAQ Q10 (residential address)"
+    },
+    {
+      "section": "Part A: Information of registrant",
+      "question": "Residential address in India (District / City) or Residential address other than India (District / Country)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Our form has no home address. Collect at least city/district."
+    },
+    {
+      "section": "Part A: Information of registrant",
+      "question": "Contact telephone number (Country code / Area code / Telephone number / Ext)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.phone_e164",
+      "notes": "Mandatory per ImmD FAQ Q10"
+    },
+    {
+      "section": "Part B: Information of passport (as shown on your passport)",
+      "question": "Passport number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_number",
+      "notes": "Mandatory per ImmD FAQ Q10"
+    },
+    {
+      "section": "Part B: Information of passport (as shown on your passport)",
+      "question": "Re-input passport number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_number",
+      "notes": null
+    },
+    {
+      "section": "Part B: Information of passport (as shown on your passport)",
+      "question": "Place of issue of passport (Issued in India / Issued outside India)",
+      "type": "choice",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_place_of_issue",
+      "notes": "Mandatory per ImmD FAQ Q10. Then pick the issuing place (e.g. passport office city) from a list."
+    },
+    {
+      "section": "Part B: Information of passport (as shown on your passport)",
+      "question": "Date of issue",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_issue_date",
+      "notes": "Mandatory per ImmD FAQ Q10"
+    },
+    {
+      "section": "Part B: Information of passport (as shown on your passport)",
+      "question": "Date of expiry",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_expiry_date",
+      "notes": "Mandatory per ImmD FAQ Q10. Must be valid 6+ months."
+    },
+    {
+      "section": "Part C: Previous travels to the HKSAR",
+      "question": "Any previous travels to the HKSAR within the past three years?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": false,
+      "maps_to": null,
+      "notes": "If Yes: 'Month/year of last three travels' and 'Please state the passport number of the Indian passport(s) you have previously used to visit the HKSAR'. Not in FAQ Q10 mandatory list: 'You should also provide other information in the non-mandatory fields as far as possible.' Exact required flag not verified."
+    },
+    {
+      "section": "Part D: Previous visits to foreign countries/regions",
+      "question": "Any previous visits to foreign countries/territories within the past three years?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": false,
+      "maps_to": null,
+      "notes": "If Yes: 'Name of country/territory visited and month/year of visit (the latest five countries/territories within the past three years, if applicable)'. Not in FAQ Q10 mandatory list: 'You should also provide other information in the non-mandatory fields as far as possible.' Exact required flag not verified."
+    },
+    {
+      "section": "Part E: Occupation",
+      "question": "Employment sector",
+      "type": "choice",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Options not captured. Not in FAQ Q10 mandatory list: 'You should also provide other information in the non-mandatory fields as far as possible.' Exact required flag not verified."
+    },
+    {
+      "section": "Part E: Occupation",
+      "question": "Name of company / employer / school",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Not in FAQ Q10 mandatory list: 'You should also provide other information in the non-mandatory fields as far as possible.' Exact required flag not verified."
+    },
+    {
+      "section": "Part E: Occupation",
+      "question": "Address of office / school (District / City)",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Not in FAQ Q10 mandatory list: 'You should also provide other information in the non-mandatory fields as far as possible.' Exact required flag not verified."
+    },
+    {
+      "section": "Part E: Occupation",
+      "question": "Contact telephone number of company / employer / school",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Not in FAQ Q10 mandatory list: 'You should also provide other information in the non-mandatory fields as far as possible.' Exact required flag not verified."
+    },
+    {
+      "section": "Part F: Details of coming visit",
+      "question": "Month/year of arrival",
+      "type": "date",
+      "options": null,
+      "required": false,
+      "maps_to": "travel.arrival_date",
+      "notes": "Month/year only. Not in FAQ Q10 mandatory list: 'You should also provide other information in the non-mandatory fields as far as possible.' Exact required flag not verified."
+    },
+    {
+      "section": "Part F: Details of coming visit",
+      "question": "Proposed duration of stay (days)",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Max 14. Compute from travel.departure_date - travel.arrival_date. Not in FAQ Q10 mandatory list: 'You should also provide other information in the non-mandatory fields as far as possible.' Exact required flag not verified."
+    },
+    {
+      "section": "Part F: Details of coming visit",
+      "question": "Purpose of visit",
+      "type": "choice",
+      "options": null,
+      "required": false,
+      "maps_to": "travel.purpose",
+      "notes": "Options not captured. Not in FAQ Q10 mandatory list: 'You should also provide other information in the non-mandatory fields as far as possible.' Exact required flag not verified."
+    },
+    {
+      "section": "Part F: Details of coming visit",
+      "question": "Fund available for travel to the HKSAR in HK dollars (including cost of accommodation)",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Not in our form. Not in FAQ Q10 mandatory list: 'You should also provide other information in the non-mandatory fields as far as possible.' Exact required flag not verified."
+    },
+    {
+      "section": "Part F: Details of coming visit",
+      "question": "Address of accommodation (Room/Flat, Floor, Block, Building/Phase/Hotel, Street no. & name, Estate/Village, District, Area: Hong Kong Island / Kowloon / New Territories / Outlying Islands)",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": "stay.address",
+      "notes": "Use stay.name as Building/Phase/Hotel. Uses a GovHK address lookup."
+    },
+    {
+      "section": "Part F: Details of coming visit",
+      "question": "Hotel reservation number, if any",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Not in our form"
+    },
+    {
+      "section": "Part F: Details of coming visit",
+      "question": "Local connection in the HKSAR: Name of local connection (person or company), Relationship with local connection, Address of local connection, Hong Kong telephone number of local connection (852)",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "FAQ Q18: 'if you have a local connection in the HKSAR, you should fill in the information'"
+    },
+    {
+      "section": "Part G: Others",
+      "question": "Will you experience hardship or difficulty in or after returning to India?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Required flag assumed; not verified"
+    },
+    {
+      "section": "Part G: Others",
+      "question": "Have you ever been refused a visa application by the HKSAR or any other country/territory?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Not in our form"
+    },
+    {
+      "section": "Part G: Others",
+      "question": "Have you ever been refused permission to enter the HKSAR or any other country/territory?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Part G: Others",
+      "question": "Have you ever been deported/removed from the HKSAR or any other country/territory?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Part G: Others",
+      "question": "Have you ever committed or been arrested for any overstaying, illegal immigration or other criminal offence in the HKSAR or any country/territory?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "If yes: 'If yes, have you ever been convicted of the offence(s)?'"
+    },
+    {
+      "section": "Part G: Others",
+      "question": "Do you seek to engage in or have you ever engaged in terrorist activities?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Part H: Identification Question",
+      "question": "Identification Question",
+      "type": "choice",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Pre-defined list (not captured). The answer CANNOT be reset and is needed to reprint the slip. Store it securely per traveller."
+    },
+    {
+      "section": "Part H: Identification Question",
+      "question": "Answer",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "English letters/numerals, not case sensitive"
+    },
+    {
+      "section": "Part I: Validation",
+      "question": "Enter the four capital letters or numerals shown (captcha)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "'To prevent automated submission...'"
+    },
+    {
+      "section": "Step 2: Confirm registration details",
+      "question": "Registrant or proxy: 'I am the registrant.' / 'I apply for pre-arrival registration on behalf of the registrant.'",
+      "type": "choice",
+      "options": [
+        "I am the registrant.",
+        "I apply for pre-arrival registration on behalf of the registrant."
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Earth Visa picks the proxy option"
+    },
+    {
+      "section": "Step 2: Confirm registration details",
+      "question": "(Proxy) My name / My relationship with registrant / My address / My contact telephone number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Earth Visa operator details. Relationship options not captured."
+    },
+    {
+      "section": "Step 2: Confirm registration details",
+      "question": "(Proxy) 'I have obtained prior consent from the registrant in applying for pre-arrival registration on his/her behalf.' + accuracy and prosecution declarations",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "We need recorded traveller consent before filing"
+    }
+  ],
+  "entry_ports": {
+    "must_choose": false,
+    "list": [],
+    "notes": "No entry port asked"
+  },
+  "steps_for_traveller": [
+    "Fill in your details in the app",
+    "We register you on Hong Kong's site",
+    "Result comes instantly, free of charge",
+    "Print the slip on A4 and sign it",
+    "Carry slip and same passport",
+    "Valid 6 months, 14 days per visit"
+  ],
+  "filing_playbook": [
+    "1. Before filing, get recorded consent from the traveller (the proxy declaration requires 'prior consent'). Generate and store an Identification Question answer per traveller: it cannot be reset and is needed to reprint the slip.",
+    "2. Open https://www.gov.hk/en/apps/immdes2indianparreg.htm. It redirects through the ImmD queue (surgecontrolgate) to webapp.es2.immd.gov.hk/applies2-client/i-par-reg/en-US.",
+    "3. Select Nationality = India and confirm. Tick that you agree to the Guidance Notes and the GovHK Copyright/Privacy/Statement of Purpose/Disclaimer. Click Start.",
+    "4. Step 1 Part A: surname and given name exactly as in the passport (leave surname blank if the passport has none), alias question, other names, sex, marital status, DOB (DD MMM YYYY), place of birth (pick the district/city matching the passport, or 'Other ... (Please specify below)'), residential address in India (district/city), and contact phone (country code 91).",
+    "5. Part B: passport number twice, place of issue (Issued in India > city), date of issue, date of expiry. Parts C-F: previous HK travels (last 3 with passport numbers), other countries visited in the last 3 years (latest 5), occupation/employer, arrival month/year, duration (14 or fewer days), purpose, funds in HKD, hotel address (stay.name/stay.address), hotel reservation number, local connection if any. Fill as much as possible.",
+    "6. Part G: answer the 6 background yes/no questions truthfully (from the traveller). Part H: pick the Identification Question and enter the stored answer. Part I: type the 4-character captcha.",
+    "7. Step 2: review everything against the passport. Choose 'I apply for pre-arrival registration on behalf of the registrant.' and fill My name / relationship / address / phone (Earth Visa operator). Tick the consent and accuracy declarations. Click 'Confirm and Submit'. If shown a 'Character inputted by registrant vs interpreted by system' check, confirm or amend.",
+    "8. Step 3: the result is instant. If 'Pre-arrival Registration is successful', download the PDF 'Notification Slip for Pre-arrival Registration for Indian Nationals' and send it to the traveller. Tell them to print it on blank white A4 and sign it. If it says a valid PAR already exists, the traveller already has one; quote the reference to ind_par@immd.gov.hk if needed. If unsuccessful, the traveller needs a visa from ImmD (about 4 weeks); we cannot fix it by refiling the same data.",
+    "9. Status/reprint: validity enquiry at https://www.gov.hk/en/apps/immdes2indianparsenq.htm (or the ImmD mobile app). Reprint at https://www.gov.hk/en/apps/immdes2indianpardenq.htm (passport number + Identification Question + exact answer)."
+  ],
+  "after_approval": {
+    "result_document": "Notification Slip for Pre-arrival Registration for Indian Nationals (PDF)",
+    "delivered_by": "portal download (instant, on screen)",
+    "print_required": true,
+    "on_arrival": "Airlines check the slip and passport before boarding. At HK immigration, present the signed slip + the same passport and fill an Arrival/Departure Card. If admitted, you get a landing slip showing the conditions and limit of stay (up to 14 days). Entry is not guaranteed.",
+    "also_needed_at_border": [
+      "same valid Indian passport used for PAR",
+      "signed A4 printout of the notification slip",
+      "onward/return ticket",
+      "adequate funds",
+      "Arrival/Departure Card"
+    ]
+  },
+  "refusal_and_changes": "Registration can't be edited. If slip data doesn't match the passport it is invalid, so register again with correct data (FAQ Q34). A new PAR is normally blocked while one is valid (FAQ Q22). A new passport or changed particulars require re-registration. If registration is unsuccessful, apply for a visit visa directly to ImmD (about 4 weeks, discretionary). Free, so no refund issue.",
+  "sources": [
+    "https://www.immd.gov.hk/eng/services/visas/pre-arrival_registration_for_indian_nationals.html",
+    "https://www.immd.gov.hk/pdforms/ID(E)1023.pdf",
+    "https://www.immd.gov.hk/eng/forms/forms/id-e-1023.html",
+    "https://www.gov.hk/en/apps/immdes2indianparreg.htm",
+    "https://webapp.es2.immd.gov.hk/applies2-client/i-par-reg/assets/i18n/parind/en-US.json",
+    "https://webapp.es2.immd.gov.hk/applies2-client/i-par-reg/assets/i18n/faq/en-US.json"
+  ],
+  "unverified": [
+    "Dropdown option lists (marital status, place of issue cities, employment sector, purpose of visit, proxy relationship, identification questions). They are loaded from the server at runtime and were not captured. Use the official demo video https://www.youtube.com/watch?v=OLyO76faVS4 or a live (non-submitted) session.",
+    "Which Part C-G fields are mandatory beyond the FAQ Q10 list.",
+    "Exact field order inside each Part (derived from i18n key groups, not the rendered form)."
+  ]
+}

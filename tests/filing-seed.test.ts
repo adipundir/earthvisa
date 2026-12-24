@@ -4,6 +4,7 @@ import { after, describe, test } from "node:test";
 import { SKIP_REASON, TEST_DATABASE_URL, closeDb, completeAnswers, db } from "./helpers/filing";
 import { toInrMinor } from "../scripts/filing/derive-corridors.mjs";
 import { buildEvisaForm } from "../scripts/filing/evisa-form.mjs";
+import { DOCUMENTS, VISA_SPECS, visaSpec } from "../src/lib/filing/visa-specs.mjs";
 import { validateAnswers } from "../src/lib/filing/validate";
 
 interface Derived {
@@ -30,6 +31,23 @@ const run = (args: string[], env: Record<string, string> = {}) =>
 
 const dryRun = (): Derived[] => JSON.parse(run(["--dry-run", "--json"])).corridors;
 
+/** Answers the destination's own questions with a valid value per widget. */
+function fillExtras(uiSchema: { steps: { blocks: unknown[] }[] }, base: Record<string, any>) {
+  const out = structuredClone(base);
+  for (const step of uiSchema.steps) {
+    for (const block of step.blocks as { kind: string; fields?: any[] }[]) {
+      for (const f of block.fields ?? []) {
+        const [section, key] = f.path.split(".");
+        if (section === "documents" || out[section]?.[key] !== undefined) continue;
+        if (f.optional || f.visibleWhen) continue;
+        out[section] ??= {};
+        out[section][key] = f.widget === "choice" ? f.options[0].value : f.widget === "integer" ? 500 : "Sample";
+      }
+    }
+  }
+  return out;
+}
+
 test("toInrMinor converts through USD and rounds UP to Rs 10", () => {
   const rates = { USD: 1, INR: 93.155299, AED: 3.6725 };
   assert.equal(toInrMinor(25, "USD", rates), 233000); // 2328.88 -> 2330
@@ -51,13 +69,13 @@ test("dry run: at least 10 open IND corridors with real government fees", () => 
     assert.equal(c.service_fee_minor, c.channel === "eta" ? 49900 : 99900);
     assert.ok(!c.source.govtFee.unknown);
     assert.equal(c.govt_fee_minor % 1000, 0, "rounded to whole Rs 10");
-    // A business visa also needs the host company's letter; nothing else is
-    // ever required up front.
-    const business = c.visa_product_id.includes("-biz-");
-    assert.deepEqual(
-      c.documents.filter((d) => d.required).map((d) => d.kind),
-      business ? ["passport_bio_page", "photograph", "invitation_letter"] : ["passport_bio_page", "photograph"],
-    );
+    // Every product asks for the passport page (it is what the app scans);
+    // the rest is what the destination's portal asks, never a guess.
+    const kinds = c.documents.map((d) => d.kind);
+    assert.ok(c.documents.some((d) => d.kind === "passport_bio_page" && d.required), c.visa_product_id);
+    if (VISA_SPECS[c.destination_iso3 as keyof typeof VISA_SPECS]) {
+      for (const k of kinds) assert.ok(k in DOCUMENTS, `${c.visa_product_id}: unknown document ${k}`);
+    }
     assert.doesNotMatch(c.display_name, /[\u2013\u2014]/, "no en or em dashes in copy");
   }
   // Product ids are the natural key: a duplicate would make two rows fight.
@@ -79,13 +97,14 @@ test("dry run: at least 10 open IND corridors with real government fees", () => 
 
 test("the universal form validates a complete traveller and names what is missing", () => {
   for (const c of dryRun().filter((x) => x.is_open)) {
-    const { jsonSchema, uiSchema } = buildEvisaForm(c);
+    const spec = visaSpec(c.destination_iso3, c.visa_product_id);
+    const { jsonSchema, uiSchema } = buildEvisaForm(c, { spec });
     const form = { jsonSchema: jsonSchema as Record<string, unknown> };
     const docs = Object.fromEntries(
       c.documents.filter((d) => d.required).map((d) => [d.kind, { document_id: crypto.randomUUID() }]),
     );
     const purpose = ((jsonSchema.properties as any).travel.properties.purpose.enum as string[])[0];
-    const answers = { ...completeAnswers(), travel: { ...completeAnswers().travel, purpose } };
+    const answers = fillExtras(uiSchema, { ...completeAnswers(), travel: { ...completeAnswers().travel, purpose } });
     assert.deepEqual(validateAnswers(form, { ...answers, documents: docs }), [], c.visa_product_id);
     const missing = validateAnswers(form, { ...answers, documents: {} }).map((e) => e.path);
     assert.deepEqual(
@@ -100,7 +119,7 @@ test("the universal form validates a complete traveller and names what is missin
     for (const step of uiSchema.steps) {
       for (const block of step.blocks) {
         if (block.kind !== "fields") continue;
-        for (const f of block.fields ?? []) {
+        for (const f of ("fields" in block ? block.fields : []) as { path: string }[]) {
           const [section, key] = f.path.split(".");
           const props = (jsonSchema.properties as Record<string, { properties: Record<string, unknown> }>)[section];
           assert.ok(props?.properties[key], `${f.path} missing from schema`);
@@ -161,8 +180,8 @@ test("the purpose of the trip follows the visa: tourist purposes on a tourist vi
     const field = uiSchema.steps[0].blocks.flatMap((b: any) => b.fields ?? []).find((f: any) => f.path === "travel.purpose");
     return { enum: (jsonSchema.properties as any).travel.properties.purpose.enum as string[], field };
   };
-  const tourist = open.find((c) => c.visa_product_id === "geo-evisa-30d")!;
-  const business = open.find((c) => c.visa_product_id === "geo-biz-evisa-90d-multiple")!;
+  const tourist = open.find((c) => c.visa_product_id === "tza-evoa-90d-single")!;
+  const business = open.find((c) => c.visa_product_id === "tza-biz-evisa-90d-single")!;
   assert.deepEqual(purposes(tourist).enum, ["tourism", "visiting_family_or_friends"]);
   assert.deepEqual(purposes(business).enum, ["business_meetings", "conference"]);
   assert.deepEqual(purposes(business).field.options.map((o: any) => o.value), purposes(business).enum);

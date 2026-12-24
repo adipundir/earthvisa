@@ -1,0 +1,260 @@
+{
+  "iso3": "BHR",
+  "researched_on": "2026-12-24",
+  "portal": {
+    "name": "Bahrain Electronic Visa Service (NPRA, Ministry of Interior)",
+    "url": "https://www.evisa.gov.bh/",
+    "official_evidence": "Bahrain national portal service 'Issuance of a Visit eVisa for two weeks (single entry)' (Ministry of Interior - NPRA) links to the eService (https://www.bahrain.bh/wps/portal/en/BNP/ServicesCatalogue/GSX-UI-PServiceDetails?psID=1871); the portal itself states 'This is the only official website to Apply for a Visa to the Kingdom of Bahrain' and that it is 'the official site of the Kingdom of Bahrain Government's affiliate, The Nationality, Passports and Residence Affairs (NPRA)' (https://www.evisa.gov.bh/VisaBhr8En.html).",
+    "scam_lookalikes": [],
+    "account_required": false,
+    "captcha": true,
+    "languages": [
+      "en",
+      "ar"
+    ]
+  },
+  "third_party_filing": {
+    "allowed": "unclear",
+    "evidence": "No rule forbids an agent typing the application, but the portal warns: 'Travelers who Apply for a Visa to enter the Kingdom of Bahrain are advised to be cautious in all dealings with other websites/companies that claim to offer any form of assistance or otherwise in getting a Visa for the Kingdom of Bahrain. No website/company operates on behalf of the Government of the Kingdom of Bahrain.' (https://www.evisa.gov.bh/disclaimer.html). The guarantor channel (Registered Users) is for Bahrain-registered organisations only and 'the registered user must be an employee at the same organization and not a clearing agent' (https://www.evisa.gov.bh/VisaBhr6En.html). FAQ: lost reference numbers must be requested 'using the same email which was used when applying' - so the application email must be one we keep access to.",
+    "applicant_declaration": "Disclaimer accepted before entering: 'Holding a Visa does not guarantee you entry ... In the event that entry is not granted, no part of the fee will be refunded. Payment of the application fee does not guarantee the approval of a Visa. In the event of an application not being approved, the processing fee will not be refunded.' ('Yes, I accept'). Declaration inside the application form not seen."
+  },
+  "payment": {
+    "methods": [
+      "Credit card via the Bank of Bahrain and Kuwait (BBK) internet payment gateway (FAQ)"
+    ],
+    "currency": "BHD",
+    "surcharge": "none stated; fee is split: BD 4 application fee at submission, BD 9 visa fee after approval ('Pay For Application')",
+    "indian_cards_work": "unknown",
+    "refundable": "'Can I get my money back if my application was not approved? The processing fee will not be refunded if the application was not approved.' (https://www.evisa.gov.bh/VisaBhr7En.html)"
+  },
+  "products": [
+    {
+      "visa_product_id": "bhr-evoa-14d-single",
+      "official_name": "Issuance of a Visit eVisa for two weeks (single entry)",
+      "fee": "BD 13 total = BD 4 application fee (first payment, non-refundable) + BD 9 visa fee (second payment, only after approval)",
+      "entries": "single",
+      "max_stay_days": 14,
+      "validity": "not stated on public pages",
+      "processing": "3-5 working days (bahrain.bh and FAQ)",
+      "express": "none",
+      "eligibility": "India is on the 'Countries Eligible to Get Visa Online' list (terms and conditions apply; exact conditions shown only after the captcha-protected eligibility step). Service text: 'issued to nationals of 212 countries for a period of two weeks'. Legal basis: Ministerial Resolution No. (142) of 2019, Item 65 of Schedule (B).",
+      "matches_our_product": true,
+      "notes": "It is an e-visa obtained BEFORE travel, not a visa on arrival - the product id 'evoa' is misleading. India is separately on the on-arrival list with 'Conditions apply' (reportedly Indians holding valid US/UK/Schengen/UAE/KSA visas - not verified). Price two payments; total BD 13 (about USD 34.5). Extendable once inside Bahrain."
+    }
+  ],
+  "passport_rules": {
+    "validity_months_after_arrival": 6,
+    "blank_pages": null,
+    "notes": "Six months is the usual rule and what bahrain.bh lists for other visit/residence services; not explicitly stated for the 2-week eVisa page (unverified). FAQ: each applicant needs their own passport; enter with the same passport used to apply."
+  },
+  "photo_spec": {
+    "size": null,
+    "pixels": null,
+    "max_kb": null,
+    "background": null,
+    "format": [],
+    "other": "Official bahrain.bh required attachments for the 2-week eVisa do NOT list a photograph (passport copy, hotel reservation, return ticket, bank statement). Whether the form asks for a photo upload not verified. Third-party hint (unverified): JPG/PNG under 120 KB, white background."
+  },
+  "documents": [
+    {
+      "kind": "passport_bio_page",
+      "label": "Copy of passport",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Clear copy of bio page. Upload format/size not published.",
+      "source": "https://services.bahrain.bh/wps/portal/en/BSP/GSX-UI-EServiceDetails?esID=117"
+    },
+    {
+      "kind": "hotel_booking",
+      "label": "Hotel reservation",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Confirmed hotel booking for the stay.",
+      "source": "https://services.bahrain.bh/wps/portal/en/BSP/GSX-UI-EServiceDetails?esID=117"
+    },
+    {
+      "kind": "return_ticket",
+      "label": "Return ticket",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Return/onward flight ticket.",
+      "source": "https://services.bahrain.bh/wps/portal/en/BSP/GSX-UI-EServiceDetails?esID=117"
+    },
+    {
+      "kind": "bank_statement",
+      "label": "Bank statement, last 3 months, in English",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "'A three-month bank statement with a minimum regular income of 300-500 BD per month (whether a regular salary or pension) or any amount equivalent to 150 BD for each day of the visit, provided in English'. 300-500 BD is about INR 66,000-1,10,000 per month; for a 14-day trip the alternative is about BD 2,100 (approx INR 4.6 lakh) balance.",
+      "source": "https://services.bahrain.bh/wps/portal/en/BSP/GSX-UI-EServiceDetails?esID=117"
+    }
+  ],
+  "portal_questions": [
+    {
+      "section": "Disclaimer",
+      "question": "Yes, I accept",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "On the home page."
+    },
+    {
+      "section": "Visa Selection Criteria",
+      "question": "Do you have a current valid Residence Permit or Visit Visa for a GCC country?",
+      "type": "yes_no",
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "If YES, select the country: Kuwait, Oman, Qatar, Saudi Arabia, United Arab Emirates. NEW for our form."
+    },
+    {
+      "section": "Visa Selection Criteria",
+      "question": "Purpose of your visit:",
+      "type": "choice",
+      "options": [
+        "General Visit",
+        "Investment",
+        "Self-Sponsor (Residence Permit)"
+      ],
+      "required": true,
+      "maps_to": "travel.purpose",
+      "notes": "Use General Visit."
+    },
+    {
+      "section": "Visa Selection Criteria",
+      "question": "Detailed purpose:",
+      "type": "choice",
+      "options": [
+        "Tourism",
+        "Family Visit",
+        "Business Meeting",
+        "Other"
+      ],
+      "required": true,
+      "maps_to": "travel.purpose",
+      "notes": "If Other: 'Description of purpose of visit' (max 20 characters)."
+    },
+    {
+      "section": "Visa Selection Criteria",
+      "question": "Nationality as shown in your passport:",
+      "type": "country",
+      "options": [
+        "India (IND)"
+      ],
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": null
+    },
+    {
+      "section": "Visa Selection Criteria",
+      "question": "CAPTCHA",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Image captcha; then Next shows eligible visa types with 'See conditions' and 'Apply now'."
+    },
+    {
+      "section": "Application form (NOT SEEN - behind captcha)",
+      "question": "Personal, passport, contact, occupation and stay details",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Portal note: 'starting on the 1st May 2012, it will be mandatory for applicants to provide additional detail for their purpose of visit and to supply their occupation' - so OCCUPATION is asked (NEW for our form). Other labels not verified."
+    },
+    {
+      "section": "Attachments (NOT SEEN)",
+      "question": "Attach documents and select a file category for each",
+      "type": "file",
+      "options": [
+        "passport copy",
+        "hotel reservation",
+        "return ticket",
+        "bank statement (expected)"
+      ],
+      "required": true,
+      "maps_to": "documents.passport_bio_page",
+      "notes": "FAQ: 'You need to select all the requested files categories in order to activate the Next button.'"
+    },
+    {
+      "section": "Payment",
+      "question": "First payment (application fee BD 4) by credit card; option 'Submit another application' to pay several with one card",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Note the Application Reference Number."
+    }
+  ],
+  "entry_ports": {
+    "must_choose": null,
+    "list": [],
+    "notes": "Not verified (form not seen). Entry is mainly Bahrain International Airport or King Fahd Causeway."
+  },
+  "steps_for_traveller": [
+    "Fill in your details in the app",
+    "Upload passport, hotel, ticket, bank statement",
+    "We file it on Bahrain's eVisa portal",
+    "Bahrain reviews it, about 3-5 working days",
+    "We pay the visa fee after approval",
+    "Your e-visa arrives; print and carry it"
+  ],
+  "filing_playbook": [
+    "1. Open https://www.evisa.gov.bh/ (only this domain), click 'Yes, I accept' on the disclaimer, then 'Apply & Eligibility' (opens /VISA/visaInput?nav=A0S&A0S=a in a pop-up).",
+    "2. Visa Selection Criteria: GCC residence/visit visa = NO (unless the traveller has one); Purpose = General Visit; Detailed purpose = Tourism (or Family Visit / Business Meeting per travel.purpose); Nationality = India; captcha; Next.",
+    "3. On the visa-types page fill the CAPTCHA, open 'See conditions' for the two-week single-entry visit eVisa, check the traveller meets them, click 'Apply now'.",
+    "4. Fill the application form from our data (names, sex, DOB, place of birth, passport number/dates/place of issue, occupation, contact email/phone, address/stay in Bahrain). RECORD all labels on the first filing and update BHR.json.",
+    "5. Attach passport copy, hotel reservation, return ticket and 3-month English bank statement; choose the category for every file or Next stays disabled.",
+    "6. Pay the BD 4 application fee by credit card via the BBK gateway (first payment). For a group, use 'Submit another application' and pay all together. Save each Application Reference Number.",
+    "7. Track with 'Check Application Status' (reference number + passport details). If NPRA emails that a correction or extra attachment is needed, use 'Visa Data Correction' within 7 days or the application is cancelled.",
+    "8. On approval email: home page > 'Pay For Application', retrieve the application and pay the BD 9 visa fee (second payment).",
+    "9. Print/download the visa via 'Check your Visa' / status page and send the PDF to the traveller."
+  ],
+  "after_approval": {
+    "result_document": "Bahrain eVisa (printable visa)",
+    "delivered_by": "email notification + portal download",
+    "print_required": true,
+    "on_arrival": "No stamp beforehand; show printed eVisa and the same passport used to apply at immigration. Entry not guaranteed; officer checks conditions.",
+    "also_needed_at_border": [
+      "return ticket",
+      "hotel reservation",
+      "proof of funds"
+    ]
+  },
+  "refusal_and_changes": "Applications cannot be edited after submission (except when NPRA requests a correction - 7 days via 'Visa Data Correction'). To fix a mistake: email NPRA a cancellation request from the application email with the reference number, then apply again. Application fee not refunded on refusal; a new application can be submitted. Extension possible once in Bahrain via NPRA / bahrain.bh.",
+  "sources": [
+    "https://www.evisa.gov.bh/",
+    "https://www.evisa.gov.bh/VISA/visaInput?nav=A0S&A0S=a",
+    "https://www.evisa.gov.bh/VisaBhr2En.html",
+    "https://www.evisa.gov.bh/VisaBhr7En.html",
+    "https://www.evisa.gov.bh/process_for_correction.html",
+    "https://www.evisa.gov.bh/disclaimer.html",
+    "https://www.evisa.gov.bh/VisaBhr8En.html",
+    "https://www.evisa.gov.bh/list-of-online-visa-country.html",
+    "https://www.evisa.gov.bh/list-of-onarrival-visa-country.html",
+    "https://services.bahrain.bh/wps/portal/en/BSP/GSX-UI-EServiceDetails?esID=117",
+    "https://www.bahrain.bh/wps/portal/en/BNP/ServicesCatalogue/GSX-UI-PServiceDetails?psID=1871",
+    "https://visafoto.com/bahrain/e-visa-application-guide (third-party hint only; several claims contradicted by the portal)"
+  ],
+  "unverified": [
+    "Application form fields and attachment specs (behind the captcha on the visa-types page) - not opened to avoid captcha bypass; capture on first real filing.",
+    "Exact eligibility conditions shown under 'See conditions' for Indians (online list says 'Terms and conditions apply').",
+    "Whether a photograph upload is required for the 2-week eVisa.",
+    "Visa validity window (time to enter after issue).",
+    "Card brands accepted and whether Indian-issued cards pass the BBK gateway.",
+    "Indian visa-on-arrival conditions (third-party sources say Indians with valid US/UK/Schengen/UAE/KSA visas)."
+  ]
+}

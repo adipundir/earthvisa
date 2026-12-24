@@ -1,0 +1,489 @@
+{
+  "iso3": "LAO",
+  "researched_on": "2026-12-24",
+  "portal": {
+    "name": "Lao Official Online Visa (Lao eVisa), Ministry of Foreign Affairs of the Lao PDR",
+    "url": "https://laoevisa.gov.la/",
+    "official_evidence": "Portal Terms: 'www.laoevisa.gov.la is owned, operated and made by the Lao Ministry of Foreign Affairs (herein referred as MOFA) and its designated partners.' About page: launched 9 July 2019 by MOFA. Government .gov.la domain. Existing country file links it from immigration.gov.la.",
+    "scam_lookalikes": [
+      "Many 'laos-evisa' / 'laosvisa' .com/.org agent sites; Terms section XXI disclaims all third-party websites and 'unauthorized service providers'."
+    ],
+    "account_required": false,
+    "captcha": true,
+    "languages": [
+      "en",
+      "zh"
+    ]
+  },
+  "third_party_filing": {
+    "allowed": "unclear",
+    "evidence": "Terms XXI: 'The official Lao online visa website (www.laoevisa.gov.la) is not affiliated with, does not endorse, and shall not be responsible for the content, services, fees ... provided by third-party websites, or unauthorized service providers ... Applicants are strongly encouraged to submit their visa applications through the official Lao online visa website.' Filing ON the official site for someone is not forbidden. The portal also has a partner channel (routes /partner-login, /partner-dashboard, /partner-fill-form, /ref/:partner_id in the site code), so authorised partners exist. FAQ: 'you can apply for a maximum of 20 people per invoice'. https://laoevisa.gov.la/term, https://laoevisa.gov.la/faq",
+    "applicant_declaration": "Terms XIX: 'By consenting to these Terms and Conditions, applicants hereby certify that they have read and understood all the Terms and Conditions set forth by eVisa and any data or information furnished on this form are accurate to the best of applicants' knowledge and beliefs.' Form checkbox: 'I agree to the Terms and Conditions'."
+  },
+  "payment": {
+    "methods": [
+      "CBS gateway: Visa, MasterCard, JCB ('JDB' in the API text), American Express",
+      "BCEL gateway: UnionPay",
+      "FAQ also lists WeChat Pay and Alipay"
+    ],
+    "currency": "USD",
+    "surcharge": "Fee calculator shows 'Excluding Bank Charge Fee'; bank charge amount is shown only at checkout (third-party reports about USD 1.75, unverified).",
+    "indian_cards_work": "unknown",
+    "refundable": "'eVisa fee is non-refundable under any circumstances.' Terms II: 'the eVisa service fee is non-refundable, no matter if your application is cancelled, denied or approved.'"
+  },
+  "products": [
+    {
+      "visa_product_id": "lao-evisa-30d-single",
+      "official_name": "Lao eVisa, Tourist Visa (T-B3)",
+      "fee": "USD 50 per applicant (official fee calculator for India, excluding bank charge)",
+      "entries": "single",
+      "max_stay_days": 30,
+      "validity": "Approval letter valid 60 days after it is received; enter any date in that window, then stay up to 30 days from arrival.",
+      "processing": "3 working days after submission and payment (official). Morning applications start the same day; afternoon ones the next day (Lao time GMT+7). Holidays (e.g. Lao New Year) pause processing.",
+      "express": "None.",
+      "eligibility": "India is on the eligible list (official fee calculator lists India, stay_day 30). Only ordinary passports. India is flagged watchlist=YES in the portal data (see notes).",
+      "matches_our_product": true,
+      "notes": "Terms VI: 'eVisa is currently available for Tourist Visa (T-B3) only'. For Indian nationality the portal shows a watchlist popup: travellers must carry Proof of Sufficient Funds, Travel Itinerary, Hotel Booking Confirmation and Return or Onward Flight Ticket and tick 'I acknowledge and confirm that I must prepare these documents and present them to the immigration upon arrival in the Lao PDR.' Watchlist status comes from the portal's own country API (getCountryPriceCalculator), so it can change."
+    }
+  ],
+  "passport_rules": {
+    "validity_months_after_arrival": 6,
+    "blank_pages": 1,
+    "notes": "Terms IV: only ordinary passport; 'minimum validity of 6 months from the date of arrival in Laos'; 'at least 1 blank page for the Entry Permission Sticker'. Terms V: travel on the same passport used to apply."
+  },
+  "photo_spec": {
+    "size": "4x6 cm",
+    "pixels": "minimum 300x300 px ('File size very small we accept 300x300 pixel or up')",
+    "max_kb": 10240,
+    "background": "white",
+    "format": [
+      "jpg",
+      "jpeg",
+      "png"
+    ],
+    "other": "'Photograph size 4x6 cm (have been taken no longer than 6 months)', 'as per ICAO Standard photograph'. Colour, plain white background (FAQ). The portal crops the image and runs face detection; it rejects non-photos ('Not the photo. Please upload photo according to the guideline')."
+  },
+  "documents": [
+    {
+      "kind": "photograph",
+      "label": "Recent photo",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "4x6 cm ICAO, colour, white background, under 6 months old, JPG/JPEG/PNG, max 10MB, at least 300x300 px",
+      "source": "https://laoevisa.gov.la/info"
+    },
+    {
+      "kind": "passport_bio_page",
+      "label": "Passport bio page",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Whole bio page including both MRZ lines, JPG/JPEG/PNG, max 10MB. Portal reads the MRZ and checks a face is present.",
+      "source": "https://laoevisa.gov.la/info"
+    },
+    {
+      "kind": "hotel_booking",
+      "label": "Hotel booking",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Upload only if the officer requests it (JPG/JPEG/PNG, max 10MB). Indian travellers must carry it at the border (watchlist popup).",
+      "source": "https://laoevisa.gov.la/ (form code)"
+    },
+    {
+      "kind": "return_ticket",
+      "label": "Return or onward flight ticket",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Upload only if requested; carry at border",
+      "source": "https://laoevisa.gov.la/ (form code)"
+    },
+    {
+      "kind": "bank_statement",
+      "label": "Bank statement / proof of funds",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Upload only if requested; carry proof of sufficient funds at border",
+      "source": "https://laoevisa.gov.la/ (form code)"
+    },
+    {
+      "kind": "travel_itinerary",
+      "label": "Travel itinerary",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Carry at border (watchlist popup for India)",
+      "source": "https://laoevisa.gov.la/ (form code)"
+    },
+    {
+      "kind": "third_country_visa",
+      "label": "Third-country visa",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Upload only if requested",
+      "source": "https://laoevisa.gov.la/ (form code)"
+    },
+    {
+      "kind": "guarantor_document",
+      "label": "Guarantor document",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Upload only if requested",
+      "source": "https://laoevisa.gov.la/ (form code)"
+    }
+  ],
+  "portal_questions": [
+    {
+      "section": "Security verification",
+      "question": "Enter Email",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.email",
+      "notes": "A PIN is emailed: 'To verify your email a PIN was sent to ...'. Cloudflare Turnstile check too."
+    },
+    {
+      "section": "Security verification",
+      "question": "Enter security code",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Captcha / emailed PIN"
+    },
+    {
+      "section": "Security verification",
+      "question": "Type of Travel Document/Passport",
+      "type": "choice",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Must be ordinary passport"
+    },
+    {
+      "section": "Photo and passport",
+      "question": "Photo (JPG, JPEG, PNG, max size 10MB)",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.photograph",
+      "notes": "Crop window opens; click 'Yes, upload'"
+    },
+    {
+      "section": "Photo and passport",
+      "question": "Passport (JPG, JPEG, PNG, max size 10MB)",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.passport_bio_page",
+      "notes": "MRZ is read and may auto-fill"
+    },
+    {
+      "section": "Personal Information",
+      "question": "SURNAME (Please type your surname as in your passport)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.surname",
+      "notes": ""
+    },
+    {
+      "section": "Personal Information",
+      "question": "GIVEN NAMES (Please type your given names as in your passport)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.given_names",
+      "notes": ""
+    },
+    {
+      "section": "Personal Information",
+      "question": "GENDER",
+      "type": "choice",
+      "options": [
+        "Male",
+        "Female"
+      ],
+      "required": true,
+      "maps_to": "applicant.sex",
+      "notes": ""
+    },
+    {
+      "section": "Personal Information",
+      "question": "DATE OF BIRTH (DD-MM-YYYY)",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.date_of_birth",
+      "notes": ""
+    },
+    {
+      "section": "Personal Information",
+      "question": "COUNTRY OF BIRTH",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Country only; derive from applicant.place_of_birth"
+    },
+    {
+      "section": "Personal Information",
+      "question": "TELEPHONE",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.phone_e164",
+      "notes": "Calling-code dropdown + digits only"
+    },
+    {
+      "section": "Personal Information",
+      "question": "OCCUPATION",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Personal Information",
+      "question": "RESIDENTIAL ADDRESS",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Home address in India"
+    },
+    {
+      "section": "Personal Information",
+      "question": "STATE / PROVINCE",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Personal Information",
+      "question": "NATIONALITY OR CITIZENSHIP",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": "Selecting India triggers the watchlist popup (documents to carry; tick 'I understand and confirm' then CONFIRM)"
+    },
+    {
+      "section": "Personal Information",
+      "question": "Which side of your family comes from the lao PDR? / family member names / relationship / proof of Laotian origin",
+      "type": "choice",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Only shown if the applicant declares Lao origin; not relevant for normal Indian travellers"
+    },
+    {
+      "section": "PASSPORT DETAILS",
+      "question": "PASSPORT NO.",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_number",
+      "notes": ""
+    },
+    {
+      "section": "PASSPORT DETAILS",
+      "question": "DATE OF ISSUE (DD-MM-YYYY)",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_issue_date",
+      "notes": ""
+    },
+    {
+      "section": "PASSPORT DETAILS",
+      "question": "EXPIRY DATE (DD-MM-YYYY)",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_expiry_date",
+      "notes": ""
+    },
+    {
+      "section": "PASSPORT DETAILS",
+      "question": "COUNTRY OF PASSPORT",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": ""
+    },
+    {
+      "section": "TRAVEL DETAILS",
+      "question": "VISA TYPE",
+      "type": "choice",
+      "options": [
+        "Tourist"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "TRAVEL DETAILS",
+      "question": "PORT OF ENTRY",
+      "type": "choice",
+      "options": [
+        "Wattay International Airport (Vientiane Capital)",
+        "Luang Prabang International Airport (Luang Prabang Province)",
+        "Pakse International Airport (Champasak Province)",
+        "Lao-Thai Friendship Bridge I (Vientiane Capital)",
+        "Lao-Thai Friendship Bridge II (Savannakhet Province)",
+        "Boten International Checkpoint (Luang Namtha Province)",
+        "Lao-Thai Friendship Bridge IV (Bokeo Province)",
+        "Boten Railway Station (Luang Namtha Province)",
+        "Khamsavath Railway Station (Vientiane Capital)"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "'You can only enter through these following designated ports.'"
+    },
+    {
+      "section": "TRAVEL DETAILS",
+      "question": "INTENDED DATE OF ENTRY (DD-MM-YYYY)",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "travel.arrival_date",
+      "notes": "Must be within the selectable window; around Lao New Year early dates are blocked"
+    },
+    {
+      "section": "TRAVEL DETAILS",
+      "question": "VEHICLE",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "e.g. Flight Number, Train, Bus"
+    },
+    {
+      "section": "TRAVEL DETAILS",
+      "question": "PURPOSE OF TRIP",
+      "type": "choice",
+      "options": null,
+      "required": true,
+      "maps_to": "travel.purpose",
+      "notes": "Options load from a login-gated API; not visible"
+    },
+    {
+      "section": "TRAVEL DETAILS",
+      "question": "ADDRESS DURING VISIT",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "stay.address",
+      "notes": "e.g. Hotel, Village, Province"
+    },
+    {
+      "section": "TRAVEL DETAILS",
+      "question": "NEXT DESTINATION (OPTIONAL)",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Review",
+      "question": "I agree to the Terms and Conditions",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": ""
+    }
+  ],
+  "entry_ports": {
+    "must_choose": true,
+    "list": [
+      "Wattay International Airport (Vientiane Capital)",
+      "Luang Prabang International Airport (Luang Prabang Province)",
+      "Pakse International Airport (Champasak Province)",
+      "Lao-Thai Friendship Bridge I (Vientiane Capital)",
+      "Lao-Thai Friendship Bridge II (Savannakhet Province)",
+      "Boten International Checkpoint (Luang Namtha Province)",
+      "Lao-Thai Friendship Bridge IV (Bokeo Province)",
+      "Boten Railway Station (Luang Namtha Province)",
+      "Khamsavath Railway Station (Vientiane Capital)"
+    ],
+    "notes": "eVisa is valid only at these 9 ports (portal API, 2026-12-24). Entering anywhere else means buying a visa on arrival; the eVisa fee is not refunded. Use the eVisa lane."
+  },
+  "steps_for_traveller": [
+    "Fill in your details in the app",
+    "We file it on the Laos portal",
+    "Laos reviews it, about 3 working days",
+    "Approval letter arrives by email",
+    "Print it in colour or black and white",
+    "Carry funds proof, hotel, return ticket",
+    "Show letter and passport on arrival"
+  ],
+  "filing_playbook": [
+    "1. Open https://laoevisa.gov.la/apply. Enter the email that should receive the approval letter, solve the security check, enter the PIN sent to that email.",
+    "2. Choose passport type = ordinary passport.",
+    "3. Upload documents.photograph to Photo, crop to the face/shoulders, 'Yes, upload'. Upload documents.passport_bio_page to Passport, whole page with both MRZ lines. Fix any 'No face detect' or size errors before going on.",
+    "4. Personal Information: Surname=applicant.surname, Given names=applicant.given_names (exact passport spelling), Gender=applicant.sex, DOB=applicant.date_of_birth, Country of birth=India (from applicant.place_of_birth), Telephone=calling code +91 and digits from contact.phone_e164, Occupation, Residential address and State/Province (Indian home address), Nationality=India.",
+    "5. On selecting India the 'Important Notice' popup appears (proof of funds, itinerary, hotel booking, return/onward ticket). Tick 'I understand and confirm' and CONFIRM. Tell the traveller they must carry these.",
+    "6. Passport details: number, issue date, expiry date, Country of passport=India.",
+    "7. Travel details: Visa type=Tourist, Port of entry (match the flight; most Indians fly into Wattay or Luang Prabang), Intended date of entry=travel.arrival_date, Vehicle=flight number, Purpose of trip from the dropdown, Address during visit=stay.name + stay.address + province, Next destination optional.",
+    "8. Review, tick 'I agree to the Terms and Conditions', add to cart. Up to 20 applicants can be paid on one invoice ('Add more people').",
+    "9. Proceed to checkout, pay USD 50 + bank charge by card (CBS: Visa/MasterCard/JCB/Amex; BCEL: UnionPay). If the card was charged but status shows UNPAID, do not pay again; email the portal.",
+    "10. Record the Application ID. Check status at https://laoevisa.gov.la/checkstatus with Application ID + passport number. Statuses: UNPAID, PENDING, CANCELLED (unpaid >7 days), approved/rejected. 'Retrieve Application ID' exists if lost.",
+    "11. If the Consular Department asks for changes or extra documents (hotel, flight, bank statement, third-country visa, guarantor), an email with an edit link arrives. Update within 30 days or the application is cancelled with no refund.",
+    "12. Approval: the 'eVisa Approval Letter' (PDF with QR code) arrives by email. Check details and send it to the traveller."
+  ],
+  "after_approval": {
+    "result_document": "eVisa Approval Letter (PDF with QR code)",
+    "delivered_by": "email",
+    "print_required": true,
+    "on_arrival": "Use the eVisa lane at one of the 9 designated ports, show the printed approval letter and the same passport; the entry permission sticker/stamp is placed in the passport. Officers do not accept a phone screen.",
+    "also_needed_at_border": [
+      "printed approval letter",
+      "same passport",
+      "proof of sufficient funds",
+      "travel itinerary",
+      "hotel booking confirmation",
+      "return or onward ticket",
+      "FAQ: keep a colour copy of passport bio page and a 4x6 cm photo"
+    ]
+  },
+  "refusal_and_changes": "Wrong or incomplete data: portal emails a link to modify; must be done within 30 days. If the approval letter has wrong data, email the staff. Fee never refunded (cancelled, denied or approved). A refused applicant can re-apply and pay again.",
+  "sources": [
+    "https://laoevisa.gov.la/index",
+    "https://laoevisa.gov.la/info",
+    "https://laoevisa.gov.la/faq",
+    "https://laoevisa.gov.la/term",
+    "https://laoevisa.gov.la/fee-calculator",
+    "https://mxf.laoevisa.gov.la/api/v1/component/getPortEntry",
+    "https://mxf.laoevisa.gov.la/api/v1/component/payment_method",
+    "https://mxf.laoevisa.gov.la/api/v1/component/getCountryPriceCalculator",
+    "https://mxf.laoevisa.gov.la/api/v1/component/price_calculate (country_id 77 India -> US$ 50.00)"
+  ],
+  "unverified": [
+    "Bank charge amount at checkout (only third-party reports, about USD 1.75).",
+    "Whether Indian-issued cards clear CBS/BCEL.",
+    "PURPOSE OF TRIP dropdown options (login-gated API).",
+    "What the 'watchlist' flag does beyond the popup; it may also trigger officer requests for the optional documents.",
+    "How a business becomes an authorised 'partner' on the portal's partner channel; we did not find public terms for it."
+  ]
+}

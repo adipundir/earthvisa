@@ -1,0 +1,906 @@
+{
+  "iso3": "UGA",
+  "researched_on": "2026-12-24",
+  "portal": {
+    "name": "Uganda Electronic Visa/Permit Application System (Directorate/NCIC)",
+    "url": "https://visas.immigration.go.ug/",
+    "official_evidence": "Linked as 'the Immigration portal' from the National Citizenship and Immigration Control site https://www.immigration.go.ug/services/tourist-visa (links to https://visas.immigration.go.ug and https://visas.immigration.go.ug/#/apply). The NCIC yellow-fever notice of 2 Oct 2026 also names www.visas.immigration.go.ug as the e-visa portal.",
+    "scam_lookalikes": [],
+    "account_required": false,
+    "captcha": true,
+    "languages": [
+      "en"
+    ]
+  },
+  "third_party_filing": {
+    "allowed": "yes",
+    "evidence": "The Disclaimer that must be accepted before every application says: 'All information provided by you, or on your behalf by a designated third party, must be true and correct. ... You may be subject to administrative or criminal penalties if you knowingly and willfully make a materially false, fictitious, or fraudulent statement or representation in an electronic visa or permit application submitted by you or on your behalf.' (text in the portal bundle https://visas.immigration.go.ug/en.bundle.js). The 'Address in Uganda' field help even lists 'travel agency'.",
+    "applicant_declaration": "Step 2 checkbox 'Confirmation': 'I confirm that all information provided in this form is accurate and valid'. Before step 1, accept the Disclaimer: 'The Uganda Electronic Visa/Permit Application System performs checks against law enforcement databases. ... If your visa or permit application is approved, it establishes that you are eligible for the approved visa or permit, but does not establish that your application is definitely approved. Upon arrival to Uganda (at the selected point of entry) ... you will be inspected by an Immigration Officer who may determine if your application is finally approved. All information provided by you, or on your behalf by a designated third party, must be true and correct. ... Please indicate you have read and understand the information provided above.' [Accept]"
+  },
+  "payment": {
+    "methods": [
+      "Visa or MasterCard credit/debit card only, through a bank payment pop-up (Checkout.js hosted at visas.immigration.go.ug:8899; merchant 'Uganda DCIC'). Visa applications must be paid online; there is no cash or bank-slip option for visas."
+    ],
+    "currency": "USD",
+    "surcharge": "'All online payments are subjected to a 3% surcharge fee' (portal FAQ), so USD 50 becomes USD 51.50. The NCIC page also says 'all payments are subject to a bank charge'.",
+    "indian_cards_work": "unknown",
+    "refundable": "'Visa Fees are non-refundable and all payments are subject to a bank charge.' (immigration.go.ug). Portal: 'online payments are Non-Refundable'. FAQ: 'You can cancel your application at any moment however the fee paid (if any) will not be refunded.'"
+  },
+  "products": [
+    {
+      "visa_product_id": "uga-evisa-90d-single",
+      "official_name": "Uganda Ordinary/Tourist Visa - Single Entry (category VISA_ORDINARY / subcategory VISA_SINGLE_ENTRY)",
+      "fee": "USD 50 + 3% online surcharge (USD 51.50)",
+      "entries": "single",
+      "max_stay_days": 90,
+      "validity": "Stay is requested on the form: 7 days to 3 months (permitConfiguration). The approval is valid 90 days from the approval date; travel within that time or it is cancelled automatically.",
+      "processing": "Not published on the portal or NCIC site",
+      "express": "none",
+      "eligibility": "Indian ordinary passports are on the countriesCanApply list (India has no visa-free or visa-on-arrival access; only diplomatic/official passports are exempt). Covers 'tourism, medical treatment, family visit etc.' Employment is not allowed.",
+      "matches_our_product": true,
+      "notes": "Purpose of visit = 'Tourism'. The portal then requires a Return Ticket and a 'Hotel Booking in Applicants Names' on top of the passport page and photo. The NCIC page also lists 'Tour plan' and 'Travel itinerary / booking'. The visa sticker is printed and fingerprints taken at the chosen point of entry."
+    },
+    {
+      "visa_product_id": "uga-biz-evisa-90d-single",
+      "official_name": "No separate business visa. Business uses the same Uganda Ordinary/Tourist Visa - Single Entry, with Purpose of visit 'Conference' or 'Other'",
+      "fee": "USD 50 + 3% online surcharge (USD 51.50)",
+      "entries": "single",
+      "max_stay_days": 90,
+      "validity": "Same as tourist: 7 days to 3 months requested; approval valid 90 days",
+      "processing": "Not published",
+      "express": "none",
+      "eligibility": "Business meetings and conferences. 'Business visitors engaging in any form of employment' need a work permit or Special Pass instead (NCIC).",
+      "matches_our_product": true,
+      "notes": "The portal has only 5 visa categories (Ordinary/Tourist, East Africa Tourist, Multiple-Entry, Transit, Diplomatic/Official). None is called Business, and 'Business' is not a Purpose of visit option. File as Ordinary visa with Purpose 'Conference' (upload 'Invitation letter for the Conference') or 'Other' plus a written explanation (upload 'Cover letter detailing the purpose of visit'). NCIC lists business requirements as: passport bio page with 6+ months validity, 'Letter of invitation with clear address and clearly stating business in Uganda', photo taken in the last 6 months, and 'Immigration status of host if individual'. Keep it as one product with a different document checklist."
+    }
+  ],
+  "passport_rules": {
+    "validity_months_after_arrival": 6,
+    "blank_pages": null,
+    "notes": "Document list: 'Passport bio-data page (with validity of at least 6 months)'. Portal help: 'Present a valid travel document of not less than 6 months validity to the Immigration officer at the port of entry.' Blank pages not stated. FAQ: if the passport number is rejected, enter it with no spaces. Names must use English letters only, with no accents."
+  },
+  "photo_spec": {
+    "size": "recent passport-size photograph (no mm size stated)",
+    "pixels": null,
+    "max_kb": 250,
+    "background": null,
+    "format": [
+      "jpeg",
+      "png",
+      "bmp",
+      "pdf"
+    ],
+    "other": "Every upload must be 5 KB to 250 KB and JPEG, PNG, BMP or PDF ('Minimum file size is 5 KB. Maximum file size is 250 KB'). NCIC business list says 'taken in the last 6 months'. All documents must be in English."
+  },
+  "documents": [
+    {
+      "kind": "passport_bio_page",
+      "label": "Passport bio-data page (with validity of at least 6 months)",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "JPEG/PNG/BMP/PDF, 5-250 KB, English",
+      "source": "https://visas.immigration.go.ug/documentsToScanApplication?applicationType=VISA&category=VISA_ORDINARY&subcategory=VISA_SINGLE_ENTRY&applyType=PERMIT"
+    },
+    {
+      "kind": "photograph",
+      "label": "Recent Passport-size Photograph",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "JPEG/PNG/BMP/PDF, 5-250 KB",
+      "source": "same as above"
+    },
+    {
+      "kind": "return_ticket",
+      "label": "Return Ticket",
+      "required": true,
+      "applies_to": [
+        "uga-evisa-90d-single"
+      ],
+      "spec": "Required when Purpose of visit = Tourism (also for Family visit)",
+      "source": "https://visas.immigration.go.ug/documentsToScanApplicationByPurposeOfVisit?purposeOfVisit=TOURISM&applicationType=VISA&category=VISA_ORDINARY&subcategory=VISA_SINGLE_ENTRY&applyType=PERMIT"
+    },
+    {
+      "kind": "hotel_booking",
+      "label": "Hotel Booking in Applicants Names",
+      "required": true,
+      "applies_to": [
+        "uga-evisa-90d-single"
+      ],
+      "spec": "Required when Purpose of visit = Tourism. The booking must be in the traveller's own name. NCIC: 'if any other accommodation, provide an address'.",
+      "source": "same as above"
+    },
+    {
+      "kind": "cover_letter",
+      "label": "Cover letter detailing the purpose of visit",
+      "required": true,
+      "applies_to": [
+        "uga-biz-evisa-90d-single"
+      ],
+      "spec": "Required when Purpose of visit = Other (the route for general business meetings)",
+      "source": "https://visas.immigration.go.ug/documentsToScanApplicationByPurposeOfVisit?purposeOfVisit=OTHER&applicationType=VISA&category=VISA_ORDINARY&subcategory=VISA_SINGLE_ENTRY&applyType=PERMIT"
+    },
+    {
+      "kind": "invitation_letter",
+      "label": "Invitation letter for the Conference / Letter of invitation stating business in Uganda",
+      "required": true,
+      "applies_to": [
+        "uga-biz-evisa-90d-single"
+      ],
+      "spec": "Portal requires 'Invitation letter for the Conference' when Purpose = Conference. NCIC asks business visitors for a 'Letter of invitation with clear address and clearly stating business in Uganda'. English, 5-250 KB.",
+      "source": "https://www.immigration.go.ug/services/tourist-visa"
+    },
+    {
+      "kind": "host_immigration_status",
+      "label": "Immigration status of host (if the host is an individual)",
+      "required": false,
+      "applies_to": [
+        "uga-biz-evisa-90d-single"
+      ],
+      "spec": "From the NCIC business requirements list; the portal only lists it for family visits. Upload it under 'Add new document' if the host is a person.",
+      "source": "https://www.immigration.go.ug/services/tourist-visa"
+    },
+    {
+      "kind": "yellow_fever_certificate",
+      "label": "Yellow fever certificate (not needed for Uganda; needed to re-enter India)",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "NCIC Official Notice of 2 Oct 2026: 'A Yellow Fever Vaccination certificate is no longer a mandatory requirement for entry into Uganda.' The portal does not ask for it. But Uganda is on India's yellow-fever-endemic list, so India requires a valid certificate (taken at least 10 days before arriving in India) or the traveller may be quarantined for up to 6 days.",
+      "source": "https://www.immigration.go.ug/node/254 ; https://ihpoe.mohfw.gov.in/vaccination.php"
+    }
+  ],
+  "portal_questions": [
+    {
+      "section": "Disclaimer",
+      "question": "Uganda Electronic Visa/Permit Application System disclaimer - Accept / Cancel",
+      "type": "yes_no",
+      "options": [
+        "Accept",
+        "Cancel"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Shown when 'Start a new application' is opened. The text allows filing by a designated third party."
+    },
+    {
+      "section": "Step 1 - Application type",
+      "question": "Visa or permit type",
+      "type": "choice",
+      "options": [
+        "Entry Permit",
+        "Student Pass",
+        "Dependant Pass",
+        "Intern / Research pass",
+        "Citizenship",
+        "Certificate Of Residence",
+        "Special pass",
+        "Visa"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Choose 'Visa'."
+    },
+    {
+      "section": "Step 1 - Application type",
+      "question": "Category",
+      "type": "choice",
+      "options": [
+        "Visa For Diplomatic and Official Passport Holders",
+        "Uganda Ordinary/Tourist Visa",
+        "East Africa Tourist Visa",
+        "Transit",
+        "Multiple-Entry"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Choose 'Uganda Ordinary/Tourist Visa' for both tourist and business."
+    },
+    {
+      "section": "Step 1 - Application type",
+      "question": "Subcategory",
+      "type": "choice",
+      "options": [
+        "Single Entry"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "The only subcategory for Ordinary. The page then shows the fee and the 'Supporting documents' list by purpose."
+    },
+    {
+      "section": "Step 2 - Fill the form - Group data",
+      "question": "Do you want to associate this Visa to a group? If so:",
+      "type": "choice",
+      "options": [
+        "Create a new group",
+        "Use an existing group"
+      ],
+      "required": false,
+      "maps_to": null,
+      "notes": "Optional. Use it for families or groups: 'Code of the existing group' or 'Description of the new group'."
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "Given names",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.given_names",
+      "notes": "Max 100. English letters only, no accents."
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "Surname",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.surname",
+      "notes": "Max 100."
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "Date of Birth",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.date_of_birth",
+      "notes": null
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "Gender",
+      "type": "choice",
+      "options": [
+        "Female",
+        "Male"
+      ],
+      "required": true,
+      "maps_to": "applicant.sex",
+      "notes": "Only two options."
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "Marital status",
+      "type": "choice",
+      "options": [
+        "Divorced",
+        "Married",
+        "Other",
+        "Separated",
+        "Single",
+        "Widowed"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "We don't collect this yet."
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "Please specify your marital status",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Only shown if Marital status = Other."
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "Name of spouse(s)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Only shown if Married. We don't collect this yet."
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "Current nationality",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": null
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "Do you have dual nationality?",
+      "type": "yes_no",
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "if yes, please state country",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Only if YES."
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "Former nationality (if applicable)",
+      "type": "country",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "Place of Birth (City, State/Province)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.place_of_birth",
+      "notes": "Max 150."
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "Country of Birth",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "We don't collect this yet."
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "Immigration status in country of residence",
+      "type": "choice",
+      "options": [
+        "Citizen",
+        "Other",
+        "Student",
+        "Tourist",
+        "Work"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Indian residents of India: Citizen."
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "Please specify your immigration status",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Only if Other."
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "Country of residence",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.country_of_residence_iso3",
+      "notes": null
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "City of residence",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Max 40. We don't collect this yet."
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "Current residential address",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Max 100. We don't collect this yet."
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "Phone number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.phone_e164",
+      "notes": "Digits and + only. No spaces, brackets or hyphens (FAQ). Max 20."
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "Email",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.email",
+      "notes": "'Email address that will be used for the notifications'. The application ID, decision and approval letter are sent here."
+    },
+    {
+      "section": "Step 2 - Fill the form - Personal data",
+      "question": "Confirm email",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.email",
+      "notes": null
+    },
+    {
+      "section": "Step 2 - Fill the form - Passport data",
+      "question": "Passport type",
+      "type": "choice",
+      "options": [
+        "Diplomatic Passport",
+        "Id Card",
+        "Official Passport",
+        "Ordinary Passport",
+        "Other"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Choose 'Ordinary Passport'."
+    },
+    {
+      "section": "Step 2 - Fill the form - Passport data",
+      "question": "Please specify your document type",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Only if Other."
+    },
+    {
+      "section": "Step 2 - Fill the form - Passport data",
+      "question": "Passport number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_number",
+      "notes": "'As appears in the passport'. No spaces."
+    },
+    {
+      "section": "Step 2 - Fill the form - Passport data",
+      "question": "Issuing country",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "'Must be selected in accordance with the passport'. India."
+    },
+    {
+      "section": "Step 2 - Fill the form - Passport data",
+      "question": "Place of issue",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_place_of_issue",
+      "notes": null
+    },
+    {
+      "section": "Step 2 - Fill the form - Passport data",
+      "question": "Date of issue",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_issue_date",
+      "notes": null
+    },
+    {
+      "section": "Step 2 - Fill the form - Passport data",
+      "question": "Date of expiry",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_expiry_date",
+      "notes": null
+    },
+    {
+      "section": "Step 2 - Fill the form - Passport data",
+      "question": "Previous passports (if any)",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "'Enter the most recent passport number'. We don't collect this yet."
+    },
+    {
+      "section": "Step 2 - Fill the form - Passport data",
+      "question": "Do you have children endorsed on your passport accompanying you?",
+      "type": "yes_no",
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "If YES: Name of child / Gender of child / Date of birth of child for each child."
+    },
+    {
+      "section": "Step 2 - Fill the form - Other data",
+      "question": "Address in Uganda (person, organization, hotel, travel agency…)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "stay.name",
+      "notes": "Help text: 'Name and telephone number of your host (person, company, hotel...)'. Max 200. Combine stay.name + stay.address + stay.city + the host or hotel phone."
+    },
+    {
+      "section": "Step 2 - Fill the form - Other data",
+      "question": "Travel history",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "'List of the last five countries (or less) you visited or NONE if no countries were visited'. Max 100. We don't collect this yet."
+    },
+    {
+      "section": "Step 2 - Fill the form - Visa info",
+      "question": "Purpose of visit",
+      "type": "choice",
+      "options": [
+        "Conference",
+        "Family visit (Former Ugandan/Relative of a Ugandan)",
+        "Family visit (Visiting a Foreign National)",
+        "Medical",
+        "Other",
+        "Returning Citizen",
+        "Returning Resident",
+        "Tourism",
+        "Transit"
+      ],
+      "required": true,
+      "maps_to": "travel.purpose",
+      "notes": "Tourist: 'Tourism'. Business: 'Conference' or 'Other'. The choice changes the required documents."
+    },
+    {
+      "section": "Step 2 - Fill the form - Visa info",
+      "question": "Other purpose of visit",
+      "type": "textarea",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Only if Other. 'Explain your purpose of visit', max 250."
+    },
+    {
+      "section": "Step 2 - Fill the form - Visa info",
+      "question": "Date of arrival",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "travel.arrival_date",
+      "notes": "Must be in the future. The minimum date is today + 3 days (client-side rule)."
+    },
+    {
+      "section": "Step 2 - Fill the form - Visa info",
+      "question": "Point of entry or where you want to have your visa personalised",
+      "type": "choice",
+      "options": [
+        "Abu Dhabi",
+        "Abuja",
+        "Addis Ababa",
+        "Ankara",
+        "Arua Air Strip",
+        "Beijing",
+        "Berlin",
+        "Brussels",
+        "Busia",
+        "CYANIKA",
+        "Canberra",
+        "Copenhagen",
+        "ELEGU",
+        "Entebbe",
+        "GOLI",
+        "Geneva",
+        "Guangzhou",
+        "Kakira Airstrip",
+        "Katuna",
+        "Kigali",
+        "London",
+        "Malaba",
+        "Mirama",
+        "Mogadishu",
+        "Mpondwe",
+        "Mutukula",
+        "New Delhi",
+        "New York",
+        "Ntoroko",
+        "Ottawa",
+        "Paris",
+        "Pretoria",
+        "Riyadh",
+        "Rome",
+        "Suam River",
+        "VURRA",
+        "Washington"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "'You should go to the selected point to have your visa sticker printed and have your fingerprints captured'. Flights from India: Entebbe."
+    },
+    {
+      "section": "Step 2 - Fill the form - Visa info",
+      "question": "Duration of stay requested",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Number, max 3 digits. Must be 7 days to 3 months. Calculate it from travel.departure_date - travel.arrival_date."
+    },
+    {
+      "section": "Step 2 - Fill the form - Visa info",
+      "question": "Specify period in days, months or years",
+      "type": "choice",
+      "options": [
+        "Day/s",
+        "Month/s",
+        "Year/s"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Step 2 - Fill the form - Background",
+      "question": "Have you been denied a Visa before?",
+      "type": "yes_no",
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "If YES: 'If yes, please state country and why.' (max 250). We don't collect this yet."
+    },
+    {
+      "section": "Step 2 - Fill the form - Background",
+      "question": "Have you been deported before?",
+      "type": "yes_no",
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "If YES: state country and why."
+    },
+    {
+      "section": "Step 2 - Fill the form - Background",
+      "question": "Have you been convicted in any country?",
+      "type": "yes_no",
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "If YES: state country and why."
+    },
+    {
+      "section": "Step 2 - Fill the form - Background",
+      "question": "Are there any criminal proceedings against you?",
+      "type": "yes_no",
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "If YES: state country and why."
+    },
+    {
+      "section": "Step 2 - Fill the form - Background",
+      "question": "Are you suffering from any mental illness?",
+      "type": "yes_no",
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "If YES: 'If yes, please describe'."
+    },
+    {
+      "section": "Step 2 - Fill the form - Confirmation",
+      "question": "Confirmation - I confirm that all information provided in this form is accurate and valid",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Checkbox"
+    },
+    {
+      "section": "Step 2 - Fill the form - Validation",
+      "question": "ReCAPTCHA",
+      "type": "choice",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Google reCAPTCHA v2."
+    },
+    {
+      "section": "Step 3 - Add documents",
+      "question": "Passport bio-data page (with validity of at least 6 months))",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.passport_bio_page",
+      "notes": "5-250 KB; JPEG/PNG/BMP/PDF"
+    },
+    {
+      "section": "Step 3 - Add documents",
+      "question": "Recent Passport-size Photograph",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.photograph",
+      "notes": "5-250 KB"
+    },
+    {
+      "section": "Step 3 - Add documents",
+      "question": "Return Ticket",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Purpose Tourism / Family visit only"
+    },
+    {
+      "section": "Step 3 - Add documents",
+      "question": "Hotel Booking in Applicants Names",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Purpose Tourism only"
+    },
+    {
+      "section": "Step 3 - Add documents",
+      "question": "Cover letter detailing the purpose of visit",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Purpose Other only"
+    },
+    {
+      "section": "Step 3 - Add documents",
+      "question": "Invitation letter for the Conference",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.invitation_letter",
+      "notes": "Purpose Conference only"
+    },
+    {
+      "section": "Step 3 - Add documents",
+      "question": "Add new document (optional, named)",
+      "type": "file",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Up to 15 documents. Each needs a unique name. Use it for the itinerary, the host's immigration status, etc."
+    },
+    {
+      "section": "Step 4 - Payment",
+      "question": "Payments Mode",
+      "type": "choice",
+      "options": [
+        "Payment online with credit card"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Then 'Your application and payment options have been saved successfully. Now you will be redirected to the bank payment gateway. Do you accept?' [Accept]. A card pop-up opens; allow pop-ups."
+    }
+  ],
+  "entry_ports": {
+    "must_choose": true,
+    "list": [
+      "Abu Dhabi",
+      "Abuja",
+      "Addis Ababa",
+      "Ankara",
+      "Arua Air Strip",
+      "Beijing",
+      "Berlin",
+      "Brussels",
+      "Busia",
+      "CYANIKA",
+      "Canberra",
+      "Copenhagen",
+      "ELEGU",
+      "Entebbe",
+      "GOLI",
+      "Geneva",
+      "Guangzhou",
+      "Kakira Airstrip",
+      "Katuna",
+      "Kigali",
+      "London",
+      "Malaba",
+      "Mirama",
+      "Mogadishu",
+      "Mpondwe",
+      "Mutukula",
+      "New Delhi",
+      "New York",
+      "Ntoroko",
+      "Ottawa",
+      "Paris",
+      "Pretoria",
+      "Riyadh",
+      "Rome",
+      "Suam River",
+      "VURRA",
+      "Washington"
+    ],
+    "notes": "Mixed list of land/air border posts and Ugandan missions abroad, including 'New Delhi'. Flights from India: choose Entebbe. The traveller must present at the chosen point for the visa sticker and fingerprints."
+  },
+  "steps_for_traveller": [
+    "Fill in your details in the app",
+    "Upload passport, photo, ticket, hotel booking",
+    "We file it on Uganda's portal",
+    "Uganda reviews; approval letter by email",
+    "Print the approval letter",
+    "Get sticker and fingerprints at Entebbe",
+    "Carry yellow fever card for India"
+  ],
+  "filing_playbook": [
+    "1. Open https://visas.immigration.go.ug/ (linked from immigration.go.ug). Click 'Start a new application' (/#/apply). Read the Disclaimer and click Accept.",
+    "2. Step 1: Visa or permit type = 'Visa'. Category = 'Uganda Ordinary/Tourist Visa'. Subcategory = 'Single Entry'. Check the fee shown (USD 50; payment is compulsory and online) and the supporting-documents list. Next.",
+    "3. Step 2 Personal data: Given names / Surname (English letters only, no accents, exactly as on the passport), Date of Birth, Gender, Marital status (+ spouse name if Married), Current nationality = India, dual nationality NO, Place of Birth (City, State/Province), Country of Birth, Immigration status = Citizen, Country/City of residence, Current residential address, Phone number (digits and +, no spaces), Email + Confirm email (an inbox we monitor for this order; the decision and approval letter go there).",
+    "4. Passport data: Passport type 'Ordinary Passport', Passport number (no spaces), Issuing country India, Place of issue, Date of issue, Date of expiry, Previous passports (optional). Children endorsed on passport: NO, unless they apply.",
+    "5. Other data: 'Address in Uganda' = hotel/host name + address + phone (max 200 chars). Travel history = last five countries visited, or NONE.",
+    "6. Visa info: Purpose of visit = 'Tourism' (tourist product) or 'Conference' / 'Other' + explanation (business product). Date of arrival (at least 3 days ahead). Point of entry = 'Entebbe' for flights. Duration of stay requested = number of days (7 days to 3 months) and unit 'Day/s'.",
+    "7. Answer the five background questions (denied visa, deported, convicted, criminal proceedings, mental illness) from the traveller's answers. Tick Confirmation, solve the reCAPTCHA, submit the form. A 9-digit application ID is generated (NCIC example '234790123') and emailed. Save it, together with the passport number and DOB.",
+    "8. Step 3 Add documents: upload each required file (JPEG/PNG/BMP/PDF, 5-250 KB, English). Tourism: passport bio page, photo, return ticket, hotel booking in the traveller's name. Conference: passport, photo, invitation letter for the conference. Other: passport, photo, cover letter. Compress PDFs and images to stay under 250 KB.",
+    "9. Step 4 Payment: Payments Mode 'Payment online with credit card'. Accept the redirect prompt and enter the card in the pop-up (Visa/MasterCard only). Total is USD 50 + 3% surcharge. If the pop-up doesn't appear, enable pop-ups. The payment can take up to 24h to show in the system.",
+    "10. Status: 'Check status' / 'Manage your application' with Application ID + passport number + date of birth. If the officer asks for more information, upload it there. Forgot the ID? Use the 'forgot' option; IDs are emailed to the application email.",
+    "11. Result: an approval letter (PDF with barcode) is emailed and can be downloaded from the status page. Send it to the traveller. It is a travel authorisation, not the visa itself; the sticker is issued at the point of entry. If refused, the status page may offer a quit notice download."
+  ],
+  "after_approval": {
+    "result_document": "e-Visa approval letter (PDF with barcode)",
+    "delivered_by": "email attachment; also downloadable from the status page",
+    "print_required": false,
+    "on_arrival": "At the chosen point of entry (Entebbe) immigration scans the approval letter barcode, captures fingerprints and prints the visa sticker. 'This travel authorization does not guarantee entry into Uganda. Travelers will be subjected to secondary verification where necessary before personalization.' FAQ says printing is 'not mandatory but it is recommended' because the barcode speeds things up. The approval expires 90 days after it is issued if unused.",
+    "also_needed_at_border": [
+      "passport valid 6+ months",
+      "approval letter (printed recommended)",
+      "return ticket",
+      "hotel booking / address",
+      "all documents that were uploaded",
+      "payment receipt",
+      "yellow fever certificate for return to India (not required by Uganda since 2 Oct 2026)"
+    ]
+  },
+  "refusal_and_changes": "FAQ: 'Once your application is submitted and the approval is in progress, your application cannot be modified unless additional information is requested by the Immigration Officer.' Cancellation is possible at any time through 'Manage your application', but no refund. For visas, appeal and review are disabled in permitConfiguration (allowAppeal false, allowReview false), so after a refusal file a new application and pay again. Extensions: the first period granted at entry may be extended another 60 days in 2 intervals, online or at Immigration HQ/regional offices.",
+  "sources": [
+    "https://visas.immigration.go.ug/",
+    "https://visas.immigration.go.ug/en.bundle.js",
+    "https://visas.immigration.go.ug/catalogs",
+    "https://visas.immigration.go.ug/descriptions",
+    "https://visas.immigration.go.ug/availableCategories?applicationType=VISA&applyType=PERMIT",
+    "https://visas.immigration.go.ug/permitConfiguration?applicationType=VISA&category=VISA_ORDINARY&subcategory=VISA_SINGLE_ENTRY&applyType=PERMIT",
+    "https://visas.immigration.go.ug/documentsToScanApplication?applicationType=VISA&category=VISA_ORDINARY&subcategory=VISA_SINGLE_ENTRY&applyType=PERMIT",
+    "https://visas.immigration.go.ug/mandatoryDocumentsToDownloadApplication?applicationType=VISA&category=VISA_ORDINARY&subcategory=VISA_SINGLE_ENTRY&applyType=PERMIT",
+    "https://www.immigration.go.ug/services/tourist-visa",
+    "https://www.immigration.go.ug/services/multiple-entry-visa",
+    "https://www.immigration.go.ug/node/254",
+    "https://www.immigration.go.ug/services/visa-exempt-countries",
+    "https://ihpoe.mohfw.gov.in/vaccination.php"
+  ],
+  "unverified": [
+    "Processing time: neither the portal nor NCIC publishes one.",
+    "Whether Indian-issued cards are accepted by the gateway (not tested; nothing was paid).",
+    "Photo pixel/mm size and background colour: not stated beyond 'recent passport-size' and the 5-250 KB upload limit.",
+    "Recommendation letter: the official 'Recommendation letter from one (2) referees in Uganda', Interpol/police clearance and yellow fever certificate requirements apply only to the MULTIPLE-ENTRY visa page (immigration.go.ug/services/multiple-entry-visa). That page still lists Yellow Fever even after the 2 Oct 2026 notice. Neither applies to our single-entry products.",
+    "Live documents endpoint for purpose 'Conference' versus the NCIC 'Business (meetings, conferences)' list: the portal only asks for the conference invitation; NCIC also lists host immigration status. Upload both to be safe.",
+    "Exact field order shown on screen was taken from the portal's JavaScript form definition, not a live click-through past step 1 (to avoid creating an application record). Labels and options are verbatim from the bundle and catalog API.",
+    "Whether a transit through a YF-endemic country (e.g. Addis Ababa, Nairobi) on the way back triggers India's quarantine rule: India's rule covers arrivals from endemic countries, and Uganda itself is on that list anyway."
+  ]
+}

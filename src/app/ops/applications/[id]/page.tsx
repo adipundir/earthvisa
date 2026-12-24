@@ -7,6 +7,7 @@ import { pageAccessMeta, requireOperator } from "@/lib/ops/session";
 import { transitionAction } from "../../actions";
 import { btn, btnPrimary, Flash, input, label, meta, one, OpsHeader, StateChip, textarea } from "../../ui";
 import OutcomeUpload from "./OutcomeUpload";
+import { portalResearch } from "@/data/visa-portals";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Json = any;
@@ -62,6 +63,7 @@ export default async function OpsApplication({
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
           <div className="flex min-w-0 flex-col gap-6">
             <Facts app={app} />
+            <Playbook iso3={app.corridor.destinationIso3} productId={app.corridor.visaProductId} />
             {app.actionRequired && app.state === "blocked" && (
               <section className="rounded-xl border border-hair bg-surface p-4">
                 <h2 className="mb-1 text-[13px] font-bold">Waiting on the applicant since {when(app.actionRequired.requestedAt)}</h2>
@@ -177,6 +179,44 @@ function Action({ title, open, children }: { title: string; open?: boolean; chil
         {title}
       </summary>
       <div className="border-t border-hair px-4 py-3">{children}</div>
+    </details>
+  );
+}
+
+/** How this destination's official portal is filed, from the research in
+ *  src/data/visa-portals/<ISO3>.json. Collapsed: it is a checklist to open
+ *  while filing, not something to read on every visit. */
+function Playbook({ iso3, productId }: { iso3: string; productId: string }) {
+  const r = portalResearch(iso3);
+  if (!r) return null;
+  const product = r.products.find((p) => p.visa_product_id === productId);
+  return (
+    <details className="rounded-xl border border-hair bg-surface p-4">
+      <summary className="cursor-pointer text-[13px] font-bold">
+        How to file: {r.portal.name}{" "}
+        <a className="font-normal underline" href={r.portal.url} target="_blank" rel="noreferrer">{r.portal.url}</a>
+      </summary>
+      <div className="mt-3 flex flex-col gap-3 text-[13px]">
+        {product && (
+          <p>
+            <b>{product.official_name}</b>. Fee {product.fee}. {product.processing}
+            {product.matches_our_product === false && <span className="text-red-700"> Does not match what we sell: {product.notes}</span>}
+          </p>
+        )}
+        <ol className="list-decimal pl-5 flex flex-col gap-1">
+          {r.filing_playbook.map((s, i) => <li key={i}>{s}</li>)}
+        </ol>
+        <p><b>Payment:</b> {r.payment.methods.join(", ")}. Indian cards: {r.payment.indian_cards_work}. {r.payment.surcharge}</p>
+        <p><b>Filing for someone else:</b> {r.third_party_filing.allowed}. {r.third_party_filing.evidence}</p>
+        <p><b>Result:</b> {r.after_approval.result_document}, by {r.after_approval.delivered_by}. {r.after_approval.on_arrival}</p>
+        {r.unverified.length > 0 && (
+          <div>
+            <b>Not yet confirmed, record it on the first filing:</b>
+            <ul className="list-disc pl-5">{r.unverified.map((u, i) => <li key={i}>{u}</li>)}</ul>
+          </div>
+        )}
+        <p className={meta}>Researched {r.researched_on}. Sources: {r.sources.slice(0, 4).join(" · ")}</p>
+      </div>
     </details>
   );
 }

@@ -1,0 +1,645 @@
+{
+  "iso3": "ZMB",
+  "researched_on": "2026-12-24",
+  "portal": {
+    "name": "Zambia Department of Immigration e-Services (ZIMS 3.0)",
+    "url": "https://eservices.zambiaimmigration.gov.zm/",
+    "official_evidence": "Linked as the only online visa channel from the Department of Immigration site (https://www.zambiaimmigration.gov.zm/for-visitors/ and /nationals-requiring-visa-prior-to-travel/: 'Applications for visas for this category must be made online through the eServices portal'). Subdomain of the ministry's .gov.zm domain; payment API is zampayapi.gsb.gov.zm (Zambia Government Service Bus).",
+    "scam_lookalikes": [
+      "zamimmigration.azurewebsites.net (old mirror of the ministry WordPress site, not a filing portal)",
+      "Any 'zambia-evisa'/'evisa-zambia' commercial domains (third-party agencies; none are official)"
+    ],
+    "account_required": true,
+    "captcha": true,
+    "languages": [
+      "en"
+    ]
+  },
+  "third_party_filing": {
+    "allowed": "unclear",
+    "evidence": "The official eServices User Guide (https://www.zambiaimmigration.gov.zm/wp-content/uploads/2019/08/eServices_User_Guide.pdf) says 'Using the e-Services, the Applicants (or their Agents) are be able to ... complete an application form' BUT restricts agent accounts: 'A user account can be created for an individual applicant, a representative as an Employer, a Practicing Lawyer, or a Registered Immigration Consultant' and 'Select Consultant if you are an Immigration Consultant duly registered by the Department of Immigration in Zambia'. Consultant/Lawyer/Employer accounts 'will remain locked after the initial registration process' until certified documents (certificate of incorporation, authorisation letter, proof of membership of the Association of Professional Immigration Consultants, practising certificates) are presented in person at Immigration HQ or a regional office. For the Applicant type: 'each applicant must register their own unique user account to submit any application.' So a foreign (Indian) agency cannot get an agent account; the only practical route is an Applicant account created in the traveller's own name/passport number, which the operator then fills in.",
+    "applicant_declaration": "Not visible without an account (Form 16 is behind login). The paper version of the form (Zambian Embassy Washington, rev. 2024) ends with '18. Signature of Applicant' and Date; the online flow has the applicant preview the completed form as PDF and click 'Confirm'."
+  },
+  "payment": {
+    "methods": [
+      "Visa / Mastercard / Amex via ABSA (CyberSource) card gateway",
+      "Zamtel mobile money (Zambian mobile numbers only)"
+    ],
+    "currency": "USD (visas); bill shown as system-generated Electronic Bill",
+    "surcharge": "Administrative fee added on top of statutory fee: ABSA card channel 1.1% (USD 0.55 on a USD 50 visa, USD 0.88 on USD 80); Zamtel channel 0.5% (official fee table on https://eservices.zambiaimmigration.gov.zm/#/pricing).",
+    "indian_cards_work": "unknown",
+    "refundable": "No refund wording found on the e-Services portal. Zambian Embassy (Washington) form: 'Fees are non-refundable.'"
+  },
+  "products": [
+    {
+      "visa_product_id": "zmb-evisa-90d-single",
+      "official_name": "Single Entry Visa (e-Visa)",
+      "fee": "USD 50 statutory + USD 0.55 ABSA card fee = USD 50.55 (Zamtel: USD 50.25)",
+      "entries": "single",
+      "max_stay_days": 90,
+      "validity": "Approval letter valid 3 months from approval date; visa valid 90 days from first issuance",
+      "processing": "No official processing time published",
+      "express": "None on e-Services",
+      "eligibility": "Indian ordinary passports are on the 'Nationals requiring visa prior to travel' list: must apply online and hold an approval letter before travel; no visa on arrival.",
+      "matches_our_product": true,
+      "notes": "FEE CONFLICT: the e-Services pricing page shows USD 50 single / 80 double / 80 multiple, while the ministry's Aug-2024 Public Notice (/wp-content/uploads/2024/08/Public-Notice.pdf) and /for-visitors/ page show USD 25 / 40 / 75. Third-party news (visasnews.com, hint only) reports a revision to 50/80/80 from 1 Jan 2026, consistent with the e-Services table. Treat USD 50 as current; confirm on the first real e-Bill. Stay: 'free ninety (90) days visit in any period of twelve (12) months'; officer may grant fewer days, extendable free at an Immigration office."
+    },
+    {
+      "visa_product_id": "zmb-evisa-90d-multiple",
+      "official_name": "Multiple Entry Visa (e-Visa)",
+      "fee": "USD 80 statutory + USD 0.88 ABSA card fee = USD 80.88 (Zamtel: USD 80.40)",
+      "entries": "multiple",
+      "max_stay_days": 90,
+      "validity": "90 days from first issuance",
+      "processing": "No official processing time published",
+      "express": "None",
+      "eligibility": "Same as single. 'Multiple Entry Visas shall only be issued by Headquarters through the e-visa facility.'",
+      "matches_our_product": true,
+      "notes": "Older ministry pages say USD 75; e-Services table says USD 80. A Double Entry visa (USD 80 on e-Services, USD 40 on older pages) also exists and is not in our catalogue. KAZA UNIVISA is NOT available to Indians: India is not on the KAZA eligible-nationality list (https://www.zambiaimmigration.gov.zm/kaza-univisa/)."
+    }
+  ],
+  "passport_rules": {
+    "validity_months_after_arrival": 6,
+    "blank_pages": 3,
+    "notes": "e-Services FAQ: 'travel document valid for at least 6 months from the date you intend to enter Zambia'. /for-visitors/ (visa on arrival section): 'at least six months validity ... and at least 3 full blank pages'. Embassy Washington form says 2 blank pages; use 3 to be safe. Under-16s cannot apply alone; they must be added to the travelling adult's application."
+  },
+  "photo_spec": {
+    "size": "Passport size (embassy paper form: 2 x 2 inch)",
+    "pixels": null,
+    "max_kb": null,
+    "background": "white (embassy paper form)",
+    "format": [
+      "jpg",
+      "png",
+      "tiff"
+    ],
+    "other": "e-Services accepts uploads only in JPEG, PNG or TIFF (no PDF). No official pixel/size limit published."
+  },
+  "documents": [
+    {
+      "kind": "photograph",
+      "label": "Passport-size photo",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "JPG/PNG/TIFF scan; white background",
+      "source": "https://www.zambiaimmigration.gov.zm/visa-requirements/"
+    },
+    {
+      "kind": "passport_bio_page",
+      "label": "Passport copy (bio page)",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "JPG/PNG/TIFF; PDF not accepted",
+      "source": "https://www.zambiaimmigration.gov.zm/visa-requirements/"
+    },
+    {
+      "kind": "cover_letter",
+      "label": "Signed cover letter to the Director-General",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Tourism: 'Cover letter from applicant addressed to the Director-General which must be signed by the author'. Business: cover letter on company letterhead with full address and contact numbers addressed to the Director-General.",
+      "source": "https://www.zambiaimmigration.gov.zm/visa-requirements/"
+    },
+    {
+      "kind": "hotel_booking",
+      "label": "Hotel booking",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Required for Tourism purpose; optional for Ordinary Visitor (visiting friends/family)",
+      "source": "https://www.zambiaimmigration.gov.zm/visa-requirements/"
+    },
+    {
+      "kind": "return_ticket",
+      "label": "Return air ticket",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Copy of return air ticket (Tourism, Ordinary Visitor, Official, Religious)",
+      "source": "https://www.zambiaimmigration.gov.zm/visa-requirements/"
+    },
+    {
+      "kind": "invitation_letter",
+      "label": "Host letter + host's NRC/permit (visiting friends/family)",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Ordinary Visitor purpose: cover letter from host in Zambia to the Director-General with host's full physical address and phone, signed; plus copy of host's Zambian NRC or Zambian immigration permit. Hosts on Study/Visiting/Temporary Employment/Temporary permits cannot invite.",
+      "source": "https://www.zambiaimmigration.gov.zm/visa-requirements/"
+    },
+    {
+      "kind": "invitation_letter",
+      "label": "Business: invitation from host company + certified certificate of incorporation",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Business purpose only: invitation from host company and certified copy of the host company's certificate of incorporation, plus cover letter on own company letterhead.",
+      "source": "https://www.zambiaimmigration.gov.zm/visa-requirements/"
+    }
+  ],
+  "portal_questions": [
+    {
+      "section": "Sign-up",
+      "question": "Username",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Unique per account"
+    },
+    {
+      "section": "Sign-up",
+      "question": "First Name",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.given_names",
+      "notes": "Traveller's own name (Applicant-type account)"
+    },
+    {
+      "section": "Sign-up",
+      "question": "Middle Name",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Split from given names if applicable"
+    },
+    {
+      "section": "Sign-up",
+      "question": "Last Name",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.surname",
+      "notes": null
+    },
+    {
+      "section": "Sign-up",
+      "question": "Type of representative",
+      "type": "choice",
+      "options": [
+        "Applicant",
+        "Employer",
+        "Consultant",
+        "Lawyer"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Choose Applicant. Other types need Zambian registration and in-person unlock."
+    },
+    {
+      "section": "Sign-up",
+      "question": "Password / Repeat Password",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Min 6 characters, case sensitive"
+    },
+    {
+      "section": "Sign-up",
+      "question": "Email",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.email",
+      "notes": "Must be unique; confirmation link is emailed and must be clicked to activate"
+    },
+    {
+      "section": "Sign-up",
+      "question": "Country",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": "Country of travel document"
+    },
+    {
+      "section": "Sign-up",
+      "question": "Passport number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_number",
+      "notes": "Letters and numbers only"
+    },
+    {
+      "section": "Sign-up",
+      "question": "reCAPTCHA",
+      "type": "choice",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Google reCAPTCHA"
+    },
+    {
+      "section": "My Profile - Identity tab",
+      "question": "Personal identity fields (red asterisk = required)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "UNVERIFIED field list: guide only says profile has Identity, Address, Contact tabs that must be completed before applying; exact labels not visible without login"
+    },
+    {
+      "section": "My Profile - Address tab",
+      "question": "Address details",
+      "type": "textarea",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Home address in India (UNVERIFIED labels)"
+    },
+    {
+      "section": "My Profile - Contact tab",
+      "question": "Contact details",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.phone_e164",
+      "notes": "UNVERIFIED labels"
+    },
+    {
+      "section": "New Case",
+      "question": "Select e-service in 'Available Visas' (Single Entry / Double Entry / Multiple Entry / Transit / KAZA) then 'Apply for Visa'",
+      "type": "choice",
+      "options": [
+        "Single Entry",
+        "Double Entry",
+        "Multiple Entry",
+        "Transit",
+        "KAZA UNIVISA"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Guide: 'In the New Case form, provide other details as needed'. FAQ: requirements are shown 'after you select your country of travel document and travel dates'."
+    },
+    {
+      "section": "Form 16 (proxy: embassy paper form rev. 2024)",
+      "question": "Surname",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.surname",
+      "notes": "Online Form 16 labels UNVERIFIED; this and the following items come from the official paper visa application form (zambiaembassy.org, rev. 2024) and are the best available proxy"
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "First Name / Middle Name",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.given_names",
+      "notes": null
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Date of Birth",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.date_of_birth",
+      "notes": null
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Place of Birth",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.place_of_birth",
+      "notes": null
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Nationality",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": null
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Sex",
+      "type": "choice",
+      "options": [
+        "Male",
+        "Female"
+      ],
+      "required": true,
+      "maps_to": "applicant.sex",
+      "notes": null
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Profession",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Need new field: occupation"
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Business Telephone No.",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Nationality of Parents at time of Birth",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Need new field"
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Passport No.",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_number",
+      "notes": null
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Date of Issue",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_issue_date",
+      "notes": null
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Place of Issue",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_place_of_issue",
+      "notes": null
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Date of Expiration",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_expiry_date",
+      "notes": "Must be 6+ months after entry"
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "If accompanied by your spouse or children: Full name(s), Date & Place of Birth, Relationship",
+      "type": "textarea",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Under-16 children must be included in the adult's application"
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Present Address, Telephone No., Email",
+      "type": "textarea",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.email",
+      "notes": "Address needs a new field (home address)"
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Permanent Address, Telephone No., Email",
+      "type": "textarea",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Type of Visa Requested",
+      "type": "choice",
+      "options": [
+        "Tourist",
+        "Business",
+        "Church Business",
+        "Visitor",
+        "Diplomatic",
+        "Official",
+        "Student",
+        "Volunteer",
+        "Courtesy",
+        "Transit"
+      ],
+      "required": true,
+      "maps_to": "travel.purpose",
+      "notes": null
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Entry requested",
+      "type": "choice",
+      "options": [
+        "Single",
+        "Double",
+        "Multiple (e-visa only)"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Determined by product"
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Date of entry into Zambia",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "travel.arrival_date",
+      "notes": null
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Length of Stay in Zambia",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Derive from arrival/departure dates"
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Final Destination of Journey in Zambia / Address in Zambia",
+      "type": "textarea",
+      "options": null,
+      "required": true,
+      "maps_to": "stay.address",
+      "notes": "Also stay.city / stay.name"
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Expected Departure Date from Zambia",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "travel.departure_date",
+      "notes": null
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Next Destination from Zambia",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Need new field"
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "Duration and Particulars of any previous residence or visits in Zambia",
+      "type": "textarea",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Need new field"
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "If traveling on business, names and addresses of persons to be visited in Zambia",
+      "type": "textarea",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Business only"
+    },
+    {
+      "section": "Form 16 (proxy)",
+      "question": "If visiting relatives or friends, names and addresses of persons to be visited in Zambia",
+      "type": "textarea",
+      "options": null,
+      "required": false,
+      "maps_to": "stay.name",
+      "notes": "stay.type = private"
+    },
+    {
+      "section": "Requirements / upload",
+      "question": "Upload each listed supporting document",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.passport_bio_page",
+      "notes": "JPEG/PNG/TIFF only; also documents.photograph and the cover letter, hotel booking, return ticket"
+    },
+    {
+      "section": "Preview",
+      "question": "Preview completed application (PDF) and click Confirm",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Electronic Bill",
+      "question": "Accept fees and click Pay Online; choose channel (card via ABSA / Zamtel mobile)",
+      "type": "choice",
+      "options": [
+        "ABSA card",
+        "Zamtel mobile money"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Allow pop-ups or the redirect to the bank stalls"
+    }
+  ],
+  "entry_ports": {
+    "must_choose": null,
+    "list": [
+      "Kenneth Kaunda International Airport (Lusaka)",
+      "Harry Mwaanga Nkumbula International Airport (Livingstone)",
+      "Simon Mwansa Kapwepwe International Airport (Ndola)",
+      "Victoria Falls Border",
+      "Kazungula Border",
+      "Chirundu Border",
+      "Nakonde Border"
+    ],
+    "notes": "Official: 'Holders of e-Visa approval letters can enter Zambia through any port of entry.' Whether Form 16 asks for a port is UNVERIFIED. Only the first two airports and the two borders are named on official pages (KAZA page); others listed from general knowledge."
+  },
+  "steps_for_traveller": [
+    "Fill in your details in the app",
+    "Upload photo, passport and signed letter",
+    "We file it on Zambia's e-Services portal",
+    "Zambia Immigration HQ reviews it",
+    "Your approval letter arrives as a PDF",
+    "Carry the letter and payment receipt",
+    "Show both at Zambian immigration"
+  ],
+  "filing_playbook": [
+    "1. Use a fresh email you control per traveller (each Applicant account is tied to one person; email must be unique). Go to https://eservices.zambiaimmigration.gov.zm/#/sign-up.",
+    "2. Sign-up: Username, First/Middle/Last Name (applicant.given_names / applicant.surname, exactly as passport), Type of representative = Applicant, Password x2, Email, Country = India, Passport number (applicant.passport_number), solve reCAPTCHA, click Register.",
+    "3. Open the 'Confirm your account' email and click the link. Log in (My Profile > Login).",
+    "4. My Profile > My Profile: complete Identity, Address and Contact tabs (all red-asterisk fields) and Save each tab. Profile must be complete before services appear.",
+    "5. My Workplace > Available Visas: highlight 'Single Entry' (zmb-evisa-90d-single) or 'Multiple Entry' (zmb-evisa-90d-multiple), click 'Apply for Visa'. In New Case, enter travel document country and travel dates; click Next.",
+    "6. Complete Application for Visa (Form 16): personal and passport fields, profession, parents' nationality, addresses, visa type (Tourist/Business/Visitor), entry date, length of stay, address in Zambia, departure date, next destination, previous visits, persons visited. Add any under-16 children here. Click Next.",
+    "7. Review requirements list shown for the purpose; upload photo, passport bio page, signed cover letter to the Director-General, hotel booking, return ticket (and host letter + NRC/permit, or business invitation + certificate of incorporation, if applicable). JPEG/PNG/TIFF only. Click Next.",
+    "8. Preview the Form 16 PDF, save a copy, click Confirm.",
+    "9. Preview the Electronic Bill PDF (save it). Click 'Pay Online'; allow pop-ups. On the ZIMS e-Payment Gateway choose card channel (ABSA/CyberSource), enter card details, Pay. Expect statutory fee + ~1.1% admin fee in USD.",
+    "10. Save the Payment Receipt PDF (also emailed). Note the case number, click Finish.",
+    "11. Status: My Workplace > Applications/Visa folders (Draft, Submitted, Approved, Rejected, Valid, Expired). Check daily.",
+    "12. On approval: My Workplace > Approved > highlight case > View case > Outgoing Documents > highlight > Open form. Download the e-Visa Approval Letter PDF and send it with the payment receipt to the traveller.",
+    "13. If rejected: download the rejection letter from the same place. Complaint/appeal buttons are documented only for permits; for visas, reapply with a new case."
+  ],
+  "after_approval": {
+    "result_document": "e-Visa Approval (authorization) Letter, PDF",
+    "delivered_by": "portal download (Outgoing Documents); download link also emailed",
+    "print_required": true,
+    "on_arrival": "Present passport, approval letter and receipt to an Immigration Officer, who affixes the visa sticker. Officers can verify the e-visa on their system but advise carrying a printed or phone copy. Entry may still be refused.",
+    "also_needed_at_border": [
+      "Printed approval letter",
+      "Payment receipt",
+      "Return air ticket",
+      "Hotel booking or host's address",
+      "Proof of funds (land/water arrivals)"
+    ]
+  },
+  "refusal_and_changes": "No amendments after the letter is generated: 'Once generated no amendments can be made to the letter, the client would have to make a fresh application.' Approval letter is valid 3 months from approval; unused letter lapses and needs a new application. Fees non-refundable per embassy guidance. Before submission, drafts can be resumed from the Drafts folder.",
+  "sources": [
+    "https://eservices.zambiaimmigration.gov.zm/",
+    "https://eservices.zambiaimmigration.gov.zm/api/services/GetFaqs",
+    "https://eservices.zambiaimmigration.gov.zm/#/pricing",
+    "https://www.zambiaimmigration.gov.zm/for-visitors/",
+    "https://www.zambiaimmigration.gov.zm/visa-requirements/",
+    "https://www.zambiaimmigration.gov.zm/nationals-requiring-visa-prior-to-travel/",
+    "https://www.zambiaimmigration.gov.zm/kaza-univisa/",
+    "https://www.zambiaimmigration.gov.zm/wp-content/uploads/2019/08/eServices_User_Guide.pdf",
+    "https://www.zambiaimmigration.gov.zm/wp-content/uploads/2020/04/Quick_Guide_Payment-Gateway.pdf",
+    "https://www.zambiaimmigration.gov.zm/2024/08/15/revised-fees-for-immigration-services/",
+    "https://www.zambiaimmigration.gov.zm/wp-content/uploads/2024/08/Public-Notice.pdf",
+    "https://www.zambiaembassy.org/sites/default/files/documents/Zambia_Visa_Application_revised_Jun-2024.pdf"
+  ],
+  "unverified": [
+    "Exact online Form 16 field labels and the Profile Identity/Address/Contact tab fields (behind login; not opened because the brief forbids creating accounts with real data). Questions above are proxied from the embassy's paper form.",
+    "Current visa fee: e-Services pricing table (USD 50 single / 80 multiple) vs Aug-2024 Public Notice (USD 25 / 75). Third-party news says 50/80 from 1 Jan 2026. Confirm on the first e-Bill.",
+    "Whether Indian-issued cards pass the ABSA CyberSource gateway (international, 3-D Secure). Not documented.",
+    "Official processing time: none published.",
+    "e-Services FAQ still says the visa fee is paid to the officer at the port of entry; the ministry's /for-visitors/ steps say pay online when applying. The online-payment flow is the current documented one; whether any amount is also due on arrival is unverified.",
+    "High Commission of India in Lusaka press note (hcizambia.gov.in/press.php?id=19) reportedly mentions visa on arrival for Indians; it returned HTTP 403. The Zambian immigration list (official, current) places India under 'visa prior to travel'.",
+    "Whether the operator may sign the traveller's cover letter: the requirement says it 'must be signed by the author' (the applicant)."
+  ]
+}

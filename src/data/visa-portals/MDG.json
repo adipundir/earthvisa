@@ -1,0 +1,434 @@
+{
+  "iso3": "MDG",
+  "researched_on": "2026-12-24",
+  "portal": {
+    "name": "eVisa Madagascar (official tourist eVisa platform, Police Nationale)",
+    "url": "https://evisamada-mg.com/en/home",
+    "official_evidence": "The government domain evisamada.gov.mg (and www.) 301-redirects to https://evisamada-mg.com/ (checked 2026-12-24). The site footer links to Police Nationale https://www.pn.gov.mg/. Site banner: 'evisamada.gov.mg is the only official website for submitting your online application.' Privacy policy: the site 'is operated by a private company to which the Government of Madagascar has entrusted the delegated management of the electronic visa system'.",
+    "scam_lookalikes": [
+      "evisa-madagascar.it.com",
+      "evisamada.mg (does not resolve; not official)",
+      "visa-to-travel.com and similar agencies",
+      "Any site charging more than the official tier fee ('Beware of scam sites, some may overcharge you on the visa fee')"
+    ],
+    "account_required": true,
+    "captcha": false,
+    "languages": [
+      "en",
+      "fr"
+    ]
+  },
+  "third_party_filing": {
+    "allowed": "unclear",
+    "evidence": "No agent rule found. The portal is built for one account to hold several passports/applications (visa list filtered by passport, multi-application cart 'proceedMultiPayData'). However the About page instructs: 'I create an account ... by entering my name, personal email address and password', and each account needs a unique email AND unique phone number plus an SMS code on first login. Privacy policy (policy1) speaks of the applicant's own data and allows sharing 'only with the competent authorities'.",
+    "applicant_declaration": "Not visible without login. FAQ: 'You can change the information entered on our system at any time' until sent; privacy policy: once the issuing authority decides, data cannot be changed."
+  },
+  "payment": {
+    "methods": [
+      "Bank card via Mastercard Payment Gateway Services hosted checkout (Visa/Mastercard)"
+    ],
+    "currency": "EUR or USD (applicant chooses)",
+    "surcharge": "None stated. FAQ: 'the amount ... is equivalent to the visa fee mentioned in our website'; 'The prices of the online visa are the same as those paid on arrival'.",
+    "indian_cards_work": "unknown",
+    "refundable": "No refund policy published on the portal."
+  },
+  "products": [
+    {
+      "visa_product_id": "mdg-evoa-15d-single",
+      "official_name": "Tourist eVisa (Electronic Travel Authorisation), 1 to 15 days",
+      "fee": "USD 35 or EUR 30",
+      "entries": "single",
+      "max_stay_days": 15,
+      "validity": "Starts on the declared arrival date",
+      "processing": "ETA 'issued no later than 72 hours after validation of your online registration'",
+      "express": "None",
+      "eligibility": "'All nationalities are eligible for eVisa' (tourism only). Apply between 1 week and 6 months before departure.",
+      "matches_our_product": true,
+      "notes": "15-day tier raised from EUR 10 to EUR 30 in Feb 2026 (per earlier research)."
+    },
+    {
+      "visa_product_id": "mdg-evoa-30d-single",
+      "official_name": "Tourist eVisa (ETA), 16 to 30 days",
+      "fee": "USD 41 or EUR 35",
+      "entries": "single",
+      "max_stay_days": 30,
+      "validity": "Starts on arrival date",
+      "processing": "Within 72 hours",
+      "express": "None",
+      "eligibility": "Same",
+      "matches_our_product": true,
+      "notes": null
+    },
+    {
+      "visa_product_id": "mdg-evoa-60d-single",
+      "official_name": "Tourist eVisa (ETA), 31 to 60 days",
+      "fee": "USD 47 or EUR 40",
+      "entries": "single",
+      "max_stay_days": 60,
+      "validity": "Starts on arrival date",
+      "processing": "Within 72 hours",
+      "express": "None",
+      "eligibility": "Same",
+      "matches_our_product": true,
+      "notes": "Portal also shows a 61-90 day tier (USD 59 / EUR 50) and the travel form accepts stays up to 90 days, although info text says the eVisa maximum is 60 days; stays over 60 days can be extended at an Immigration office up to 90 days."
+    }
+  ],
+  "passport_rules": {
+    "validity_months_after_arrival": 6,
+    "blank_pages": null,
+    "notes": "Portal shows a warning (not a block) when the passport expires within 180 days; 6 months is the safe rule. Blank-page rule not published on the portal (unverified). Only ordinary passports can use the eVisa."
+  },
+  "photo_spec": {
+    "size": null,
+    "pixels": null,
+    "max_kb": null,
+    "background": null,
+    "format": [],
+    "other": "No photo upload in the eVisa flow (none in the apply scripts). Photo/biometrics are presumably captured at the airport eVisa counter (unverified)."
+  },
+  "documents": [
+    {
+      "kind": "passport_bio_page",
+      "label": "Passport (scan optional for autofill)",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Optional camera/upload of the bio page to prefill fields; no other uploads",
+      "source": "https://evisamada-mg.com/en/home"
+    },
+    {
+      "kind": "return_ticket",
+      "label": "Return ticket",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Not uploaded; carry at the border (general practice, unverified)",
+      "source": "https://evisamada-mg.com/en/info/faq"
+    }
+  ],
+  "portal_questions": [
+    {
+      "section": "Inscription (register)",
+      "question": "Name",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Account holder surname. Exact labels from /en/register"
+    },
+    {
+      "section": "Inscription (register)",
+      "question": "First name(s)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Inscription (register)",
+      "question": "Email",
+      "type": "text",
+      "options": "Unique per account ('Your email address already exists'). About page says 'personal email address'.",
+      "required": true,
+      "maps_to": "contact.email",
+      "notes": null
+    },
+    {
+      "section": "Inscription (register)",
+      "question": "Phone number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.phone_e164",
+      "notes": "intl-tel-input with country code; must be unique per account ('Your phone number already exists')"
+    },
+    {
+      "section": "Inscription (register)",
+      "question": "Password / Password confirmation",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Inscription (register)",
+      "question": "Validation code",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Code sent to the email ('Code de validation dans votre email')"
+    },
+    {
+      "section": "Login",
+      "question": "Email / Password, then Validation code",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "SMS validation code to the account phone on first login (validate_code_sms)"
+    },
+    {
+      "section": "Passport information",
+      "question": "Passport type",
+      "type": "choice",
+      "options": [
+        "Ordinary (O)",
+        "Diplomatic (D)",
+        "Service (S)"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Only Ordinary proceeds; D/S are blocked (apply on arrival)"
+    },
+    {
+      "section": "Passport information",
+      "question": "Scan or upload passport (optional MRZ autofill)",
+      "type": "file",
+      "options": null,
+      "required": false,
+      "maps_to": "documents.passport_bio_page",
+      "notes": "Camera/upload button prefills fields from the MRZ; not a required document"
+    },
+    {
+      "section": "Passport information",
+      "question": "Passport number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_number",
+      "notes": null
+    },
+    {
+      "section": "Passport information",
+      "question": "Confirm passport number",
+      "type": "text",
+      "options": "Must match",
+      "required": true,
+      "maps_to": "applicant.passport_number",
+      "notes": null
+    },
+    {
+      "section": "Passport information",
+      "question": "Issuing country",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": "India"
+    },
+    {
+      "section": "Passport information",
+      "question": "Nationality",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": null
+    },
+    {
+      "section": "Passport information",
+      "question": "Last name",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.surname",
+      "notes": null
+    },
+    {
+      "section": "Passport information",
+      "question": "First name(s)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.given_names",
+      "notes": null
+    },
+    {
+      "section": "Passport information",
+      "question": "Sex",
+      "type": "choice",
+      "options": [
+        "Male",
+        "Female"
+      ],
+      "required": true,
+      "maps_to": "applicant.sex",
+      "notes": null
+    },
+    {
+      "section": "Passport information",
+      "question": "Date of birth (day / month / year)",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.date_of_birth",
+      "notes": null
+    },
+    {
+      "section": "Passport information",
+      "question": "Country of birth",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Need country of birth (from applicant.place_of_birth)"
+    },
+    {
+      "section": "Passport information",
+      "question": "Passport date of issue (day / month / year)",
+      "type": "date",
+      "options": "Must be after DOB and not in future",
+      "required": true,
+      "maps_to": "applicant.passport_issue_date",
+      "notes": null
+    },
+    {
+      "section": "Passport information",
+      "question": "Passport expiry date (day / month / year)",
+      "type": "date",
+      "options": "Warning popup if passport expires within 180 days",
+      "required": true,
+      "maps_to": "applicant.passport_expiry_date",
+      "notes": null
+    },
+    {
+      "section": "Travel information",
+      "question": "Arrival date in Madagascar (day / month / year)",
+      "type": "date",
+      "options": "Must be at least 7 days from today; validity starts on arrival date",
+      "required": true,
+      "maps_to": "travel.arrival_date",
+      "notes": null
+    },
+    {
+      "section": "Travel information",
+      "question": "Departure date (day / month / year)",
+      "type": "date",
+      "options": "Must be after arrival and within 90 days",
+      "required": true,
+      "maps_to": "travel.departure_date",
+      "notes": null
+    },
+    {
+      "section": "Travel information",
+      "question": "Visa duration",
+      "type": "choice",
+      "options": [
+        "1 to 15 days",
+        "16 to 30 days",
+        "31 to 60 days",
+        "61 to 90 days"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Auto-selected from the dates; this sets the fee tier"
+    },
+    {
+      "section": "Travel information",
+      "question": "Number of entries",
+      "type": "choice",
+      "options": [
+        "Single"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Tourist eVisa is single entry"
+    },
+    {
+      "section": "Cart / checkout",
+      "question": "Currency",
+      "type": "choice",
+      "options": [
+        "EUR",
+        "USD"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Cart can hold several applications; pay together"
+    },
+    {
+      "section": "Disembarkation e-form (may be asked)",
+      "question": "Airline name, Flight number, Flight date, Airport of entry, Exact address in Madagascar, Occupation, Phone, Email, Reason for travel, Stay duration, First trip to Madagascar?, How did you hear about Madagascar, Regions to visit, Health questions",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": "stay.address",
+      "notes": "UNVERIFIED whether part of the eVisa flow: these fields exist in the portal's e-form (embarkation/disembarkation card) scripts, and the privacy policy lists 'airport of arrival, purpose of travel, home address, destination address' as collected data"
+    }
+  ],
+  "entry_ports": {
+    "must_choose": null,
+    "list": [
+      "Ivato International Airport (Antananarivo)",
+      "Fascene Airport (Nosy Be)",
+      "Toamasina",
+      "Mahajanga",
+      "Antsiranana",
+      "Toliara",
+      "Sainte Marie",
+      "Tolagnaro"
+    ],
+    "notes": "Not clear whether the eVisa form asks for the airport; the privacy policy lists 'aéroport d'arrivée' among collected data. Ivato and Nosy Be are the main eVisa counters; others listed from the portal's extension-office page and general knowledge (unverified as eVisa entry points)."
+  },
+  "steps_for_traveller": [
+    "Fill in your details in the app",
+    "We file it on Madagascar's eVisa portal",
+    "Approval within 72 hours",
+    "Your travel authorisation arrives as a PDF",
+    "Print it or keep it on your phone",
+    "Show it at the eVisa counter on arrival"
+  ],
+  "filing_playbook": [
+    "1. Go to https://evisamada-mg.com/en/register (or type evisamada.gov.mg, which redirects there). Never use evisa-madagascar.it.com or other lookalikes.",
+    "2. Register: Name, First name(s), Email, Phone number (country code), Password x2. Enter the validation code sent to the email. Email and phone must not be used by another account.",
+    "3. Log in at /en/login with email + password; on first login enter the SMS code sent to the account phone.",
+    "4. Visa Application > Create a new application > Online application.",
+    "5. Passport step: Passport type = Ordinary; optionally scan/upload the bio page to autofill; then Passport number + confirmation, issuing country, nationality (India), last name, first name(s), sex, date of birth, country of birth, passport issue date, expiry date. Next.",
+    "6. Travel step: arrival date (>= 7 days ahead; this is the visa start date), departure date (<= 90 days after arrival). Visa duration tier auto-selects (1-15 / 16-30 / 31-60 / 61-90); check it matches the product sold. Entries = single. Validate.",
+    "7. Visa list: review the application summary (view data), add more passports if filing a group under the same account.",
+    "8. Checkout: choose currency (EUR or USD), click pay; the Mastercard Gateway embedded page opens; pay by card. Total = sum of tier fees.",
+    "9. Wait up to 72 hours. Watch the account email; if codes or the ETA don't arrive, use the contact form (subject 'Validation code not received') or email contact@evisamada-mg.com with the request number.",
+    "10. When approved, download the Electronic Travel Authorisation / landing permit PDF from the account and send it to the traveller.",
+    "11. Errors after submission: contact form with subject 'Error on my request'. After the authority's decision, data cannot be changed; file a new application."
+  ],
+  "after_approval": {
+    "result_document": "Electronic Travel Authorisation (autorisation de débarquement / landing permit), PDF",
+    "delivered_by": "portal download (and email)",
+    "print_required": false,
+    "on_arrival": "Present the ETA (printed or on phone) at the eVisa counter for police control; the secure electronic visa sticker is issued there. Stays beyond the granted tier can be extended at an Immigration office up to 90 days total.",
+    "also_needed_at_border": [
+      "ETA printout or phone copy",
+      "Passport (6 months validity)",
+      "Return/onward ticket",
+      "Accommodation address"
+    ]
+  },
+  "refusal_and_changes": "FAQ: data can be changed until the request is sent; after sending, contact support ('Error on my request'). Privacy policy: once the issuing authority has decided, information cannot be modified; submit a new application. Arrival date is the visa start date; to stay longer than granted, extend at an Immigration office (max 90 days). No refund policy published.",
+  "sources": [
+    "https://evisamada-mg.com/en/home",
+    "https://evisamada-mg.com/en/info/about",
+    "https://evisamada-mg.com/en/info/faq",
+    "https://evisamada-mg.com/en/register",
+    "https://evisamada-mg.com/en/login",
+    "https://evisamada-mg.com/en/policy/policy1",
+    "https://evisamada-mg.com/en/policy/policy5",
+    "https://evisamada-mg.com/en/info/extension-office",
+    "https://evisamada-mg.com/build/evisa/js/apply/apply.passport.infos.23410fe2.js",
+    "https://evisamada-mg.com/build/evisa/js/apply/apply.passport.travel.fa97d089.js",
+    "https://evisamada-mg.com/build/evisa/js/apply/apply.visa.checkout.67ae6c11.js",
+    "http://evisamada.gov.mg (301 to evisamada-mg.com)"
+  ],
+  "unverified": [
+    "Exact on-screen labels of the passport and travel steps (behind login); field list taken from the portal's own form scripts.",
+    "Whether the airport of arrival, flight details, home/destination address or occupation are asked (privacy policy says they are collected; e-form scripts contain them).",
+    "Whether Indian cards work on the Mastercard Gateway checkout (3-D Secure, international enabled).",
+    "Whether one operator account may file for unrelated travellers (nothing forbids it; About page says 'personal email').",
+    "Refund policy; passport blank-page rule; exact list of eVisa-enabled entry points.",
+    "Burundi/Palestine exclusion mentioned by third parties contradicts the portal's 'All nationalities are eligible'; irrelevant for Indians."
+  ]
+}

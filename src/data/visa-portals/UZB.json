@@ -1,0 +1,151 @@
+{
+  "iso3": "UZB",
+  "researched_on": "2026-12-24",
+  "portal": {
+    "name": "Official electronic visa portal of the Republic of Uzbekistan (e-Visa)",
+    "url": "https://e-visa.gov.uz/",
+    "official_evidence": "Government .gov.uz domain. The portal's own terms (https://e-visa.gov.uz/assets/localization/en.json, TERM_CONTENT_6_1) say 'Service is provided by Consular department of Ministry of Foreign Affairs of the Republic of Uzbekistan, 3A Amir Temur Street, Tashkent'. The MFA page https://gov.uz/en/mfa/pages/o-zbekiston-respublikasi-vizasi lists the same e-visa fees (USD 20/35/50) per a search snippet; that page returned HTTP 403 to us so the link itself was not confirmed.",
+    "scam_lookalikes": ["uzbekistan-evisa.com (live site titled 'Uzbekistan eVisa', not a government domain)", "evisa-uzbekistan.com (resolves, not a government domain)", "Terms mention www.e-viza.gov.uz but that host does not resolve; only e-visa.gov.uz is live"],
+    "account_required": false,
+    "captcha": true,
+    "languages": ["en", "ru", "uz"]
+  },
+  "third_party_filing": {
+    "allowed": "unclear",
+    "evidence": "The terms never mention agents or applying for someone else. They say 'To obtain an electronic visa, a foreign citizen sends an appeal to the official portal' (TERM_CONTENT_2_3) and 'A foreign citizen is responsible for the information provided in the application' (TERM_CONTENT_2_14). Groups of five or more adults may apply together (TERM_CONTENT_2_4). No account is needed and the e-visa goes to whatever email is entered. Source: https://e-visa.gov.uz/assets/localization/en.json",
+    "applicant_declaration": "Shown on the review screen before Save: 'Check your entered biographic information and, if approved, click the \"Save\" button. By clicking on the \"Save\" button, you confirm your consent to the processing of personal data.' The first step also says: 'The applicant is responsible for the accuracy of the data entered. Providing unreliable information or their inconsistency with passport data may cause refusing to issue visa. The applicant must come in Uzbekistan with the passport, used as basis for eVisa application.'"
+  },
+  "payment": {
+    "methods": ["Visa", "Mastercard"],
+    "currency": "USD",
+    "surcharge": "'You will be charged an additional bank fee while making payment for consideration of the application for an e-visa' (TERM_CONTENT_4_4). The amount is not shown. Payment runs through the gateway https://agr.uz/pay (portal config.json PAY_URL).",
+    "indian_cards_work": "unknown",
+    "refundable": "'Visa application fees are non-refundable and non-transferrable. Your application may be rejected by the Consular department if they find your application is not eligible for the e-visa and in such cases the fee shall be 100% non-refundable.' and 'The fees are 100% non-refundable.'"
+  },
+  "products": [
+    {
+      "visa_product_id": "uzb-evisa-30d-single",
+      "official_name": "SINGLE ENTRY 20$ (Visa entry type, e-visa)",
+      "fee": "USD 20 + bank fee",
+      "entries": "single",
+      "max_stay_days": 30,
+      "validity": "Valid for entry within 90 days of registration. Stay up to 30 days, and never beyond the visa's end date (TERM_CONTENT_2_8, 2_9).",
+      "processing": "Portal message for India: 'processing time 3 WORKING DAYS, not include weekends and holidays'. The terms say 2 working days not counting the filing day and ask applicants to file at least 3 working days before arrival.",
+      "express": null,
+      "eligibility": "India has status 1 ('visa needed', e-visa available) in the portal country list (GET https://e-visa.gov.uz:8443/api/v1/dic/countries/en, id 141). Ordinary passport only. Purpose TOURISM or BUSINESS.",
+      "matches_our_product": true,
+      "notes": "Arrival and departure dates are fixed on the application and the total period cannot exceed 30 days. The earliest arrival date offered is the day after filing."
+    },
+    {
+      "visa_product_id": "uzb-evisa-30d-multiple",
+      "official_name": "MULTIPLY 50$ (Visa entry type, e-visa)",
+      "fee": "USD 50 + bank fee",
+      "entries": "multiple",
+      "max_stay_days": 30,
+      "validity": "Valid for entry within 90 days of registration. Stays up to 30 days per the terms.",
+      "processing": "Same as single: 3 working days per the portal.",
+      "express": null,
+      "eligibility": "Same as single.",
+      "matches_our_product": true,
+      "notes": "The portal also sells DOUBLE ENTRY 35$, which we do not offer. The date step still makes you pick one arrival and one departure date inside a 30-day window, so whether the multiple-entry e-visa really allows 30 days per entry across the 90 days is unclear."
+    }
+  ],
+  "passport_rules": {
+    "validity_months_after_arrival": null,
+    "blank_pages": null,
+    "notes": "The portal states no passport validity or blank-page rule. Only ORDINARY PASSPORT is offered as the document type. The e-visa is tied to that passport and becomes invalid if the passport is replaced (TERM_CONTENT_2_10). Third-party sites quote 3 or 6 months, so this is unverified."
+  },
+  "photo_spec": {
+    "size": "35x45 mm",
+    "pixels": "300 dpi (about 413x531 px at 35x45 mm)",
+    "max_kb": 1024,
+    "background": null,
+    "format": ["jpg", "jpeg"],
+    "other": "'The photo must have a size of 35x45 mm with a resolution of 300 dpi. Image dimensions should not exceed 1 Mb. The photo must meet the standards' of ICAO DOC 9303. The portal checks the photo automatically and rejects non-compliant images with 'Uploaded images are not comply with ICAO standards'."
+  },
+  "documents": [
+    {"kind": "photograph", "label": "Face photo", "required": true, "applies_to": ["all"], "spec": "JPG/JPEG, 35x45 mm at 300 dpi, under 1 MB, ICAO 9303 compliant (checked automatically on upload)", "source": "https://e-visa.gov.uz/assets/localization/en.json"},
+    {"kind": "passport_bio_page", "label": "Passport bio page scan", "required": true, "applies_to": ["all"], "spec": "JPG/JPEG, must be readable. The terms say under 500 KB; the upload error says under 1024 KB, so aim for under 500 KB. The portal reads it automatically and cross-checks surname, name, passport number and expiry against the form.", "source": "https://e-visa.gov.uz/assets/localization/en.json"}
+  ],
+  "portal_questions": [
+    {"section": "Country", "question": "Citizenship", "type": "country", "options": null, "required": true, "maps_to": "applicant.nationality_iso3", "notes": "Pick INDIA. Shows a status message ('Visa for 30 days. processing time 3 WORKING DAYS... Fill out form in ENGLISH only.')"},
+    {"section": "Country", "question": "Document type", "type": "choice", "options": ["ORDINARY PASSPORT"], "required": true, "maps_to": null, "notes": "Only option"},
+    {"section": "Country", "question": "Visa entry type", "type": "choice", "options": ["DOUBLE ENTRY 35$", "MULTIPLY 50$", "SINGLE ENTRY 20$"], "required": true, "maps_to": null, "notes": "Set from our product id"},
+    {"section": "Country", "question": "Purpose of visit", "type": "choice", "options": ["TOURISM", "BUSINESS"], "required": true, "maps_to": "travel.purpose", "notes": ""},
+    {"section": "Date", "question": "Arrival date", "type": "date", "options": null, "required": true, "maps_to": "travel.arrival_date", "notes": "Calendar picker. Must fall within the 90-day window starting at the application date. The earliest date is tomorrow."},
+    {"section": "Date", "question": "Departure date", "type": "date", "options": null, "required": true, "maps_to": "travel.departure_date", "notes": "'The period of stay must not exceed 30 days'"},
+    {"section": "Personal information", "question": "Surname", "type": "text", "options": null, "required": true, "maps_to": "applicant.surname", "notes": "English, exactly as in passport. Cross-checked with the passport scan."},
+    {"section": "Personal information", "question": "Name", "type": "text", "options": null, "required": true, "maps_to": "applicant.given_names", "notes": "Cross-checked with the passport scan"},
+    {"section": "Personal information", "question": "Middle name/Patronymic name", "type": "text", "options": null, "required": false, "maps_to": null, "notes": ""},
+    {"section": "Personal information", "question": "Surname changed (NO/YES)", "type": "yes_no", "options": null, "required": false, "maps_to": null, "notes": "If YES, the portal asks for 'Previous surname'"},
+    {"section": "Personal information", "question": "Previous surname", "type": "text", "options": null, "required": true, "maps_to": null, "notes": "Only shown if Surname changed = YES"},
+    {"section": "Personal information", "question": "Name changed (NO/YES)", "type": "yes_no", "options": null, "required": false, "maps_to": null, "notes": "If YES, the portal asks for 'Previous name'"},
+    {"section": "Personal information", "question": "Previous name", "type": "text", "options": null, "required": true, "maps_to": null, "notes": "Only shown if Name changed = YES"},
+    {"section": "Personal information", "question": "Sex", "type": "choice", "options": ["Male", "Female"], "required": true, "maps_to": "applicant.sex", "notes": ""},
+    {"section": "Personal information", "question": "Date of birth (DD.MM.YYYY)", "type": "date", "options": null, "required": true, "maps_to": "applicant.date_of_birth", "notes": "Typed as DD.MM.YYYY"},
+    {"section": "Personal information", "question": "Place of birth", "type": "text", "options": null, "required": true, "maps_to": "applicant.place_of_birth", "notes": ""},
+    {"section": "Personal information - Passport information", "question": "Series and number", "type": "text", "options": null, "required": true, "maps_to": "applicant.passport_number", "notes": "Cross-checked with the passport scan"},
+    {"section": "Personal information - Passport information", "question": "Date of issue", "type": "date", "options": null, "required": true, "maps_to": "applicant.passport_issue_date", "notes": "Date-picker widget. Typing alone did not register in our test."},
+    {"section": "Personal information - Passport information", "question": "Expiration date", "type": "date", "options": null, "required": true, "maps_to": "applicant.passport_expiry_date", "notes": "Date-picker widget. Cross-checked with the passport scan."},
+    {"section": "Personal information - Additional information", "question": "Permanent residence address", "type": "text", "options": null, "required": true, "maps_to": null, "notes": "Home address in India. We do not collect this yet."},
+    {"section": "Personal information - Additional information", "question": "Place of work (study) and position", "type": "text", "options": null, "required": true, "maps_to": null, "notes": "Employer/college and job title. We do not collect this yet."},
+    {"section": "Personal information - Additional information", "question": "Phone number (mobile and/or land line)", "type": "text", "options": null, "required": true, "maps_to": "contact.phone_e164", "notes": "Only certain characters can be typed"},
+    {"section": "Personal information - Additional information", "question": "Preliminary place of residence in Uzbekistan", "type": "text", "options": null, "required": true, "maps_to": "stay.address", "notes": "Free text, e.g. hotel name, street and city. Join stay.name, stay.address and stay.city."},
+    {"section": "Personal information - Additional information", "question": "Citizenship of other states", "type": "yes_no", "options": null, "required": false, "maps_to": null, "notes": "Checkbox. If ticked, the portal asks for 'List of countries'."},
+    {"section": "Personal information - Additional information", "question": "List of countries", "type": "country", "options": null, "required": true, "maps_to": null, "notes": "Only shown if 'Citizenship of other states' is ticked"},
+    {"section": "Photo and passport", "question": "Photo", "type": "file", "options": null, "required": true, "maps_to": "documents.photograph", "notes": "JPG, under 1 MB, checked against ICAO standards"},
+    {"section": "Photo and passport", "question": "Photo of the passport", "type": "file", "options": null, "required": true, "maps_to": "documents.passport_bio_page", "notes": "JPG. Read automatically ('Could not recognize passport', 'Check the «Surname» for correctness', etc.)"},
+    {"section": "Activation", "question": "E-mail", "type": "text", "options": null, "required": true, "maps_to": "contact.email", "notes": "The activation link/code and the final e-visa PDF are sent here. Shown on a review page with all the data above."},
+    {"section": "Activation", "question": "Enter text from image", "type": "text", "options": null, "required": true, "maps_to": null, "notes": "Image captcha (/captcha/jcaptcha.jpg)"},
+    {"section": "Payment", "question": "Application code + e-mail + captcha", "type": "text", "options": null, "required": true, "maps_to": null, "notes": "Payment needs the application code from the activation email, then redirects to agr.uz for card entry"}
+  ],
+  "entry_ports": {"must_choose": false, "list": [], "notes": "The form does not ask for an entry port."},
+  "steps_for_traveller": [
+    "Fill in your details in the app",
+    "Upload a photo and passport scan",
+    "We file it on Uzbekistan's e-visa portal",
+    "Uzbekistan reviews it, about 3 working days",
+    "Your e-visa arrives as a PDF",
+    "Carry it with the same passport"
+  ],
+  "filing_playbook": [
+    "1. Open https://e-visa.gov.uz (check the domain; ignore uzbekistan-evisa.com and other lookalikes). Choose EN in the top right. Click 'Application for e-visa'.",
+    "2. Step Country: Citizenship = INDIA (check the green status message), Document type = ORDINARY PASSPORT, Visa entry type = SINGLE ENTRY 20$ for uzb-evisa-30d-single or MULTIPLY 50$ for uzb-evisa-30d-multiple, Purpose of visit = TOURISM (or BUSINESS from travel.purpose). Click Next.",
+    "3. Step Date: in the left calendar pick travel.arrival_date, in the right calendar pick travel.departure_date. The total must be 30 days or less and inside the 90-day window shown at the top. Next.",
+    "4. Step Personal information: Surname = applicant.surname, Name = applicant.given_names, Middle name blank unless the passport shows one. Tick Surname/Name changed only if the traveller had a previous name, and enter it. Sex = applicant.sex. Date of birth = DD.MM.YYYY. Place of birth = applicant.place_of_birth. Series and number = applicant.passport_number. Date of issue and Expiration date: use the date-picker button. Permanent residence address = traveller's home address in India. Place of work (study) and position = employer + job title. Phone = contact.phone_e164. Preliminary place of residence in Uzbekistan = stay.name, stay.address, stay.city. Citizenship of other states: leave unticked unless the traveller has another citizenship. All in English capitals, exactly as in the passport. Next.",
+    "5. Step Photo and passport: upload documents.photograph (JPG, 35x45 at 300 dpi, under 1 MB, ICAO) and documents.passport_bio_page (JPG, keep under 500 KB). If the portal says 'Photo is not comply with ICAO standards' or 'Could not recognize passport', fix the image and upload again. Fix any mismatch it flags between the passport and the form.",
+    "6. Step Activation: check the review screen against the passport. Enter contact.email (or the operator inbox the traveller agreed to), type the captcha and click Save. That is the consent click. The portal emails an activation link/code. Open it to activate the application and note the application code. 'Get letter' resends the email.",
+    "7. Step Payment: enter the application code, email and captcha. Click 'Pay now' and you are sent to agr.uz. Pay USD 20 or 50 plus the bank fee with a Visa/Mastercard. Keep the transaction ID. Payment starts processing and the fee is 100% non-refundable.",
+    "8. Status: on the home page use 'Application status' with the application code from the email, or 'Status by passport and visa number'. Allow 3 working days, not counting weekends and Uzbek holidays.",
+    "9. Result: on approval the e-visa PDF is emailed and can also be downloaded from the status page ('Download'). Check every field against the passport before handing over; any mismatch makes the e-visa invalid. On refusal an email tells the applicant to apply at an Uzbek embassy/consulate, and the fee is lost.",
+    "10. Only one active application per passport: the portal returns 'You already requested for e-visa' if one exists."
+  ],
+  "after_approval": {
+    "result_document": "Electronic visa of the Republic of Uzbekistan (PDF)",
+    "delivered_by": "email",
+    "print_required": false,
+    "on_arrival": "Show the passport used for the application plus the e-visa, 'in printed or electronic form' (TERM_CONTENT_2_11). If the e-visa and passport don't match, the e-visa is invalid.",
+    "also_needed_at_border": ["same passport as in the application"]
+  },
+  "refusal_and_changes": "No edit after Save/payment. Only the review screen before Save lets you check the data. If you change passport, you need a new e-visa. The fee is non-refundable even if refused or cancelled. On refusal the applicant is told to apply at an Uzbek MFA mission abroad; the portal does not describe reapplying online.",
+  "sources": [
+    "https://e-visa.gov.uz/",
+    "https://e-visa.gov.uz/assets/localization/en.json",
+    "https://e-visa.gov.uz/config/config.json",
+    "https://e-visa.gov.uz:8443/api/v1/dic/countries/en",
+    "https://e-visa.gov.uz:8443/api/v1/dic/visa/types/141",
+    "https://e-visa.gov.uz:8443/api/v1/dic/visa/status/141/1",
+    "https://e-visa.gov.uz:8443/api/v1/dic/purposes/en",
+    "https://e-visa.gov.uz:8443/api/v1/dic/documents/en",
+    "https://gov.uz/en/mfa/pages/o-zbekiston-respublikasi-vizasi (HTTP 403 to us)",
+    "https://www.uzdaily.uz/en/uzbekistan-eases-entry-for-select-indian-visa-holders/ (news, not official)"
+  ],
+  "unverified": [
+    "Passport validity and blank-page rule: none stated on the portal; the MFA page returned 403.",
+    "Whether the multiple-entry e-visa allows separate 30-day stays across the 90 days, given the form fixes one 30-day arrival-to-departure window.",
+    "Whether Indian-issued Visa/Mastercard cards work on the agr.uz gateway, and the bank fee amount. Not tested because we may not pay.",
+    "Photo background colour: the portal only cites ICAO 9303, which in practice means a plain light background.",
+    "Conditional visa-free entry for Indians: UzDaily (news) reports a presidential decree of 29 Aug 2026, in force 1 Sep 2026, letting Indian citizens with a valid multiple-entry US/UK/Schengen/Canada/Australia/Japan/NZ/Korea visa plus an onward/return air ticket enter visa-free for up to 30 days. We could not open the decree on an official source (gov.uz returned 403). The e-visa portal still lists India as visa-required.",
+    "The application steps after Personal information (photo/passport screens, activation, payment) were read from the portal's own code and localisation file. We did not click through them live, to avoid uploading documents or saving an application."
+  ]
+}

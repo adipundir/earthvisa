@@ -1,0 +1,151 @@
+{
+  "iso3": "TJK",
+  "researched_on": "2026-12-24",
+  "portal": {
+    "name": "Tajikistan e-Visa (Main Consular Department, Ministry of Foreign Affairs)",
+    "url": "https://www.evisa.tj/",
+    "official_evidence": "The MFA consular page https://mfa.tj/en/dubai/consular-issues/consular-services/standard-visa says citizens of listed countries 'can apply for e-Visa at www.evisa.tj' and links https://www.evisa.tj/index.evisa.html#/getinformed. The portal's Get Informed page says 'www.evisa.tj is a government portal run by the Main Consulate Department of the Ministry of Foreign Affairs of Tajikistan'.",
+    "scam_lookalikes": ["tajikistanevisa.com (resolves, not a government domain)", "esingle.tj does not resolve (DNS has no records as of 2026-12-24), so it is not a portal", "visa.gov.tj is the MFA's separate standard (sticker) visa system, not the e-visa"],
+    "account_required": false,
+    "captcha": true,
+    "languages": ["en", "tg"]
+  },
+  "third_party_filing": {
+    "allowed": "unclear",
+    "evidence": "The form has an 'Applicant type' field with options Individual or Sponsor. Sponsor needs an 'Organization code' (it appears to be for registered organisations; we have no code). The Get Informed page warns: 'There are numerous web sites which claim to assist users in receiving Tajikistan e-Visas in return of a service charge. These websites are not endorsed by or associated with the Tajik Government. Therefore, we cannot be held responsible for any misuse of information or failure of service on their side.' Nothing forbids someone else filling in an Individual application. The email field is described as 'Email address where the e-Visa will be sent'. Sources: https://www.evisa.tj/#/apply, https://www.evisa.tj/#/getinformed",
+    "applicant_declaration": "Checkbox at the end of the form: 'I confirm that the information provided in the application form is correct. I hereby, acknowledge and agree to the following: The amount of the consular fee and application amount is charged only for consideration of the application for an evisa and is non-refundable in any cases, included but not limited to the following: Canceling the evisa application process by the Applicant initiative; Not using issued evisa; Duplicate payment processing. Cardholder need to make sure that previous transaction was unsuccessful before next payment. Acceptance of evisa application and consular fee does not automatically guarantee the evisa.'"
+  },
+  "payment": {
+    "methods": ["Visa", "Mastercard", "American Express"],
+    "currency": "USD",
+    "surcharge": "None stated. 'The consular fee ... can be made only in US Dollars. You do not need to have a USD account. An equivalent amount in your local currency will be deducted from your account.' Payment goes through the epay.tj card gateway with 3-D Secure. There is a limit of 3 payment attempts, and retries must wait 30 minutes.",
+    "indian_cards_work": "unknown",
+    "refundable": "'If e-Visa application is denied, the fee cannot be refunded.' 'No. Payments for cancelled evisa applications are non-refundable.' 'No. We cannot refund payments for unused e-Visas.'"
+  },
+  "products": [
+    {
+      "visa_product_id": "tjk-evisa-60d-single",
+      "official_name": "e-Visa, Purpose of visit type Tourism (T), Entry(s) Single, Trip duration Sixty Days",
+      "fee": "USD 30 (USD 50 with GBAO Permit = Yes)",
+      "entries": "single",
+      "max_stay_days": 60,
+      "validity": "FAQ: 'valid for 90 days, however the visa holder can stay in the territory of the country for no more than 60 calendar days'. The validity starts from the arrival date entered. Another FAQ answer says 'For 60 days'.",
+      "processing": "Not stated on the portal. The FAQ recommends applying two weeks before the trip.",
+      "express": null,
+      "eligibility": "India is in the portal's CountryForEVisa list (catalogs?lang=en-GB). Tourism purposes: 'Tourism sightseeing' or 'Tourism vacation'. Also offered: 'Sporting and cultural events visitor'. 'An e-Visa is granted only for tourism and business'. You must apply from outside Tajikistan.",
+      "matches_our_product": true,
+      "notes": "Live fee from https://www.evisa.tj/processingPaymentInfo?...category=GENERAL&subcategory=SINGLE = 30 USD. With category=GENERAL_GBAO = 50 USD."
+    },
+    {
+      "visa_product_id": "tjk-evisa-60d-multiple",
+      "official_name": "e-Visa, Entry(s) Multiple, Trip duration Sixty Days",
+      "fee": "USD 50 (USD 70 with GBAO Permit = Yes)",
+      "entries": "multiple",
+      "max_stay_days": 60,
+      "validity": "As for single: 90-day validity, maximum 60 days in country.",
+      "processing": "Not stated on the portal.",
+      "express": null,
+      "eligibility": "Same as single.",
+      "matches_our_product": true,
+      "notes": "The portal accepts GBAO + Multiple (USD 70), but the FAQ says the GBAO permit is 'only for a single entry' and that you should enter GBAO on the date specified on the e-visa. So GBAO is effectively a single entry even on a multiple e-visa."
+    }
+  ],
+  "passport_rules": {
+    "validity_months_after_arrival": 6,
+    "blank_pages": null,
+    "notes": "The portal contradicts itself. The FAQ says 'valid for at least 6 months from the date you intend to enter Tajikistan'. Get Informed says 'validity of your travel document/passport should extend at least for six months after the validity of requested e-Visa', which is about 9 months after the arrival date. Ask travellers for 9+ months to be safe. Choose document type 'Passport'."
+  },
+  "photo_spec": {
+    "size": null,
+    "pixels": null,
+    "max_kb": null,
+    "background": null,
+    "format": [],
+    "other": "No face photo is requested for Indian tourism e-visas. The documents setup for TOURISM_SIGHTSEEING and TOURISM_VACATION only requires 'Passport' on the web (webMandatory=true). 'Petition letter of the tourist organization' is listed but not mandatory."
+  },
+  "documents": [
+    {"kind": "passport_bio_page", "label": "Passport bio page scan", "required": true, "applies_to": ["all"], "spec": "PDF, JPEG, GIF, BMP or PNG, 'Maximum file size is 1 MB'. The portal has a crop tool. Must be readable and match the form exactly.", "source": "https://www.evisa.tj/documentsConfiguration?applicationType=E_VISA&purposeOfVisit=TOURISM_SIGHTSEEING&lang=en-GB"},
+    {"kind": "invitation_letter", "label": "Petition letter of the tourist organization", "required": false, "applies_to": ["all"], "spec": "Listed in the documents setup but not mandatory and not optional on the web (webMandatory=false, webOptional=false). It is probably not shown to individual tourists.", "source": "https://www.evisa.tj/documentsConfiguration?applicationType=E_VISA&purposeOfVisit=TOURISM_SIGHTSEEING&lang=en-GB"}
+  ],
+  "portal_questions": [
+    {"section": "Application data", "question": "Country of citizenship", "type": "country", "options": null, "required": true, "maps_to": "applicant.nationality_iso3", "notes": "India"},
+    {"section": "Application data", "question": "Applicant type", "type": "choice", "options": ["Individual", "Sponsor"], "required": true, "maps_to": null, "notes": "Use Individual. Sponsor adds 'Organization code'."},
+    {"section": "Application data", "question": "GBAO Permit", "type": "choice", "options": ["Yes", "No"], "required": true, "maps_to": null, "notes": "Yes adds USD 20. Needed for the Pamirs/Gorno-Badakhshan (not Sarez Lake). We need a new field: travel.gbao_permit."},
+    {"section": "Application data", "question": "Purpose of visit type", "type": "choice", "options": ["Tourism (T)", "Sporting and cultural events visitor"], "required": true, "maps_to": "travel.purpose", "notes": ""},
+    {"section": "Application data", "question": "Purpose of visit", "type": "choice", "options": ["Tourism sightseeing", "Tourism vacation"], "required": true, "maps_to": "travel.purpose", "notes": "Shown after the purpose type. For sporting/cultural the only option is 'Sporting and cultural events visitor'."},
+    {"section": "Application data", "question": "Entry(s)", "type": "choice", "options": ["Single", "Multiple"], "required": true, "maps_to": null, "notes": "Set from our product id"},
+    {"section": "Application data", "question": "Trip duration", "type": "choice", "options": ["Sixty Days"], "required": true, "maps_to": null, "notes": "Only option"},
+    {"section": "Applicant data", "question": "First name", "type": "text", "options": null, "required": true, "maps_to": "applicant.given_names", "notes": "Must be filled in accordance with the passport"},
+    {"section": "Applicant data", "question": "Middle name", "type": "text", "options": null, "required": false, "maps_to": null, "notes": ""},
+    {"section": "Applicant data", "question": "Last name", "type": "text", "options": null, "required": true, "maps_to": "applicant.surname", "notes": "Must be filled in accordance with the passport"},
+    {"section": "Applicant data", "question": "Gender", "type": "choice", "options": ["Female", "Male", "Unknown"], "required": true, "maps_to": "applicant.sex", "notes": ""},
+    {"section": "Applicant data", "question": "Marital status", "type": "choice", "options": ["Married", "Single"], "required": true, "maps_to": null, "notes": "We do not collect this yet"},
+    {"section": "Applicant data", "question": "Date of birth", "type": "date", "options": null, "required": true, "maps_to": "applicant.date_of_birth", "notes": "DD/MM/YYYY picker"},
+    {"section": "Applicant data", "question": "City of birth", "type": "text", "options": null, "required": true, "maps_to": "applicant.place_of_birth", "notes": "Must be filled in accordance with the passport"},
+    {"section": "Applicant data", "question": "District of birth", "type": "text", "options": null, "required": false, "maps_to": null, "notes": ""},
+    {"section": "Applicant data", "question": "Country of birth", "type": "country", "options": null, "required": true, "maps_to": null, "notes": "Usually India. We do not collect country of birth separately."},
+    {"section": "Applicant data", "question": "Phone Number", "type": "text", "options": null, "required": true, "maps_to": "contact.phone_e164", "notes": ""},
+    {"section": "Applicant data", "question": "Residential address", "type": "text", "options": null, "required": true, "maps_to": null, "notes": "Home address. We do not collect this yet."},
+    {"section": "Applicant data", "question": "Email", "type": "text", "options": null, "required": true, "maps_to": "contact.email", "notes": "'Email address where the e-Visa will be sent'. Also used to look up the application."},
+    {"section": "Applicant data", "question": "Confirm email", "type": "text", "options": null, "required": true, "maps_to": "contact.email", "notes": ""},
+    {"section": "Applicant data", "question": "Group identifier", "type": "text", "options": null, "required": false, "maps_to": null, "notes": "'Group where applicant is assigned'. Leave blank."},
+    {"section": "Passport data", "question": "Travel document type", "type": "choice", "options": ["Diplomatic Passport", "ID-Card", "Laissez Passer", "Official Passport", "Other", "Passport", "Refugee Travel Document", "Special Passport", "Stateless Travel Document", "Travel Certificate"], "required": true, "maps_to": null, "notes": "Choose 'Passport'"},
+    {"section": "Passport data", "question": "Passport number", "type": "text", "options": null, "required": true, "maps_to": "applicant.passport_number", "notes": ""},
+    {"section": "Passport data", "question": "Current country of citizenship, as appears on your passport", "type": "country", "options": null, "required": true, "maps_to": "applicant.nationality_iso3", "notes": "India"},
+    {"section": "Passport data", "question": "Passport date of issue", "type": "date", "options": null, "required": true, "maps_to": "applicant.passport_issue_date", "notes": "DD/MM/YYYY"},
+    {"section": "Passport data", "question": "Passport date of expiry", "type": "date", "options": null, "required": true, "maps_to": "applicant.passport_expiry_date", "notes": "DD/MM/YYYY"},
+    {"section": "Permit data", "question": "Date of arrival", "type": "date", "options": null, "required": true, "maps_to": "travel.arrival_date", "notes": "E-visa validity starts on this date. Entering earlier needs a new application."},
+    {"section": "Permit data", "question": "Address in Tajikistan", "type": "text", "options": null, "required": true, "maps_to": "stay.address", "notes": "'Address of the place where you will be staying'. Join stay.name, stay.address and stay.city."},
+    {"section": "Payment", "question": "Card type", "type": "choice", "options": ["American Express", "Mastercard", "Visa", "Other"], "required": true, "maps_to": null, "notes": "Shown at the bottom of step 1"},
+    {"section": "Declaration", "question": "I confirm that the information provided in the application form is correct... (non-refundable fee terms)", "type": "yes_no", "options": null, "required": true, "maps_to": null, "notes": "Checkbox"},
+    {"section": "Declaration", "question": "reCAPTCHA ('Validate' / 'The question is to prevent spam attacks')", "type": "text", "options": null, "required": true, "maps_to": null, "notes": "Google reCAPTCHA"},
+    {"section": "Documents (step 2)", "question": "Passport", "type": "file", "options": null, "required": true, "maps_to": "documents.passport_bio_page", "notes": "PDF/JPEG/GIF/BMP/PNG, max 1 MB"}
+  ],
+  "entry_ports": {"must_choose": false, "list": ["Dushanbe Airport", "Khujand", "Kulob Airport", "Tursunzoda (Dusti)", "Fotehobod", "Ishkoshim", "Kulma", "Panji-Poyon", "RW Dushanbe", "and 24 other land posts in the portal catalog"], "notes": "The form does not ask for a port. The FAQ says 'E-visa holders can enter to the Republic of Tajikistan through all border points.' The ports list is the portal's internal PortsOfEntry catalog."},
+  "steps_for_traveller": [
+    "Fill in your details in the app",
+    "Upload a clear passport bio page",
+    "We file it on Tajikistan's e-visa portal",
+    "Tajikistan reviews it, usually within days",
+    "Your e-visa arrives by email",
+    "Carry a printed or phone copy"
+  ],
+  "filing_playbook": [
+    "1. Open https://www.evisa.tj (not tajikistanevisa.com; esingle.tj does not exist). Go to Applications > Start a new application (https://www.evisa.tj/#/apply). The session times out after about 10 minutes of inactivity, so have all data ready.",
+    "2. Application data: Country of citizenship = India. Applicant type = Individual. GBAO Permit = Yes only if the traveller asked for the Pamirs/GBAO add-on (Processing Fee rises by USD 20), otherwise No. Purpose of visit type = Tourism (T). Purpose of visit = Tourism sightseeing. Entry(s) = Single (tjk-evisa-60d-single) or Multiple (tjk-evisa-60d-multiple). Trip duration = Sixty Days. Check that the 'Processing Fee' at the top shows 30/50/50/70 USD as expected.",
+    "3. Applicant data: First name = applicant.given_names, Middle name blank unless in passport, Last name = applicant.surname, Gender = applicant.sex, Marital status (ask the traveller), Date of birth (DD/MM/YYYY), City of birth = applicant.place_of_birth, District of birth optional, Country of birth = India unless otherwise, Phone Number = contact.phone_e164, Residential address = home address in India, Email + Confirm email = contact.email (the e-visa and the lookup key go here), Group identifier blank.",
+    "4. Passport data: Travel document type = Passport, Passport number, Current country of citizenship = India, date of issue, date of expiry. Make sure the passport is valid at least 6 months after the e-visa's end (arrival + 90 days).",
+    "5. Permit data: Date of arrival = travel.arrival_date. Address in Tajikistan = stay.name, stay.address, stay.city.",
+    "6. Card type = Visa or Mastercard (whatever card will pay). Tick the declaration checkbox, solve the reCAPTCHA, click 'Next step'.",
+    "7. Step 2 documents: upload the passport bio page (PDF/JPEG/PNG, max 1 MB) and crop it if prompted. No face photo is asked for tourism.",
+    "8. Step 3: review all data against the passport (nothing can be changed after approval). Pay with the card through the epay.tj gateway, including 3-D Secure OTP. If payment hangs, do NOT pay again: wait 30 minutes, then use Applications > Manage your applications > Pay. There are at most 3 attempts. Note the application number shown ('Please note this information for further reference').",
+    "9. Status: Applications > Manage your applications. Enter the email, date of birth and passport number, solve the reCAPTCHA, press Check. Statuses include Pending for payment, Validating payment, Validation in progress, Accepted, Rejected, Modifiable (the portal may ask for changes or comments), Cancelled, Used.",
+    "10. Result: when Accepted, the download link is shown and emailed to the applicant email. Download the e-visa PDF, check names, passport number and dates, and send it to the traveller."
+  ],
+  "after_approval": {
+    "result_document": "Tajikistan e-Visa (PDF; with GBAO permit if selected)",
+    "delivered_by": "email",
+    "print_required": false,
+    "on_arrival": "'Passport control officers at the ports of entry can verify your e-Visa in their system. However, you are advised to keep your e-Visa with you either as a softcopy ... or as a hardcopy in case of any failure in the system.' Any mismatch with the passport means the e-visa is invalid and entry is refused.",
+    "also_needed_at_border": ["same passport as in the application", "GBAO permit (part of the e-visa) for Pamir checkpoints"]
+  },
+  "refusal_and_changes": "'Once the e-Visa is approved, none of the information on it can be changed.' Changing dates requires a new e-visa: 'If my travel dates change, can I apply for e-Visa amendment...? No. You must obtain another e-Visa.' Before approval the portal can put an application in 'Modifiable' status for corrections. No refunds for denial, cancellation, non-use or mistakes. After a refusal you can apply again with a new paid application; the portal says nothing more about reapplying.",
+  "sources": [
+    "https://www.evisa.tj/#/apply",
+    "https://www.evisa.tj/#/help (FAQ, text read from https://www.evisa.tj/en.bundle.evisa.js)",
+    "https://www.evisa.tj/#/getinformed",
+    "https://www.evisa.tj/catalogs?lang=en-GB",
+    "https://www.evisa.tj/processingPaymentInfo?isReplacement=false&applicationType=E_VISA&category=GENERAL&subcategory=SINGLE&lang=en-GB",
+    "https://www.evisa.tj/documentsConfiguration?applicationType=E_VISA&purposeOfVisit=TOURISM_SIGHTSEEING&lang=en-GB",
+    "https://www.evisa.tj/permitDurations?type=E_VISA&category=GENERAL&subcategory=MULTIPLE&lang=en-GB",
+    "https://mfa.tj/en/dubai/consular-issues/consular-services/standard-visa"
+  ],
+  "unverified": [
+    "Processing time: not stated on the portal. Third-party sites say 2-6 working days.",
+    "Whether Indian-issued cards pass the epay.tj gateway. Not tested.",
+    "Step 2 and 3 screen layout. We could not pass the reCAPTCHA, so this comes from the portal's JS and the documents setup endpoint, not a live walkthrough.",
+    "Older MFA consulate text (Dubai page) still says the e-visa is single entry with a 45-day stay. The live portal sells Single and Multiple with 'Sixty Days', and its FAQ says 60 days. We followed the live portal.",
+    "Whether the GBAO permit date must equal the arrival date. The FAQ says 'You should enter to GBAO which is specified on your e-Visa', and the form shows no separate GBAO date field.",
+    "Our brief mentioned esingle.tj. That domain has no DNS records; the only live e-visa portal is www.evisa.tj."
+  ]
+}

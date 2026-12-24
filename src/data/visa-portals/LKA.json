@@ -1,0 +1,669 @@
+{
+  "iso3": "LKA",
+  "researched_on": "2026-12-24",
+  "portal": {
+    "name": "Sri Lanka Electronic Travel Authorization (ETA) - Department of Immigration & Emigration",
+    "url": "https://www.eta.gov.lk/slvisa/",
+    "official_evidence": "The Department of Immigration & Emigration site immigration.gov.lk (pages_e.php?id=60) links 'Electronic Travel Authorization' under Related Links. eta.gov.lk is on the Sri Lanka .gov.lk domain, and its home page states it is the 'official website of the Department of Immigration & Emigration (DI&E)'. The form engine is at https://eta.gov.lk/etaslvisa/.",
+    "scam_lookalikes": [
+      "Any .com/.org 'Sri Lanka ETA' site (many exist; not individually verified)",
+      "eta-lk.com (still referenced in an empty, inactive form tag in eta.gov.lk page source; not an official channel)",
+      "In 2024 a VFS-run portal briefly replaced eta.gov.lk. From memory, not re-verified: it was suspended by court order and eta.gov.lk restored."
+    ],
+    "account_required": false,
+    "captcha": null,
+    "languages": [
+      "en",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "ja",
+      "ru",
+      "zh",
+      "ar"
+    ]
+  },
+  "third_party_filing": {
+    "allowed": "yes",
+    "evidence": "'Submission of ETA application by Third Party. If you are planning a Short Visit to Sri Lanka, you can obtain the services of a third party such as travel agents, airlines, friends, or relatives etc., to apply for an ETA on your behalf... The third party may pay the relevant ETA processing fee and submit your application.' (https://www.eta.gov.lk/slvisa/visainfo/apply.jsp). The form has dedicated 'Apply for a Third Party' buttons for Tourist and Business ETAs.",
+    "applicant_declaration": "'I hereby certify that I have read and understood all the terms and conditions set forth in this application and all the information I have furnished in this form are true and accurate to the best of my knowledge and belief. I understand that any false or misleading statement may result in the permanent refusal of an ETA or denial of entry into Sri Lanka. I understand that possession of an ETA does not entitle me to enter Sri Lanka upon arrival at a port of entry if I am found inadmissible.' Plus: 'You must enter the passport number correctly / nationality correctly / date of birth correctly... You will be required to pay for the visa again upon arrival in case of any inconsistency' and 'the same travel document which was used for applying online visa is used for entering into Sri Lanka.' (eta.gov.lk/etaslvisa T&C page)"
+  },
+  "payment": {
+    "methods": [
+      "Visa, Mastercard, American Express (credit card / e-commerce enabled debit card)"
+    ],
+    "currency": "USD",
+    "surcharge": "None stated",
+    "indian_cards_work": "unknown",
+    "refundable": "'Please bear in mind that the ETA Processing fee paid by you is not Refundable and Non Transferable' (fees.jsp). 'No refunds will be made for cancelled eTA applications.'"
+  },
+  "products": [
+    {
+      "visa_product_id": "lka-eta-30d-multiple",
+      "official_name": "Tourist visa (ETA) - 'Tourist Visa with Double Entry for 30 days'",
+      "fee": "FREE for Indian nationals (40-country free ETA scheme effective 25.05.2026). Without the scheme SAARC pays USD 20.",
+      "entries": "double",
+      "max_stay_days": 30,
+      "validity": "Enter within 3 months of issue (apply.jsp). The FAQ also says 'ETA is valid for six months'. 30 days from first arrival, with the 2nd entry allowed within that same 30-day window.",
+      "processing": "Acknowledgement says 'You will receive a response for your application within 48 hours'",
+      "express": null,
+      "eligibility": "Indian ordinary, diplomatic, official and service passports. Tourism purposes only.",
+      "matches_our_product": false,
+      "notes": "It is DOUBLE entry, not multiple: 'double-entry facility permitted from the date of first arrival in Sri Lanka within the 30-day validity period' and 'during the second entry only the balance period of the 30 days will be granted.' The government fee is zero, so our price is pure service fee. The ETA is still required before arrival. Extensions beyond 30 days (up to 270 days) are paid, via eservices.immigration.gov.lk after arrival. Children under 12 of any nationality are also free."
+    },
+    {
+      "visa_product_id": "lka-biz-eta-30d-multiple",
+      "official_name": "Business Purpose ETA - 'Business Visa with Multiple Entry for 30 days'",
+      "fee": "USD 30 (SAARC rate incl. India; 'All other countries' USD 55). On arrival USD 30.",
+      "entries": "multiple",
+      "max_stay_days": 30,
+      "validity": "Enter within 3 months of issue",
+      "processing": "Not fixed. Approval is 'subject to the submission of the following documents to the Department of Immigration and Emigration, Battaramulla, through the Sri Lankan sponsor/guarantor'.",
+      "express": null,
+      "eligibility": "Business meetings/negotiations or short-term training (<1 month). Needs a Sri Lankan company/sponsor. Media/journalism, political meetings and NGO/INGO work are NOT available online.",
+      "matches_our_product": true,
+      "notes": "Sponsor dependency: the online form shows 'approval of the Business Visa is subject to the submission of the following documents to the Department of Immigration and Emigration, Battaramulla, through the Sri Lankan sponsor/guarantor': a sponsor request letter (purpose, duration, accommodation), a certified copy of the sponsor's passport/NIC, the sponsor company's business registration certificate, a copy of the applicant's passport and the return air ticket. apply.jsp also says 'Business ETA can be obtained only from' missions, head office or on arrival, which conflicts with the live online form. shortvisit.jsp says business is 'double entry for 30 days' while apply.jsp and fees say multiple entry."
+    }
+  ],
+  "passport_rules": {
+    "validity_months_after_arrival": 6,
+    "blank_pages": null,
+    "notes": "'A passport valid for not less than 6 months from the date of arrival.' The same passport used to apply must be used for entry, otherwise the visa is charged again on arrival. Blank-page rule not stated."
+  },
+  "photo_spec": {
+    "size": null,
+    "pixels": null,
+    "max_kb": null,
+    "background": null,
+    "format": [],
+    "other": "No photo required: 'No passport copies, documents or photographs are required. There is no requirement to endorse the ETA on the passport.' (weta.jsp)"
+  },
+  "documents": [
+    {
+      "kind": "none_uploaded",
+      "label": "No uploads for tourist ETA",
+      "required": false,
+      "applies_to": [
+        "lka-eta-30d-multiple"
+      ],
+      "spec": "The online form has no upload fields",
+      "source": "https://www.eta.gov.lk/slvisa/visainfo/weta.jsp"
+    },
+    {
+      "kind": "sponsor_letter",
+      "label": "Sri Lankan sponsor's request letter",
+      "required": true,
+      "applies_to": [
+        "lka-biz-eta-30d-multiple"
+      ],
+      "spec": "From the Sri Lankan sponsor/guarantor, stating purpose of visit, duration of stay and accommodation. The SPONSOR submits it to DI&E Battaramulla; it is not uploaded on the portal.",
+      "source": "eta.gov.lk/etaslvisa business form confirmation modal"
+    },
+    {
+      "kind": "sponsor_id",
+      "label": "Certified copy of sponsor's passport/NIC",
+      "required": true,
+      "applies_to": [
+        "lka-biz-eta-30d-multiple"
+      ],
+      "spec": "Submitted by the sponsor",
+      "source": "eta.gov.lk/etaslvisa business form"
+    },
+    {
+      "kind": "business_registration",
+      "label": "Sponsor company's business registration certificate",
+      "required": true,
+      "applies_to": [
+        "lka-biz-eta-30d-multiple"
+      ],
+      "spec": "Submitted by the sponsor",
+      "source": "eta.gov.lk/etaslvisa business form"
+    },
+    {
+      "kind": "passport_bio_page",
+      "label": "Copy of applicant's passport",
+      "required": true,
+      "applies_to": [
+        "lka-biz-eta-30d-multiple"
+      ],
+      "spec": "Given to the sponsor for submission to DI&E",
+      "source": "eta.gov.lk/etaslvisa business form"
+    },
+    {
+      "kind": "return_ticket",
+      "label": "Return air ticket",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Shown at the border (tourist). Also submitted via the sponsor for business.",
+      "source": "https://www.eta.gov.lk/slvisa/visainfo/termscon.jsp"
+    }
+  ],
+  "portal_questions": [
+    {
+      "section": "Start",
+      "question": "Terms & Conditions page: 'I Agree' / 'I do not Agree'",
+      "type": "yes_no",
+      "options": [
+        "I Agree",
+        "I do not Agree"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Declaration text quoted in third_party_filing.applicant_declaration"
+    },
+    {
+      "section": "Start",
+      "question": "Choose application type",
+      "type": "choice",
+      "options": [
+        "Tourist ETA - Apply for an Individual",
+        "Tourist ETA - Apply for Group",
+        "Tourist ETA - Apply for a Third Party",
+        "Business Purpose ETA - Apply for an Individual",
+        "Business Purpose ETA - Apply for a Group",
+        "Business Purpose ETA - Apply for a Third Party",
+        "Transit ETA - Individual / Group / Third Party"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Earth Visa operator: use 'Apply for a Third Party'"
+    },
+    {
+      "section": "Details of third party (third-party route only)",
+      "question": "Type of Third Party",
+      "type": "choice",
+      "options": [
+        "Organisational",
+        "Personal"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Choose Organisational for Earth Visa"
+    },
+    {
+      "section": "Details of third party (third-party route only)",
+      "question": "Surname / Family Name",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Operator/agency contact name"
+    },
+    {
+      "section": "Details of third party (third-party route only)",
+      "question": "Other/Given names",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Details of third party (third-party route only)",
+      "question": "Address Line 1 / Address Line 2 / City / State / Zip/Postal Code / Country or Region",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Line 2 and Zip optional"
+    },
+    {
+      "section": "Details of third party (third-party route only)",
+      "question": "Telephone Number (Mobile Number, Fax Number optional)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Details of third party (third-party route only)",
+      "question": "Email Address / Re Enter Email Address",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "'ETA Approval/Acknowledgment will be sent to this email address.'"
+    },
+    {
+      "section": "Applicant Information",
+      "question": "Surname/Family Name",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.surname",
+      "notes": "Max 50 chars, as in passport"
+    },
+    {
+      "section": "Applicant Information",
+      "question": "Other/Given Names",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.given_names",
+      "notes": "Include middle names"
+    },
+    {
+      "section": "Applicant Information",
+      "question": "Title",
+      "type": "choice",
+      "options": [
+        "DR",
+        "MASTER",
+        "MISS",
+        "MR",
+        "MRS",
+        "MS",
+        "REV"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Derive from sex/marital status"
+    },
+    {
+      "section": "Applicant Information",
+      "question": "Date of Birth",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.date_of_birth",
+      "notes": null
+    },
+    {
+      "section": "Applicant Information",
+      "question": "Re Enter Date of Birth",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.date_of_birth",
+      "notes": "Confirmation"
+    },
+    {
+      "section": "Applicant Information",
+      "question": "Gender",
+      "type": "choice",
+      "options": [
+        "Male",
+        "Female"
+      ],
+      "required": true,
+      "maps_to": "applicant.sex",
+      "notes": null
+    },
+    {
+      "section": "Applicant Information",
+      "question": "Nationality",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": "'INDIA'"
+    },
+    {
+      "section": "Applicant Information",
+      "question": "Country or Region of Birth",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.place_of_birth",
+      "notes": "Country only, not city"
+    },
+    {
+      "section": "Applicant Information",
+      "question": "Occupation",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Max 100 chars. Not in our form."
+    },
+    {
+      "section": "Applicant Information",
+      "question": "Passport Number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_number",
+      "notes": "Max 12. 'Pay attention about following letters 0,1,O,I,L'"
+    },
+    {
+      "section": "Applicant Information",
+      "question": "Re Enter Passport Number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_number",
+      "notes": null
+    },
+    {
+      "section": "Applicant Information",
+      "question": "Passport Issued Date",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_issue_date",
+      "notes": null
+    },
+    {
+      "section": "Applicant Information",
+      "question": "Passport Expiry Date",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_expiry_date",
+      "notes": null
+    },
+    {
+      "section": "Applicant Information",
+      "question": "Child information in parent's passport (Enable) -> Surname, Other Names, Date of Birth, Gender, Relationship=Child",
+      "type": "yes_no",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Only for children listed in a parent's passport. Indian children have their own passports, so usually unused. 'Children under 16 years of age possessing separate passport(s) should submit individual application(s)'"
+    },
+    {
+      "section": "Travel Information",
+      "question": "Where you have been during last 14 days before this travel",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.country_of_residence_iso3",
+      "notes": "Usually India"
+    },
+    {
+      "section": "Travel Information",
+      "question": "Visa Required Days",
+      "type": "choice",
+      "options": [
+        "30",
+        "90"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Tourist individual shows 30/90; third-party tourist shows 30 only. Business form has no such field. Free for India applies to 30 days."
+    },
+    {
+      "section": "Travel Information",
+      "question": "Intended Arrival Date",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "travel.arrival_date",
+      "notes": "Must be within 3 months of ETA issue"
+    },
+    {
+      "section": "Travel Information",
+      "question": "Purpose of Visit (Tourist)",
+      "type": "choice",
+      "options": [
+        "M.I.C.E Tourism (Meetings, Incentives, Conferences & Exhibitions/Events)",
+        "Medical treatment including Ayurvedic (herbal)",
+        "Participate in Art, Music, and Dance Events",
+        "Participate in Pilgrimages",
+        "Participate in Sport Events",
+        "Participate in Weddings",
+        "Sightseeing or Holidaying",
+        "Visiting friends and relatives"
+      ],
+      "required": true,
+      "maps_to": "travel.purpose",
+      "notes": null
+    },
+    {
+      "section": "Travel Information",
+      "question": "Purpose of Visit (Business)",
+      "type": "choice",
+      "options": [
+        "PARTICIPATE IN BUSINESS MEETINGS AND NEGOTIATIONS",
+        "SHORT TERM TRAINING PROGRAMS"
+      ],
+      "required": true,
+      "maps_to": "travel.purpose",
+      "notes": "Business form only"
+    },
+    {
+      "section": "Travel Information",
+      "question": "Purpose Description",
+      "type": "textarea",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Business form only"
+    },
+    {
+      "section": "Travel Information",
+      "question": "Port of Departure",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Departure city, e.g. CHENNAI. Not in our form."
+    },
+    {
+      "section": "Travel Information",
+      "question": "Airline/Vessel",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Not in our form"
+    },
+    {
+      "section": "Travel Information",
+      "question": "Flight/Vessel Number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "REQUIRED. Not in our form. The FAQ says an ETA can be obtained before booking a ticket, so a planned flight number may be needed."
+    },
+    {
+      "section": "Contact Details (Tourist)",
+      "question": "Address Line 1 / Address Line 2 / City / State / Zip/Postal Code / Country or Region",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Home address. Line 2 and Zip optional. Not fully in our form."
+    },
+    {
+      "section": "Contact Details (Tourist)",
+      "question": "Address in Sri Lanka",
+      "type": "textarea",
+      "options": null,
+      "required": true,
+      "maps_to": "stay.address",
+      "notes": "Hotel name + address: use stay.name + stay.address + stay.city"
+    },
+    {
+      "section": "Contact Details (Tourist)",
+      "question": "Email Address / Re Enter Email Address",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.email",
+      "notes": "'ETA Approval/Acknowledgment will be sent to this email address.'"
+    },
+    {
+      "section": "Contact Details (Tourist)",
+      "question": "Telephone Number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.phone_e164",
+      "notes": "Format: '0091 98xxxxxxxx'"
+    },
+    {
+      "section": "Contact Details (Tourist)",
+      "question": "Mobile Number / Fax Number",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": "contact.phone_e164",
+      "notes": null
+    },
+    {
+      "section": "Contact Details of the Applicant's Company (Business)",
+      "question": "Company Name; Address Line 1/2; City; State; Zip; Country or Region",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Indian employer. Not marked mandatory except below."
+    },
+    {
+      "section": "Contact Details of the Applicant's Company (Business)",
+      "question": "Telephone Number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Contact Details of the Applicant's Company (Business)",
+      "question": "Email Address / Re Enter Email Address",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "ETA approval goes here on the business form"
+    },
+    {
+      "section": "Contact Details of the Sri Lankan Company (Business)",
+      "question": "Company Name",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Sri Lankan counterparty. Not in our form."
+    },
+    {
+      "section": "Contact Details of the Sri Lankan Company (Business)",
+      "question": "Address Line 1 / Address Line 2 / City / State / Zip",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Line 1 and City are mandatory"
+    },
+    {
+      "section": "Contact Details of the Sri Lankan Company (Business)",
+      "question": "Telephone Number (Mobile, Fax, Email optional)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Declaration",
+      "question": "Do you have a valid residence visa to Sri Lanka?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Declaration",
+      "question": "Are you currently in Sri Lanka with a valid ETA or obtained an extension of visa?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Declaration",
+      "question": "Do you have a multiple entry visa to Sri Lanka?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Declaration",
+      "question": "I would like to confirm the above information is correct.",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Checkbox, then Review page, then 'Are you sure to confirm the details ?'"
+    }
+  ],
+  "entry_ports": {
+    "must_choose": false,
+    "list": [],
+    "notes": "The form asks Port of Departure (where you fly from) and flight number, not a Sri Lankan entry port."
+  },
+  "steps_for_traveller": [
+    "Fill in your details in the app",
+    "We file your ETA on eta.gov.lk",
+    "Sri Lanka replies, usually within 48 hours",
+    "Your ETA approval arrives by email",
+    "Carry passport, ETA and return ticket",
+    "Get your visa stamp on arrival"
+  ],
+  "filing_playbook": [
+    "1. Open https://www.eta.gov.lk/slvisa/ > Apply (or go directly to https://eta.gov.lk/etaslvisa/pages/termnconuser.jsp?ucode=123). Read the Terms and click 'I Agree'.",
+    "2. Choose 'Tourist ETA > Apply for a Third Party' (or 'Business Purpose ETA > Apply for a Third Party'). The Individual route also works and has the same applicant fields, but Third Party records Earth Visa as filer.",
+    "3. Third-party page: travel info first. 'Where you have been during last 14 days' = INDIA; Visa Required Days = 30; Intended Arrival Date = travel.arrival_date; Purpose of Visit; Port of Departure (Indian city); Airline; Flight/Vessel Number (REQUIRED, so collect it). Then 'Details of third party': Type = Organisational; Earth Visa operator name, office address, phone, operations email (acknowledgement and approval go here). Click Next.",
+    "4. Applicant page: Surname, Other/Given Names, Title, DOB twice, Gender, Nationality=INDIA, Country of Birth, Occupation, Passport No twice (watch 0/O, 1/I/L), Issue date, Expiry date. Tourist: home address (Line1, City, State mandatory), Address in Sri Lanka (hotel), email twice, telephone ('0091 ...'). Business: applicant company contact (telephone + email mandatory) and the Sri Lankan company (name, address line 1, city, telephone mandatory) plus a Purpose Description.",
+    "5. Answer the 3 declaration questions (normally No/No/No), tick 'I would like to confirm the above information is correct', review, and confirm 'Are you sure to confirm the details ?'. Errors can't be fixed later: you must cancel by email and re-apply.",
+    "6. Payment: Indian tourist ETA for 30 days is free, so the payment step should be skipped. This was not observed; if a payment page appears for an Indian 30-day tourist ETA, stop and check. Business: pay USD 30 by Visa/Master/Amex.",
+    "7. Save the reference number from the on-screen and emailed acknowledgement. Check status at https://eta.gov.lk/etaslvisa/pages/checkStatus.jsp (reference number + passport details). When 'Approved', click Download to get the 'ETA Approval Notice' and send it to the traveller. If you get a referral notice, call DI&E +94 11 277 7638 / 24x7 ETA call centre +94 71 99 67 888, or email eta@immigration.gov.lk.",
+    "8. Business ETA: send the traveller's Sri Lankan sponsor the list of documents to hand in at DI&E Battaramulla (request letter, sponsor NIC/passport copy, business registration, applicant passport copy, return ticket). Approval waits on this.",
+    "9. Amendments: email eta@immigration.gov.lk / etasl@immigration.gov.lk from the same email used in the application, quoting the reference, to cancel. Then file a new application and pay again (no refund)."
+  ],
+  "after_approval": {
+    "result_document": "ETA Approval Notice",
+    "delivered_by": "email and portal download (checkStatus.jsp > Download)",
+    "print_required": false,
+    "on_arrival": "'Upon arrival, produce your passport to the immigration officer at the port of entry to obtain the necessary clearance. It is advisable for you to bring a copy of the ETA approval notice along with you.' A 30-day short visit visa is issued at the port of entry.",
+    "also_needed_at_border": [
+      "passport valid 6+ months (same passport as the ETA)",
+      "confirmed return ticket",
+      "evidence of sufficient funds"
+    ]
+  },
+  "refusal_and_changes": "No amendments after submission: cancel by email and re-apply with a new payment. No refunds, fees are non-transferable. If not approved, a referral notice is sent and the applicant must contact DI&E or the nearest Sri Lanka mission. A fresh ETA can't be obtained while a valid one exists or while in Sri Lanka.",
+  "sources": [
+    "https://www.eta.gov.lk/slvisa/",
+    "https://www.eta.gov.lk/slvisa/visainfo/center.jsp?locale=en_US",
+    "https://www.eta.gov.lk/slvisa/visainfo/fees.jsp?locale=en_US",
+    "https://www.eta.gov.lk/slvisa/visainfo/apply.jsp?locale=en_US",
+    "https://www.eta.gov.lk/slvisa/visainfo/shortvisit.jsp?locale=en_US",
+    "https://www.eta.gov.lk/slvisa/visainfo/faq.jsp?locale=en_US",
+    "https://www.eta.gov.lk/slvisa/visainfo/termscon.jsp?locale=en_US",
+    "https://www.eta.gov.lk/slvisa/visainfo/weta.jsp?locale=en_US",
+    "https://www.eta.gov.lk/slvisa/visainfo/sample.jsp?locale=en_US",
+    "https://www.eta.gov.lk/slvisa/visainfo/extsheta.jsp?locale=en_US",
+    "https://eta.gov.lk/etaslvisa/pages/termnconuser.jsp?ucode=123",
+    "https://eta.gov.lk/etaslvisa/etaNavServ (application forms, read-only)",
+    "https://www.immigration.gov.lk/pages_e.php?id=60"
+  ],
+  "unverified": [
+    "Whether the free Indian tourist ETA skips payment entirely (not submitted).",
+    "Third-party route, applicant page: assumed identical to the Individual applicant section (the third-party flow shows travel + third-party details first, then 'next').",
+    "Whether Indian-issued cards are accepted for the USD 30 business fee.",
+    "ETA validity: 'within three months from the date of issue' (apply.jsp) vs 'ETA is valid for six months' (FAQ).",
+    "Business ETA entries: multiple (apply.jsp, fees) vs double (shortvisit.jsp).",
+    "Captcha presence (none seen in form HTML).",
+    "Exact current list of scam lookalike domains."
+  ]
+}

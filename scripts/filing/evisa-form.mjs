@@ -1,13 +1,13 @@
 // The universal e-visa form: one JSON Schema (draft 2020-12) + UI schema v2
 // (docs/app-api-v1.md section 8), parameterized by a corridor's document list.
 //
-// Why one form for every online corridor: an e-visa, an eTA and an e-VOA all
-// ask the same core questions (who you are as your passport prints it, when you
-// travel, where you stay, how to reach you) plus a photo and a passport scan.
-// The country-specific extras live in the corridor's document list. A
-// hand-authored form per country would be 40 forms to keep correct; this is
-// one, and an operator who finds a portal asking for something else uses the
-// "blocked" request to ask the applicant for it.
+// One core for every online corridor: an e-visa, an eTA and an e-VOA all ask
+// the same core questions (who you are as your passport prints it, when you
+// travel, where you stay, how to reach you). What a destination's portal asks
+// on top (entry port, home address, occupation, background questions) and the
+// documents it really wants come from src/lib/filing/visa-specs.mjs, which was
+// read off each official portal. An operator who still finds a question this
+// form does not cover uses the "blocked" request to ask the applicant.
 //
 // Every answer path is a WELL-KNOWN path from the contract, so the app can scan
 // the passport into `applicant.*`, prefill `contact.email` from the account,
@@ -27,6 +27,34 @@ const passportName = {
   not: { pattern: "[()\\[\\]{}<>]" },
   "x-patternMessage": "Type it as printed in your passport, without brackets.",
 };
+
+/** Puts one UI field into the JSON Schema at its dotted path. */
+function addToSchema(schema, field) {
+  const parts = field.path.split(".");
+  const required = !field.optional && !field.visibleWhen;
+  let node = schema;
+  for (const key of parts.slice(0, -1)) {
+    node.properties ??= {};
+    node.properties[key] ??= { type: "object", properties: {} };
+    if (required) {
+      node.required ??= [];
+      if (!node.required.includes(key)) node.required.push(key);
+    }
+    node = node.properties[key];
+  }
+  const leaf = parts[parts.length - 1];
+  node.properties ??= {};
+  node.properties[leaf] =
+    field.widget === "choice"
+      ? { type: "string", enum: field.options.map((o) => o.value) }
+      : field.widget === "integer"
+        ? { type: "integer", minimum: 0, maximum: 10000000 }
+        : { type: "string", minLength: 1, maxLength: 300 };
+  if (required) {
+    node.required ??= [];
+    if (!node.required.includes(leaf)) node.required.push(leaf);
+  }
+}
 
 function documentRef() {
   return {
@@ -49,9 +77,11 @@ function documentRef() {
  * @param {{kind: string, label: string, required: boolean, help: string|null}[]} corridor.documents
  * @param {object} [options]
  * @param {boolean} [options.hasBusinessVisa] the destination also sells a business visa
+ * @param {ReturnType<import("../../src/lib/filing/visa-specs.mjs").visaSpec>} [options.spec]
+ *   what this destination's portal asks beyond the core (src/lib/filing/visa-specs.mjs)
  */
-export function buildEvisaForm(corridor, { hasBusinessVisa = false } = {}) {
-  const docs = corridor.documents;
+export function buildEvisaForm(corridor, { hasBusinessVisa = false, spec = null } = {}) {
+  const docs = spec?.documents ?? corridor.documents;
   // The purposes a visa is actually for: a tourist visa covers a holiday or
   // seeing people; a business visa covers meetings and events. Offering
   // "business" on a tourist visa invites a refusal, so it is never an option
@@ -88,7 +118,7 @@ export function buildEvisaForm(corridor, { hasBusinessVisa = false } = {}) {
         type: "object",
         required: ["type", "address", "city"],
         properties: {
-          type: { type: "string", enum: ["hotel", "private"] },
+          type: { type: "string", enum: spec && !spec.stayPrivate ? ["hotel"] : ["hotel", "private"] },
           name: { type: "string", maxLength: 200 },
           address: { type: "string", minLength: 3, maxLength: 300 },
           city: { type: "string", minLength: 1, maxLength: 100 },
@@ -137,6 +167,27 @@ export function buildEvisaForm(corridor, { hasBusinessVisa = false } = {}) {
     },
   };
 
+  // Background questions the portal asks one by one, asked here once: almost
+  // everyone answers No to all of them, and a Yes is for an operator to talk
+  // through, not for a form to judge.
+  const aboutFields = [
+    ...(spec?.about ?? []),
+    ...(spec?.checks?.length
+      ? [
+          {
+            path: "background.any_apply",
+            label: "Has any of this happened to you?",
+            widget: "choice",
+            help: spec.checks.join(". ") + ".",
+            options: [
+              { value: "no", label: "No, none of these" },
+              { value: "yes", label: "Yes, one of these" },
+            ],
+          },
+        ]
+      : []),
+  ];
+
   const field = (doc, accept) => ({
     path: `documents.${doc.kind}`,
     label: doc.label,
@@ -158,6 +209,7 @@ export function buildEvisaForm(corridor, { hasBusinessVisa = false } = {}) {
         ...(corridor.max_stay_days
           ? [{ kind: "notice", tone: "info", text: `This visa allows a stay of up to ${corridor.max_stay_days} days.` }]
           : []),
+        ...(spec?.notices ?? []).map((n) => ({ kind: "notice", tone: n.tone, text: n.text })),
         {
           kind: "fields",
           fields: [
@@ -176,7 +228,7 @@ export function buildEvisaForm(corridor, { hasBusinessVisa = false } = {}) {
               widget: "choice",
               options: [
                 { value: "hotel", label: "Hotel or rental" },
-                { value: "private", label: "With family or friends" },
+                ...(spec && !spec.stayPrivate ? [] : [{ value: "private", label: "With family or friends" }]),
               ],
             },
             {
@@ -188,6 +240,7 @@ export function buildEvisaForm(corridor, { hasBusinessVisa = false } = {}) {
             },
             { path: "stay.address", label: "Address", widget: "text", help: "The first place you will stay is enough." },
             { path: "stay.city", label: "City", widget: "text" },
+            ...(spec?.trip ?? []),
           ],
         },
       ],
@@ -231,6 +284,17 @@ export function buildEvisaForm(corridor, { hasBusinessVisa = false } = {}) {
         },
       ],
     },
+    ...(aboutFields.length
+      ? [
+          {
+            id: "about",
+            title: "About you",
+            subtitle: `${corridor.destination_name} asks for these.`,
+            scope: "traveller",
+            blocks: [{ kind: "fields", fields: aboutFields }],
+          },
+        ]
+      : []),
     ...(photo
       ? [
           {
@@ -268,6 +332,10 @@ export function buildEvisaForm(corridor, { hasBusinessVisa = false } = {}) {
         ]
       : []),
   ];
+
+  // The destination's own questions join the schema at their paths, typed by
+  // widget, required unless the field says optional.
+  for (const f of [...(spec?.trip ?? []), ...aboutFields]) addToSchema(jsonSchema, f);
 
   const uiSchema = { version: 2, submit_label: "Review and pay", steps };
   return { jsonSchema, uiSchema };

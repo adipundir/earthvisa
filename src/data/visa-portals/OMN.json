@@ -1,0 +1,360 @@
+{
+  "iso3": "OMN",
+  "researched_on": "2026-12-24",
+  "portal": {
+    "name": "Royal Oman Police eVisa (evisa.rop.gov.om)",
+    "url": "https://evisa.rop.gov.om/",
+    "official_evidence": "Oman Ministry of Foreign Affairs entry-visas page (https://www.fm.gov.om/en/visitors/entry-visas/) says visitor visas are managed by the Royal Oman Police and applied for on the ROP eVisa website; domain is under rop.gov.om (Royal Oman Police). Portal call centre 80080011 / +968 22848200, Info-omanevisa@rop.gov.om.",
+    "scam_lookalikes": [
+      "evisaoman.info",
+      "e-visa-oman.com",
+      "evisa-oman.info",
+      "oman-e-visa.info",
+      "sat-oman-2ya.pages.dev",
+      "evisa.gov.om (cited by some blogs; not the ROP portal)"
+    ],
+    "account_required": true,
+    "captcha": true,
+    "languages": [
+      "en",
+      "ar"
+    ]
+  },
+  "third_party_filing": {
+    "allowed": "unclear",
+    "evidence": "The tourist account is personal: registration page 'eVisa User Registration - Please enter the details below as per your Passport. ... Your email address will be used as your login.' and asks the account holder's own name, DOB, gender, nationality, mobile and Arabic full name (https://evisa.rop.gov.om/en/apply-for-a-visa). Agent/business filing is done through a separate 'PRO / Sponsor' login that 'is only available to residents of the Sultanate of Oman' with a valid Civil Number (https://evisa.rop.gov.om/en/home). No public terms page was found (/en/terms-and-conditions returns 404; Disclaimer and How Do I pages are empty). So an Indian agency has no official agent channel; filing means creating the account in the traveller's own name and passport data.",
+    "applicant_declaration": "Registration page: 'Please check that the data you have entered is correct. Applications containing incorrect information will be rejected.' Declaration text inside the logged-in application not seen."
+  },
+  "payment": {
+    "methods": [
+      "Online card payment at the end of the application (card types not stated on public pages; third-party guides say Visa/Mastercard)"
+    ],
+    "currency": "OMR",
+    "surcharge": "unknown",
+    "indian_cards_work": "unknown",
+    "refundable": "No official refund statement found on public pages."
+  },
+  "products": [
+    {
+      "visa_product_id": "omn-evisa-30d-single",
+      "official_name": "Tourist Visit Visa, subtype 26M 'Tourist Visit Visa 30DCG1' (unsponsored)",
+      "fee": "OMR 20.000",
+      "entries": "single",
+      "max_stay_days": 30,
+      "validity": "not stated on public pages",
+      "processing": "not stated officially",
+      "express": "none found",
+      "eligibility": "ROP eligibility wizard for INDIA (not GCC resident) lists 26M only for 'a person who is in the list of allowed nationalities and has a valid Schengen visa or a valid visa to one of the following countries (USA, UK, Canada, Australia or Japan).' No unsponsored tourist visa is offered to Indians without such a visa.",
+      "matches_our_product": false,
+      "notes": "Only works for Indians holding a valid US/UK/Canada/Australia/Japan/Schengen visa - and those same Indians can already enter VISA-FREE for 14 days (fm.gov.om Group 2). So this product only adds value for 15-30 day trips. Indians without such a visa need a SPONSORED tourist visa through an Omani hotel/tour company (filed by the Omani sponsor on the PRO/Sponsor login), which Earth Visa cannot file. Also a 10-day subtype 26N exists at OMR 5 for the same group."
+    },
+    {
+      "visa_product_id": "omn-evisa-30d-multiple",
+      "official_name": "Visit Visa Multi-Entry 1 year, subtype 36M 'Tourist Visit Visa 1YME CG1' (unsponsored)",
+      "fee": "OMR 50.000",
+      "entries": "multiple",
+      "max_stay_days": 30,
+      "validity": "1 year from issue; each stay max one month (types-of-visa page: 'stay each time does not exceed one month')",
+      "processing": "not stated officially",
+      "express": "none found",
+      "eligibility": "Same condition as 26M: Indian national with a valid Schengen/US/UK/Canada/Australia/Japan visa.",
+      "matches_our_product": false,
+      "notes": "There is no '30-day multiple-entry' visa: the multiple-entry tourist visa is a 1-year visa (OMR 50) allowing up to 30 days per visit. Our product name/price should be checked against OMR 50."
+    }
+  ],
+  "passport_rules": {
+    "validity_months_after_arrival": 6,
+    "blank_pages": null,
+    "notes": "fm.gov.om: passport 'valid for no less than six (6) months'."
+  },
+  "photo_spec": {
+    "size": null,
+    "pixels": null,
+    "max_kb": null,
+    "background": null,
+    "format": [],
+    "other": "No official photo or upload specification is public (help pages are 'under construction'). Third-party hints only: recent colour passport photo, plain light background, JPG/PDF, small files (one guide says max 512 KB)."
+  },
+  "documents": [
+    {
+      "kind": "passport_bio_page",
+      "label": "Passport bio page",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Valid 6+ months. Exact upload spec not public.",
+      "source": "https://www.fm.gov.om/en/visitors/entry-visas/"
+    },
+    {
+      "kind": "photograph",
+      "label": "Recent passport photo",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Not published officially; see photo_spec.",
+      "source": "unverified (third-party hint)"
+    },
+    {
+      "kind": "supporting_visa",
+      "label": "Valid US/UK/Canada/Australia/Japan/Schengen visa copy",
+      "required": true,
+      "applies_to": [
+        "omn-evisa-30d-single",
+        "omn-evisa-30d-multiple"
+      ],
+      "spec": "Must be valid; this is the eligibility basis for subtypes 26M/36M.",
+      "source": "https://evisa.rop.gov.om/en/visa-eligibility"
+    },
+    {
+      "kind": "hotel_booking",
+      "label": "Confirmed hotel reservation",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "fm.gov.om lists 'a confirmed hotel reservation' among entry conditions; whether uploaded in the form is not verified.",
+      "source": "https://www.fm.gov.om/en/visitors/entry-visas/"
+    },
+    {
+      "kind": "return_ticket",
+      "label": "Return ticket",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Entry condition per fm.gov.om.",
+      "source": "https://www.fm.gov.om/en/visitors/entry-visas/"
+    },
+    {
+      "kind": "travel_insurance",
+      "label": "Health insurance",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Entry condition per fm.gov.om ('health insurance').",
+      "source": "https://www.fm.gov.om/en/visitors/entry-visas/"
+    },
+    {
+      "kind": "bank_statement",
+      "label": "Sufficient funds",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "fm.gov.om: 'a sum of money' to cover living costs; no amount stated.",
+      "source": "https://www.fm.gov.om/en/visitors/entry-visas/"
+    }
+  ],
+  "portal_questions": [
+    {
+      "section": "Visa Eligibility Wizard - Unsponsored Visas (public)",
+      "question": "1. Select Nationality as shown in Passport.",
+      "type": "country",
+      "options": [
+        "INDIA (IND)"
+      ],
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": null
+    },
+    {
+      "section": "Visa Eligibility Wizard - Unsponsored Visas (public)",
+      "question": "2. Are you resident in a GCC Country (Bahrain, Kuwait, Qatar, Saudi Arabia or UAE)?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Our travellers: No."
+    },
+    {
+      "section": "Visa Eligibility Wizard - Unsponsored Visas (public)",
+      "question": "3a. Select GCC country of residence.",
+      "type": "choice",
+      "options": [
+        "BAHRAIN",
+        "KUWAIT",
+        "QATAR",
+        "SAUDI ARABIA",
+        "UNITED ARAB EMIRATES"
+      ],
+      "required": false,
+      "maps_to": null,
+      "notes": "Only if Yes to 2."
+    },
+    {
+      "section": "eVisa User Registration",
+      "question": "Email Address / Confirm Email Address",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.email",
+      "notes": "Becomes the login."
+    },
+    {
+      "section": "eVisa User Registration",
+      "question": "Given Name(s)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.given_names",
+      "notes": "'as per your Passport'"
+    },
+    {
+      "section": "eVisa User Registration",
+      "question": "Family Name",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.surname",
+      "notes": null
+    },
+    {
+      "section": "eVisa User Registration",
+      "question": "Password / Confirm Password",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Upper, lower, digit and symbol required."
+    },
+    {
+      "section": "eVisa User Registration",
+      "question": "Mobile Number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.phone_e164",
+      "notes": "Approval notices reportedly also by SMS."
+    },
+    {
+      "section": "eVisa User Registration",
+      "question": "Date of Birth",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.date_of_birth",
+      "notes": null
+    },
+    {
+      "section": "eVisa User Registration",
+      "question": "Gender",
+      "type": "choice",
+      "options": [
+        "Male",
+        "Female"
+      ],
+      "required": true,
+      "maps_to": "applicant.sex",
+      "notes": null
+    },
+    {
+      "section": "eVisa User Registration",
+      "question": "Nationality",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": null
+    },
+    {
+      "section": "eVisa User Registration",
+      "question": "Full Name(Arabic Only)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "NEW FIELD for our form: name in Arabic script. Operator can transliterate, but must be consistent."
+    },
+    {
+      "section": "eVisa User Registration",
+      "question": "Text Verification",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Captcha. PKI login is for Omani ID holders only."
+    },
+    {
+      "section": "Login as a Tourist",
+      "question": "Email Address / Password / Text Verification",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Captcha again at login."
+    },
+    {
+      "section": "Visa application (behind login - NOT SEEN)",
+      "question": "Visa type/subtype selection, personal, passport, travel and address details, document uploads, payment",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Exact fields could not be read without creating an account. Third-party hints mention passport number, passport issue/expiry, occupation, intended travel dates, and uploads (passport, photo, supporting visa, hotel booking). Capture the real form on the first live filing."
+    }
+  ],
+  "entry_ports": {
+    "must_choose": null,
+    "list": [],
+    "notes": "Not verified (behind login)."
+  },
+  "steps_for_traveller": [
+    "Check you hold a US/UK/Schengen/Canada/Australia/Japan visa",
+    "Fill in your details in the app",
+    "We file it on the Royal Oman Police portal",
+    "Oman reviews it, usually a few days",
+    "Your e-visa arrives by email",
+    "Carry it with hotel booking and return ticket"
+  ],
+  "filing_playbook": [
+    "0. Eligibility gate: only proceed if the traveller has a valid US, UK, Canada, Australia, Japan or Schengen visa. Without it there is no unsponsored e-visa for Indians - refund or redirect (sponsored visa via an Omani hotel/tour operator). If their trip is 14 days or less, tell them they can enter visa-free and do not need this visa.",
+    "1. Open https://evisa.rop.gov.om/en/home (only this domain). Optionally run 'Know your Visa Type' > visa-eligibility wizard: Nationality INDIA, GCC resident No; confirm 26M (30 days, OMR 20) or 36M (1-year multi-entry, OMR 50) is listed.",
+    "2. Apply for a tourist visa: answer 'Are you a registered user?' NO to open https://evisa.rop.gov.om/en/apply-for-a-visa. Register with the traveller's passport details: Email (Earth Visa-controlled per-traveller mailbox), Given Name(s), Family Name, password, Mobile Number, Date of Birth, Gender, Nationality INDIA, Full Name (Arabic Only), captcha. Verify the account email if asked (not verified).",
+    "3. Log in at https://evisa.rop.gov.om/en/loginportal (email, password, captcha).",
+    "4. Start a new visa application; choose Visit Unsponsored > Tourist Visit Visa subtype 26M (single) or Visit Visa Multi-Entry 1 year subtype 36M.",
+    "5. Fill personal, passport and travel details from our form; upload passport bio page, photo, the US/UK/Schengen/etc. visa copy, hotel booking and anything else the form asks. RECORD every field label on this first filing and update OMN.json.",
+    "6. Pay online by card (OMR 20 or 50). Note the application reference number.",
+    "7. Track via login > 'Find Visa Application' or 'Track Your Application'. When approved, download/print the e-visa from the account (approval email/SMS reportedly sent).",
+    "8. Send the e-visa PDF to the traveller."
+  ],
+  "after_approval": {
+    "result_document": "Oman eVisa (printable from the ROP account)",
+    "delivered_by": "portal download (email notification)",
+    "print_required": true,
+    "on_arrival": "Present passport and e-visa at Oman immigration; also carry the supporting US/UK/Schengen etc. visa.",
+    "also_needed_at_border": [
+      "return ticket",
+      "confirmed hotel reservation",
+      "health insurance",
+      "sufficient funds",
+      "the valid US/UK/Canada/Australia/Japan/Schengen visa"
+    ]
+  },
+  "refusal_and_changes": "Not documented on public pages. Registration page warns applications with incorrect information will be rejected.",
+  "sources": [
+    "https://evisa.rop.gov.om/",
+    "https://evisa.rop.gov.om/en/home",
+    "https://evisa.rop.gov.om/en/visa-eligibility",
+    "https://evisa.rop.gov.om/en/types-of-visa",
+    "https://evisa.rop.gov.om/en/apply-for-a-visa",
+    "https://evisa.rop.gov.om/en/loginportal",
+    "https://www.fm.gov.om/en/visitors/entry-visas/",
+    "https://www.omanobserver.om/article/47433/Local/short-term-tourist-visas-for-indian-travellers-to-oman-launched (news, 2018: Indians without such a visa use a sponsored visa via tour operator)",
+    "https://www.esquireindia.co.in/lifestyle/travel/free-14-day-oman-tourist-visa-conditions-eligibility-list-and-what-it-means-for-indians (news: ROP Decision 109/2026 free 14-day visa, country list unpublished, India not named)",
+    "https://careerical.com/how-to-apply-for-an-oman-visa-by-yourself-step-by-step-guide/ (third-party hint only)"
+  ],
+  "unverified": [
+    "The whole logged-in application form (fields, uploads, declaration, payment page) - needs an account with real passport data, which the brief forbids. Capture it on the first real filing.",
+    "Photo/upload specifications - no official spec published.",
+    "Accepted card types and whether Indian cards work; any surcharge; refund policy.",
+    "Processing time and visa validity (time to use the single-entry 26M visa after issue).",
+    "Whether ROP Decision 109/2026 (free 14-day tourist visa, effective 3 Aug 2026) will include India - country list not published as of research.",
+    "Whether the account must be in the traveller's own name for each traveller, or one account can apply for several people (family)."
+  ]
+}

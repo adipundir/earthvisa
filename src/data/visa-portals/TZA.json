@@ -1,0 +1,367 @@
+{
+  "iso3": "TZA",
+  "researched_on": "2026-12-24",
+  "portal": {
+    "name": "Tanzania Electronic Visa Application System (Immigration Services Department)",
+    "url": "https://visa.immigration.go.tz/",
+    "official_evidence": "The official site https://www.immigration.go.tz/ (Immigration Service Department) has a 'Visa - Applicants travelling to Tanzania for various reasons, click here to apply. Apply Now' tile linking to https://visa.immigration.go.tz/. Portal footer: 'Electronic Visa Version 2026.8.1.2 Support Email: visatanzania@immigration.go.tz'. Note: the official Visa Guidelines PDF (Sept 2026) gives a status link at eservices.immigration.go.tz/visa/checkapplicationstatus, which returned 404 on 2026-12-24. The live status page is https://visa.immigration.go.tz/checkapplicationstatus.",
+    "scam_lookalikes": [
+      "evisa-tanzania.it.com (shows up in search results for the official form; unofficial)"
+    ],
+    "account_required": true,
+    "captcha": true,
+    "languages": [
+      "en"
+    ]
+  },
+  "third_party_filing": {
+    "allowed": "unclear",
+    "evidence": "Nothing in the Terms and Conditions (https://visa.immigration.go.tz/termsandconditions) or Guidelines forbids filing for someone else. The portal itself suggests it for referral nationalities (setup.js notice): 'If you are visiting for tourism purposes, you may consult a local Tour Operator(registered in Tanzania) to apply on your behalf online or send you an invitation letter'. That refers to Tanzania-registered tour operators. Guidelines also say: 'Visa applicants are advised to make their applications through the Official Tanzania Immigration Services website (www.immigration.go.tz) ONLY and Not through any other online links' (this is about unofficial websites). 'Every Passport holder is required to have his/her own Visa application submitted.'",
+    "applicant_declaration": "Terms: 'APPLICANT ACKNOWLEDGES TO HAVE READ, UNDERSTOOD AND AGREED TO ALL THESE TERMS WHEN HE/SHE CLICKS \"I AGREE\" BUTTON OR AN EQUIVALENT INDICATOR THERETO.' Guidelines require a 'Dully filled in application and declaration form available online'. The exact wording of the in-form declaration page (/declaration) is behind login and was not read."
+  },
+  "payment": {
+    "methods": [
+      "Visa card or MasterCard online ('Visa fee can be paid online using Visa Card or Master card' - Guidelines s.3)"
+    ],
+    "currency": "USD",
+    "surcharge": "No surcharge published",
+    "indian_cards_work": "unknown",
+    "refundable": "'All Visa fees are pre-paid, non-refundable and non-transferable.' This applies on rejection, cancellation, travel postponement, a double application, arriving before approval and paying again at the border, or not receiving the email (Terms - Non Refund Policy)."
+  },
+  "products": [
+    {
+      "visa_product_id": "tza-evoa-90d-single",
+      "official_name": "Ordinary (Single Entry) Visa",
+      "fee": "USD 50",
+      "entries": "single",
+      "max_stay_days": 90,
+      "validity": "'validity of up to 90 days'. The Visa Grant Notice gives a start and end date that cannot be changed or postponed after grant.",
+      "processing": "'within ten days' (Guidelines s.2). Terms: lodge applications 'ten days before their expected date of travel'.",
+      "express": "none",
+      "eligibility": "Indians need a visa (India is excluded from the Commonwealth visa exemption) and can get it online or on arrival (India is on the 'both Online as well as on arrival' list). Covers tourism, meetings, visiting friends/relatives, workshops/exhibitions. 'Holders of Ordinary Visa are not required to work or conduct any business.'",
+      "matches_our_product": true,
+      "notes": "The holder can visit other East African countries and come back on the same visa while it is still valid. If visiting both Mainland and Zanzibar, select the first destination on the form; one visa covers both."
+    },
+    {
+      "visa_product_id": "tza-evisa-90d-multiple",
+      "official_name": "Multiple Entry Visa",
+      "fee": "USD 100",
+      "entries": "multiple",
+      "max_stay_days": 90,
+      "validity": "Up to 12 months, with at most 3 consecutive months (90 days) per visit",
+      "processing": "within ten days",
+      "express": "none",
+      "eligibility": "ONLY these groups: (a) US nationals (instead of Ordinary); (b) non-resident directors of Tanzania-registered companies (BRELA search + company letter + registration certificate); (c) people on government projects or bilateral meetings (letter from a ministry or institution, or Ministry of Foreign Affairs); (d) family visits to a spouse or child (invitation + marriage/birth certificate + relative's passport/ID/residence permit); (e) 'Others' only with 'A permission letter from the Commissioner General of Immigration or Commissioner of Immigration, Zanzibar'.",
+      "matches_our_product": false,
+      "notes": "Not a general tourist product for Indians. An Indian tourist without one of the qualifying documents would be applying for the 'wrong type' ('Applying for a wrong type of Visa may lead to rejection'). Restrict this product to the eligible groups and collect their documents, or remove it."
+    },
+    {
+      "visa_product_id": "tza-biz-evisa-90d-single",
+      "official_name": "Business Visa",
+      "fee": "USD 250",
+      "entries": "single",
+      "max_stay_days": 90,
+      "validity": "Max 90 days, single entry ('cannot be used to re-enter the country after the holder leaves')",
+      "processing": "within ten days",
+      "express": "none",
+      "eligibility": "Short assignments: fixing or repairing machines, short-term training, auditing, feasibility studies, professional jobs, establishing business contacts, investment arrangements during a company's start-up period. Over 3 months requires a Work/Residence Permit.",
+      "matches_our_product": true,
+      "notes": "Costs 5x the Ordinary visa. Requires 'A work contract or any proof of the work/assignment to be performed within a period not exceeding three months'. Plain meetings or conferences can go on the USD 50 Ordinary visa ('attending a meeting ... participate in a workshop or exhibition'), so the form should send travellers to the right one."
+    }
+  ],
+  "passport_rules": {
+    "validity_months_after_arrival": 6,
+    "blank_pages": 1,
+    "notes": "'passports have a validity of at least six months and at least one unused visa page before submitting their application' (Guidelines / Terms). The six months is counted from the application date, not explicitly from arrival. Non-national passports must state the passport type."
+  },
+  "photo_spec": {
+    "size": "not exceeding 45 mm (length) x 35 mm (width)",
+    "pixels": null,
+    "max_kb": 500,
+    "background": "plain",
+    "format": [
+      "jpg",
+      "jpeg"
+    ],
+    "other": "Colour. Full face facing the camera, from top of hair to bottom of chin, eyes open, natural expression, no distracting shadows on face or background. Glasses allowed if worn regularly. Head coverings only for religious reasons, with chin to forehead and both face edges visible. 'Noncompliance ... may cause to rejection'."
+  },
+  "documents": [
+    {
+      "kind": "passport_bio_page",
+      "label": "Copy of passport biographic data page",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Passport valid 6+ months with 1 unused visa page. File format/size limit for non-photo attachments not published.",
+      "source": "https://visa.immigration.go.tz/guidelines"
+    },
+    {
+      "kind": "photograph",
+      "label": "Passport size photo",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "JPG/JPEG, 500 KB max, 45x35 mm max, colour, plain background",
+      "source": "https://visa.immigration.go.tz/guidelines"
+    },
+    {
+      "kind": "return_ticket",
+      "label": "Return ticket",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Listed as a requirement for Ordinary, Business and Multiple visas. 'Visitors MUST show their Return Ticket upon arrival (at the entry point)'. Only referral-category nationals may upload an itinerary instead, and India is not in that category.",
+      "source": "https://visa.immigration.go.tz/guidelines"
+    },
+    {
+      "kind": "work_contract",
+      "label": "Work contract or proof of the work/assignment (max 3 months)",
+      "required": true,
+      "applies_to": [
+        "tza-biz-evisa-90d-single"
+      ],
+      "spec": "Contract, assignment letter or similar from the Tanzanian party",
+      "source": "https://visa.immigration.go.tz/guidelines"
+    },
+    {
+      "kind": "invitation_letter",
+      "label": "Category documents for Multiple Entry (company letter + BRELA search / ministry letter / invitation + marriage or birth certificate + relative's ID / CGI permission letter)",
+      "required": true,
+      "applies_to": [
+        "tza-evisa-90d-multiple"
+      ],
+      "spec": "Depends on the multiple-entry category (see product eligibility)",
+      "source": "https://visa.immigration.go.tz/guidelines"
+    },
+    {
+      "kind": "yellow_fever_certificate",
+      "label": "Yellow fever certificate - only if arriving from or transiting a YF-risk country",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Not in the e-visa document list. Tanzania requires it from travellers coming from a country with YF risk; India is not one. Common Indian routes go through Addis Ababa (Ethiopia) or Nairobi (Kenya), which are YF-risk countries. The Tanzania Embassy (US) says it is needed if you stay 'more than 24 hours' in an endemic country; Air Tanzania's Public Health Act notice says transits of 12 hours or more. Direct flights or short airside transits: not needed. Tanzania is NOT on India's YF list, so India doesn't require it on return unless the trip included Kenya/Ethiopia/Uganda.",
+      "source": "https://www.us.tzembassy.go.tz/services/immunization ; https://www.airtanzania.co.tz/images/publications/YELLOW_FEVER.pdf ; https://ihpoe.mohfw.gov.in/vaccination.php"
+    }
+  ],
+  "portal_questions": [
+    {
+      "section": "Apply for a new Visa - Basic Information",
+      "question": "Email",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.email",
+      "notes": "Max 100. The User/Application ID and all notifications go here. Use an inbox we control or monitor."
+    },
+    {
+      "section": "Apply for a new Visa - Basic Information",
+      "question": "Passport Number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_number",
+      "notes": null
+    },
+    {
+      "section": "Apply for a new Visa - Basic Information",
+      "question": "Passport Issue Country",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Dropdown in CAPITALS, e.g. 'INDIA'."
+    },
+    {
+      "section": "Apply for a new Visa - Basic Information",
+      "question": "Security Question",
+      "type": "choice",
+      "options": [
+        "In what city/town/village you were  born?",
+        "what is the name of the hospital you ware born?",
+        "what is the name of the street you grew up?",
+        "What was your childhood nickname?"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Spelling exactly as on the portal. The Q+A is needed again to continue or check status. Store it with the order. Suggest the birth-city question and answer with applicant.place_of_birth."
+    },
+    {
+      "section": "Apply for a new Visa - Basic Information",
+      "question": "Security Answer",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.place_of_birth",
+      "notes": "Max 100. Then Google reCAPTCHA and 'Save and Continue', which generates the Application ID."
+    },
+    {
+      "section": "Personal information (/personalinfo)",
+      "question": "Surname / given names / sex / date and place of birth / nationality / marital status / occupation (expected)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.surname",
+      "notes": "Exact label NOT verified: this section sits behind an Application ID (/personalinfo, /contactinfo, /passportinfo, /travelinfo, /documentinfo, /declaration, /payment redirect to /continueapplication). Record the real labels on the first live filing. Third-party hint (evisa-tanzania.it.com, unofficial) mentions occupation and marital status."
+    },
+    {
+      "section": "Contact information (/contactinfo)",
+      "question": "Home address, phone, email (expected)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.phone_e164",
+      "notes": "Exact label NOT verified: this section sits behind an Application ID (/personalinfo, /contactinfo, /passportinfo, /travelinfo, /documentinfo, /declaration, /payment redirect to /continueapplication). Record the real labels on the first live filing."
+    },
+    {
+      "section": "Passport information (/passportinfo)",
+      "question": "Passport type, number, issue/expiry dates, place of issue (expected)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_issue_date",
+      "notes": "Exact label NOT verified: this section sits behind an Application ID (/personalinfo, /contactinfo, /passportinfo, /travelinfo, /documentinfo, /declaration, /payment redirect to /continueapplication). Record the real labels on the first live filing. Terms: 'Applicants who do not possess their national passports, must indicate their type of passport in the respective field'."
+    },
+    {
+      "section": "Travel information (/travelinfo)",
+      "question": "Visa type and category (Ordinary / Business / Multiple / Transit / Student / Gratis)",
+      "type": "choice",
+      "options": [
+        "Ordinary Visa",
+        "Multiple Entry Visa",
+        "Business Visa",
+        "Transit Visa",
+        "Student Visa",
+        "Gratis Visa"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Exact label NOT verified: this section sits behind an Application ID (/personalinfo, /contactinfo, /passportinfo, /travelinfo, /documentinfo, /declaration, /payment redirect to /continueapplication). Record the real labels on the first live filing. Guidelines: 'A Visa applicant is expected to select a right Type and Category of Visa during application.' Where exactly this is chosen is not verified."
+    },
+    {
+      "section": "Travel information (/travelinfo)",
+      "question": "First destination: Tanzania Mainland or Zanzibar (expected)",
+      "type": "choice",
+      "options": [
+        "Tanzania Mainland",
+        "Zanzibar"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Exact label NOT verified: this section sits behind an Application ID (/personalinfo, /contactinfo, /passportinfo, /travelinfo, /documentinfo, /declaration, /payment redirect to /continueapplication). Record the real labels on the first live filing. Guidelines: 'If an applicant wishes to visit both Tanzania Mainland and Zanzibar, he/she is advised to select his first destination while filling the form.'"
+    },
+    {
+      "section": "Travel information (/travelinfo)",
+      "question": "Arrival / departure dates, port of entry, purpose, address/host in Tanzania (expected)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "travel.arrival_date",
+      "notes": "Exact label NOT verified: this section sits behind an Application ID (/personalinfo, /contactinfo, /passportinfo, /travelinfo, /documentinfo, /declaration, /payment redirect to /continueapplication). Record the real labels on the first live filing. Guidelines mention local host info (physical address + contacts). Arrival or departure changes after grant cannot be made online."
+    },
+    {
+      "section": "Travel information (/travelinfo)",
+      "question": "Nearest Tanzanian Embassy (expected)",
+      "type": "choice",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Exact label NOT verified: this section sits behind an Application ID (/personalinfo, /contactinfo, /passportinfo, /travelinfo, /documentinfo, /declaration, /payment redirect to /continueapplication). Record the real labels on the first live filing. Guidelines: 'The nearby Embassy is regarded as the Embassy closest to where the applicant is while applying ... may be called to appear physically ... for interview'. For India: Tanzania High Commission, New Delhi."
+    },
+    {
+      "section": "Documents (/documentinfo)",
+      "question": "Photo; passport bio page; return ticket; category-specific attachments",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.photograph",
+      "notes": "Exact label NOT verified: this section sits behind an Application ID (/personalinfo, /contactinfo, /passportinfo, /travelinfo, /documentinfo, /declaration, /payment redirect to /continueapplication). Record the real labels on the first live filing. Photo JPG/JPEG max 500 KB. 'Any Visa wrongly applied or which lacks sufficient information/attachment(s) will be rejected'."
+    },
+    {
+      "section": "Declaration (/declaration)",
+      "question": "Declaration / I agree",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Exact label NOT verified: this section sits behind an Application ID (/personalinfo, /contactinfo, /passportinfo, /travelinfo, /documentinfo, /declaration, /payment redirect to /continueapplication). Record the real labels on the first live filing."
+    },
+    {
+      "section": "Payment (/payment)",
+      "question": "Card payment (Visa / MasterCard), then Submit",
+      "type": "choice",
+      "options": [
+        "Visa",
+        "MasterCard"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Guidelines s.9: 'After completion and uploading required documents you will receive payment notification; finalize payment ... Upon successful payment, submit your application; You will receive a confirmation message.'"
+    }
+  ],
+  "entry_ports": {
+    "must_choose": null,
+    "list": [],
+    "notes": "Not verified whether the form asks for a port of entry. It does ask for the first destination (Mainland or Zanzibar), according to the Guidelines. Main airports for Indian travellers: Julius Nyerere (Dar es Salaam), Kilimanjaro, Abeid Amani Karume (Zanzibar). Names not taken from the portal."
+  },
+  "steps_for_traveller": [
+    "Fill in your details in the app",
+    "Upload passport page, photo, return ticket",
+    "We file it on Tanzania's portal",
+    "Tanzania reviews it, up to 10 days",
+    "Visa Grant Notice arrives by email",
+    "Print it and your return ticket",
+    "Show both at Tanzania immigration"
+  ],
+  "filing_playbook": [
+    "1. Open https://www.immigration.go.tz/ > Visa 'Apply Now' (or go straight to https://visa.immigration.go.tz/). Use Chrome or Firefox (the portal recommends them). Click 'Apply for a new Visa' (/start).",
+    "2. Basic Information: Email (our monitored inbox for this order), Passport Number, Passport Issue Country 'INDIA', Security Question (use 'In what city/town/village you were  born?') and Security Answer = birthplace. Solve the reCAPTCHA. Click 'Save and Continue'. Copy the Application ID shown (it is also emailed) and store it with the email and security Q/A. All three are needed to resume or check status.",
+    "3. Fill in each section in turn: Personal information, Contact information, Passport information, Travel information. Choose visa type 'Ordinary Visa' for tourists (USD 50), 'Business Visa' (USD 250) only for paid or short work assignments with a contract, and 'Multiple Entry Visa' only for the eligible groups. Choose the first destination (Mainland or Zanzibar). RECORD THE EXACT FIELD LABELS ON THE FIRST LIVE FILING and update this file.",
+    "4. Documents: upload the photo (JPG/JPEG, max 500 KB, max 45x35 mm, colour, plain background), the passport bio page, and the return ticket. Business: add the work contract or assignment proof. Multiple: add the category documents.",
+    "5. Declaration: read and accept. Nothing can be changed after submission.",
+    "6. Payment: pay by Visa or MasterCard when the payment notification appears. Fees are non-refundable, including after a rejection. Never start a second application for the same passport while one is pending; the second payment is not refunded. After payment, Submit and wait for the confirmation message.",
+    "7. Resume an unfinished application: https://visa.immigration.go.tz/continueapplication (Application ID + Email + Security Question + Answer).",
+    "8. Status: https://visa.immigration.go.tz/checkapplicationstatus (same 4 credentials). Processing is up to 10 days. Follow up at info@immigration.go.tz or visatanzania@immigration.go.tz if it takes longer.",
+    "9. Result: 'Visa Grant Notice' (PDF) is emailed and downloadable from the status page. Check the visa start/end dates cover the trip. They cannot be postponed or changed after grant. Send the PDF to the traveller; they must NOT travel before it is granted."
+  ],
+  "after_approval": {
+    "result_document": "Visa Grant Notice (PDF)",
+    "delivered_by": "email; also downloadable from Check Visa Status",
+    "print_required": true,
+    "on_arrival": "The Grant Notice is 'not a final authority to enter'. The officer at the entry point decides and may refuse entry. Travellers must show their return ticket. Arriving before the online visa is approved means paying the visa-on-arrival fee as well, and the online fee is not refunded.",
+    "also_needed_at_border": [
+      "passport valid 6+ months with a blank visa page",
+      "printed Visa Grant Notice",
+      "return ticket",
+      "yellow fever certificate if arriving from or transiting (12-24h+) a YF-risk country such as Ethiopia or Kenya"
+    ]
+  },
+  "refusal_and_changes": "Terms: 'Once the online application form is submitted by the applicant, further modifications are not allowed.' For mismatches or flight changes after issue, contact the immigration authority. Granted dates cannot be postponed. Rejection reasons may be withheld. Fees are non-refundable in all cases, so reapplying means a new application and a new fee.",
+  "sources": [
+    "https://visa.immigration.go.tz/",
+    "https://visa.immigration.go.tz/guidelines",
+    "https://visa.immigration.go.tz/termsandconditions",
+    "https://visa.immigration.go.tz/start",
+    "https://visa.immigration.go.tz/continueapplication",
+    "https://visa.immigration.go.tz/checkapplicationstatus",
+    "https://visa.immigration.go.tz/Scripts/custom/setup.js",
+    "https://www.immigration.go.tz/",
+    "https://www.immigration.go.tz/websiteportal/uploads/information_links/info_link_20260910_084204_a50ed70947.pdf",
+    "https://www.us.tzembassy.go.tz/services/immunization",
+    "https://www.airtanzania.co.tz/images/publications/YELLOW_FEVER.pdf",
+    "https://ihpoe.mohfw.gov.in/vaccination.php"
+  ],
+  "unverified": [
+    "All field labels after the Basic Information page. The section routes (/personalinfo, /contactinfo, /passportinfo, /travelinfo, /documentinfo, /declaration, /payment) exist but need an Application ID. I did not create one, because that would make a record on the government system. Rows marked 'expected' are inferred from the official Guidelines plus unofficial hints.",
+    "Exact in-form declaration wording.",
+    "Whether a port of entry or arrival airport is asked.",
+    "Attachment formats and size limits for documents other than the photo.",
+    "Whether Indian-issued cards work (not tested).",
+    "The Yellow-fever transit threshold: 12 h (Air Tanzania / Public Health Act notice) vs 24 h (Tanzania Embassy USA). Use the stricter 12 h when advising.",
+    "The existing data note that only passports with M/F sex marker are accepted: not found on the portal or Guidelines.",
+    "Whether foreign (non-Tanzanian) agents may file. Not prohibited, but only Tanzania-registered tour operators are mentioned explicitly."
+  ]
+}

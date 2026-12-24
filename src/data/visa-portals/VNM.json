@@ -1,0 +1,745 @@
+{
+  "iso3": "VNM",
+  "researched_on": "2026-12-24",
+  "portal": {
+    "name": "Vietnam National Electronic Visa system (Immigration Department, Ministry of Public Security)",
+    "url": "https://evisa.gov.vn/",
+    "official_evidence": "Embassy of Vietnam in New Delhi e-visa page states the portal 'operates on two domains: https://thithucdientu.gov.vn and https://evisa.gov.vn. ALL OTHER WEBSITES ARE INVALID.' (https://vietnamembassydelhi.in/e-visa-application/). Portal footer: 'Immigration Department - Ministry of Public Security'.",
+    "scam_lookalikes": [
+      "evisavn.gov (reported lookalike, not a .gov.vn domain)",
+      "evisagov.vn",
+      "vietnam...visa.gov.vn / visa...vietnam.govt.vn style domains (embassy warning list, names truncated)",
+      "viet...evisa.org, vietnam...evisa.com, vietnam...visa.org, getvisa...vietnam.com (embassy warning list)"
+    ],
+    "account_required": false,
+    "captcha": true,
+    "languages": [
+      "vi",
+      "en",
+      "zh"
+    ]
+  },
+  "third_party_filing": {
+    "allowed": "unclear",
+    "evidence": "The public form is titled 'For foreigners outside Viet Nam applying for an e-Visa personally'. The only other route is 'For organization in Viet Nam request applying e-Visa for Foreigners', which needs a Vietnam-registered organisation account with a USB digital signature (evisa.gov.vn app strings). Nothing on the portal or the Delhi embassy page explicitly forbids a third party filling the personal form, and nothing permits it. Source: https://evisa.gov.vn/ (form text), https://vietnamembassydelhi.in/e-visa-application/",
+    "applicant_declaration": "I hereby declare that the above statements are true, accurate and I am fully responsible before the Vietnamese laws for the information provided to apply for an e-Visa of Viet Nam and I am aware that the application fee is not refunded if the application for e-Visa of Viet Nam is denied. Also checkbox on form: 'I assure that I have truthfully declared all relevant details.'"
+  },
+  "payment": {
+    "methods": [
+      "Online card payment through the portal's e-payment gateway ('e-Visa fee is paid via electronic payment gateway's Vietcombank as prescribed by the Immigration Department'). The Delhi embassy page says you pick one of four listed methods. Card networks are not named on the portal."
+    ],
+    "currency": "USD (also shown in VND with exchange rate on the payment page)",
+    "surcharge": "None stated on the portal. Payment page shows 'Amount paid (USD)' and 'Amount paid (VND)' with an exchange rate.",
+    "indian_cards_work": "unknown",
+    "refundable": "'The e-visa application fee is paid through the e-visa portal's e-payment gateway and is non-refundable in case the visa is not granted.' (evisa.gov.vn general notes)"
+  },
+  "products": [
+    {
+      "visa_product_id": "vnm-evisa-90d-single",
+      "official_name": "e-Visa (single-entry)",
+      "fee": "USD 25",
+      "entries": "single",
+      "max_stay_days": 90,
+      "validity": "Applicant picks 'Grant e-Visa valid from' and 'To'; max 90 days from issue ('Vietnam e-Visa is valid for maximum of 90 days, single or multiple entry'). Stay is limited to the visa validity window.",
+      "processing": "Portal gives no number. Delhi embassy: 'processed within 05 – 30 working days' after the full application and fee are received; advises applying 7 to 40 working days before departure.",
+      "express": "No official express option on the portal.",
+      "eligibility": "Nationals of all countries (India included). Applicant must be outside Vietnam.",
+      "matches_our_product": true,
+      "notes": "Same form as multiple; only the 'To issue e-Visa for' choice differs."
+    },
+    {
+      "visa_product_id": "vnm-evisa-90d-multiple",
+      "official_name": "e-Visa (multiple-entry)",
+      "fee": "USD 50",
+      "entries": "multiple",
+      "max_stay_days": 90,
+      "validity": "Up to 90 days from the e-Visa issue date, multiple entries within the window.",
+      "processing": "Same as single (embassy: 5 to 30 working days).",
+      "express": "None official.",
+      "eligibility": "All nationalities, outside Vietnam.",
+      "matches_our_product": true,
+      "notes": "Portal note: 'E-visa fee: Visa is valid once 25 USD / Visa is valid multiple times 50 USD'."
+    }
+  ],
+  "passport_rules": {
+    "validity_months_after_arrival": 6,
+    "blank_pages": null,
+    "notes": "Delhi embassy: 'Your passport must have an expiry date at least 6 months after the date you arrive.' The portal's own validator is weaker: 'The passport's validity must exceed the visa issuance date by at least 30 days'. Use 6 months. Passport types on form: Diplomatic, Officials, Ordinary, Others."
+  },
+  "photo_spec": {
+    "size": "4x6 cm",
+    "pixels": null,
+    "max_kb": 2048,
+    "background": "white",
+    "format": [
+      "jpg",
+      "jpeg"
+    ],
+    "other": "'recent photo, size 4x6cm, jpg/jpeg format, file size <= 2MB, face looking straight, no hat, no glasses, polite clothes, white background'. The portal runs a face-match between the portrait and the passport photo and an image-quality check; low match warns 'Your application may be rejected'. One portal string says <=10 MB; another older mirror (immigration.gov.vn) says portrait <50KB and passport <200KB. Stay at <=2MB JPG."
+  },
+  "documents": [
+    {
+      "kind": "photograph",
+      "label": "Portrait photo",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "4x6 cm, JPG/JPEG, <=2MB, white background, straight face, no hat, no glasses",
+      "source": "https://evisa.gov.vn/"
+    },
+    {
+      "kind": "passport_bio_page",
+      "label": "Passport data page",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "One full data page incl. photo and both ICAO/MRZ lines, clear, no cut corners, JPG/JPEG <=2MB. Portal OCRs it and auto-fills personal fields.",
+      "source": "https://evisa.gov.vn/"
+    },
+    {
+      "kind": "child_photograph",
+      "label": "Photo of each child under 14 on the same passport",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Same spec as portrait",
+      "source": "https://evisa.gov.vn/"
+    }
+  ],
+  "portal_questions": [
+    {
+      "section": "Before the form",
+      "question": "Confirmation of reading carefully instructions and having completed application",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Checkbox on instructions screen"
+    },
+    {
+      "section": "Before the form",
+      "question": "Confirm compliance with Vietnamese laws upon entry",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Checkbox"
+    },
+    {
+      "section": "Foreigner's images",
+      "question": "Portrait photography",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.photograph",
+      "notes": ""
+    },
+    {
+      "section": "Foreigner's images",
+      "question": "Passport data page image",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.passport_bio_page",
+      "notes": "Uploading triggers OCR auto-fill; operator must check every auto-filled field"
+    },
+    {
+      "section": "Personal information",
+      "question": "Surname",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.surname",
+      "notes": "As on ICAO line, uppercase. If passport has only one name, put it in Given name"
+    },
+    {
+      "section": "Personal information",
+      "question": "Middle and given name",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.given_names",
+      "notes": ""
+    },
+    {
+      "section": "Personal information",
+      "question": "Date of birth (DD/MM/YYYY)",
+      "type": "date",
+      "options": [
+        "Full",
+        "Only year is known"
+      ],
+      "required": true,
+      "maps_to": "applicant.date_of_birth",
+      "notes": ""
+    },
+    {
+      "section": "Personal information",
+      "question": "Sex",
+      "type": "choice",
+      "options": [
+        "Male",
+        "Female"
+      ],
+      "required": true,
+      "maps_to": "applicant.sex",
+      "notes": ""
+    },
+    {
+      "section": "Personal information",
+      "question": "Current nationality",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": ""
+    },
+    {
+      "section": "Personal information",
+      "question": "Identity Card",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "ID card number; optional"
+    },
+    {
+      "section": "Personal information",
+      "question": "Email",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.email",
+      "notes": "Result is sent here; there is an 'Agree to create account by email' option"
+    },
+    {
+      "section": "Personal information",
+      "question": "Re-enter Email",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.email",
+      "notes": ""
+    },
+    {
+      "section": "Personal information",
+      "question": "Agree to create account by email",
+      "type": "yes_no",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Personal information",
+      "question": "Religion",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Personal information",
+      "question": "Place of birth",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": "applicant.place_of_birth",
+      "notes": ""
+    },
+    {
+      "section": "Personal information",
+      "question": "Have you ever used any other passports to enter into Viet Nam?",
+      "type": "yes_no",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "required": false,
+      "maps_to": null,
+      "notes": "If Yes: table of Passport No, Full name, Date of birth, Nationality"
+    },
+    {
+      "section": "Personal information",
+      "question": "Do you have multiple nationalities?",
+      "type": "yes_no",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "required": false,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Personal information",
+      "question": "Violation of the Vietnamese laws/regulations (if any)",
+      "type": "yes_no",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "required": false,
+      "maps_to": null,
+      "notes": "If Yes: Act of violation, Time of violation, Form of sanction, Authority imposed sanction"
+    },
+    {
+      "section": "Requested information",
+      "question": "To issue e-Visa for",
+      "type": "choice",
+      "options": [
+        "Single-entry",
+        "Multiple-entry"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Drives product: single=vnm-evisa-90d-single, multiple=vnm-evisa-90d-multiple"
+    },
+    {
+      "section": "Requested information",
+      "question": "Grant e-Visa valid from (DD/MM/YYYY)",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "travel.arrival_date",
+      "notes": ""
+    },
+    {
+      "section": "Requested information",
+      "question": "To (DD/MM/YYYY)",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "travel.departure_date",
+      "notes": "Must not exceed 90 days from issue date"
+    },
+    {
+      "section": "Passport information",
+      "question": "Type",
+      "type": "choice",
+      "options": [
+        "Diplomatic",
+        "Officials",
+        "Ordinary",
+        "Others"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Always Ordinary for us"
+    },
+    {
+      "section": "Passport information",
+      "question": "Passport",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_number",
+      "notes": "Capital letters and numbers"
+    },
+    {
+      "section": "Passport information",
+      "question": "Issuing Authority/Place of issue",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": "applicant.passport_place_of_issue",
+      "notes": ""
+    },
+    {
+      "section": "Passport information",
+      "question": "Date of issue",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_issue_date",
+      "notes": ""
+    },
+    {
+      "section": "Passport information",
+      "question": "Expiry date",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_expiry_date",
+      "notes": ""
+    },
+    {
+      "section": "Passport information",
+      "question": "Do you hold any other valid passports?",
+      "type": "yes_no",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "required": false,
+      "maps_to": null,
+      "notes": "If Yes: Type, Passport number, Issuing authority, Date of issue, Expiry date"
+    },
+    {
+      "section": "Contact information",
+      "question": "Permanent residential address",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Contact information",
+      "question": "Contact address",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Declare if different from permanent address"
+    },
+    {
+      "section": "Contact information",
+      "question": "Telephone number",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": "contact.phone_e164",
+      "notes": "Format [country code]-[number], 9 to 15 characters"
+    },
+    {
+      "section": "Contact information",
+      "question": "Emergency contact: Full name / Current residential address / Telephone number / Relationship",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Occupation",
+      "question": "Occupation",
+      "type": "choice",
+      "options": [
+        "Businessman",
+        "Student",
+        "Employee",
+        "Official",
+        "Retired",
+        "Unemployed",
+        "Others"
+      ],
+      "required": false,
+      "maps_to": null,
+      "notes": "Options taken from portal strings; exact list not visible without the live form"
+    },
+    {
+      "section": "Occupation",
+      "question": "Occupation information",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Occupation",
+      "question": "Name of Company/Agency/School",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Occupation",
+      "question": "Position/Course of study",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Occupation",
+      "question": "Address of Company/Agency/School",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Occupation",
+      "question": "Company/agency/school phone number",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Information about the trip",
+      "question": "Purpose of entry",
+      "type": "choice",
+      "options": [
+        "Tourist",
+        "Visiting relatives",
+        "Working",
+        "Business",
+        "Others"
+      ],
+      "required": true,
+      "maps_to": "travel.purpose",
+      "notes": "Options taken from portal strings; 'Others' needs a specify field"
+    },
+    {
+      "section": "Information about the trip",
+      "question": "Agency/Organization/Individual that the applicant plans to contact when enter into Viet Nam (Name, Address, Telephone number, Purpose)",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Hosting contact; optional"
+    },
+    {
+      "section": "Information about the trip",
+      "question": "Intended length of stay in Viet Nam (number of days)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Derive from arrival/departure"
+    },
+    {
+      "section": "Information about the trip",
+      "question": "Intended date of entry",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "travel.arrival_date",
+      "notes": ""
+    },
+    {
+      "section": "Information about the trip",
+      "question": "Intended border gate of entry",
+      "type": "choice",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Pick from list; actual entry can be any e-visa checkpoint"
+    },
+    {
+      "section": "Information about the trip",
+      "question": "Intended border gate of exit",
+      "type": "choice",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Information about the trip",
+      "question": "Residential address in Viet Nam",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "stay.address",
+      "notes": "Tooltip: full hotel name and address, e.g. 'Daewoo Hotel, 360 Kim Ma, Ba Dinh, Ha Noi'"
+    },
+    {
+      "section": "Information about the trip",
+      "question": "City/Province",
+      "type": "choice",
+      "options": null,
+      "required": true,
+      "maps_to": "stay.city",
+      "notes": ""
+    },
+    {
+      "section": "Information about the trip",
+      "question": "Ward / commune",
+      "type": "choice",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Present in newer portal strings; may be required"
+    },
+    {
+      "section": "Information about the trip",
+      "question": "Phone number (in Viet Nam)",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Information about the trip",
+      "question": "Have you been to Viet Nam in the last 01 year?",
+      "type": "yes_no",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "required": false,
+      "maps_to": null,
+      "notes": "If Yes: From, To, Purpose"
+    },
+    {
+      "section": "Information about the trip",
+      "question": "Do you have relatives who currently reside in Viet Nam?",
+      "type": "yes_no",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "required": false,
+      "maps_to": null,
+      "notes": "If Yes: Full name, DOB, Nationality, Relationship, Residential address"
+    },
+    {
+      "section": "Accompanying children",
+      "question": "Accompany child(ren) under 14 years old who are issued with the same passport (Full name, Sex, Date of birth, Portrait photography)",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Trip's expenses, insurance",
+      "question": "Intended expenses (in USD)",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Trip's expenses, insurance",
+      "question": "Who will cover the trip's expenses of the applicant",
+      "type": "choice",
+      "options": [
+        "The applicant",
+        "Other agency/organization/individual"
+      ],
+      "required": false,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Trip's expenses, insurance",
+      "question": "Payment method (type)",
+      "type": "choice",
+      "options": [
+        "Cash",
+        "Credit card",
+        "Traveller's cheques"
+      ],
+      "required": false,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Trip's expenses, insurance",
+      "question": "Does the applicant have health insurance arranged for their stay in Viet Nam?",
+      "type": "choice",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": false,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Declaration",
+      "question": "I assure that I have truthfully declared all relevant details.",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": ""
+    },
+    {
+      "section": "Declaration",
+      "question": "Captcha",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Image captcha with refresh"
+    }
+  ],
+  "entry_ports": {
+    "must_choose": true,
+    "list": [
+      "Noi Bai Airport",
+      "Tan Son Nhat Airport",
+      "Da Nang Airport",
+      "Cam Ranh Airport",
+      "Phu Quoc Airport",
+      "Cat Bi Airport",
+      "Can Tho Airport",
+      "Phu Bai Airport",
+      "Van Don Airport",
+      "Tho Xuan Airport",
+      "Dong Hoi Airport",
+      "Phu Cat Airport",
+      "Lien Khuong Airport",
+      "Land: Bo Y, Cha Lo, Cau Treo, Huu Nghi, Ha Tien, Lao Bao, Lao Cai, La Lay, Moc Bai, Mong Cai, Nam Can, Na Meo, Vinh Xuong, Tinh Bien, Tay Trang, Xa Mat",
+      "Sea: Chan May, Cam Pha, Da Nang, Duong Dong, Dung Quat, Hon Gai, Hai Phong, Nghi Son, Nha Trang, Quy Nhon, Ho Chi Minh City, Vung Ang, Vung Tau"
+    ],
+    "notes": "Form needs both an intended entry gate and exit gate. Delhi embassy: 'E-Visa holders can enter and exit Vietnam through any checkpoint in 42 international checkpoints'; the gate you pick does not lock you in. List above is from the portal's border-gate list."
+  },
+  "steps_for_traveller": [
+    "Fill in your details in the app",
+    "Upload your photo and passport page",
+    "We file it on Vietnam's portal",
+    "Vietnam reviews it, often 5+ working days",
+    "Your e-visa arrives as a PDF",
+    "Print it and carry your passport",
+    "Show both at immigration on arrival"
+  ],
+  "filing_playbook": [
+    "1. Open https://evisa.gov.vn/ (or thithucdientu.gov.vn). Never use any other domain.",
+    "2. Choose 'For foreigners outside Viet Nam applying for an e-Visa personally'. On the instructions screen tick 'Confirmation of reading carefully instructions...' and 'Confirm compliance with Vietnamese laws upon entry', then Next.",
+    "3. Upload documents.photograph to 'Portrait photography' and documents.passport_bio_page to 'Passport data page image'. The portal OCRs the passport and auto-fills name, DOB, sex, nationality, passport number and dates; it also face-matches the two images. If it warns about low match/quality, replace the photo instead of continuing.",
+    "4. Check every auto-filled field against our data: Surname=applicant.surname, Given name=applicant.given_names (ICAO line spelling, uppercase), DOB=applicant.date_of_birth (Full), Sex, Current nationality=India, Place of birth=applicant.place_of_birth. Enter Religion (ask traveller; required). Email=contact.email twice (the traveller's email so the result goes to them, or our filing mailbox per internal policy; decide before filing). Answer the three Yes/No history questions from traveller answers (default No).",
+    "5. Requested information: 'To issue e-Visa for' Single-entry (vnm-evisa-90d-single) or Multiple-entry (vnm-evisa-90d-multiple). 'Grant e-Visa valid from'=travel.arrival_date, 'To'=travel.departure_date (<=90 days).",
+    "6. Passport information: Type=Ordinary, Passport=applicant.passport_number, Place of issue=applicant.passport_place_of_issue, Date of issue, Expiry date. Other valid passports: No.",
+    "7. Contact: permanent address (traveller's Indian address), phone in [country code]-[number] format from contact.phone_e164, emergency contact. Occupation block from traveller answers.",
+    "8. Trip: Purpose of entry=Tourist (or Business per travel.purpose), length of stay in days, intended date of entry=travel.arrival_date, entry gate and exit gate (pick the flight airport; e.g. Noi Bai / Tan Son Nhat / Da Nang), Residential address in Viet Nam=stay.name + stay.address, City/Province=stay.city. Been to Vietnam in last year / relatives: from traveller answers.",
+    "9. Expenses block: intended expenses in USD, 'The applicant', type Credit card, health insurance Yes/No.",
+    "10. Tick 'I assure that I have truthfully declared all relevant details', solve the captcha, click 'Review application form'. On the review screen check everything again; you can go Back to edit. Then continue.",
+    "11. The portal shows an 'e-Visa app no.' (electronic document code). Save it in our order record immediately; it plus email and DOB is how status is checked.",
+    "12. Payment: check payment details (USD 25 or 50, VND equivalent), tick 'I agree to pay', pay via the Vietcombank e-payment gateway with the company card. On 'PAYMENT FAILED' do not pay twice; look the application up and use the pay link. Download the receipt ('Download Receipt').",
+    "13. Status: https://evisa.gov.vn/e-visa/search with e-Visa app no., email and date of birth. Statuses: Unpaid, Processing, Amendment required, Acceptance, Denial, Cancel. If 'Amendment required', open the edit link, fix and resubmit.",
+    "14. When status is Acceptance, use 'Get e-Visa' (or the email link) to download the e-Visa PDF. Check name, passport number, dates, entries, then send it to the traveller."
+  ],
+  "after_approval": {
+    "result_document": "e-Visa (PDF)",
+    "delivered_by": "email and portal download ('Get e-Visa' on the search page)",
+    "print_required": true,
+    "on_arrival": "Show the printed e-Visa and the same passport at the immigration checkpoint; entry stamp is given. 'E-Visa holders must present the printed e-Visa and valid passport at the checkpoint.'",
+    "also_needed_at_border": [
+      "printed e-Visa",
+      "passport used in the application"
+    ]
+  },
+  "refusal_and_changes": "Before payment the application can be edited on the review screen. After submission the immigration office may set status 'Amendment required' and send an edit link. The fee is non-refundable if refused. No refusal reasons are promised. A refused applicant can submit a new application (new fee). The Delhi embassy says it cannot approve, correct or verify e-Visas; queries go to foreigners@immigration.gov.vn.",
+  "sources": [
+    "https://evisa.gov.vn/",
+    "https://evisa.gov.vn/e-visa/search",
+    "https://vietnamembassydelhi.in/e-visa-application/",
+    "https://vietnamembassydelhi.in/warnings-about-un-official-and-fake-websites/",
+    "https://immigration.gov.vn/es/khai-thi-thuc-dien-tu/cap-thi-thuc-dien-tu?type=edit"
+  ],
+  "unverified": [
+    "Which card networks the Vietcombank gateway accepts and whether Indian-issued cards go through. Not stated on the portal; third-party sites mention Visa/Mastercard/JCB/Amex.",
+    "Official processing time. The portal states none; the Delhi embassy says 5 to 30 working days. The common '3 working days' figure is from the law and third-party sites, not confirmed here.",
+    "Exact dropdown options for Occupation and Purpose of entry, and whether Ward/commune is now required. Taken from the portal's text bundle, not from a live form.",
+    "Whether Earth Visa as a third party may file on the 'personally' form. No explicit rule found either way.",
+    "Photo file-size limit: portal strings say both <=2MB and <=10MB; an older immigration.gov.vn copy says <50KB portrait and <200KB passport."
+  ]
+}

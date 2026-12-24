@@ -1,0 +1,453 @@
+{
+  "iso3": "IDN",
+  "researched_on": "2026-12-24",
+  "portal": {
+    "name": "The Official eVisa website for Indonesia (Directorate General of Immigration, Ministry of Immigration and Corrections)",
+    "url": "https://evisa.imigrasi.go.id",
+    "official_evidence": "Linked from the Directorate General of Immigration site www.imigrasi.go.id: its visa pages (e.g. /wna/daftar-visa-indonesia/C1) link 'evisa.imigrasi.go.id' via /tautan/evisa-imigrasi, which redirects (HTTP 307) to https://evisa.imigrasi.go.id/. The site is on the .go.id government domain. The MOFA user manual (kemlu.go.id/files/.../User_Manual_E___Visa_Indonesia.pdf) also names https://evisa.imigrasi.go.id as the official site.",
+    "scam_lookalikes": [
+      "indonesia-evoa.com (named fake by Soekarno-Hatta Immigration in 2022, per Tempo/Coconuts news; not re-checked)",
+      "Any non-.go.id site selling 'e-VOA' or 'Indonesia e-visa' (the portal itself warns: 'There are numerous websites which claim to assist users in receiving Indonesian Visitor Visa in return for a service charge. These websites are not endorsed by or associated with the Indonesian government.')",
+      "Older official domain molina.imigrasi.go.id was the e-VOA site in 2022 (press release 2022-12-06); today evisa.imigrasi.go.id is used. Treat molina links in old guides as outdated."
+    ],
+    "account_required": true,
+    "captcha": true,
+    "languages": [
+      "en",
+      "id"
+    ]
+  },
+  "third_party_filing": {
+    "allowed": "unclear",
+    "evidence": "No clause found that bans or allows a commercial agent. Facts found: (1) e-VOA (B1) can be filed without login and 'Electronic Visa on Arrival (e-VOA) application can be done simultaneously for 5 people' (evisa.imigrasi.go.id/web/home), so one person can file for others. (2) Payment: 'The card is not required to be under your name' (evisa.imigrasi.go.id/front/info/evoa). (3) For C1/C2/D1/D2 the foreigner needs their own account: 'each visitor visa must be submitted by the respective account' (front/info/evoa). The only formal 'on behalf' route is an Indonesian guarantor (sponsor) account: individual Indonesian citizen or an Indonesian corporation (front/register). An Indian agency cannot register as a guarantor. (4) The portal warns that third-party sites are 'not endorsed by or associated with the Indonesian government'.",
+    "applicant_declaration": "Exact review-page checkbox text was not captured. The MOFA user manual says: 'At this step, the applicant is required to recheck the data and required documents before submitting the application', and 'Incorrect data entry and upload of required documents may result in your visa application being rejected.' The C1 disclaimer shown before applying: '1. Visa holders can enter Indonesia within 90 days of receiving their visa; 2. Tourist Visit visa holders must present the softcopy or printed visa to the immigration officer upon arrival; ...'"
+  },
+  "payment": {
+    "methods": [
+      "Credit/debit card with Visa, Mastercard or JCB logo (needs 3D Secure and international transactions enabled)",
+      "SIMPONI billing code (only for e-visas like C1/C2/D1/D2, not e-VOA): cash at a partner-bank teller, ATM, mobile banking, internet banking, or marketplaces such as Tokopedia/Bukalapak. These are Indonesian channels."
+    ],
+    "currency": "IDR",
+    "surcharge": "'Please note that every payment via Debit/Credit Card will incur additional fees according to the financial institution's regulations.' The amount is not stated.",
+    "indian_cards_work": "unknown",
+    "refundable": "'Please note that visa fees paid are non-refundable' (MOFA user manual). e-VOA: 'Once the Visitor Visa is processed, none of the information can be changed... Otherwise, your Visitor Visa will be invalid and there will be no refund.'"
+  },
+  "products": [
+    {
+      "visa_product_id": "idn-evoa-30d-single",
+      "official_name": "B1 - Tourist (Visa On Arrival), sold online as the e-VOA ('Visitor Visa' on the info page)",
+      "fee": "IDR 500,000 (+ card fee)",
+      "entries": "single",
+      "max_stay_days": 30,
+      "validity": "Use within 90 days of issue ('Visa Validity 90 day'); stay 30 days from arrival",
+      "processing": "No official processing time is published. Paid e-VOAs are issued into the account and sent by email.",
+      "express": null,
+      "eligibility": "India is on the VoA/e-VOA list (No. 32 of 87 on evisa.imigrasi.go.id/front/info/evoa). Ordinary passport valid 6 months. Travel documents that are not passports are not eligible.",
+      "matches_our_product": true,
+      "notes": "Extendable once by 30 days ('Stay Up to 30 days (extendable for another 30 days)'). Allows tourism, family visits, business meetings/negotiations, site visits and medical treatment. No sponsor needed. Up to 5 people per application. Works at 16 airports, ~91 seaports and 7 land posts listed on front/info/evoa. The same page's FAQ says e-VOA is 'currently' only available at Soekarno-Hatta and Ngurah Rai, which conflicts with the list. Portal closed for visa processing 24-25 Dec 2026, but VOA/BVK services stay open."
+    },
+    {
+      "visa_product_id": "idn-evisa-60d-single",
+      "official_name": "C1 - Tourist Single Entry Visitor Visa - 60 Days (Visa Kunjungan Wisata)",
+      "fee": "IDR 1,000,000 (official C1 page: visa Rp1,000,000 + verification Rp0). The portal's own C1 'second_info' text says 'Administration fee are IDR 1,500,000 per application', which conflicts. Check on the bill.",
+      "entries": "single",
+      "max_stay_days": 60,
+      "validity": "Must be used within 90 days of issue",
+      "processing": "'five working days after the visa payment is received' (imigrasi.go.id C1 page); 'Most tourist visas are processed within five working days' (portal)",
+      "express": "None found on the portal",
+      "eligibility": "Any nationality offered C1 at visa-selection. India returns C1 for 'Tourism, Family Visit, and Transit'. No sponsor needed: 'Anda tidak membutuhkan penjamin/sponsor untuk mengajukan visa ini' unless stateless, holding a non-passport travel document, or from a listed (calling-visa) country. India is not on that list.",
+      "matches_our_product": true,
+      "notes": "This replaced B211A. Stay can be extended several times up to 180 days total, online. It can be converted to another stay permit. Speaking at events, selling goods or services and any paid work are not allowed. Requires a foreigner account (login)."
+    },
+    {
+      "visa_product_id": "idn-evisa-60d-multiple",
+      "official_name": "D1 - Tourist Multiple Entry Visa (1 Year / 2 Years / 5 Years)",
+      "fee": "IDR 3,000,000 (1 yr); IDR 5,000,000 (2 yr); IDR 10,000,000 (5 yr); verification Rp0",
+      "entries": "multiple",
+      "max_stay_days": 60,
+      "validity": "1, 2 or 5 years from issue; 60 days per entry",
+      "processing": "Not stated for D1 (the C visas say 5 working days)",
+      "express": null,
+      "eligibility": "Offered to India at visa-selection. No sponsor needed except for listed countries. Needs an invitation or letter from a government or private institution, or from an Indonesian spouse or parent.",
+      "matches_our_product": false,
+      "notes": "No 60-day-validity multiple-entry visa exists. D1 is valid for at least 1 year, with 60 days per entry. Stay can be extended up to 180 days, but D1 cannot be converted to ITAS. Extra documents compared with C1: CV, travel itinerary, and a letter from an institution or Indonesian family."
+    },
+    {
+      "visa_product_id": "idn-biz-evisa-60d-single",
+      "official_name": "C2 - Business Single Entry Visa (Visa Kunjungan Usaha)",
+      "fee": "IDR 2,000,000 (visa Rp1,000,000 + Verification I Rp1,000,000)",
+      "entries": "single",
+      "max_stay_days": 60,
+      "validity": "Must be used within 90 days of issue",
+      "processing": "'lima hari kerja setelah pembayaran visa diterima' (5 working days after payment) per imigrasi.go.id",
+      "express": null,
+      "eligibility": "Offered to India for 'Business, Meeting, and Goods Purchasing'. Sponsor NOT required for Indian nationals (same exception list as C1). Needs an invitation, letter or correspondence from a government agency or private institution explaining its relationship with the applicant.",
+      "matches_our_product": true,
+      "notes": "Allowed: meetings, negotiating and signing contracts, buying goods, checking goods at factories, and tourism. Not allowed: selling, paid work, or continuous supervision of production. Stay extendable to 180 days and can be converted to ITAS."
+    },
+    {
+      "visa_product_id": "idn-biz-evisa-60d-multiple",
+      "official_name": "D2 - Business Multiple Entry Visa (1 Year / 2 Years / 5 Years)",
+      "fee": "IDR 4,000,000 (1 yr = 3,000,000 + Verification I 1,000,000); IDR 6,000,000 (2 yr); IDR 11,000,000 (5 yr)",
+      "entries": "multiple",
+      "max_stay_days": 60,
+      "validity": "1, 2 or 5 years from issue; 60 days per entry",
+      "processing": "Not stated",
+      "express": null,
+      "eligibility": "Offered to India. No sponsor needed except for listed countries. Needs an invitation or letter from an institution, plus CV, travel itinerary and proof of USD 2,000.",
+      "matches_our_product": false,
+      "notes": "No 60-day-validity multiple-entry business visa exists. The shortest D2 is 1 year at IDR 4,000,000."
+    }
+  ],
+  "passport_rules": {
+    "validity_months_after_arrival": 6,
+    "blank_pages": null,
+    "notes": "'Passport valid for at least 6 (six) months' from arrival (Regulation 44/2015 art. 22(1)b). Blank-page rule is not stated on the portal. Non-passport travel documents must have 12 months' validity (C visas). Each traveller, including infants, needs their own visa."
+  },
+  "photo_spec": {
+    "size": null,
+    "pixels": "Min. 400x600 px",
+    "max_kb": 2048,
+    "background": null,
+    "format": [
+      "jpg",
+      "jpeg",
+      "png"
+    ],
+    "other": "Colour photo. The top of the head (including hair) to the bottom of the chin must be 50-60% of image height. Eye height (measured from the image bottom) must be 50-60% of image height. Face straight to the camera, formal clothes, neutral expression, not blurry, not too close or too far. Must be recent (C1 page: within the last year). Passport bio-page upload: landscape, sharp, not cropped or folded, MRZ lines clear (the portal OCR-scans the MRZ)."
+  },
+  "documents": [
+    {
+      "kind": "passport_bio_page",
+      "label": "Passport bio page scan",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "JPG/JPEG/PNG, landscape, full bio page with clear MRZ. The portal reads the MRZ and blocks the next step if fields can't be read. Passport must be valid 6+ months.",
+      "source": "https://evisa.imigrasi.go.id/web/visa-selection (step_1 upload page)"
+    },
+    {
+      "kind": "photograph",
+      "label": "Recent colour photo",
+      "required": true,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "See photo_spec: JPG/PNG, min 400x600 px, max 2 MB",
+      "source": "https://evisa.imigrasi.go.id (step_1 'Photo Term and Condition')"
+    },
+    {
+      "kind": "bank_statement",
+      "label": "Bank statement, last 3 months, min USD 2,000",
+      "required": true,
+      "applies_to": [
+        "idn-evisa-60d-single",
+        "idn-evisa-60d-multiple",
+        "idn-biz-evisa-60d-single",
+        "idn-biz-evisa-60d-multiple"
+      ],
+      "spec": "'Personal bank statement with minimum amount USD $2000 or equivalent the last 3 months period (including name, date of period, and balance account)'. Can be in the name of the foreigner or the guarantor. (C2 page lists the 3-month statement without stating the minimum.)",
+      "source": "https://www.imigrasi.go.id/wna/daftar-visa-indonesia/C1"
+    },
+    {
+      "kind": "invitation_letter",
+      "label": "Letter/invitation from an Indonesian company or institution",
+      "required": true,
+      "applies_to": [
+        "idn-biz-evisa-60d-single",
+        "idn-biz-evisa-60d-multiple",
+        "idn-evisa-60d-multiple"
+      ],
+      "spec": "'Information, invitations, or correspondence from government agencies or private institutions that explain the relationship with the applicant'. For D1/D2 a letter from an Indonesian spouse or parent with a family card also counts.",
+      "source": "https://www.imigrasi.go.id/wna/daftar-visa-indonesia/C2"
+    },
+    {
+      "kind": "cv",
+      "label": "Curriculum vitae",
+      "required": true,
+      "applies_to": [
+        "idn-evisa-60d-multiple",
+        "idn-biz-evisa-60d-multiple"
+      ],
+      "spec": "CV",
+      "source": "https://www.imigrasi.go.id/wna/daftar-visa-indonesia/D1"
+    },
+    {
+      "kind": "travel_itinerary",
+      "label": "Travel itinerary",
+      "required": true,
+      "applies_to": [
+        "idn-evisa-60d-multiple",
+        "idn-biz-evisa-60d-multiple"
+      ],
+      "spec": "Travel itinerary",
+      "source": "https://www.imigrasi.go.id/wna/daftar-visa-indonesia/D1"
+    },
+    {
+      "kind": "return_ticket",
+      "label": "Return/onward ticket (shown at border)",
+      "required": true,
+      "applies_to": [
+        "idn-evoa-30d-single"
+      ],
+      "spec": "Not uploaded. B1 terms: 'Present the following documents to the immigration officer upon arrival: Passport valid for at least 6 months. Outbound ticket from Indonesia.'",
+      "source": "https://evisa.imigrasi.go.id/web/visa-selection (B1 detail)"
+    }
+  ],
+  "portal_questions": [
+    {
+      "section": "Visa selection",
+      "question": "Passport/Country/Region",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": "Choose INDIA"
+    },
+    {
+      "section": "Visa selection",
+      "question": "The main purpose of my visit to Indonesia is",
+      "type": "choice",
+      "options": [
+        "General, Family, or Social",
+        "Investment, Business, or Government",
+        "Golden Visa",
+        "Diaspora",
+        "Silver Hair & Retirement",
+        "Second Home",
+        "Professional or Employment",
+        "Journalist or Film",
+        "Sport or Performer",
+        "Study, Courses, Training or Research",
+        "Work and Holiday"
+      ],
+      "required": true,
+      "maps_to": "travel.purpose",
+      "notes": "Tourist products: 'General, Family, or Social'. Business: 'Investment, Business, or Government'."
+    },
+    {
+      "section": "Visa selection",
+      "question": "The sub purpose of my visit to Indonesia is",
+      "type": "choice",
+      "options": [
+        "Tourism, Family Visit, and Transit",
+        "Business, Meeting, and Goods Purchasing",
+        "..."
+      ],
+      "required": true,
+      "maps_to": "travel.purpose",
+      "notes": "For India, 'Tourism, Family Visit, and Transit' offers B1 (VOA), C1, D1 1/2/5Y. 'Business, Meeting, and Goods Purchasing' offers B1, C2, D2 1/2/5Y."
+    },
+    {
+      "section": "Visa selection",
+      "question": "I want to explore & choose a visa",
+      "type": "choice",
+      "options": [
+        "B1 - Tourist (Visa On Arrival)",
+        "C1 - Tourist Single Entry Visitor Visa - 60 Days",
+        "D1 - Tourist Multiple Entry Visa (1 Year)",
+        "D1 - Tourist Multiple Entry Visa (2 Years)",
+        "D1 - Tourist Multiple Entry Visa (5 Years)",
+        "C2 - Business Single Entry Visa",
+        "D2 - Business Multiple Entry Visa (1 Year)",
+        "D2 - Business Multiple Entry Visa (2 Years)",
+        "D2 - Business Multiple Entry Visa (5 Years)"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Maps to our visa_product_id"
+    },
+    {
+      "section": "Visa selection",
+      "question": "I am planning to stay",
+      "type": "choice",
+      "options": [
+        "30 Days (B1)",
+        "60 Days (C1/C2/D1/D2)"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Then 'Detail & Apply' shows a terms pop-up for the visa type"
+    },
+    {
+      "section": "Step 1 - Upload your passport and newest formal photo",
+      "question": "Passport (Upload) - 'Please select your valid biography passport'",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.passport_bio_page",
+      "notes": "The MRZ is OCR-scanned. If it can't be read: 'Unable to read several fields from your passport... scan again.'"
+    },
+    {
+      "section": "Step 1 - Upload your passport and newest formal photo",
+      "question": "Photo (Upload) - 'Please select your profile picture'",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.photograph",
+      "notes": "Shows face-detection errors if no neutral face is found"
+    },
+    {
+      "section": "Step 2 - Fill out the form complete, attach the applicable documents",
+      "question": "Personal information (pre-filled from the passport MRZ: surname, given names, sex, date of birth, nationality, passport number, passport expiry)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.surname",
+      "notes": "UNVERIFIED exact labels. Step 2 only loads after a real passport upload, which we did not do. Check against our applicant.* fields."
+    },
+    {
+      "section": "Step 2 - Fill out the form complete, attach the applicable documents",
+      "question": "Arrival information (date of arrival, port of arrival, mode/flight)",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "travel.arrival_date",
+      "notes": "UNVERIFIED labels. The official info page says 'Data Filling: 1) Visa type, 2) Arrival information, and 3) Residence information in Indonesia'."
+    },
+    {
+      "section": "Step 2 - Fill out the form complete, attach the applicable documents",
+      "question": "Residence information in Indonesia (address of stay)",
+      "type": "textarea",
+      "options": null,
+      "required": true,
+      "maps_to": "stay.address",
+      "notes": "UNVERIFIED labels; see above"
+    },
+    {
+      "section": "Step 2 - Fill out the form complete, attach the applicable documents",
+      "question": "Email",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.email",
+      "notes": "The visa is emailed here. Step-1 form has hidden 'email' field."
+    },
+    {
+      "section": "Step 2 - Fill out the form complete, attach the applicable documents",
+      "question": "Document Requirement uploads (bank statement / invitation / CV / itinerary per visa type)",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.invitation_letter",
+      "notes": "C1/C2/D1/D2 only"
+    },
+    {
+      "section": "Step 2 - Payment Method",
+      "question": "Payment Method",
+      "type": "choice",
+      "options": [
+        "Credit Card",
+        "Simponi"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "C/D visas. e-VOA is card only."
+    },
+    {
+      "section": "Step 3 - Review & Submit",
+      "question": "Review & Submit, tick in each checkboxes for review",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Exact checkbox wording not captured"
+    },
+    {
+      "section": "Account registration (C1/C2/D1/D2 only)",
+      "question": "Select type of register an account: PERSONAL - Foreigner / GUARANTOR - Indonesian Citizen / Corporate, Government, International Organization",
+      "type": "choice",
+      "options": [
+        "Foreigner",
+        "Indonesian Citizen",
+        "Corporate / Government / International Organization"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Choose Foreigner. Then upload passport and photo, fill the form, and activate from the email within 1 hour. Account fields not captured."
+    }
+  ],
+  "entry_ports": {
+    "must_choose": null,
+    "list": [
+      "Soekarno-Hatta (Jakarta)",
+      "Ngurah Rai (Bali)",
+      "Halim Perdana Kusuma (Jakarta)",
+      "Juanda (Surabaya)",
+      "Kualanamu (Medan)",
+      "Hang Nadim (Batam)",
+      "Kertajati (West Java)",
+      "Minangkabau (Padang)",
+      "Sam Ratulangi (Manado)",
+      "Sentani (Jayapura)",
+      "Sultan Aji Muhammad Sulaiman (Balikpapan)",
+      "Sultan Hasanuddin (Makassar)",
+      "Sultan Iskandar Muda (Aceh)",
+      "Sultan Syarif Kasim II (Pekanbaru)",
+      "Yogyakarta",
+      "Zainuddin Abdul Madjid (Lombok)",
+      "+ ~91 seaports (e.g. Batam Centre, Benoa, Tanjung Priok) and 7 land posts (Entikong, Aruk, Mota'ain, Motamasin, Sota, Tunon Taka, Wini)"
+    ],
+    "notes": "List is for the e-VOA (front/info/evoa). Not confirmed whether the form makes you pick a port. C/D e-visas can be used at any immigration checkpoint."
+  },
+  "steps_for_traveller": [
+    "Fill in your details in the app",
+    "Upload passport page and a photo",
+    "We file it on Indonesia's portal",
+    "e-VOA: approval usually quick; e-visa: about 5 working days",
+    "Your visa arrives as a PDF",
+    "Fill the free All Indonesia arrival card",
+    "Show visa and return ticket on arrival"
+  ],
+  "filing_playbook": [
+    "1. e-VOA (idn-evoa-30d-single): open https://evisa.imigrasi.go.id/web/visa-selection (no login needed for B1). Passport/Country = INDIA. Purpose = 'General, Family, or Social'. Sub purpose = 'Tourism, Family Visit, and Transit' (or 'Business, Meeting, and Goods Purchasing'). Visa = 'B1 - Tourist (Visa On Arrival)'. Stay = 30 Days. Click 'Detail & Apply', read the pop-up, then Apply.",
+    "2. Step 1: upload documents.passport_bio_page (landscape JPG/PNG with clear MRZ) and documents.photograph (min 400x600, under 2 MB). If the MRZ scan fails, crop or straighten the image and re-upload. Click Next.",
+    "3. Step 2: check every OCR-filled field against applicant.* (surname, given_names, sex, date_of_birth, passport_number, passport_expiry_date). Enter travel.arrival_date, arrival port/flight, the Indonesian address (stay.name + stay.address + stay.city) and contact.email. You can add up to 5 people in one e-VOA application.",
+    "4. Step 3: Review & Submit. Tick every review checkbox. Nothing can be changed after payment, and mismatches void the visa with no refund.",
+    "5. Pay IDR 500,000 by Visa/Mastercard/JCB with 3D Secure (the card need not be in the traveller's name). Pay within the window shown: 120 minutes per the info page, 3 hours per the MOFA manual. If a payment hangs, do NOT pay again; email evoa@imigrasi.go.id.",
+    "6. Download the e-VOA PDF from the emailed link or the Application tab. Send it to the traveller and tell them to fill the free All Indonesia arrival card at allindonesia.imigrasi.go.id within 3 days before arrival.",
+    "7. C1/C2/D1/D2: each traveller needs their own Foreigner account. Go to Sign In > Create Account > PERSONAL 'Foreigner', upload passport and photo, fill the form, and activate from the email within 1 hour. Use an email the traveller can access, or our per-traveller mailbox if policy allows. Log in (email/username + password + captcha) > Apply > same selection flow (C1, C2, D1 n-year or D2 n-year).",
+    "8. Upload the extra documents: a 3-month bank statement showing USD 2,000 (C1/D1/D2; C2 also needs the 3-month statement), an Indonesian company/institution letter (C2/D2/D1), and a CV plus itinerary (D1/D2). Pick Payment Method: Credit Card (pay on the next screen; active 3 hours) or Simponi (billing code valid 24 hours, Indonesian banks only).",
+    "9. Status moves through Waiting for verification > Pending / Reject / Recommended > Decision. If 'Pending', answer the officer's request in the portal within 7 working days or it is auto-rejected. When approved, the e-Visa PDF is emailed and downloadable. It must be used within 90 days (C) or within its 1/2/5-year validity (D).",
+    "10. Extensions are done later online from the same account (C1/C2 up to 180 days; e-VOA once by 30 days)."
+  ],
+  "after_approval": {
+    "result_document": "e-VOA / e-Visa PDF (B1, C1, C2, D1 or D2)",
+    "delivered_by": "email and portal download",
+    "print_required": false,
+    "on_arrival": "'Tourist Visit visa holders must present the softcopy or printed visa to the immigration officer upon arrival'. The officer gives an entry/stay sticker or stamp ('the immigration officer will provide a valid sticker as an entry and residence permit'). The portal advises keeping a softcopy or hardcopy in case of system failure.",
+    "also_needed_at_border": [
+      "passport valid 6+ months",
+      "outbound/return ticket",
+      "All Indonesia arrival card (free, within 3 days before arrival)"
+    ]
+  },
+  "refusal_and_changes": "Data cannot be edited after submission or payment ('Once the Visitor Visa is processed, none of the information can be changed'). Errors require a new application and fee. Fees are non-refundable, including for refusals, unused visas and applicant errors. Pending requests must be answered within 7 working days. Refused applicants may reapply.",
+  "sources": [
+    "https://evisa.imigrasi.go.id/front/info/evoa",
+    "https://evisa.imigrasi.go.id/web/home",
+    "https://evisa.imigrasi.go.id/web/visa-selection",
+    "https://evisa.imigrasi.go.id/web/visa-selection/data (public JSON used by the selection page)",
+    "https://evisa.imigrasi.go.id/front/register",
+    "https://evisa.imigrasi.go.id/front/faq/aff9642b-0b57-443f-8de1-a51601de0ebb (C1)",
+    "https://evisa.imigrasi.go.id/front/faq/ed42d3d7-3271-4a8a-b82d-c44d62039794 (D1 1Y)",
+    "https://www.imigrasi.go.id/wna/daftar-visa-indonesia/C1",
+    "https://www.imigrasi.go.id/wna/daftar-visa-indonesia/D1",
+    "https://www.imigrasi.go.id/wna/daftar-visa-indonesia/C2",
+    "https://www.imigrasi.go.id/wna/daftar-visa-indonesia/D2",
+    "https://kemlu.go.id/files/submenu/additional_file/1733965620675a373403bfd_User_Manual_E___Visa_Indonesia.pdf"
+  ],
+  "unverified": [
+    "Exact Step 2 field labels (personal, arrival, residence). They only load after a real passport upload, which we did not do. Hint sources (iVisa/agency guides) mention arrival date, port of entry, flight number and Indonesian address.",
+    "Foreigner account registration field list.",
+    "Exact review checkbox / declaration wording.",
+    "Whether Indian-issued Visa/Mastercard cards succeed. They must be international + 3D Secure enabled; not tested.",
+    "C1 fee: IDR 1,000,000 (imigrasi.go.id and portal 'Cost') vs 'Administration fee IDR 1,500,000' in the portal's C1 second_info text. A related portal FAQ page (dd5c2220) also shows a 'tourist' visa at IDR 1,500,000.",
+    "e-VOA processing time (not published).",
+    "e-VOA usable ports: the full list vs the FAQ line saying only Soekarno-Hatta and Ngurah Rai.",
+    "e-VOA payment window: 120 minutes (info page) vs 3 hours (MOFA manual).",
+    "Whether an Indian agency may legally act as filer (no explicit clause found either way).",
+    "VFS Global also issues Indonesian e-VOA (imigrasi.go.id press release title seen in search, page did not render); not used."
+  ]
+}

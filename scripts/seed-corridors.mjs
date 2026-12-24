@@ -24,6 +24,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { deriveCorridors } from "./filing/derive-corridors.mjs";
 import { buildEvisaForm } from "./filing/evisa-form.mjs";
+import { visaSpec } from "../src/lib/filing/visa-specs.mjs";
 
 const args = new Set(process.argv.slice(2));
 const DRY_RUN = args.has("--dry-run");
@@ -100,7 +101,8 @@ async function seed() {
   for (const c of corridors) {
     const hasBusinessVisa = corridors.some(
       (o) => o.destination_iso3 === c.destination_iso3 && o.is_open && /-biz-/.test(o.visa_product_id));
-    const { jsonSchema, uiSchema } = buildEvisaForm(c, { hasBusinessVisa });
+    const spec = visaSpec(c.destination_iso3, c.visa_product_id);
+    const { jsonSchema, uiSchema } = buildEvisaForm(c, { hasBusinessVisa, spec });
     const checksum = createHash("sha256").update(JSON.stringify(jsonSchema) + JSON.stringify(uiSchema)).digest("hex");
 
     // One Client, one connection (scripts/lib/db.mjs), so BEGIN/COMMIT here are
@@ -159,7 +161,7 @@ async function seed() {
           INSERT INTO form_versions (corridor_id, version, status, json_schema, ui_schema, checksum, notes, published_at)
           VALUES (${row.id}, ${next}, 'published', ${JSON.stringify(jsonSchema)}::jsonb,
                   ${JSON.stringify(uiSchema)}::jsonb, ${checksum},
-                  ${"Universal e-visa form (scripts/filing/evisa-form.mjs)"}, NOW())`;
+                  ${spec ? "E-visa form with the portal's own questions (src/lib/filing/visa-specs.mjs)" : "Universal e-visa form (scripts/filing/evisa-form.mjs)"}, NOW())`;
         published++;
       }
       await sql`COMMIT`;

@@ -1,0 +1,1016 @@
+{
+  "iso3": "ZWE",
+  "researched_on": "2026-12-24",
+  "portal": {
+    "name": "Zimbabwe eVisa Platform (Department of Immigration)",
+    "url": "https://www.evisa.gov.zw/app/index.html#/start",
+    "official_evidence": "Government .gov.zw domain; linked from the Department of Immigration site https://www.zimimmigration.gov.zw/ ('Visas can be applied online at www.evisa.gov.zw'). API is evisa-api.gov.zw. Built by Satoris / Garsu Pasaulis for the Department.",
+    "scam_lookalikes": [
+      "zimbabwe-evisa / evisa-zimbabwe commercial domains (agencies)",
+      "help.zimmigration.org and *.zimmigration.org are vendor support/back-end hosts used by the official app, not separate portals"
+    ],
+    "account_required": true,
+    "captcha": null,
+    "languages": [
+      "en",
+      "fr",
+      "de",
+      "ru",
+      "zh",
+      "pt",
+      "ar"
+    ]
+  },
+  "third_party_filing": {
+    "allowed": "unclear",
+    "evidence": "No rule found that bars agents. The official app is built for one account to manage several travellers: 'Manage the persons associated with your account', 'Add a new person linked to your account', with a 'What is this person's link to you ?' list that includes Employee, Friend and Other (free text). FAQ: 'You will receive an email confirming the successful submission ... Further notices will be sent via email' (to the account email). Terms & Conditions link on evisa.gov.zw is a dead '#' link, so the terms could not be read.",
+    "applicant_declaration": "'I confirm that the information provided is true and accurate and I agree to the visa fees, terms, and privacy policy.' Plus: 'Please provide the following information truthfully and as it appears on your passport or other legal documents. The Department of Immigration (Zimbabwe) will not be held responsible for any falsified information or inconvenience resulting from it.'"
+  },
+  "payment": {
+    "methods": [
+      "Visa",
+      "Mastercard",
+      "American Express",
+      "Diners Club",
+      "UnionPay",
+      "Zimswitch (local)"
+    ],
+    "currency": "USD (also EUR, ZAR, GBP, BWP offered)",
+    "surcharge": "None published; 'Urgent' processing carries an extra fee (amount not published).",
+    "indian_cards_work": "unknown",
+    "refundable": "'Is a refund available for unused eVisas? No, refunds are not issued for unused eVisas.' 'Will I get a refund if my eVisa application is denied? No, the payment is for processing and does not guarantee approval.'"
+  },
+  "products": [
+    {
+      "visa_product_id": "zwe-evoa-30d-single",
+      "official_name": "Visa On Arrival (single entry) - pre-filled online declaration",
+      "fee": "USD 30 ('Ordinary single entry (port of entry)'), normally paid at the border",
+      "entries": "single",
+      "max_stay_days": null,
+      "validity": "3 months ('This visa is valid for a specified period of three (3) months')",
+      "processing": "No pre-approval: declaration only; visa issued by officer on arrival",
+      "express": "n/a",
+      "eligibility": "India is Category B ('require a visa but the visa can also be obtained at the port of entry after paying the corresponding visa fee').",
+      "matches_our_product": true,
+      "notes": "For Indians the portal does NOT offer a prepaid single-entry e-visa: in the app logic Category B nationals get only the on-arrival single/double types plus prepaid Multiple Entry; prepaid single is for Category C. The on-arrival declaration has no document uploads and no approval step. Payment is normally at the border; the app has a pay-online-or-on-arrival choice for these types but whether online pay is offered depends on server settings (unverified). 30-day stay is not an official cap: applicant enters 'Duration of stay (days)' and the officer grants the stay."
+    },
+    {
+      "visa_product_id": "zwe-evisa-45d-multiple",
+      "official_name": "Multiple Entry Visa (prepaid e-visa, requires pre-approval)",
+      "fee": "USD 55 ('Multiple entry visa' on official fee schedule)",
+      "entries": "multiple",
+      "max_stay_days": null,
+      "validity": "6 months from date of issue ('Permits any number of entries within six (6) months from the date of issue')",
+      "processing": "Average seven (7) working days (official FAQ); apply at least 3 weeks before travel",
+      "express": "Urgent option: 'Processed within three (3) working days', extra fee (amount unpublished)",
+      "eligibility": "Offered to Indian nationals in the app (India is in the multiple-entry nationality list).",
+      "matches_our_product": false,
+      "notes": "No official '45-day' multiple-entry product exists. 45 looks like the old Double Entry price (USD 45). Official Double Entry (Indians: on-arrival type, two entries within 6 months) is not in our catalogue. Re-label this product as 'Multiple entry, 6 months validity' priced off USD 55, or map 45 to Double Entry On Arrival."
+    },
+    {
+      "visa_product_id": "zwe-biz-evisa-30d-single",
+      "official_name": "No separate business visa type: Business is a 'Purpose of visit' on the same visa types",
+      "fee": "USD 30 (single, on arrival) / USD 55 (multiple, prepaid)",
+      "entries": "single",
+      "max_stay_days": null,
+      "validity": "3 months (single)",
+      "processing": "On-arrival type: no pre-approval",
+      "express": "n/a",
+      "eligibility": "Indians (Category B) can get it on arrival.",
+      "matches_our_product": false,
+      "notes": "Indians cannot buy a prepaid single-entry business e-visa. Options: (a) Visa On Arrival declaration with Purpose = Business (pay USD 30 at border, carry invitation + business letter), or (b) prepaid Multiple Entry with Purpose = Business, which uploads the business documents and is pre-approved. Official Business Visa requirements: passport photo, passport bio page, proof of residence, invitation letter/business profile, business letter from sending company, previous Zimbabwe visa (if any)."
+    }
+  ],
+  "passport_rules": {
+    "validity_months_after_arrival": null,
+    "blank_pages": null,
+    "notes": "No passport-validity or blank-page rule found on evisa.gov.zw or zimimmigration.gov.zw. The VOA form only checks the passport is not expired. Advise 6 months and 2 blank pages as a safe default (unverified)."
+  },
+  "photo_spec": {
+    "size": null,
+    "pixels": null,
+    "max_kb": 1000,
+    "background": null,
+    "format": [
+      "jpg",
+      "jpeg",
+      "png",
+      "pdf"
+    ],
+    "other": "Field label 'Recent face picture'. All uploads < 1 MB; JPEG, PNG or PDF. 'Uploaded documents must be signed' (applies to letters)."
+  },
+  "documents": [
+    {
+      "kind": "photograph",
+      "label": "Recent face picture",
+      "required": true,
+      "applies_to": [
+        "zwe-evisa-45d-multiple"
+      ],
+      "spec": "JPEG/PNG/PDF < 1 MB",
+      "source": "https://www.zimimmigration.gov.zw/?p=7259"
+    },
+    {
+      "kind": "passport_bio_page",
+      "label": "Passport bio data page scan",
+      "required": true,
+      "applies_to": [
+        "zwe-evisa-45d-multiple"
+      ],
+      "spec": "JPEG/PNG/PDF < 1 MB",
+      "source": "https://www.zimimmigration.gov.zw/?p=7259"
+    },
+    {
+      "kind": "proof_of_residence",
+      "label": "Proof of residence (home address)",
+      "required": true,
+      "applies_to": [
+        "zwe-evisa-45d-multiple"
+      ],
+      "spec": "e.g. utility bill / Aadhaar address page; < 1 MB",
+      "source": "https://www.zimimmigration.gov.zw/?p=7259"
+    },
+    {
+      "kind": "hotel_booking",
+      "label": "Destination address (hotel booking)",
+      "required": true,
+      "applies_to": [
+        "zwe-evisa-45d-multiple"
+      ],
+      "spec": "Holiday purpose",
+      "source": "https://www.zimimmigration.gov.zw/?p=7259"
+    },
+    {
+      "kind": "invitation_letter",
+      "label": "Host invitation letter + host's proof of residence/ID",
+      "required": false,
+      "applies_to": [
+        "zwe-evisa-45d-multiple"
+      ],
+      "spec": "Only if staying with a resident; signed",
+      "source": "https://www.zimimmigration.gov.zw/?p=7259"
+    },
+    {
+      "kind": "invitation_letter",
+      "label": "Invitation letter / host business profile",
+      "required": true,
+      "applies_to": [
+        "zwe-biz-evisa-30d-single"
+      ],
+      "spec": "Business purpose; signed",
+      "source": "https://www.zimimmigration.gov.zw/?p=7112"
+    },
+    {
+      "kind": "business_letter",
+      "label": "Business letter from sending company",
+      "required": true,
+      "applies_to": [
+        "zwe-biz-evisa-30d-single"
+      ],
+      "spec": "Business purpose; signed",
+      "source": "https://www.zimimmigration.gov.zw/?p=7112"
+    },
+    {
+      "kind": "previous_visa",
+      "label": "Previous Zimbabwe visa",
+      "required": false,
+      "applies_to": [
+        "zwe-biz-evisa-30d-single"
+      ],
+      "spec": "If applicable",
+      "source": "https://www.zimimmigration.gov.zw/?p=7112"
+    },
+    {
+      "kind": "return_ticket",
+      "label": "Return/onward ticket",
+      "required": false,
+      "applies_to": [
+        "all"
+      ],
+      "spec": "Not an upload field; carry at border (general practice, unverified)",
+      "source": "https://www.evisa.gov.zw/faq.html"
+    }
+  ],
+  "portal_questions": [
+    {
+      "section": "Account",
+      "question": "Create account (email, password; email confirmation)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.email",
+      "notes": "users/register + users/confirm endpoints. Optional 2FA. Exact sign-up labels UNVERIFIED (not opened)."
+    },
+    {
+      "section": "Persons",
+      "question": "Add person: First name / Last name as on passport, Passport number, Relationship link ('What is this person's link to you ?')",
+      "type": "choice",
+      "options": [
+        "Myself",
+        "Brother",
+        "Sister",
+        "Mother",
+        "Father",
+        "Grandfather",
+        "Grandmother",
+        "Husband",
+        "Spouse",
+        "Child",
+        "Friend",
+        "Cousin",
+        "Full adoption",
+        "Simple adoption",
+        "Employee",
+        "Other"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "One account can hold many persons. For a client use 'Other' and type the relation (e.g. 'Travel agency client') or 'Friend'. Person record also stores sex, passport expiry, nationality."
+    },
+    {
+      "section": "Application reference",
+      "question": "Application reference",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Free label for the trip (e.g. EV-<order id>)."
+    },
+    {
+      "section": "Document type",
+      "question": "Type of travel document",
+      "type": "choice",
+      "options": [
+        "Ordinary passport",
+        "Diplomatic",
+        "Service",
+        "Refugee",
+        "Laissez-passer",
+        "..."
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Choose Ordinary."
+    },
+    {
+      "section": "Nationality",
+      "question": "Nationality",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": "India = Category B: visa types offered are Visa On Arrival (single), Double Entry On Arrival, and prepaid Multiple Entry. KAZA not offered to Indians."
+    },
+    {
+      "section": "Visa type",
+      "question": "Visa Type ('This list varies depending on your nationality and type of passport')",
+      "type": "choice",
+      "options": [
+        "Single Entry Visa On Arrival",
+        "Double Entry Visa On Arrival",
+        "Multiple Entry Visa (prepaid e-visa)"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Prepaid single-entry e-visa is only offered to Category C nationals in the client logic."
+    },
+    {
+      "section": "Port",
+      "question": "Planned port of entry",
+      "type": "choice",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Server-supplied list of border posts/airports."
+    },
+    {
+      "section": "Processing",
+      "question": "Normal/Urgent Visa",
+      "type": "choice",
+      "options": [
+        "Normal",
+        "Urgent"
+      ],
+      "required": false,
+      "maps_to": null,
+      "notes": "Urgent: 'Processed within three (3) working days', additional fee. Only for online-paid applications."
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "Purpose of visit",
+      "type": "choice",
+      "options": [
+        "Holiday",
+        "Business",
+        "Conference",
+        "Transit",
+        "Study",
+        "Sport",
+        "Art",
+        "Event",
+        "Other"
+      ],
+      "required": true,
+      "maps_to": "travel.purpose",
+      "notes": "Drives which documents are required. Business -> asks Inviting Company Name; Other -> Other purpose; Transit -> Transit type."
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "Inviting Company Name",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Only if Purpose = Business"
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "Other purpose",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Only if Purpose = Other"
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "Duration of stay (days)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Number; derive from arrival/departure"
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "Last name",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.surname",
+      "notes": null
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "First name(s)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.given_names",
+      "notes": null
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "Other name(s)",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "'Enter the other name of the applicant as it appears on the passport.'"
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "Date of birth (Exactly as in passport)",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.date_of_birth",
+      "notes": null
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "Country of birth",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Need: country of birth (split from applicant.place_of_birth)"
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "City of birth",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.place_of_birth",
+      "notes": null
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "Gender",
+      "type": "choice",
+      "options": [
+        "male",
+        "female"
+      ],
+      "required": true,
+      "maps_to": "applicant.sex",
+      "notes": null
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "Marital status",
+      "type": "choice",
+      "options": [
+        "single",
+        "married",
+        "separated",
+        "divorced",
+        "widowed"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Need new field"
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "Email",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "contact.email",
+      "notes": null
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "Phone Number",
+      "type": "text",
+      "options": "(ie: +263771234567) format",
+      "required": true,
+      "maps_to": "contact.phone_e164",
+      "notes": null
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "Occupation",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Max 50 chars. Need new field"
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "Current residential address",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Home address in India. Need new field"
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "Host Name",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": "stay.name",
+      "notes": "'The name of the person/organisation who will host the applicant' (hotel name is fine)"
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "Address in Zimbabwe",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": "stay.address",
+      "notes": "Tooltip: 'If the applicant has an address in Zimbabwe, please enter it here.'"
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "Spouse (checkbox)",
+      "type": "yes_no",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "If ticked: Spouse name, Spouse passport number, Spouse date of birth, Spouse place of birth"
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "Spouse name / Spouse passport number / Spouse date of birth / Spouse place of birth",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Only if Spouse ticked"
+    },
+    {
+      "section": "Personal details (e-visa)",
+      "question": "Amount + Currency (funds available)",
+      "type": "text",
+      "options": [
+        "USD",
+        "EUR",
+        "GBP"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Funds available for the trip. Need new field"
+    },
+    {
+      "section": "Emergency contact",
+      "question": "Emergency contact last name / first name / email / phone",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "'In case of emergency, please provide the contact details of a person who can be reached.' Need new fields"
+    },
+    {
+      "section": "Travel information",
+      "question": "Mode of travel",
+      "type": "choice",
+      "options": [
+        "By plane",
+        "By ship",
+        "By car",
+        "By bus",
+        "By train"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Then the matching number: Flight number / Ship / Car / Bus / Train number (required for chosen mode)"
+    },
+    {
+      "section": "Travel information",
+      "question": "Flight number",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Need new field (travel.flight_number)"
+    },
+    {
+      "section": "Travel information",
+      "question": "Country issuing passport",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": null
+    },
+    {
+      "section": "Travel information",
+      "question": "Passport number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_number",
+      "notes": null
+    },
+    {
+      "section": "Travel information",
+      "question": "Date of issue",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_issue_date",
+      "notes": null
+    },
+    {
+      "section": "Travel information",
+      "question": "Date of expiry",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_expiry_date",
+      "notes": null
+    },
+    {
+      "section": "Travel information",
+      "question": "Place of issue",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_place_of_issue",
+      "notes": null
+    },
+    {
+      "section": "Travel information",
+      "question": "Expected arrival date",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "travel.arrival_date",
+      "notes": null
+    },
+    {
+      "section": "Travel information",
+      "question": "Number of travel companions",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "Travel information",
+      "question": "Expected departure date",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "travel.departure_date",
+      "notes": null
+    },
+    {
+      "section": "Travel information",
+      "question": "Have you, or any of your dependants, been convicted of any crime in Zimbabwe?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "If Yes: 'Nature of the conviction(s) in Zimbabwe'"
+    },
+    {
+      "section": "Travel information",
+      "question": "Have you, or any of your dependants, been convicted of any crime in your home country?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "If Yes: 'Nature of the conviction(s) in the home country'"
+    },
+    {
+      "section": "Documents",
+      "question": "Recent face picture",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.photograph",
+      "notes": "JPEG/PNG/PDF < 1 MB"
+    },
+    {
+      "section": "Documents",
+      "question": "Passport bio data page",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": "documents.passport_bio_page",
+      "notes": "JPEG/PNG/PDF < 1 MB"
+    },
+    {
+      "section": "Documents",
+      "question": "Proof of residence",
+      "type": "file",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Proof of the applicant's home address (Holiday and Business lists)"
+    },
+    {
+      "section": "Documents",
+      "question": "Address at destination",
+      "type": "file",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Hotel booking / destination address (Holiday)"
+    },
+    {
+      "section": "Documents",
+      "question": "Host invitation letter",
+      "type": "file",
+      "options": null,
+      "required": false,
+      "maps_to": "documents.invitation_letter",
+      "notes": "Holiday, if staying with a resident"
+    },
+    {
+      "section": "Documents",
+      "question": "Host's residence/booking (signed)",
+      "type": "file",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Host's proof of residence/ID"
+    },
+    {
+      "section": "Documents",
+      "question": "Invitation letter and host company documents (signed)",
+      "type": "file",
+      "options": null,
+      "required": false,
+      "maps_to": "documents.invitation_letter",
+      "notes": "Business"
+    },
+    {
+      "section": "Documents",
+      "question": "Business letter/Individual letter",
+      "type": "file",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Business: letter from sending company"
+    },
+    {
+      "section": "Documents",
+      "question": "Previous Zimbabwean visa",
+      "type": "file",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Business, if applicable"
+    },
+    {
+      "section": "Documents",
+      "question": "Extra document #1..#5",
+      "type": "file",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "Optional"
+    },
+    {
+      "section": "On-arrival declaration (Single/Double VOA)",
+      "question": "Mode of travel + flight/ship/car/bus/train number",
+      "type": "choice",
+      "options": [
+        "By plane",
+        "By ship",
+        "By car",
+        "By bus",
+        "By train"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "VOA form starts with travel mode"
+    },
+    {
+      "section": "On-arrival declaration",
+      "question": "Passport number",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_number",
+      "notes": null
+    },
+    {
+      "section": "On-arrival declaration",
+      "question": "Date of expiry",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.passport_expiry_date",
+      "notes": null
+    },
+    {
+      "section": "On-arrival declaration",
+      "question": "Country issuing passport",
+      "type": "country",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.nationality_iso3",
+      "notes": null
+    },
+    {
+      "section": "On-arrival declaration",
+      "question": "Purpose of visit",
+      "type": "choice",
+      "options": [
+        "Holiday",
+        "Business",
+        "Conference",
+        "Transit",
+        "Other"
+      ],
+      "required": true,
+      "maps_to": "travel.purpose",
+      "notes": "Business -> Inviting Company Name"
+    },
+    {
+      "section": "On-arrival declaration",
+      "question": "Duration of stay (days)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "On-arrival declaration",
+      "question": "Last name / First name(s) / Other name(s)",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.surname",
+      "notes": null
+    },
+    {
+      "section": "On-arrival declaration",
+      "question": "Number of travel companions",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "On-arrival declaration",
+      "question": "Date of birth",
+      "type": "date",
+      "options": null,
+      "required": true,
+      "maps_to": "applicant.date_of_birth",
+      "notes": null
+    },
+    {
+      "section": "On-arrival declaration",
+      "question": "Gender",
+      "type": "choice",
+      "options": [
+        "male",
+        "female"
+      ],
+      "required": true,
+      "maps_to": "applicant.sex",
+      "notes": null
+    },
+    {
+      "section": "On-arrival declaration",
+      "question": "Marital status",
+      "type": "choice",
+      "options": [
+        "single",
+        "married",
+        "separated",
+        "divorced",
+        "widowed"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "On-arrival declaration",
+      "question": "Current residential address",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "On-arrival declaration",
+      "question": "Host Name",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "stay.name",
+      "notes": null
+    },
+    {
+      "section": "On-arrival declaration",
+      "question": "Occupation",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "On-arrival declaration",
+      "question": "Address in Zimbabwe",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": "stay.address",
+      "notes": null
+    },
+    {
+      "section": "On-arrival declaration",
+      "question": "Convicted in Zimbabwe? / Convicted in home country? (+ nature if yes)",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "On-arrival declaration",
+      "question": "Funds available: Amount + Currency",
+      "type": "text",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": null
+    },
+    {
+      "section": "On-arrival declaration",
+      "question": "Emergency contact last name / first name / email / phone",
+      "type": "text",
+      "options": null,
+      "required": false,
+      "maps_to": null,
+      "notes": "No document uploads on the VOA declaration"
+    },
+    {
+      "section": "Summary",
+      "question": "I confirm that the information provided is true and accurate and I agree to the visa fees, terms, and privacy policy.",
+      "type": "yes_no",
+      "options": null,
+      "required": true,
+      "maps_to": null,
+      "notes": "Required checkbox per traveller; for on-arrival types a 'payOnArrival' acknowledgement may also appear"
+    },
+    {
+      "section": "Payment",
+      "question": "Payment method",
+      "type": "choice",
+      "options": [
+        "Visa",
+        "Mastercard",
+        "American Express",
+        "Diners Club",
+        "UnionPay",
+        "Zimswitch"
+      ],
+      "required": true,
+      "maps_to": null,
+      "notes": "Currencies offered: USD, EUR, ZAR, GBP, BWP; providers iVeri / Zimswitch"
+    }
+  ],
+  "entry_ports": {
+    "must_choose": true,
+    "list": [
+      "Robert Gabriel Mugabe International Airport (Harare)",
+      "Victoria Falls International Airport",
+      "Joshua Mqabuko Nkomo International Airport (Bulawayo)",
+      "Victoria Falls Border",
+      "Kazungula Border",
+      "Beitbridge Border",
+      "Chirundu Border",
+      "Plumtree Border",
+      "Forbes Border (Mutare)",
+      "Nyamapanda Border"
+    ],
+    "notes": "'Planned port of entry' is a required step; list comes from the server. Only Harare airport, Victoria Falls airport/border and Kazungula appear on official pages (KAZA lists); the rest are from general knowledge (unverified)."
+  },
+  "steps_for_traveller": [
+    "Fill in your details in the app",
+    "We file it on Zimbabwe's eVisa portal",
+    "Single entry: pay USD 30 at the border",
+    "Multiple entry: Zimbabwe reviews, about 7 working days",
+    "Your approval/QR document arrives by email",
+    "Print it and carry it",
+    "Show it at Zimbabwe immigration"
+  ],
+  "filing_playbook": [
+    "1. Go to https://www.evisa.gov.zw and click 'START THE VISA PROCESS' (https://www.evisa.gov.zw/app/index.html#/start). Use Chrome/Edge/Firefox.",
+    "2. Create the operator account (email + password), confirm the email link, log in. Consider enabling 2FA.",
+    "3. People > Add person: first name, last name exactly as passport, passport number, sex, passport expiry, nationality = India; Relationship = Other ('Earth Visa client') or Friend.",
+    "4. New application: enter an Application reference (our order id), select participant(s), Document type = Ordinary passport, Nationality = India.",
+    "5. Visa Type: for zwe-evoa-30d-single pick 'Visa On Arrival' (single); for zwe-evisa-45d-multiple pick 'Multiple Entry'; for business pick the same types and set Purpose = Business. Double Entry On Arrival is also offered to Indians.",
+    "6. Planned port of entry: pick the traveller's arrival airport/border.",
+    "7a. VOA declaration form: mode of travel + flight number, passport number, expiry, issuing country, purpose, duration (days), names, companions, DOB, gender, marital status, home address, host name, occupation, address in Zimbabwe, two conviction questions, funds amount + currency, emergency contact. No uploads.",
+    "7b. Multiple-entry form: Personal details (purpose, duration, names, other names, DOB, country + city of birth, gender, marital status, email, phone +91..., occupation, home address, host name, address in Zimbabwe, spouse block, funds), Emergency contact, Travel information (mode + number, passport country/number/issue/expiry/place of issue, arrival and departure dates, companions, two conviction questions), then Documents (face picture, passport bio page, proof of residence, address at destination, plus host/business letters as required). Each file < 1 MB, JPEG/PNG/PDF; letters signed.",
+    "8. Optional Normal/Urgent step (urgent = 3 working days, extra fee), only for online-paid types.",
+    "9. Summary: tick 'I confirm that the information provided is true and accurate and I agree to the visa fees, terms, and privacy policy.' For on-arrival types choose pay-on-arrival if no online option is shown.",
+    "10. Payment (prepaid types): choose card brand (Visa/Mastercard/Amex/Diners/UnionPay), currency USD, pay via iVeri hosted page. Save the receipt from Payments history.",
+    "11. Status: 'TRACK YOUR APPLICATION' (https://www.evisa.gov.zw/app/index.html#/track) or the account's trips list. Emails go to the account email. If the officer requests a revision ('Ask the customer to correct the visa application'), fix the flagged fields and resubmit.",
+    "12. Result: when approved/registered, open the application and print/download the document with its QR code ('print the linked document if approved'); also emailed. Send PDF to traveller.",
+    "13. Note: 'The Zimbabwe Department of Immigration reserves the right to change your visa type during processing ... The actual cost of your visa will be stated in your approval response.'"
+  ],
+  "after_approval": {
+    "result_document": "eVisa approval / declaration document with QR code (PDF)",
+    "delivered_by": "email and portal download",
+    "print_required": true,
+    "on_arrival": "Officer scans the QR, stamps the passport. Visa-on-arrival holders pay the visa fee (USD 30 single) at the port and get the visa then. 'Zimbabwean officials retain the right to deny entry without explanation.'",
+    "also_needed_at_border": [
+      "Printed eVisa/declaration with QR",
+      "USD cash or card for on-arrival fee",
+      "Return ticket",
+      "Hotel booking / host address",
+      "Proof of funds"
+    ]
+  },
+  "refusal_and_changes": "No amendments after submission: 'Can I apply for an eVisa amendment if my travel dates change? No, a new e-Visa must be obtained.' Corrections: 'Create a new visa application or contact the Zimbabwe Immigration Department.' If eVisa details don't match the passport the eVisa is invalid. No refunds if refused or unused. Officers can send an application back for revision, which the applicant corrects online.",
+  "sources": [
+    "https://www.evisa.gov.zw/",
+    "https://www.evisa.gov.zw/faq.html",
+    "https://www.evisa.gov.zw/app/index.html (app bundle main.b3ab238bf7af7a11.js: form configs, visa-type rules, payment config, English strings)",
+    "https://www.zimimmigration.gov.zw/",
+    "https://www.zimimmigration.gov.zw/?page_id=6958",
+    "https://www.zimimmigration.gov.zw/?p=7259",
+    "https://www.zimimmigration.gov.zw/?p=7112",
+    "https://www.zimimmigration.gov.zw/?p=7186"
+  ],
+  "unverified": [
+    "Exact sign-up field list and Terms & Conditions text (T&C link on evisa.gov.zw is '#'; Brochure.pdf returns 403).",
+    "Per-purpose required documents are set by a server-side schema; the lists here come from zimimmigration.gov.zw requirement posts and the in-app field list.",
+    "Double Entry fee for ordinary (non-British) nationals is not on the current official fee page (historically USD 45).",
+    "Whether Category B on-arrival types can be paid online in practice (app supports a choice; server flag unknown).",
+    "Urgent processing fee amount.",
+    "Whether Indian cards succeed on the iVeri gateway.",
+    "Entry port list beyond the officially named ones; passport validity rule.",
+    "Prices displayed in-app come from the server after login (not seen)."
+  ]
+}
