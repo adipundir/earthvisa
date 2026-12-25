@@ -177,7 +177,7 @@ test("the purpose of the trip follows the visa: tourist purposes on a tourist vi
   const open = dryRun().filter((x) => x.is_open);
   const purposes = (c: (typeof open)[number], opts?: { hasBusinessVisa?: boolean }) => {
     const { jsonSchema, uiSchema } = buildEvisaForm(c, opts);
-    const field = uiSchema.steps[0].blocks.flatMap((b: any) => b.fields ?? []).find((f: any) => f.path === "travel.purpose");
+    const field = uiSchema.steps.flatMap((s: any) => s.blocks).flatMap((b: any) => b.fields ?? []).find((f: any) => f.path === "travel.purpose");
     return { enum: (jsonSchema.properties as any).travel.properties.purpose.enum as string[], field };
   };
   const tourist = open.find((c) => c.visa_product_id === "tza-evoa-90d-single")!;

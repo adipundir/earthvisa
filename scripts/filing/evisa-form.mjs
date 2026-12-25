@@ -188,6 +188,16 @@ export function buildEvisaForm(corridor, { hasBusinessVisa = false, spec = null 
       : []),
   ];
 
+  const isHome = (f) => f.path.startsWith("home.");
+  const isWork = (f) => /^(applicant\.(occupation|employer)|business\.)/.test(f.path);
+  const aboutSteps = [
+    { id: "about_home", title: "Where you live", fields: aboutFields.filter(isHome) },
+    { id: "about_work", title: "Your work", fields: aboutFields.filter(isWork) },
+    { id: "about_more", title: "A few more questions", fields: aboutFields.filter((f) => !isHome(f) && !isWork(f)) },
+  ]
+    .filter((g) => g.fields.length)
+    .map((g) => ({ id: g.id, title: g.title, scope: "traveller", blocks: [{ kind: "fields", fields: g.fields }] }));
+
   const field = (doc, accept) => ({
     path: `documents.${doc.kind}`,
     label: doc.label,
@@ -199,15 +209,36 @@ export function buildEvisaForm(corridor, { hasBusinessVisa = false, spec = null 
   const bio = docs.find((d) => d.kind === "passport_bio_page");
   const photo = docs.find((d) => d.kind === "photograph");
 
+  // Small pages, a few questions each: a long form at once is where people
+  // give up. The app shows one step per screen.
+  const stayFields = [
+    {
+      path: "stay.type",
+      label: "Where you will stay",
+      widget: "choice",
+      options: [
+        { value: "hotel", label: "Hotel or rental" },
+        ...(spec && !spec.stayPrivate ? [] : [{ value: "private", label: "With family or friends" }]),
+      ],
+    },
+    {
+      path: "stay.name",
+      label: "Hotel name",
+      widget: "text",
+      optional: true,
+      visibleWhen: { path: "stay.type", equals: "hotel" },
+    },
+    { path: "stay.address", label: "Address", widget: "text", help: "The first place you stay is enough." },
+    { path: "stay.city", label: "City", widget: "text" },
+  ];
   const steps = [
     {
-      id: "trip",
-      title: "Your trip",
-      subtitle: "Asked once for everyone travelling together.",
+      id: "trip_dates",
+      title: "When you travel",
       scope: "trip",
       blocks: [
         ...(corridor.max_stay_days
-          ? [{ kind: "notice", tone: "info", text: `This visa allows a stay of up to ${corridor.max_stay_days} days.` }]
+          ? [{ kind: "notice", tone: "info", text: `Stay up to ${corridor.max_stay_days} days.` }]
           : []),
         ...(spec?.notices ?? []).map((n) => ({ kind: "notice", tone: n.tone, text: n.text })),
         {
@@ -215,6 +246,18 @@ export function buildEvisaForm(corridor, { hasBusinessVisa = false, spec = null 
           fields: [
             { path: "travel.arrival_date", label: `Date you arrive in ${corridor.destination_name}`, widget: "date" },
             { path: "travel.departure_date", label: "Date you leave", widget: "date" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "trip_purpose",
+      title: "Why you are going",
+      scope: "trip",
+      blocks: [
+        {
+          kind: "fields",
+          fields: [
             {
               path: "travel.purpose",
               label: "Purpose of the trip",
@@ -222,33 +265,23 @@ export function buildEvisaForm(corridor, { hasBusinessVisa = false, spec = null 
               options: purposes,
               ...(!business && hasBusinessVisa ? { help: "Going for work? Pick the business visa." } : {}),
             },
-            {
-              path: "stay.type",
-              label: "Where you will stay",
-              widget: "choice",
-              options: [
-                { value: "hotel", label: "Hotel or rental" },
-                ...(spec && !spec.stayPrivate ? [] : [{ value: "private", label: "With family or friends" }]),
-              ],
-            },
-            {
-              path: "stay.name",
-              label: "Hotel name",
-              widget: "text",
-              optional: true,
-              visibleWhen: { path: "stay.type", equals: "hotel" },
-            },
-            { path: "stay.address", label: "Address", widget: "text", help: "The first place you will stay is enough." },
-            { path: "stay.city", label: "City", widget: "text" },
-            ...(spec?.trip ?? []),
           ],
         },
       ],
     },
     {
+      id: "trip_stay",
+      title: "Where you stay",
+      scope: "trip",
+      blocks: [{ kind: "fields", fields: stayFields }],
+    },
+    ...(spec?.trip?.length
+      ? [{ id: "trip_travel", title: "Getting there", scope: "trip", blocks: [{ kind: "fields", fields: spec.trip }] }]
+      : []),
+    {
       id: "passport",
       title: "Your passport",
-      subtitle: "Type these exactly as printed. A mismatch is the most common reason a file comes back.",
+      subtitle: "Exactly as printed.",
       scope: "traveller",
       blocks: [
         {
@@ -284,23 +317,12 @@ export function buildEvisaForm(corridor, { hasBusinessVisa = false, spec = null 
         },
       ],
     },
-    ...(aboutFields.length
-      ? [
-          {
-            id: "about",
-            title: "About you",
-            subtitle: `${corridor.destination_name} asks for these.`,
-            scope: "traveller",
-            blocks: [{ kind: "fields", fields: aboutFields }],
-          },
-        ]
-      : []),
+    ...aboutSteps,
     ...(photo
       ? [
           {
             id: "photo",
             title: "Your photo",
-            subtitle: "Face the camera, plain white background, no glasses.",
             scope: "traveller",
             blocks: [{ kind: "fields", fields: [field(photo, PHOTO_TYPES)] }],
           },
@@ -309,7 +331,6 @@ export function buildEvisaForm(corridor, { hasBusinessVisa = false, spec = null 
     {
       id: "contact",
       title: "How we reach you",
-      subtitle: "Only to tell you about this application.",
       scope: "traveller",
       blocks: [
         {
