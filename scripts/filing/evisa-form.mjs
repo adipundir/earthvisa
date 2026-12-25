@@ -214,7 +214,7 @@ export function buildEvisaForm(corridor, { hasBusinessVisa = false, spec = null 
   const stayFields = [
     {
       path: "stay.type",
-      label: "Where you will stay",
+      label: "Type of place",
       widget: "choice",
       options: [
         { value: "hotel", label: "Hotel or rental" },
@@ -260,7 +260,7 @@ export function buildEvisaForm(corridor, { hasBusinessVisa = false, spec = null 
           fields: [
             {
               path: "travel.purpose",
-              label: "Purpose of the trip",
+              label: "Main reason",
               widget: "choice",
               options: purposes,
               ...(!business && hasBusinessVisa ? { help: "Going for work? Pick the business visa." } : {}),
